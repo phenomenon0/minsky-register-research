@@ -1,0 +1,27 @@
+# Build outputs and caches
+build/
+__pycache__/
+*.py[cod]
+*.o
+*.so
+*.a
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# Preserve archived verification logs under receipts/
+!receipts/*.log
+!receipts/**/*.log
+
+# OS / editor noise
+.DS_Store
+*.swp
+*~
