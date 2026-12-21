@@ -1,0 +1,19 @@
+========= COMPUTE-SANITIZER
+engine_gpu --gemma4: shape d_model 2816 kv_cap 4096 swa_ring 2048 kv=fp16 fold=0 layers=30 vocab=262144 experts=128 topk=8 | Gemma-4-26B-A4B-It weights=15.91 GiB kv=480.0 MiB bp3=0 vram_free=1.22 GiB in 133758.5 ms
+{"ok":true,"cmd":"STATS","pos":0,"peak_pos":0,"peak_kv_pos":0,"ctx_cap":4096,"swa_kv_cap":2048,"depth":0,"active_slots":[],"next_token":-1,"total_prefill_tokens":0,"total_generated_tokens":0,"n_pushes":0,"n_pops":0,"n_commits":0,"last_push_us":0.000,"last_pop_us":0.000,"mean_push_us":0.000,"mean_pop_us":0.000,"total_saved_bytes":0,"total_restored_bytes":0,"vram_free_mib":1247.12,"vram_total_mib":24121.19,"exact_mode":false,"fold_global_kv":false,"fold_enabled":false,"graph_ready":false}
+{"ok":true,"cmd":"RESET","pos":0,"depth":0}
+{"ok":true,"cmd":"COUNT_TOKENS","tokens":16,"pos":0,"ctx_cap":4096,"remaining":4096,"fits":true,"overflow_tokens":0}
+{"ok":true,"cmd":"COUNT_TOKENS","tokens":0,"pos":0,"ctx_cap":4096,"remaining":4096,"fits":true,"overflow_tokens":0}
+{"ok":false,"error":"invalid json object: embedded NUL byte"}
+{"ok":false,"error":"invalid json object: unexpected character"}
+{"ok":true,"cmd":"PREFILL","added_tokens":30,"tokens":30,"pos":30,"peak_pos":30,"peak_kv_pos":30,"next_token":100,"elapsed_us":7181555.690}
+{"ok":false,"cmd":"PREFILL","error":"prefill exceeds ctx_cap","error_code":"ctx_overflow","needed_tokens":5001,"pos":30,"ctx_cap":4096,"remaining":4066,"overflow_tokens":935}
+{"ok":true,"cmd":"PUSH","slot":0,"frame_id":1,"pos":30,"saved_pos":30,"depth":1,"saved_bytes":0,"latency_us":564.799}
+{"ok":true,"cmd":"GENERATE","thought_text":"<|channel>thought\n","answer_text":"","full_text":"<|channel>thought\n<channel|>","text":"<|channel>thought\n<channel|>","stage1_tokens":4,"stage2_tokens":0,"tokens_generated":4,"tokens":4,"rf_triggered":false,"stage2_triggered":false,"finish":"length","stop_seq":null,"ids":[100,45518,107,101],"pos":34,"peak_pos":34,"peak_kv_pos":34,"next_token":22515,"elapsed_us":2245133.417,"wall_ms":2245.133,"tok_s":1.78,"graph_used":true}
+{"ok":true,"cmd":"POP","slot":0,"pos":30,"pos_before":34,"erased_tokens":4,"evicted_tokens":4,"depth":0,"restored_bytes":0,"latency_us":564.058,"next_token":100}
+{"ok":true,"cmd":"PUSH","slot":0,"frame_id":2,"pos":30,"saved_pos":30,"depth":1,"saved_bytes":6144000,"latency_us":1262.570}
+{"ok":true,"cmd":"GENERATE","thought_text":"<|channel>thought\n","answer_text":"\n# This is","full_text":"<|channel>thought\n<channel|>\n<bash>\n# This is","text":"<|channel>thought\n<channel|>\n<bash>\n# This is","stage1_tokens":3,"stage2_tokens":4,"tokens_generated":7,"tokens":7,"rf_triggered":true,"stage2_triggered":true,"finish":"length","stop_seq":null,"ids":[100,45518,107,107,236865,1174,563],"pos":42,"peak_pos":42,"peak_kv_pos":42,"next_token":496,"elapsed_us":6322746.034,"wall_ms":6322.746,"tok_s":1.11,"graph_used":true}
+{"ok":true,"cmd":"COMMIT","slot":0,"pos":42,"depth":0}
+{"ok":true,"cmd":"STATS","pos":42,"peak_pos":42,"peak_kv_pos":42,"ctx_cap":4096,"swa_kv_cap":2048,"depth":0,"active_slots":[],"next_token":496,"total_prefill_tokens":35,"total_generated_tokens":11,"n_pushes":2,"n_pops":1,"n_commits":1,"last_push_us":1262.570,"last_pop_us":564.058,"mean_push_us":913.684,"mean_pop_us":564.058,"total_saved_bytes":6144000,"total_restored_bytes":0,"vram_free_mib":1238.88,"vram_total_mib":24121.19,"exact_mode":false,"fold_global_kv":false,"fold_enabled":false,"graph_ready":true}
+{"ok":true,"cmd":"QUIT"}
+========= ERROR SUMMARY: 0 errors

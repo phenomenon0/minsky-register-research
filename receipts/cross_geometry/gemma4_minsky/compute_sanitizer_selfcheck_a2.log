@@ -1,0 +1,17 @@
+========= COMPUTE-SANITIZER
+gemma4 --selfcheck (sm_86):
+  [1] Q5_1 K=704 (FP32 max=4.77e-06, DP4A rel=0.0180, IMMA-vs-DP4A=3.81e-06): PASS
+  [2] Lossless BP3 K=2816 (ref_id=317/878.00232 vs bp3_id=317/878.00232, diff=0.00e+00): PASS
+  [3] Gemma-4 Router Top-8 + Renorm + Down-Scale (H=2816, w_err=8.80e-09): PASS
+  [4] Full-Attn hd=512 V=K RoPE-Freqs FlashPrefill vs FlashDecode512 (max=5.96e-07): PASS
+  [5] GeGLU (oop=9.54e-07, inplace=9.54e-07) + Softcap(30.0) FP32 parity: PASS
+  [6] Q5_K & Q8_SPLIT IMMA vs DP4A (q5k=8.54e-04, q8s=7.63e-06): PASS
+  [7] Grouped-MoE 64-Token IMMA vs DP4A (dn_rel=4.57e-06, 2stage_rel=5.48e-06, rms=12830.8): PASS
+  [8] SWA Ring-Buffer Wrap pos=1030 FlashDecode256 vs CPU (max=6.49e-07): PASS
+  [9] TC-FA2(256=2.01e-04,512=3.20e-04) + RouterGEMM(1.03e-04) + Q6Ks-IMMA(2.75e-04) + FusedLM(1): PASS
+  [10] Q4_K K=2816 (FP32 rel=7.35e-07 max=1.53e-04, DP4A rel=0.0139): PASS
+  [11] Scalar-Folded Single-Buffer Global K=V (prefill_vs_dual=1.21e-03, decode_vs_prefill=4.77e-07): PASS
+  [12] LoRA BF16 r=64 (rel=7.75e-07) + Router Bias b_f (crossover=1 w_diff=0.024 match=1 nan_safe=1): PASS
+  [13] SWA Ring Wrap Save/Restore (bad_slots=0) + Frame Switch (pos=1500,gen=42): PASS
+gemma4 --selfcheck: 13/13 PASS
+========= ERROR SUMMARY: 0 errors

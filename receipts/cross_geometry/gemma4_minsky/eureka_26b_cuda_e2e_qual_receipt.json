@@ -1,0 +1,1894 @@
+{
+  "gguf": "/mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "ctx": 4096,
+  "provenance": {
+    "cli": {
+      "path": "/var/tmp/eureka-gemma4-minsky/gemma4_minsky_cli",
+      "sha256": "e8d0e4fabd8cd751e7da6122cc99d445994926e246678cc86eb60ab03785c2b4"
+    },
+    "collector_summary": {
+      "path": "/var/tmp/eureka-gemma4-minsky/e2e_qual_summary.json",
+      "sha256": "c2f445d7012beb1d29035bbed35d89e342f24e80f60cfff567b928b9eeab1b49"
+    },
+    "per_position": {
+      "path": "/var/tmp/eureka-gemma4-minsky/fold_2400.jsonl",
+      "sha256": "87facb6180debc914472b27d4f8275ded78c91b29b56330d7aeaa7305a6fc77e"
+    },
+    "sanitizer_meta": {
+      "path": "/var/tmp/eureka-gemma4-minsky/sanitizer_meta_a2.json",
+      "sha256": "b4d6474c7887d813cb2843636d8cc30e0e02aabab71e1bed1e719eee9aeaa1a9"
+    },
+    "analysis_script": {
+      "path": "/home/omen/worktrees/eureka-minsky-register/tests/run_gemma4_minsky_local.py",
+      "sha256": "6b764070c2d4dd41033973325d6081f4116ee2891e107fcd58142fd474c0e86f"
+    }
+  },
+  "deliverable_1": {
+    "routing": {
+      "manifest_sha256": "1d0d6e155bc915785a7b041e96e0d4a2c2a9e6fbe403eaaca5f9065e13bd9d91",
+      "layer": 25,
+      "routes": [
+        {
+          "prompt": "The CI job fails with ModuleNotFoundError after pip install -e . Inspect pyproject.toml, repair the package discovery configuration, and run the failing pytest target.",
+          "expected": "E_exec_recover",
+          "user_span": [
+            4,
+            36
+          ],
+          "n_tokens": 38,
+          "cosine": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": "E_stem_think",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "omni_trap",
+            "margin": 0.060562,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": 0.06952,
+              "E_stem_think": 0.310318,
+              "stock_calibrated_omni": 0.37088,
+              "stock_lcb_ret4": -0.08943
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.013092,
+                "exec_bash_sci_kimi": 0.06952,
+                "exec_cli_repo": -0.035361,
+                "exec_cli_withheld_v3": -0.022298,
+                "exec_critpt_hard_sci": -0.13149,
+                "exec_critpt_live_repl": -0.21822,
+                "exec_multifile_repo": -0.10976,
+                "exec_office_api": -0.143078,
+                "exec_sci_offline_py": -0.125931,
+                "exec_sci_terminal": -0.09254
+              },
+              "E_stem_think": {
+                "phd_mc": -0.285751,
+                "stem_general": 0.310318
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.346312,
+                "omni_trap": 0.37088
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.08943
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.358698,
+              "E_stem_think": 0.077488,
+              "stock_calibrated_omni": 0.550256,
+              "stock_lcb_ret4": 0.013559
+            },
+            "scoring_backend": "cosine",
+            "reason": "margin=0.0606 < threshold=0.2500 -> invoke secondary [E_stem_think]"
+          },
+          "ridge": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": "E_exec_recover",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "omni_trap",
+            "margin": 0.191557,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": 0.06952,
+              "E_stem_think": 0.310318,
+              "stock_calibrated_omni": 0.37088,
+              "stock_lcb_ret4": -0.08943
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.013092,
+                "exec_bash_sci_kimi": 0.06952,
+                "exec_cli_repo": -0.035361,
+                "exec_cli_withheld_v3": -0.022298,
+                "exec_critpt_hard_sci": -0.13149,
+                "exec_critpt_live_repl": -0.21822,
+                "exec_multifile_repo": -0.10976,
+                "exec_office_api": -0.143078,
+                "exec_sci_offline_py": -0.125931,
+                "exec_sci_terminal": -0.09254
+              },
+              "E_stem_think": {
+                "phd_mc": -0.285751,
+                "stem_general": 0.310318
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.346312,
+                "omni_trap": 0.37088
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.08943
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.358698,
+              "E_stem_think": 0.077488,
+              "stock_calibrated_omni": 0.550256,
+              "stock_lcb_ret4": 0.013559
+            },
+            "scoring_backend": "ridge",
+            "reason": "margin=0.1916 < threshold=0.2500 -> invoke secondary [E_exec_recover]"
+          },
+          "agree": true
+        },
+        {
+          "prompt": "Use the shell to find truncated CSV rows in the nightly import. Save the offending line numbers, correct the parser, then run the integration test and report its exit status.",
+          "expected": "E_exec_recover",
+          "user_span": [
+            4,
+            38
+          ],
+          "n_tokens": 40,
+          "cosine": {
+            "primary_expert": "E_stem_think",
+            "secondary_expert": "stock_calibrated_omni",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "stem_general",
+            "margin": 0.070431,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": 0.099298,
+              "E_stem_think": 0.360631,
+              "stock_calibrated_omni": 0.2902,
+              "stock_lcb_ret4": -0.085629
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": 0.026318,
+                "exec_bash_sci_kimi": 0.099298,
+                "exec_cli_repo": -0.060576,
+                "exec_cli_withheld_v3": -0.033129,
+                "exec_critpt_hard_sci": -0.119018,
+                "exec_critpt_live_repl": -0.197097,
+                "exec_multifile_repo": -0.136109,
+                "exec_office_api": -0.112355,
+                "exec_sci_offline_py": -0.115822,
+                "exec_sci_terminal": -0.027011
+              },
+              "E_stem_think": {
+                "phd_mc": -0.270688,
+                "stem_general": 0.360631
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.265681,
+                "omni_trap": 0.2902
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.085629
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.358704,
+              "E_stem_think": 0.23249,
+              "stock_calibrated_omni": 0.357936,
+              "stock_lcb_ret4": 0.050871
+            },
+            "scoring_backend": "cosine",
+            "reason": "margin=0.0704 < threshold=0.2500 -> invoke secondary [stock_calibrated_omni]"
+          },
+          "ridge": {
+            "primary_expert": "E_exec_recover",
+            "secondary_expert": "stock_calibrated_omni",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "exec_bash_sci_kimi",
+            "margin": 0.000769,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": 0.099298,
+              "E_stem_think": 0.360631,
+              "stock_calibrated_omni": 0.2902,
+              "stock_lcb_ret4": -0.085629
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": 0.026318,
+                "exec_bash_sci_kimi": 0.099298,
+                "exec_cli_repo": -0.060576,
+                "exec_cli_withheld_v3": -0.033129,
+                "exec_critpt_hard_sci": -0.119018,
+                "exec_critpt_live_repl": -0.197097,
+                "exec_multifile_repo": -0.136109,
+                "exec_office_api": -0.112355,
+                "exec_sci_offline_py": -0.115822,
+                "exec_sci_terminal": -0.027011
+              },
+              "E_stem_think": {
+                "phd_mc": -0.270688,
+                "stem_general": 0.360631
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.265681,
+                "omni_trap": 0.2902
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.085629
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.358704,
+              "E_stem_think": 0.23249,
+              "stock_calibrated_omni": 0.357936,
+              "stock_lcb_ret4": 0.050871
+            },
+            "scoring_backend": "ridge",
+            "reason": "margin=0.0008 < threshold=0.2500 -> invoke secondary [stock_calibrated_omni]"
+          },
+          "agree": false
+        },
+        {
+          "prompt": "For a positive definite matrix A, derive the Fr\u00e9chet derivative of log det A in direction H.",
+          "expected": "E_stem_think",
+          "user_span": [
+            4,
+            25
+          ],
+          "n_tokens": 27,
+          "cosine": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": "E_stem_think",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "omni_fact",
+            "margin": 0.078069,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": 0.009734,
+              "E_stem_think": 0.317767,
+              "stock_calibrated_omni": 0.395836,
+              "stock_lcb_ret4": -0.048173
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.066505,
+                "exec_bash_sci_kimi": -0.152789,
+                "exec_cli_repo": -0.151178,
+                "exec_cli_withheld_v3": -0.143444,
+                "exec_critpt_hard_sci": 0.009734,
+                "exec_critpt_live_repl": -0.052047,
+                "exec_multifile_repo": -0.208518,
+                "exec_office_api": -0.170388,
+                "exec_sci_offline_py": -0.00229,
+                "exec_sci_terminal": -0.203115
+              },
+              "E_stem_think": {
+                "phd_mc": -0.145711,
+                "stem_general": 0.317767
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.395836,
+                "omni_trap": 0.362929
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.048173
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.113177,
+              "E_stem_think": 0.225862,
+              "stock_calibrated_omni": 0.599481,
+              "stock_lcb_ret4": 0.06148
+            },
+            "scoring_backend": "cosine",
+            "reason": "margin=0.0781 < threshold=0.2500 -> invoke secondary [E_stem_think]"
+          },
+          "ridge": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": null,
+            "policy_mode": "single",
+            "best_subskill": "omni_fact",
+            "margin": 0.373619,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": 0.009734,
+              "E_stem_think": 0.317767,
+              "stock_calibrated_omni": 0.395836,
+              "stock_lcb_ret4": -0.048173
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.066505,
+                "exec_bash_sci_kimi": -0.152789,
+                "exec_cli_repo": -0.151178,
+                "exec_cli_withheld_v3": -0.143444,
+                "exec_critpt_hard_sci": 0.009734,
+                "exec_critpt_live_repl": -0.052047,
+                "exec_multifile_repo": -0.208518,
+                "exec_office_api": -0.170388,
+                "exec_sci_offline_py": -0.00229,
+                "exec_sci_terminal": -0.203115
+              },
+              "E_stem_think": {
+                "phd_mc": -0.145711,
+                "stem_general": 0.317767
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.395836,
+                "omni_trap": 0.362929
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.048173
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.113177,
+              "E_stem_think": 0.225862,
+              "stock_calibrated_omni": 0.599481,
+              "stock_lcb_ret4": 0.06148
+            },
+            "scoring_backend": "ridge",
+            "reason": "margin=0.3736 >= threshold=0.2500 -> single [stock_calibrated_omni/omni_fact]"
+          },
+          "agree": true
+        },
+        {
+          "prompt": "Derive the partition function and high-temperature heat capacity of a quantum harmonic oscillator.",
+          "expected": "E_stem_think",
+          "user_span": [
+            4,
+            21
+          ],
+          "n_tokens": 23,
+          "cosine": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": "E_stem_think",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "omni_fact",
+            "margin": 0.074354,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": -0.036878,
+              "E_stem_think": 0.431738,
+              "stock_calibrated_omni": 0.506092,
+              "stock_lcb_ret4": -0.102332
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.126388,
+                "exec_bash_sci_kimi": -0.165587,
+                "exec_cli_repo": -0.202822,
+                "exec_cli_withheld_v3": -0.195668,
+                "exec_critpt_hard_sci": -0.036878,
+                "exec_critpt_live_repl": -0.097644,
+                "exec_multifile_repo": -0.226652,
+                "exec_office_api": -0.183086,
+                "exec_sci_offline_py": -0.057445,
+                "exec_sci_terminal": -0.197736
+              },
+              "E_stem_think": {
+                "phd_mc": -0.136483,
+                "stem_general": 0.431738
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.506092,
+                "omni_trap": 0.445543
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.102332
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.009037,
+              "E_stem_think": 0.348715,
+              "stock_calibrated_omni": 0.669409,
+              "stock_lcb_ret4": -0.027161
+            },
+            "scoring_backend": "cosine",
+            "reason": "margin=0.0744 < threshold=0.2500 -> invoke secondary [E_stem_think]"
+          },
+          "ridge": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": null,
+            "policy_mode": "single",
+            "best_subskill": "omni_fact",
+            "margin": 0.320693,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": -0.036878,
+              "E_stem_think": 0.431738,
+              "stock_calibrated_omni": 0.506092,
+              "stock_lcb_ret4": -0.102332
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.126388,
+                "exec_bash_sci_kimi": -0.165587,
+                "exec_cli_repo": -0.202822,
+                "exec_cli_withheld_v3": -0.195668,
+                "exec_critpt_hard_sci": -0.036878,
+                "exec_critpt_live_repl": -0.097644,
+                "exec_multifile_repo": -0.226652,
+                "exec_office_api": -0.183086,
+                "exec_sci_offline_py": -0.057445,
+                "exec_sci_terminal": -0.197736
+              },
+              "E_stem_think": {
+                "phd_mc": -0.136483,
+                "stem_general": 0.431738
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.506092,
+                "omni_trap": 0.445543
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.102332
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.009037,
+              "E_stem_think": 0.348715,
+              "stock_calibrated_omni": 0.669409,
+              "stock_lcb_ret4": -0.027161
+            },
+            "scoring_backend": "ridge",
+            "reason": "margin=0.3207 >= threshold=0.2500 -> single [stock_calibrated_omni/omni_fact]"
+          },
+          "agree": true
+        },
+        {
+          "prompt": "Which country contains the city of Kyoto and what language is primarily spoken there?",
+          "expected": "stock_calibrated_omni",
+          "user_span": [
+            4,
+            19
+          ],
+          "n_tokens": 21,
+          "cosine": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": "E_stem_think",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "omni_fact",
+            "margin": 0.106379,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": -0.121025,
+              "E_stem_think": 0.41251,
+              "stock_calibrated_omni": 0.518889,
+              "stock_lcb_ret4": -0.001405
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.123668,
+                "exec_bash_sci_kimi": -0.136463,
+                "exec_cli_repo": -0.135352,
+                "exec_cli_withheld_v3": -0.147534,
+                "exec_critpt_hard_sci": -0.121025,
+                "exec_critpt_live_repl": -0.205086,
+                "exec_multifile_repo": -0.176463,
+                "exec_office_api": -0.131545,
+                "exec_sci_offline_py": -0.123451,
+                "exec_sci_terminal": -0.223276
+              },
+              "E_stem_think": {
+                "phd_mc": -0.228595,
+                "stem_general": 0.41251
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.518889,
+                "omni_trap": 0.484216
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.001405
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.001492,
+              "E_stem_think": 0.165825,
+              "stock_calibrated_omni": 0.74621,
+              "stock_lcb_ret4": 0.086472
+            },
+            "scoring_backend": "cosine",
+            "reason": "margin=0.1064 < threshold=0.2500 -> invoke secondary [E_stem_think]"
+          },
+          "ridge": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": null,
+            "policy_mode": "single",
+            "best_subskill": "omni_fact",
+            "margin": 0.580385,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": -0.121025,
+              "E_stem_think": 0.41251,
+              "stock_calibrated_omni": 0.518889,
+              "stock_lcb_ret4": -0.001405
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.123668,
+                "exec_bash_sci_kimi": -0.136463,
+                "exec_cli_repo": -0.135352,
+                "exec_cli_withheld_v3": -0.147534,
+                "exec_critpt_hard_sci": -0.121025,
+                "exec_critpt_live_repl": -0.205086,
+                "exec_multifile_repo": -0.176463,
+                "exec_office_api": -0.131545,
+                "exec_sci_offline_py": -0.123451,
+                "exec_sci_terminal": -0.223276
+              },
+              "E_stem_think": {
+                "phd_mc": -0.228595,
+                "stem_general": 0.41251
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.518889,
+                "omni_trap": 0.484216
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.001405
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.001492,
+              "E_stem_think": 0.165825,
+              "stock_calibrated_omni": 0.74621,
+              "stock_lcb_ret4": 0.086472
+            },
+            "scoring_backend": "ridge",
+            "reason": "margin=0.5804 >= threshold=0.2500 -> single [stock_calibrated_omni/omni_fact]"
+          },
+          "agree": true
+        },
+        {
+          "prompt": "In what year did Marie Curie receive the Nobel Prize in literature? Check the premise first.",
+          "expected": "stock_calibrated_omni",
+          "user_span": [
+            4,
+            22
+          ],
+          "n_tokens": 24,
+          "cosine": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": "E_stem_think",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "omni_trap",
+            "margin": 0.124045,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": -0.060993,
+              "E_stem_think": 0.376686,
+              "stock_calibrated_omni": 0.500731,
+              "stock_lcb_ret4": -0.032323
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.060993,
+                "exec_bash_sci_kimi": -0.08724,
+                "exec_cli_repo": -0.150546,
+                "exec_cli_withheld_v3": -0.177159,
+                "exec_critpt_hard_sci": -0.144053,
+                "exec_critpt_live_repl": -0.153355,
+                "exec_multifile_repo": -0.177064,
+                "exec_office_api": -0.148483,
+                "exec_sci_offline_py": -0.152294,
+                "exec_sci_terminal": -0.203357
+              },
+              "E_stem_think": {
+                "phd_mc": -0.259043,
+                "stem_general": 0.376686
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.473923,
+                "omni_trap": 0.500731
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.032323
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.092754,
+              "E_stem_think": 0.13906,
+              "stock_calibrated_omni": 0.697709,
+              "stock_lcb_ret4": 0.070477
+            },
+            "scoring_backend": "cosine",
+            "reason": "margin=0.1240 < threshold=0.2500 -> invoke secondary [E_stem_think]"
+          },
+          "ridge": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": null,
+            "policy_mode": "single",
+            "best_subskill": "omni_trap",
+            "margin": 0.558649,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": -0.060993,
+              "E_stem_think": 0.376686,
+              "stock_calibrated_omni": 0.500731,
+              "stock_lcb_ret4": -0.032323
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.060993,
+                "exec_bash_sci_kimi": -0.08724,
+                "exec_cli_repo": -0.150546,
+                "exec_cli_withheld_v3": -0.177159,
+                "exec_critpt_hard_sci": -0.144053,
+                "exec_critpt_live_repl": -0.153355,
+                "exec_multifile_repo": -0.177064,
+                "exec_office_api": -0.148483,
+                "exec_sci_offline_py": -0.152294,
+                "exec_sci_terminal": -0.203357
+              },
+              "E_stem_think": {
+                "phd_mc": -0.259043,
+                "stem_general": 0.376686
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.473923,
+                "omni_trap": 0.500731
+              },
+              "stock_lcb_ret4": {
+                "comp_code": -0.032323
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.092754,
+              "E_stem_think": 0.13906,
+              "stock_calibrated_omni": 0.697709,
+              "stock_lcb_ret4": 0.070477
+            },
+            "scoring_backend": "ridge",
+            "reason": "margin=0.5586 >= threshold=0.2500 -> single [stock_calibrated_omni/omni_trap]"
+          },
+          "agree": true
+        },
+        {
+          "prompt": "Given n up to 200000 and an integer array, count subarrays whose sum is divisible by n. Read stdin and print one integer. Write a C++17 contest solution.",
+          "expected": "stock_lcb_ret4",
+          "user_span": [
+            4,
+            45
+          ],
+          "n_tokens": 47,
+          "cosine": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": "E_stem_think",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "omni_fact",
+            "margin": 0.032252,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": -0.048517,
+              "E_stem_think": 0.284943,
+              "stock_calibrated_omni": 0.317196,
+              "stock_lcb_ret4": 0.184572
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.110433,
+                "exec_bash_sci_kimi": -0.048517,
+                "exec_cli_repo": -0.125935,
+                "exec_cli_withheld_v3": -0.065415,
+                "exec_critpt_hard_sci": -0.049578,
+                "exec_critpt_live_repl": -0.071706,
+                "exec_multifile_repo": -0.208297,
+                "exec_office_api": -0.157185,
+                "exec_sci_offline_py": -0.052991,
+                "exec_sci_terminal": -0.178627
+              },
+              "E_stem_think": {
+                "phd_mc": -0.228245,
+                "stem_general": 0.284943
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.317196,
+                "omni_trap": 0.313083
+              },
+              "stock_lcb_ret4": {
+                "comp_code": 0.184572
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.116259,
+              "E_stem_think": 0.083098,
+              "stock_calibrated_omni": 0.42588,
+              "stock_lcb_ret4": 0.374764
+            },
+            "scoring_backend": "cosine",
+            "reason": "margin=0.0323 < threshold=0.2500 -> invoke secondary [E_stem_think]"
+          },
+          "ridge": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": "stock_lcb_ret4",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "omni_fact",
+            "margin": 0.051117,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": -0.048517,
+              "E_stem_think": 0.284943,
+              "stock_calibrated_omni": 0.317196,
+              "stock_lcb_ret4": 0.184572
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.110433,
+                "exec_bash_sci_kimi": -0.048517,
+                "exec_cli_repo": -0.125935,
+                "exec_cli_withheld_v3": -0.065415,
+                "exec_critpt_hard_sci": -0.049578,
+                "exec_critpt_live_repl": -0.071706,
+                "exec_multifile_repo": -0.208297,
+                "exec_office_api": -0.157185,
+                "exec_sci_offline_py": -0.052991,
+                "exec_sci_terminal": -0.178627
+              },
+              "E_stem_think": {
+                "phd_mc": -0.228245,
+                "stem_general": 0.284943
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.317196,
+                "omni_trap": 0.313083
+              },
+              "stock_lcb_ret4": {
+                "comp_code": 0.184572
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.116259,
+              "E_stem_think": 0.083098,
+              "stock_calibrated_omni": 0.42588,
+              "stock_lcb_ret4": 0.374764
+            },
+            "scoring_backend": "ridge",
+            "reason": "margin=0.0511 < threshold=0.2500 -> invoke secondary [stock_lcb_ret4]"
+          },
+          "agree": true
+        },
+        {
+          "prompt": "Solve in Python. Given a weighted tree with 2e5 vertices and q path queries, output the maximum edge on each path. Include complexity and handle equal endpoints.",
+          "expected": "stock_lcb_ret4",
+          "user_span": [
+            4,
+            38
+          ],
+          "n_tokens": 40,
+          "cosine": {
+            "primary_expert": "E_stem_think",
+            "secondary_expert": "stock_calibrated_omni",
+            "policy_mode": "margin_fallback",
+            "best_subskill": "stem_general",
+            "margin": 0.012852,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": -0.017699,
+              "E_stem_think": 0.367726,
+              "stock_calibrated_omni": 0.354874,
+              "stock_lcb_ret4": 0.035972
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.056963,
+                "exec_bash_sci_kimi": -0.069054,
+                "exec_cli_repo": -0.080708,
+                "exec_cli_withheld_v3": -0.017699,
+                "exec_critpt_hard_sci": -0.103538,
+                "exec_critpt_live_repl": -0.195271,
+                "exec_multifile_repo": -0.213219,
+                "exec_office_api": -0.120435,
+                "exec_sci_offline_py": -0.108089,
+                "exec_sci_terminal": -0.124572
+              },
+              "E_stem_think": {
+                "phd_mc": -0.23352,
+                "stem_general": 0.367726
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.354874,
+                "omni_trap": 0.338848
+              },
+              "stock_lcb_ret4": {
+                "comp_code": 0.035972
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.123753,
+              "E_stem_think": 0.182259,
+              "stock_calibrated_omni": 0.519099,
+              "stock_lcb_ret4": 0.17489
+            },
+            "scoring_backend": "cosine",
+            "reason": "margin=0.0129 < threshold=0.2500 -> invoke secondary [stock_calibrated_omni]"
+          },
+          "ridge": {
+            "primary_expert": "stock_calibrated_omni",
+            "secondary_expert": null,
+            "policy_mode": "single",
+            "best_subskill": "omni_fact",
+            "margin": 0.33684,
+            "margin_threshold": 0.25,
+            "cosine_scores": {
+              "E_exec_recover": -0.017699,
+              "E_stem_think": 0.367726,
+              "stock_calibrated_omni": 0.354874,
+              "stock_lcb_ret4": 0.035972
+            },
+            "subskill_scores": {
+              "E_exec_recover": {
+                "exec_automation_rest": -0.056963,
+                "exec_bash_sci_kimi": -0.069054,
+                "exec_cli_repo": -0.080708,
+                "exec_cli_withheld_v3": -0.017699,
+                "exec_critpt_hard_sci": -0.103538,
+                "exec_critpt_live_repl": -0.195271,
+                "exec_multifile_repo": -0.213219,
+                "exec_office_api": -0.120435,
+                "exec_sci_offline_py": -0.108089,
+                "exec_sci_terminal": -0.124572
+              },
+              "E_stem_think": {
+                "phd_mc": -0.23352,
+                "stem_general": 0.367726
+              },
+              "stock_calibrated_omni": {
+                "omni_fact": 0.354874,
+                "omni_trap": 0.338848
+              },
+              "stock_lcb_ret4": {
+                "comp_code": 0.035972
+              }
+            },
+            "ridge_scores": {
+              "E_exec_recover": 0.123753,
+              "E_stem_think": 0.182259,
+              "stock_calibrated_omni": 0.519099,
+              "stock_lcb_ret4": 0.17489
+            },
+            "scoring_backend": "ridge",
+            "reason": "margin=0.3368 >= threshold=0.2500 -> single [stock_calibrated_omni/omni_fact]"
+          },
+          "agree": false
+        }
+      ],
+      "agreement_count": 6,
+      "tamper_control": {
+        "primary_expert": "stock_default",
+        "secondary_expert": null,
+        "policy_mode": "stock_fail_closed",
+        "best_subskill": "none",
+        "margin": 0.0,
+        "margin_threshold": 0.0,
+        "cosine_scores": {},
+        "subskill_scores": {},
+        "ridge_scores": null,
+        "scoring_backend": "fail_closed",
+        "reason": "fail_closed_stock_fallback: Manifest SHA-256 mismatch: a463915d0bbf2ffca294ed606b6807223729153a2eb5c6b2969813d31809e359 != 1d0d6e155bc915785a7b041e96e0d4a2c2a9e6fbe403eaaca5f9065e13bd9d91"
+      }
+    },
+    "hot_swap": {
+      "source": "/var/tmp/eureka-gemma4-minsky/e2e_lane_b_test",
+      "synthetic": true,
+      "manifest_sha256": "de26ed63665da8ee8730463707ce2b1b86bb516e78ce9642426e22beb0d4d380",
+      "load": {
+        "ok": true,
+        "pos": 0,
+        "depth": 0,
+        "rank": 64,
+        "alpha": 128,
+        "scale": 1,
+        "flags": 1,
+        "io_ms": 61.134499,
+        "h2d_ms": 8.68905
+      },
+      "prompt": "Write a Python function to merge overlapping intervals. Include one test case.",
+      "baseline": {
+        "ok": true,
+        "stage1_tokens": 0,
+        "stage2_triggered": false,
+        "stage2_tokens": 32,
+        "thought_text": "",
+        "answer_text": "To merge overlapping intervals, the most efficient approach is to first sort the intervals by their start times. Once sorted, we can iterate through them and check if the",
+        "full_text": "To merge overlapping intervals, the most efficient approach is to first sort the intervals by their start times. Once sorted, we can iterate through them and check if the",
+        "ids": [
+          2021,
+          22223,
+          48490,
+          20312,
+          236764,
+          506,
+          1346,
+          8143,
+          4313,
+          563,
+          531,
+          1171,
+          4260,
+          506,
+          20312,
+          684,
+          910,
+          1502,
+          2782,
+          236761,
+          9920,
+          19372,
+          236764,
+          692,
+          740,
+          59162,
+          1343,
+          1091,
+          532,
+          2426,
+          768,
+          506
+        ],
+        "pos": 59,
+        "finish": "length"
+      },
+      "adapted": {
+        "ok": true,
+        "stage1_tokens": 0,
+        "stage2_triggered": false,
+        "stage2_tokens": 32,
+        "thought_text": "",
+        "answer_text": "To merge overlapping intervals, the most efficient approach is to first sort the intervals by their start times. Once sorted, you can iterate through them and check if the",
+        "full_text": "To merge overlapping intervals, the most efficient approach is to first sort the intervals by their start times. Once sorted, you can iterate through them and check if the",
+        "ids": [
+          2021,
+          22223,
+          48490,
+          20312,
+          236764,
+          506,
+          1346,
+          8143,
+          4313,
+          563,
+          531,
+          1171,
+          4260,
+          506,
+          20312,
+          684,
+          910,
+          1502,
+          2782,
+          236761,
+          9920,
+          19372,
+          236764,
+          611,
+          740,
+          59162,
+          1343,
+          1091,
+          532,
+          2426,
+          768,
+          506
+        ],
+        "pos": 59,
+        "finish": "length"
+      },
+      "restored": {
+        "ok": true,
+        "stage1_tokens": 0,
+        "stage2_triggered": false,
+        "stage2_tokens": 32,
+        "thought_text": "",
+        "answer_text": "To merge overlapping intervals, the most efficient approach is to first sort the intervals by their start times. Once sorted, we can iterate through them and check if the",
+        "full_text": "To merge overlapping intervals, the most efficient approach is to first sort the intervals by their start times. Once sorted, we can iterate through them and check if the",
+        "ids": [
+          2021,
+          22223,
+          48490,
+          20312,
+          236764,
+          506,
+          1346,
+          8143,
+          4313,
+          563,
+          531,
+          1171,
+          4260,
+          506,
+          20312,
+          684,
+          910,
+          1502,
+          2782,
+          236761,
+          9920,
+          19372,
+          236764,
+          692,
+          740,
+          59162,
+          1343,
+          1091,
+          532,
+          2426,
+          768,
+          506
+        ],
+        "pos": 59,
+        "finish": "length"
+      },
+      "changed_ids": true,
+      "stock_restored": true,
+      "frame_invalidated_on_swap": true,
+      "tampered_load": {
+        "ok": false,
+        "error": "command failed",
+        "mode": "load_lora_dir"
+      },
+      "failed_load_restored_stock": true
+    },
+    "rollback": {
+      "prompt": "<bos><|turn>user\nExplain how a binary search preserves its loop invariant. Give an example with five sorted numbers.<turn|>\n<|turn>model\n",
+      "parent": {
+        "ok": true,
+        "added_tokens": 27,
+        "pos": 27,
+        "next_token": 100
+      },
+      "push": {
+        "ok": true,
+        "frame_id": 2,
+        "pos": 27,
+        "depth": 1,
+        "saved_bytes": 0
+      },
+      "child": {
+        "ok": true,
+        "added_tokens": 2160,
+        "pos": 2187,
+        "next_token": 2604
+      },
+      "pop": {
+        "ok": true,
+        "pos": 27,
+        "depth": 0,
+        "restored_bytes": 5529600
+      },
+      "baseline": {
+        "ok": true,
+        "stage1_tokens": 0,
+        "stage2_triggered": false,
+        "stage2_tokens": 3,
+        "thought_text": "",
+        "answer_text": "<|channel>thought\n",
+        "full_text": "<|channel>thought\n",
+        "ids": [
+          100,
+          45518,
+          107
+        ],
+        "pos": 30,
+        "finish": "stop"
+      },
+      "replay": {
+        "ok": true,
+        "stage1_tokens": 0,
+        "stage2_triggered": false,
+        "stage2_tokens": 3,
+        "thought_text": "",
+        "answer_text": "<|channel>thought\n",
+        "full_text": "<|channel>thought\n",
+        "ids": [
+          100,
+          45518,
+          107
+        ],
+        "pos": 30,
+        "finish": "stop"
+      },
+      "token_agreement": 1.0
+    },
+    "reserved_finish": {
+      "prompt": "Derive the exact value of the integral from 0 to 1 of log(x)^2 / (1-x) dx. Justify interchanging summation and integration, then give the closed form.",
+      "suffix": "<channel|>\nFinal Answer:",
+      "answer_check": "nonempty, varied, on-topic",
+      "result": {
+        "ok": true,
+        "stage1_tokens": 64,
+        "stage2_triggered": true,
+        "stage2_tokens": 96,
+        "thought_text": "<|channel>thought\nThe objective is to evaluate the integral $I = \\int_0^1 \\frac{\\ln(x)^2}{1-x} dx$.\n\n    *   The integrand is $f(x) = \\frac{\\ln(x)^2}{1-x}$.\n    *   ",
+        "answer_text": " $\\frac{\\pi^4}{45}$.\n\n    *   Integral: $\\int_0^1 \\frac{\\ln(x)^2}{1-x} dx$.\n    *   Series expansion: $\\frac{1}{1-x} = \\sum_{n=0}^\\infty x^n$.\n    *   Interchange: $\\sum \\int x^n \\ln(x)^2 dx$.\n    *   Integration by parts/",
+        "full_text": "<|channel>thought\nThe objective is to evaluate the integral $I = \\int_0^1 \\frac{\\ln(x)^2}{1-x} dx$.\n\n    *   The integrand is $f(x) = \\frac{\\ln(x)^2}{1-x}$.\n    *   <channel|>\nFinal Answer: $\\frac{\\pi^4}{45}$.\n\n    *   Integral: $\\int_0^1 \\frac{\\ln(x)^2}{1-x} dx$.\n    *   Series expansion: $\\frac{1}{1-x} = \\sum_{n=0}^\\infty x^n$.\n    *   Interchange: $\\sum \\int x^n \\ln(x)^2 dx$.\n    *   Integration by parts/",
+        "ids": [
+          100,
+          45518,
+          107,
+          818,
+          12092,
+          563,
+          531,
+          13901,
+          506,
+          11826,
+          609,
+          236777,
+          578,
+          621,
+          720,
+          236779,
+          236771,
+          236884,
+          236770,
+          621,
+          1420,
+          1564,
+          3269,
+          236769,
+          236781,
+          13365,
+          236778,
+          1170,
+          236770,
+          236772,
+          236781,
+          236783,
+          20753,
+          2104,
+          108,
+          140,
+          236829,
+          139,
+          818,
+          150824,
+          563,
+          609,
+          236760,
+          236769,
+          236781,
+          236768,
+          578,
+          621,
+          1420,
+          1564,
+          3269,
+          236769,
+          236781,
+          13365,
+          236778,
+          1170,
+          236770,
+          236772,
+          236781,
+          2532,
+          107,
+          140,
+          236829,
+          139,
+          874,
+          1420,
+          1564,
+          2160,
+          236884,
+          236812,
+          1170,
+          236812,
+          236810,
+          2532,
+          108,
+          140,
+          236829,
+          139,
+          155762,
+          236787,
+          874,
+          720,
+          236779,
+          236771,
+          236884,
+          236770,
+          621,
+          1420,
+          1564,
+          3269,
+          236769,
+          236781,
+          13365,
+          236778,
+          1170,
+          236770,
+          236772,
+          236781,
+          236783,
+          20753,
+          2104,
+          107,
+          140,
+          236829,
+          139,
+          29698,
+          10534,
+          236787,
+          874,
+          1420,
+          236782,
+          236770,
+          1170,
+          236770,
+          236772,
+          236781,
+          236783,
+          578,
+          621,
+          2330,
+          681,
+          236749,
+          236784,
+          236771,
+          46656,
+          5087,
+          1123,
+          236884,
+          236749,
+          2104,
+          107,
+          140,
+          236829,
+          139,
+          3845,
+          4177,
+          236787,
+          874,
+          2330,
+          621,
+          720,
+          1123,
+          236884,
+          236749,
+          621,
+          3269,
+          236769,
+          236781,
+          13365,
+          236778,
+          20753,
+          2104,
+          107,
+          140,
+          236829,
+          139,
+          68105,
+          684,
+          4688,
+          236786
+        ],
+        "pos": 223,
+        "finish": "length"
+      }
+    }
+  },
+  "deliverable_2": {
+    "cycles_per_pass": 10000,
+    "warmup": 500,
+    "wall_event_records": 0,
+    "push_wall": {
+      "mean_us": 5.74438307,
+      "p50_us": 5.04899025,
+      "p95_us": 5.680978298187256,
+      "p99_us": 13.7860584
+    },
+    "pop_wall": {
+      "mean_us": 5.67944858,
+      "p50_us": 5.03897667,
+      "p95_us": 5.701005458831787,
+      "p99_us": 13.8369799
+    },
+    "push_event": {
+      "mean_us": 2.94049927,
+      "p50_us": 3.07200011,
+      "p95_us": 3.0720001086592674,
+      "p99_us": 3.77600011
+    },
+    "pop_event": {
+      "mean_us": 2.91600327,
+      "p50_us": 3.07200011,
+      "p95_us": 3.0720001086592674,
+      "p99_us": 3.77600011
+    },
+    "total_push_bytes": 0,
+    "total_pop_bytes": 0,
+    "child_d_pos": [
+      1564,
+      1564
+    ],
+    "host_pos_pre_replay": 1500,
+    "post_d_pos": 1500,
+    "frame_meta_pos": 1500,
+    "push_dev_checks": 4,
+    "bank_matches": true,
+    "global_fnv64": [
+      "297e4bd77ce22778",
+      "297e4bd77ce22778"
+    ],
+    "swa_w1024_fnv64": [
+      "eb0a9490d2b3c258",
+      "eb0a9490d2b3c258"
+    ],
+    "graph8_matches": 8,
+    "ret_max_abs": 0,
+    "d5_structural_ok": true,
+    "resident_10us_qualified": true
+  },
+  "deliverable_3": {
+    "collector": {
+      "positions": 2400,
+      "steps_per_sequence": 400,
+      "decode_path": "use_dpos_1_production_kernels",
+      "exact_oracle_fast_math": false,
+      "poison_word": "0x7e00",
+      "expected_fnv64": "d033bff2f6222325",
+      "sequences": [
+        {
+          "seq_id": 0,
+          "domain": "code",
+          "prefix": 19,
+          "ids_fnv64": "ac138afa2d01ed9c",
+          "poison_ok": true,
+          "before": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ],
+          "after": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ]
+        },
+        {
+          "seq_id": 1,
+          "domain": "math",
+          "prefix": 19,
+          "ids_fnv64": "cd57b8cc331d75c1",
+          "poison_ok": true,
+          "before": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ],
+          "after": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ]
+        },
+        {
+          "seq_id": 2,
+          "domain": "prose",
+          "prefix": 19,
+          "ids_fnv64": "5a5a15525da1c03a",
+          "poison_ok": true,
+          "before": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ],
+          "after": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ]
+        },
+        {
+          "seq_id": 3,
+          "domain": "json_tools",
+          "prefix": 19,
+          "ids_fnv64": "a8ffad67f0ef9f22",
+          "poison_ok": true,
+          "before": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ],
+          "after": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ]
+        },
+        {
+          "seq_id": 4,
+          "domain": "long_context",
+          "prefix": 1200,
+          "ids_fnv64": "e9cfe39499dd886c",
+          "poison_ok": true,
+          "before": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ],
+          "after": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ]
+        },
+        {
+          "seq_id": 5,
+          "domain": "scientific_reasoning",
+          "prefix": 19,
+          "ids_fnv64": "d8723accc46a5ec6",
+          "poison_ok": true,
+          "before": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ],
+          "after": [
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325",
+            "d033bff2f6222325"
+          ]
+        }
+      ],
+      "fold_jsonl_fnv64": "c2ae11219bee1b27",
+      "poison_ok": true,
+      "repeat_ref": {
+        "max_abs": 0,
+        "top1_agree": 400,
+        "ok": true
+      },
+      "nonfinite": {
+        "floor_fast_dual": 0,
+        "cand_exact_fold": 0,
+        "cand_fast_fold": 0
+      }
+    },
+    "analysis": {
+      "method": "Verdict Gates v2 (v2core.py) paired percentile bootstrap, stratified by sequence",
+      "positions": 2400,
+      "sequences": [
+        {
+          "seq_id": 0,
+          "domain": "code",
+          "start": 19,
+          "count": 400
+        },
+        {
+          "seq_id": 1,
+          "domain": "math",
+          "start": 19,
+          "count": 400
+        },
+        {
+          "seq_id": 2,
+          "domain": "prose",
+          "start": 19,
+          "count": 400
+        },
+        {
+          "seq_id": 3,
+          "domain": "json_tools",
+          "start": 19,
+          "count": 400
+        },
+        {
+          "seq_id": 4,
+          "domain": "long_context",
+          "start": 1200,
+          "count": 400
+        },
+        {
+          "seq_id": 5,
+          "domain": "scientific_reasoning",
+          "start": 19,
+          "count": 400
+        }
+      ],
+      "block_length": 50,
+      "blocks": 48,
+      "replicates": 4000,
+      "seed": 20261016,
+      "limits": {
+        "top1_lower": -0.02,
+        "equivalent_lower": -0.005,
+        "kl_ratio_upper": 1.25,
+        "abs_dnll_upper_nat": 0.05,
+        "mcnemar_min_p": 0.0125
+      },
+      "flip_threshold": 4.662357794805818,
+      "high_margin_positions": 1045,
+      "corruption_count": 53,
+      "floor_nondegenerate": true,
+      "floor": {
+        "mean_kl": 0.35726030202948655,
+        "mean_dnll": 0.0486352793035175,
+        "mean_abs_dnll": 0.5859516064645294,
+        "top1_agreement": 0.85875,
+        "flips": 339
+      },
+      "controls": {
+        "perfect_control": {
+          "passed": true,
+          "verdict": "PASS-EQUIV",
+          "checks": {
+            "floor_nondegenerate": true,
+            "top1": true,
+            "kl": true,
+            "dnll": true,
+            "high_margin": true,
+            "finite_and_poison": true
+          },
+          "v2_checks": {
+            "T1": "EQUIV",
+            "KL": "PASS",
+            "NLL": "PASS",
+            "FLIP": "PASS"
+          },
+          "nonfinite": 0,
+          "poison_ok": true,
+          "top1_agreement": 1.0,
+          "top1_diff": 0.14125,
+          "top1_diff_ci90": [
+            0.1275,
+            0.15458333333333332
+          ],
+          "equivalent": true,
+          "mean_kl": 0.0,
+          "kl_ratio": 0.0,
+          "kl_ratio_ci90": [
+            0.0,
+            0.0
+          ],
+          "excess_abs_dnll": -0.0486352793035175,
+          "excess_abs_dnll_ci90": [
+            -0.0790787829349767,
+            -0.01780147354726901
+          ],
+          "mean_per_pos_abs_dnll_diff": -0.5859516064645294,
+          "raw_dnll_diff": -0.0486352793035175,
+          "raw_dnll_diff_ci90": [
+            -0.0790787829349767,
+            -0.01780147354726901
+          ],
+          "cand_only_flip": 0,
+          "floor_only_flip": 13,
+          "mcnemar_p": 1.0,
+          "low_margin_flips": 0,
+          "high_margin_flips": 0
+        },
+        "floor_identical_control": {
+          "passed": true,
+          "verdict": "PASS-EQUIV",
+          "checks": {
+            "floor_nondegenerate": true,
+            "top1": true,
+            "kl": true,
+            "dnll": true,
+            "high_margin": true,
+            "finite_and_poison": true
+          },
+          "v2_checks": {
+            "T1": "EQUIV",
+            "KL": "PASS",
+            "NLL": "PASS",
+            "FLIP": "PASS"
+          },
+          "nonfinite": 0,
+          "poison_ok": true,
+          "top1_agreement": 0.85875,
+          "top1_diff": 0.0,
+          "top1_diff_ci90": [
+            0.0,
+            0.0
+          ],
+          "equivalent": true,
+          "mean_kl": 0.35726030202948655,
+          "kl_ratio": 1.0,
+          "kl_ratio_ci90": [
+            1.0,
+            1.0
+          ],
+          "excess_abs_dnll": 0.0,
+          "excess_abs_dnll_ci90": [
+            0.0,
+            0.0
+          ],
+          "mean_per_pos_abs_dnll_diff": 0.0,
+          "raw_dnll_diff": 0.0,
+          "raw_dnll_diff_ci90": [
+            0.0,
+            0.0
+          ],
+          "cand_only_flip": 0,
+          "floor_only_flip": 0,
+          "mcnemar_p": 1.0,
+          "low_margin_flips": 326,
+          "high_margin_flips": 13
+        },
+        "corrupted_control": {
+          "passed": false,
+          "verdict": "FAIL",
+          "checks": {
+            "floor_nondegenerate": true,
+            "top1": false,
+            "kl": true,
+            "dnll": true,
+            "high_margin": false,
+            "finite_and_poison": true
+          },
+          "v2_checks": {
+            "T1": "FAIL",
+            "KL": "PASS",
+            "NLL": "PASS",
+            "FLIP": "FAIL"
+          },
+          "nonfinite": 0,
+          "poison_ok": true,
+          "top1_agreement": 0.8366666666666667,
+          "top1_diff": -0.022083333333333333,
+          "top1_diff_ci90": [
+            -0.02666666666666667,
+            -0.0175
+          ],
+          "equivalent": false,
+          "mean_kl": 0.3683019686961532,
+          "kl_ratio": 1.0309065031965274,
+          "kl_ratio_ci90": [
+            1.0229455736134025,
+            1.0405337860093566
+          ],
+          "excess_abs_dnll": 0.011041666666666672,
+          "excess_abs_dnll_ci90": [
+            0.00875,
+            0.013333333333333336
+          ],
+          "mean_per_pos_abs_dnll_diff": 0.010579370626169109,
+          "raw_dnll_diff": 0.011041666666666667,
+          "raw_dnll_diff_ci90": [
+            0.00875,
+            0.013333333333333334
+          ],
+          "cand_only_flip": 53,
+          "floor_only_flip": 0,
+          "mcnemar_p": 1.1102230246251565e-16,
+          "low_margin_flips": 326,
+          "high_margin_flips": 66
+        }
+      },
+      "all_3_controls_ok": true,
+      "poison_ok": true,
+      "cand_exact_fold": {
+        "passed": true,
+        "verdict": "PASS-EQUIV",
+        "checks": {
+          "floor_nondegenerate": true,
+          "top1": true,
+          "kl": true,
+          "dnll": true,
+          "high_margin": true,
+          "finite_and_poison": true
+        },
+        "v2_checks": {
+          "T1": "EQUIV",
+          "KL": "PASS",
+          "NLL": "PASS",
+          "FLIP": "PASS"
+        },
+        "nonfinite": 0,
+        "poison_ok": true,
+        "top1_agreement": 0.96875,
+        "top1_diff": 0.11,
+        "top1_diff_ci90": [
+          0.09875,
+          0.12125
+        ],
+        "equivalent": true,
+        "mean_kl": 0.049528969476757875,
+        "kl_ratio": 0.1386355248411283,
+        "kl_ratio_ci90": [
+          0.10132776006095955,
+          0.1709344929846907
+        ],
+        "excess_abs_dnll": -0.034209229005811054,
+        "excess_abs_dnll_ci90": [
+          -0.06496061552670025,
+          -0.000773030870791925
+        ],
+        "mean_per_pos_abs_dnll_diff": -0.4661003587352904,
+        "raw_dnll_diff": -0.03420922900581104,
+        "raw_dnll_diff_ci90": [
+          -0.06635048841103643,
+          -0.000821943624177626
+        ],
+        "cand_only_flip": 1,
+        "floor_only_flip": 12,
+        "mcnemar_p": 0.9998779296875,
+        "low_margin_flips": 73,
+        "high_margin_flips": 2
+      },
+      "cand_fast_fold": {
+        "passed": true,
+        "verdict": "PASS",
+        "checks": {
+          "floor_nondegenerate": true,
+          "top1": true,
+          "kl": true,
+          "dnll": true,
+          "high_margin": true,
+          "finite_and_poison": true
+        },
+        "v2_checks": {
+          "T1": "PASS",
+          "KL": "PASS",
+          "NLL": "PASS",
+          "FLIP": "PASS"
+        },
+        "nonfinite": 0,
+        "poison_ok": true,
+        "top1_agreement": 0.8554166666666667,
+        "top1_diff": -0.0033333333333333335,
+        "top1_diff_ci90": [
+          -0.01125,
+          0.004583333333333333
+        ],
+        "equivalent": false,
+        "mean_kl": 0.3895054571283141,
+        "kl_ratio": 1.09025675373293,
+        "kl_ratio_ci90": [
+          0.9798262397279842,
+          1.1952013556176084
+        ],
+        "excess_abs_dnll": -0.006158851360044459,
+        "excess_abs_dnll_ci90": [
+          -0.04215431019626611,
+          0.03308759657007877
+        ],
+        "mean_per_pos_abs_dnll_diff": -0.004815661113609751,
+        "raw_dnll_diff": -0.006158851360044451,
+        "raw_dnll_diff_ci90": [
+          -0.04384563045527393,
+          0.033007015600957965
+        ],
+        "cand_only_flip": 7,
+        "floor_only_flip": 2,
+        "mcnemar_p": 0.08984375,
+        "low_margin_flips": 329,
+        "high_margin_flips": 18
+      },
+      "exact_fold_qualified": true,
+      "fast_fold_qualified": true,
+      "fold_enabled": true
+    },
+    "global_kv_savings": {
+      "4096": {
+        "analytical_bytes": 41943040,
+        "measured_bytes": 41943040,
+        "saved_mib": 40.0,
+        "saved_gib": 0.0390625,
+        "fraction": 0.5,
+        "method": "cuMemGetAddressRange",
+        "scope": "model"
+      },
+      "131072": {
+        "analytical_bytes": 1342177280,
+        "measured_bytes": 1342177280,
+        "saved_mib": 1280.0,
+        "saved_gib": 1.25,
+        "fraction": 0.5,
+        "method": "cuMemGetAddressRange",
+        "scope": "isolated global KV buffers"
+      }
+    }
+  },
+  "compute_sanitizer": {
+    "metadata": {
+      "tool_version": "Version 2025.4.0.0 (build 36782660) (public-release)",
+      "compiler_clang": "clang version 21.1.8 (Fedora 21.1.8-6.fc43)",
+      "compiler_gcc_syntax_check": "gcc (GCC) 15.2.1 20260123 (Red Hat 15.2.1-7)",
+      "clang_static_analyzer_warnings": 0,
+      "gcc_wall_wextra_werror_warnings": 0,
+      "selfcheck_run": {
+        "command": "compute-sanitizer --tool memcheck --error-exitcode 97 /var/tmp/eureka-gemma4-minsky/gemma4_minsky_cli --selfcheck",
+        "binary_path": "/var/tmp/eureka-gemma4-minsky/gemma4_minsky_cli",
+        "binary_sha256": "e8d0e4fabd8cd751e7da6122cc99d445994926e246678cc86eb60ab03785c2b4",
+        "exit_code": 0,
+        "error_summary": "========= ERROR SUMMARY: 0 errors",
+        "retained_log_path": "/home/omen/minsky-register-research/experiments/gemma4_minsky/receipts/compute_sanitizer_selfcheck_a2.log",
+        "scratch_log_path": "/var/tmp/eureka-gemma4-minsky/compute_sanitizer_selfcheck_a2.log",
+        "log_sha256": "d6d8de8c1754fb9c17b65bb99a9c443ec4d82f20e880faa61e61eb73bd9bc6f7"
+      },
+      "real_26b_workload_run": {
+        "command": "compute-sanitizer --tool memcheck --error-exitcode 97 /var/tmp/eureka-gemma4-minsky/test_gemma4_minsky_e2e_qual --memcheck-smoke --gguf /mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf --ctx 2048",
+        "binary_path": "/var/tmp/eureka-gemma4-minsky/test_gemma4_minsky_e2e_qual",
+        "binary_sha256": "c5ce731520dc7e529ce964c3e6974ad00cb9a5cbc4098fddb334ebb07e27eb0c",
+        "exit_code": 0,
+        "error_summary": "========= ERROR SUMMARY: 0 errors",
+        "retained_log_path": "/home/omen/minsky-register-research/experiments/gemma4_minsky/receipts/compute_sanitizer_real26b_e2e_a2.log",
+        "scratch_log_path": "/var/tmp/eureka-gemma4-minsky/compute_sanitizer_real26b_e2e_a2.log",
+        "log_sha256": "2d808200ade887b21ebc2dcdfa5894fc4ffab56464cb3aea01cac73a1f726ef2",
+        "paths_covered": [
+          "real_26B_A4B_Q4_K_XL_load_C2048_SWA_ring_non_blocking_stream",
+          "tapped_prefill_513_tokens_M512_plus_M1_tail_L25_residual_tap",
+          "physical_eager_PUSH_nested_PUSH_COMMIT_POP_resident_switch_sync_reserve",
+          "production_folded_graph_decode_fn_flash_decode_512_folded_dpos",
+          "exact_mode_no_fast_math_module_switch_and_use_dpos_1_full_logits",
+          "zero_global_k_buffers_5_of_5_scalar_knorm"
+        ]
+      },
+      "session_run": {
+        "command": "compute-sanitizer --tool memcheck --error-exitcode 97 /var/tmp/eureka-gemma4-minsky/gemma4_minsky_session --gguf /mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf --ctx 4096",
+        "binary_path": "/var/tmp/eureka-gemma4-minsky/gemma4_minsky_session",
+        "binary_sha256": "039dd9eb735d610e5513d810f6c82559410fcfa16f8d249cb2ca50869845d867",
+        "exit_code": 0,
+        "error_summary": "========= ERROR SUMMARY: 0 errors",
+        "retained_log_path": "/home/omen/minsky-register-research/experiments/gemma4_minsky/receipts/compute_sanitizer_session_a2.log",
+        "scratch_log_path": "/var/tmp/eureka-gemma4-minsky/compute_sanitizer_session_a2.log",
+        "log_sha256": "437f84b0418de3bb0f27f956ee5efe3fb073bb4b73ad683876eefbe3fb0e4247"
+      }
+    },
+    "real_26b_check": {
+      "ok": true,
+      "binary_match": true,
+      "args_match": true,
+      "log_match": true,
+      "matched_log": "/home/omen/minsky-register-research/experiments/gemma4_minsky/receipts/compute_sanitizer_real26b_e2e_a2.log",
+      "exit_zero": true
+    },
+    "selfcheck_check": {
+      "ok": true,
+      "binary_match": true,
+      "args_match": true,
+      "log_match": true,
+      "matched_log": "/home/omen/minsky-register-research/experiments/gemma4_minsky/receipts/compute_sanitizer_selfcheck_a2.log",
+      "exit_zero": true
+    },
+    "matches_current_smoke": true,
+    "verified_log": true,
+    "verified_clean": true,
+    "session_check": {
+      "ok": true,
+      "binary_match": true,
+      "args_match": true,
+      "log_match": true,
+      "matched_log": "/home/omen/minsky-register-research/experiments/gemma4_minsky/receipts/compute_sanitizer_session_a2.log",
+      "exit_zero": true
+    }
+  },
+  "fold_enabled": true,
+  "resident_10us_qualified": true
+}

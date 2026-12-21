@@ -1,0 +1,4 @@
+========= COMPUTE-SANITIZER
+engine_gpu --gemma4: shape d_model 2816 kv_cap 4096 swa_ring 2048 kv=fp16 fold=1 layers=30 vocab=262144 experts=128 topk=8 | Gemma-4-26B-A4B-It weights=15.91 GiB kv=0.0 MiB bp3=0 vram_free=5.80 GiB in 135256.5 ms
+[memcheck-smoke] PASS (pos=1041, swa_live=65, glob_live=66, q8_diffs=0/0)
+========= ERROR SUMMARY: 0 errors

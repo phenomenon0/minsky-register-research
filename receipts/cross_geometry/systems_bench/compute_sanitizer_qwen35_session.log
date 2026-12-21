@@ -1,0 +1,8 @@
+========= COMPUTE-SANITIZER
+gguf: weights from /home/omen/.local/share/models/Qwen3.5-9B-Q4_K_M.gguf (427 tensors, 32 layers, pack_bytes 5855152128)
+resident head 1406500864 bytes + layers in 1356 ms
+{"ok":true,"smoke":true,"ctx_cap":4096,"snap_fmt":"q8_0","prefix_pos":23,"peak_pos":87,"push_us":19812.997,"pop_us":21677.766,"saved_bytes":14942208,"restored_bytes":14942208,"kv_allocated_bytes":134217728,"greedy16_match":16,"vram_free_mib":16774.19,"vram_total_mib":24121.19}
+wall_ms 64378
+LLB_TURBO_GRAPH: built 1, replays 28, smp_updates 0
+LLB_GRAPH: built 1, steps 2, node updates 283, bails 0
+========= ERROR SUMMARY: 0 errors

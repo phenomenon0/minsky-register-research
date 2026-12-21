@@ -1,0 +1,9 @@
+========= COMPUTE-SANITIZER
+engine_gpu --gemma4: shape d_model 2816 kv_cap 4096 swa_ring 2048 kv=fp16 fold=1 layers=30 vocab=262144 experts=128 topk=8 | Gemma-4-26B-A4B-It weights=15.91 GiB kv=440.0 MiB bp3=0 vram_free=5.35 GiB in 134685.8 ms
+gemma4_mtp: NVRTC compiled sm_86 (cubin, fast-math) in 3324 ms
+gemma4_mtp: loaded 4-layer KV-borrowing assistant (quant=q8_all, L_swa=28, L_full=29, fold=1) weights=425.3 MiB scratch=1.22 MiB extra_kv=0 B vram_free=4.90 GiB in 4602.6 ms
+gemma4_mtp: NVRTC compiled sm_86 (cubin, exact) in 3271 ms
+=== MTP Real-Weight Compute-Sanitizer Smoke (quant=2, fold=1) ===
+  [fast]  K=4: 13/16 parity (first_diff=13 plain=1900 mtp=2802), accept=10/24 (41.7%), draft=153.67ms verify=1550.42ms rb=756.8us graph=(d=1,v=1)
+  [exact] K=4: 10/10 parity (first_diff=-1), accept=7/12, graph=(d=1,v=1)
+========= ERROR SUMMARY: 0 errors

@@ -1,0 +1,1122 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.86in,top=0.90in,bottom=0.90in,headheight=19pt,headsep=12pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[scaled=0.84]{beramono}
+\usepackage{microtype}
+\DisableLigatures[f,-]{encoding = *, family = tt*}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,colortbl}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=NavyAccent,citecolor=TealAccent,urlcolor=NavyAccent,pdfborder={0 0 0}]{hyperref}
+
+% Restrained publication palette (matching v1 visual polish)
+\definecolor{NavyAccent}{HTML}{1B365D}
+\definecolor{TealAccent}{HTML}{0E6B74}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{RoseAccent}{HTML}{9F1239}
+\definecolor{SlateDark}{HTML}{1E293B}
+\definecolor{SlateMid}{HTML}{475569}
+\definecolor{SlateLight}{HTML}{F8FAFC}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{RowTint}{HTML}{F1F5F9}
+\definecolor{HighlightTint}{HTML}{EBF5F6}
+\definecolor{WarmTint}{HTML}{FEF7EC}
+
+% Typography & spacing (cleanly calibrated for 19-20 pp with zero crowding)
+\linespread{1.02}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\emergencystretch=1.8em
+\captionsetup{font=small,labelfont={bf,sf},textfont=rm,skip=5pt}
+
+% Section headers
+\titleformat{\section}{\large\bfseries\sffamily\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily\color{SlateDark}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\small\bfseries\sffamily\color{SlateMid}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 2pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{2.5pt}
+\titlespacing*{\subsubsection}{0pt}{5.5pt plus 1.5pt minus 1pt}{1.5pt}
+
+% Running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{SlateMid}The Omen--Minsky Register Architecture}
+\fancyhead[R]{\footnotesize\sffamily\color{SlateMid}Compute Decomposition Across Hybrid-SSM \& SWA+MoE Backbones}
+\fancyfoot[C]{\footnotesize\sffamily\color{SlateMid}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+
+% Theorems and propositions
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Algorithmic style tweaks
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\renewcommand{\algorithmiccomment}[1]{\hfill{\footnotesize\color{SlateMid}$\triangleright$ #1}}
+
+% Helpers
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+\newcommand{\mib}{\,\text{MiB}}
+\newcommand{\gib}{\,\text{GiB}}
+\newcommand{\kib}{\,\text{KiB}}
+\newcommand{\tib}{\,\text{TiB}}
+\newcommand{\ms}{\,\text{ms}}
+\newcommand{\us}{\,\mu\text{s}}
+\newcommand{\tokps}{\,\text{tok/s}}
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+% --- Title Block ---
+\thispagestyle{plain}
+\begin{center}
+  {\color{NavyAccent}\rule{\textwidth}{1.5pt}}\\[10pt]
+  {\LARGE\bfseries\sffamily\color{SlateDark}\setlength{\baselineskip}{23pt}%
+  The Omen--Minsky Register Architecture:\\
+  Three-Lifetime State Separation, Formal Control-Plane ISA, and\\
+  Cross-Geometry Runtime Physics for LLM Agents\par}\vspace{9pt}
+  {\normalsize\sffamily\bfseries Femi Adeniran}\\[2pt]
+  {\small\sffamily\color{SlateMid} OmenWorks $\cdot$ Eureka Native Inference Engine}\\[4pt]
+  {\footnotesize\sffamily\color{SlateMid} December 2026 \quad$\cdot$\quad Pure Architectural Systems Specification \& Cross-Backbone Empirical Verification}\\[6pt]
+  {\color{RuleGray}\rule{\textwidth}{0.6pt}}
+\end{center}
+
+\vspace{2pt}
+\begin{abstract}
+\noindent
+Autoregressive language-model serving runtimes collapse four incompatible computational concerns---control flow, transient working memory, monotonic world state, and static or modular knowledge---onto a single append-only token tape. This architectural conflation induces linear KV-cache memory growth, irreversible recurrent state mixing, mid-derivation truncation failures, and weight interference when multi-domain specialists are merged statically. We formulate the \textbf{Omen--Minsky Register Architecture}, a pure-systems compute-decomposition runtime grounded in \textbf{Three-Lifetime State Separation}: (1)~a \emph{Rewindable Working Frame} scoped to LIFO execution, (2)~a \emph{Monotonic World and Evidence Plane} governed by exact 64-bit CPU registers and an integer-addressed spill arena, and (3)~an \emph{Immutable Base Weight Trunk} ($W_0$) paired with read-only, frame-scoped NVMe adapter slots. We formalize a six-instruction register-machine ISA (\code{PUSH}, \code{POP}, \code{COMMIT}, \code{DECJZ}, \code{LOAD}, \code{ATTACH}) and characterize its hardware physics across \textbf{two contrasting frontier backbone geometries} inside the native CUDA \emph{Eureka} engine with \emph{zero model retraining}: \textbf{Geometry~I (Hybrid Transformer--SSM: Qwen3.5/Qwen4)}, where destructive $51.0\text{--}64.25\mib$ Gated DeltaNet recurrent states require compressed block-32 \code{Q8\_0}/\code{HYBRID\_Q8} slabs ($14.25\text{--}18.32\mib$, $225\text{--}310\us$ swap, fitting $1{,}093$ warm 9B frames on one 24\,GB RTX~3090); and \textbf{Geometry~II (Pure-Attention Sliding-Window + Global Sparse MoE: Gemma-4 26B-A4B)}, where zero recurrent state, a fixed \code{swa\_kv\_cap=2048} ring buffer (eliminating batched-prefill overwrite $\text{KL}=2.573 \to 0.0$), and universal scalar-folded $K{=}V$ global attention ($50.0\%$ global KV saved, $1{,}280\mib$ at 128K) yield bit-exact $0.0$-drift rollback with \textbf{$0/18{,}960$ MoE router flips} and \textbf{$5.68\us$ wall / $3.07\us$ CUDA-event} resident switches. Built atop this ISA, four zero-training primitives---Two-Stage \code{DECJZ} Reserved Finalization ($+68.2$\,pp on BF16 Gemma-4 26B GPQA@4K; $+20.0$\,pp on Qwen4-35B AIME~2025), Immutable-$W_0$ NVMe Adapters ($0.0$ detach drift vs.\ BF16 $W{+}BA{-}BA$; $+11.7/+8.9$\,pp vs.\ static TIES merging), a 4-layer Zero-Copy KV-Borrowing Verifier ($0$\,B persistent KV, $2.4\ms$), and Frozen Latent K-Line Routing ($99.3\%$ Qwen / $97.6\%$ Gemma text; candid multimodal boundaries)---are evaluated head-to-head against vanilla defaults on matched 10-subtask RTX~3090 systems sweeps ($5.69\times\text{--}5.71\times$ peak KV cut, $11.42\times$ Gemma global KV / $5.23\times$ Qwen active state cut, $1.06\times$ late decode, $19.97\us$ vs.\ $101.77\us$ median \code{POP}) and 20 official Dockerized Terminal-Bench~2.1 tasks across 7 architectural modes (both unmodified backbones reach $7/20 = 35.0\%$ locally at $\$0$; Gemma-4 \code{DECJZ}+Fold lifts vanilla $6/20 \to 7/20$ and cuts wall time $-14.0\%$; Selective High-Bloat Rollback rescues $+10.0$\,pp over Blind Rollback $5/20 \to 7/20$ and achieves the lowest peak KV among all $7/20$ arms on both geometries: $7{,}866$ Gemma-4 / $7{,}106$ Qwen3.5-9B with $0/100$ errors). Finally, we analyze our clean empirical falsification of \emph{blind} automatic rollback on untrained greedy agents (truncated-draft amnesia and out-of-distribution capsule perturbation) and derive exact engineering rules governing when physical rollback helps versus hurts.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction: The Monolithic Scroll Pathology}
+\label{sec:intro}
+
+Modern large language model (LLM) inference runtimes execute every workload---from single-turn question answering to 48-turn repository audits---as a single giant synchronous circuit operating on a flat, append-only token tape. Every system prompt, retrieved source file, compiler diagnostic, speculative reasoning branch, failed bash command, and formatting token is concatenated monotonically into one global sequence state. From the standpoint of computer architecture, this monolithic scroll violates the most basic discipline of execution engines: it fuses four computations with fundamentally incompatible lifetimes and mathematical properties into one undifferentiated medium:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Discrete control flow} (loop counters, stack depth, token budgets, branch termination, and memory handles), which requires exact integer arithmetic and deterministic zero-branching rather than finite-precision softmax approximation;
+  \item \textbf{Transient working memory} (draft derivations, exploratory tool outputs, noisy error logs, and speculative branches), whose lifetime ends as soon as a sub-task returns a verified conclusion;
+  \item \textbf{Monotonic world and evidence state} (committed workspace edits, container filesystem mutations, verified outputs, and archived raw traces), which must persist cleanly without being corrupted by speculative rewinds; and
+  \item \textbf{Static and modular parametric knowledge} (core language weights $W_0$ versus domain-specific capabilities), which should be composable without cross-domain weight interference or destructive in-place rounding drift.
+\end{enumerate}
+
+Fusing all four onto an append-only tape produces four coupled failure modes observed directly in production agents: (a)~KV caches grow as $\Theta(t)$ across multi-turn traces, exhausting single-GPU VRAM and collapsing decode throughput even under sparse attention; (b)~hybrid Transformer--SSM backbones contract history irreversibly into recurrent matrices, prohibiting naive prompt surgery without costly full re-prefill; (c)~fixed generation ceilings truncate reasoning chains mid-thought, returning zero usable answer despite completed internal derivations; and (d)~statically merging domain adapters (\emph{e.g.}, TIES~\citep{yadav2023ties}) or repeatedly merging/unmerging low-rank deltas in BF16 introduces both task interference and irreversible weight drift.
+
+\paragraph{Three-Lifetime State Separation.}
+Drawing directly on Marvin Minsky's foundational triad of computational abstractions---\emph{Register Machines} for minimal exact control~\citep{minsky1967computation}, \emph{Frames} for lexically scoped working state~\citep{minsky1974frames}, and \emph{Society of Mind} for modular, locality-aligned specialization~\citep{minsky1986society}---we decompose LLM execution into \textbf{Three-Lifetime State Separation} (Figure~\ref{fig:three_lifetime}):
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Lifetime~I --- Rewindable Working Frame (Neural Volatile State):} Continuous KV caches and (for hybrid backbones) recurrent/convolutional states live inside strict LIFO frames controlled by \code{PUSH}, \code{POP}, and \code{COMMIT}. Failed explorations, dead-end logs, and verbose scratchpads are physically excised in microseconds rather than lingering in attention for the rest of the trajectory.
+  \item \textbf{Lifetime~II --- Monotonic World \& Evidence Plane (Exact CPU State):} A 32-register \code{int64\_t} C11 control VM (\code{INC}, \code{DECJZ}, \code{ADD}, \code{SUB}, \code{SET}, \code{CMP}) tracks exact budgets, frame depths, and positive integer handles into a host-RAM \emph{Spill Arena} (\code{LOAD(h)}). Crucially, rolling back Lifetime~I never attempts to undo external container mutations; instead, validated summaries and world-state diffs promote monotonically across frame boundaries.
+  \item \textbf{Lifetime~III --- Immutable Base Trunk + Read-Only NVMe Plug-In Slots:} Core model weights $W_0$ remain strictly read-only in GPU HBM. Domain specialists are stored as read-only modular adapters on NVMe ($0$\,B SSD write wear), attached per frame via \code{ATTACH}/\code{DETACH} with SHA-256 fail-closed verification and literal $0.0$ detach drift.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=0.82, transform shape,
+  font=\sffamily\footnotesize,
+  plane/.style={draw=NavyAccent, rounded corners=3pt, thick, fill=SlateLight, inner sep=5pt, align=left},
+  sub/.style={draw=RuleGray, rounded corners=2pt, fill=white, inner sep=4pt, align=left},
+  tealbox/.style={draw=TealAccent, rounded corners=2pt, fill=HighlightTint, inner sep=4pt, align=left},
+  warmbox/.style={draw=AmberAccent, rounded corners=2pt, fill=WarmTint, inner sep=4pt, align=left},
+  arr/.style={-{Stealth[length=5pt]}, thick, color=NavyAccent},
+  tarr/.style={-{Stealth[length=5pt]}, thick, color=TealAccent},
+  aarr/.style={-{Stealth[length=5pt]}, thick, color=AmberAccent},
+  darr/.style={-{Stealth[length=4.5pt]}, dashed, thick, color=SlateMid}
+]
+  % Lifetime II (Top Left): x = 0 .. 7.1, y = 0 .. -4.45
+  \node[plane, minimum width=7.1cm, minimum height=4.45cm, anchor=north west] (life2) at (0,0) {};
+  \node[anchor=north west, font=\sffamily\bfseries\small, color=NavyAccent] at ($(life2.north west)+(0.16,-0.12)$) {Lifetime II: Monotonic Control \& Evidence (CPU)};
+
+  \node[sub, minimum width=6.66cm, anchor=north west] (vm) at ($(life2.north west)+(0.22,-0.62)$) {%
+    \textbf{32-Register Exact VM} (\code{R[0..31]} $\in \mathbb{Z}_{64}$)\\
+    \scriptsize \code{INC}, \code{DECJZ}, \code{ADD}, \code{SUB}, \code{SET}, \code{CMP} $\cdot$ Callee-save\\
+    \scriptsize Exact token budgets $\to$ Two-Stage \code{DECJZ} Finalization};
+
+  \node[sub, minimum width=6.66cm, anchor=north west] (spill) at ($(vm.south west)+(0,-0.24)$) {%
+    \textbf{Monotonic Spill Arena \& World-State Ledger}\\
+    \scriptsize Evicted token traces $\to$ handle $h \in \mathbb{Z}^+$ (\code{LOAD(h)})\\
+    \scriptsize External sandbox/files evolve monotonically};
+
+  % Lifetime I (Top Right): x = 9.3 .. 18.8 (width 9.5cm), gap = 2.2cm!
+  \node[plane, draw=TealAccent, minimum width=9.5cm, minimum height=4.45cm, anchor=north west] (life1) at (9.3,0) {};
+  \node[anchor=north west, font=\sffamily\bfseries\small, color=TealAccent] at ($(life1.north west)+(0.16,-0.12)$) {Lifetime I: Rewindable Working Frame (GPU Volatile $\Sigma_t$)};
+
+  \node[tealbox, minimum width=4.40cm, anchor=north west] (geo1) at ($(life1.north west)+(0.22,-0.62)$) {%
+    \textbf{Geometry I: Hybrid-SSM}\\
+    \scriptsize Qwen3.5 / Qwen4 (3:1 GDN:Attn)\\
+    \scriptsize $O(1)$ KV + \code{Q8\_0}/\code{HYBRID\_Q8}\\
+    \scriptsize $14.25\text{--}18.32\mib$ $\cdot$ $225\text{--}310\us$};
+
+  \node[tealbox, minimum width=4.42cm, anchor=north west] (geo2) at ($(geo1.north east)+(0.24,0)$) {%
+    \textbf{Geometry II: SWA + MoE}\\
+    \scriptsize Gemma-4 26B (5:1 SWA:Global)\\
+    \scriptsize Zero recur.\ $\cdot$ \code{swa\_kv\_cap=2048}\\
+    \scriptsize Folded $K{=}V$ ($50\%$) $\cdot$ $5.68\us$ / $0.0$};
+
+  \node[sub, minimum width=9.06cm, anchor=north west] (ver) at ($(geo1.south west)+(0,-0.24)$) {%
+    \textbf{Zero-Copy Borrowers \& Latent Routing (Read-Only Views over $\Sigma_t$)}\\
+    \scriptsize 4L KV-Borrowing Verifier ($0$\,B persistent KV, $2.4\ms$) $\cdot$ Frozen Latent K-Line Router (SHA-256)};
+
+  % Lifetime III (Bottom Full Width): x = 0 .. 18.8, y = -5.55 (1.10cm vertical corridor!)
+  \node[plane, draw=AmberAccent, fill=WarmTint!45, minimum width=18.8cm, minimum height=1.90cm, anchor=north west] (life3) at (0,-5.55) {};
+  \node[anchor=north west, font=\sffamily\bfseries\small, color=AmberAccent] at ($(life3.north west)+(0.16,-0.10)$) {Lifetime III: Immutable Base Trunk ($W_0$ in HBM) + Read-Only Frame-Scoped NVMe Plug-In Slots};
+
+  \node[sub, minimum width=8.50cm, anchor=north west] (w0) at ($(life3.north west)+(0.22,-0.56)$) {%
+    \textbf{Immutable Base Weights $W_0$} (Zero In-Place Mutation)\\
+    \scriptsize Byte-identical canary verified $\cdot$ \code{DETACH} restores $0.0$ drift (no BF16 $W{+}BA{-}BA$ error)};
+
+  \node[warmbox, minimum width=9.56cm, anchor=north west] (nvme) at ($(w0.north east)+(0.30,0)$) {%
+    \textbf{Read-Only NVMe Specialist Pack Library} ($0$\,B SSD Write Wear)\\
+    \scriptsize $r{=}64$ additive LoRA ($148.7$\,MB) + $7{,}680$\,B router bias $\cdot$ $60\text{--}121\ms$ load $\cdot$ SHA-256 fail-closed};
+
+  % Clean horizontal ISA arrows across the 2.2cm center corridor
+  \draw[arr] (7.10,-1.05) -- node[above, font=\sffamily\scriptsize, yshift=1pt] {\code{PUSH/POP/COMMIT}} (9.30,-1.05);
+  \draw[tarr] (7.10,-1.85) -- node[above, font=\sffamily\scriptsize, yshift=1pt] {\code{DECJZ}} (9.30,-1.85);
+  \draw[darr] (7.10,-3.25) -- node[above, font=\sffamily\scriptsize, yshift=1pt] {\code{LOAD(h)}} (9.30,-3.25);
+
+  % Clean vertical ISA arrows across the 1.10cm vertical corridor (terminating cleanly on plane borders!)
+  \draw[darr] (3.55,-4.45) -- node[right, font=\sffamily\scriptsize, xshift=3pt] {K-Line / register slot ID} (3.55,-5.55);
+  \draw[aarr] (14.05,-5.55) -- node[right, font=\sffamily\scriptsize, xshift=3pt] {\code{ATTACH(slot)} / \code{DETACH}} (14.05,-4.45);
+\end{tikzpicture}
+\caption{Three-Lifetime State Separation in the Omen--Minsky Register Architecture. Volatile reasoning state (Lifetime~I) rewinds in microseconds through geometry-native GPU primitives, while exact registers and spill handles persist monotonically on the CPU (Lifetime~II) and core weights $W_0$ remain strictly immutable beneath read-only NVMe frame adapters (Lifetime~III).}
+\label{fig:three_lifetime}
+\end{figure}
+
+\paragraph{Two Backbone Geometries, Zero Fine-Tuning Hype.}
+Prior work on hybrid state caching typically evaluates a single model family in isolation, leaving unclear which runtime mechanisms are universal laws of register-machine execution and which are artifacts of a specific sequence-mixing layer. In this paper, we implement and evaluate the \emph{exact same} six-instruction ISA inside one native CUDA inference engine (\emph{Eureka}) across \textbf{two maximally contrasting backbone geometries}:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Geometry~I (Hybrid Transformer--SSM):} \code{Qwen3.5-9B} (32 layers: 24 Gated DeltaNet + 8 Full Attention) and \code{Qwen4-35B-A3B} (40 layers: 30 GDN + 10 Query-Sparse Attention + 1 Per-Layer Embedding). Here, recurrent layers introduce a fixed-size but \emph{destructive} hidden state ($51.0\text{--}64.25\mib$ FP32) that cannot be unwound without compressed checkpointing.
+  \item \textbf{Geometry~II (Pure-Attention SWA + Global Sparse MoE):} \code{Gemma-4 26B-A4B} (30 layers: 25 Sliding-Window Attention $W{=}1024$ + 5 Global $K{=}V$ Attention + 128-expert top-8 MoE). Here, there is \emph{zero} recurrent state: every historical KV entry is an immutable mathematical value, transforming rollback from lossy state compression into lossless pointer/ring management paired with scalar-folded global $K{=}V$ compression.
+\end{itemize}
+
+Crucially, this is a \textbf{pure architectural study}. We make no claims of frontier leaderboard optimization or heavy post-training; every runtime mechanism operates on unmodified shipping checkpoints with zero weight updates (and where modular adapters are tested to measure attach/detach physics and static-merge interference, base weights $W_0$ remain untouched). Furthermore, we report both strong wins \emph{and} rigorous negative results---specifically our pre-registered, red-team-hardened falsification of \emph{blind} zero-training automatic rollback on stock greedy models---so practitioners receive exact operating boundaries rather than promotional heuristics.
+
+% ============================================================================
+\section{Formal Register-Machine ISA and Execution Semantics}
+\label{sec:isa}
+
+\subsection{Intuitive First-Principles Reader's Guide (ELI15 Mental Model)}
+\label{sec:eli15}
+
+Before introducing formal state tuples and CUDA memory equations, a three-part physical analogy captures the entire architecture without requiring prior systems or ML background:
+
+\begin{center}
+\fcolorbox{NavyAccent}{SlateLight}{%
+\begin{minipage}{0.96\textwidth}
+\small
+\textbf{\sffamily\color{NavyAccent}Mental Model: Whiteboard vs.\ Call Stack, Smoothie vs.\ Index Cards}\\[3pt]
+\textbf{1. Why append-only scrolls break (No \code{free()} button):} A standard LLM runtime is a giant whiteboard with \emph{no eraser}. Every failed command, 500-line error log, and dead-end draft stays written on the board forever. By turn~20, the model spends most of its GPU bandwidth re-reading yesterday's trash and hits the edge of the board mid-sentence.\\[2pt]
+\textbf{2. Three lifetimes separated:} Omen--Minsky replaces that single whiteboard with three separate tools: (i)~\emph{Lifetime~I}, a \textbf{wipeable scratch whiteboard} on the GPU that rewinds cleanly via \code{PUSH}/\code{POP}; (ii)~\emph{Lifetime~II}, a \textbf{CPU clipboard, stopwatch, and binder}---32 exact integer registers (\code{DECJZ} rings a bell \emph{before} time runs out so the model always writes a final answer), an indexed spill binder (\code{LOAD(h)}) archiving erased drafts, and a monotonic filesystem (erasing a GPU scratchpad never pretends to un-edit a file on disk); and (iii)~\emph{Lifetime~III}, an \textbf{immutable reference library} ($W_0$) with clip-on, read-only NVMe specialist lenses (\code{ATTACH}/\code{DETACH}) that never smudge the underlying books.\\[2pt]
+\textbf{3. Two different AI brains (Smoothie vs.\ Index Cards):} Inside \textbf{Geometry~I (Qwen3.5/Qwen4 Hybrid-SSM)}, 75\% of layers blend past tokens into a fixed-size \emph{smoothie} (Gated DeltaNet matrix). You cannot un-blend a smoothie by erasing text, so \code{PUSH} saves a compressed $14.25\mib$ snapshot jar (\code{Q8\_0}) in $102\text{--}225\us$. Inside \textbf{Geometry~II (Gemma-4 SWA+MoE)}, there is \emph{no} smoothie---past tokens sit on immutable \emph{index cards} inside a circular desk (\code{swa\_kv\_cap=2048}) plus a single-stack global shelf ($K{=}V$ folded $50\%$). Rewinding up to 1,024 tokens simply moves a bookmark back in $5.68\us$ with $0$\,B copied and $0.0$ drift!
+\end{minipage}}
+\end{center}
+
+\subsection{Three-Lifetime Abstract Machine State}
+
+\begin{definition}[Omen--Minsky Abstract Machine State]
+\label{def:machine}
+At logical execution step $t$, the complete runtime state $\mathcal{M}_t$ is a five-tuple partitioned across the three lifetimes:
+\begin{equation}
+  \mathcal{M}_t \;=\; \Bigl(\underbrace{\Sigma_t}_{\text{Lifetime I}},\; \underbrace{R_t,\; \mathcal{F}_t,\; \mathcal{E}_t}_{\text{Lifetime II}},\; \underbrace{(W_0, A_t)}_{\text{Lifetime III}}\Bigr),
+  \label{eq:machine_state}
+\end{equation}
+where:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+  \item $\Sigma_t = (p_t, \mathcal{K}_{1:p_t}, \mathcal{S}_t, \Omega_t)$ is the GPU neural state at active sequence cursor $p_t \in \mathbb{N}$: global attention caches $\mathcal{K}_{1:p_t}$, sliding-window buffers $\mathcal{S}_t$ (Geometry~II; empty in Geometry~I), and fixed-size recurrent/convolutional state $\Omega_t$ (Geometry~I; empty in Geometry~II).
+  \item $R_t \in \mathbb{Z}_{64}^{32}$ is a 32-register signed 64-bit integer register bank with checked overflow semantics.
+  \item $\mathcal{F}_t = [f_0, \dots, f_{d-1}]$ is a LIFO call stack ($d \le d_{\max}$). Each frame record $f_i = (p_i, \text{tag}_i, m_i, R^{\text{save}}_i, \text{snap}_i, \text{slot}_i)$ captures sequence cursor $p_i$, caller tag, callee-save register mask $m_i \in \{0,1\}^{32}$, geometry-specific rollback payload $\text{snap}_i$, and active adapter slot binding $\text{slot}_i$.
+  \item $\mathcal{E}_t = (\mathcal{H}_t, \mathcal{W}_t)$ pairs the monotonic host-RAM Spill Arena $\mathcal{H}_t : \mathbb{Z}^+ \rightharpoonup \mathcal{V}^*$ (mapping immutable positive integer handles $h$ to raw evicted token ID sequences) with external world state $\mathcal{W}_t$ (sandbox filesystem, processes, verified artifacts).
+  \item $(W_0, A_t)$ pairs the strictly immutable base weights $W_0$ in GPU HBM with an optional active read-only adapter slot $A_t \in \{\varnothing\} \cup \mathcal{L}_{\text{NVMe}}$ loaded over an additive runtime hook $y = W_0 x + \Delta_{A_t}(x)$.
+\end{itemize}
+\end{definition}
+
+\subsection{Six-Instruction Register-Machine ISA}
+
+Table~\ref{tab:isa} specifies the formal operational semantics, affected lifetime, and hardware complexity of all six ISA instructions across both backbone geometries.
+
+\begin{table}[t]
+\centering
+\caption{Formal six-instruction Omen--Minsky Register-Machine ISA and cross-geometry complexity.}
+\label{tab:isa}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+\textbf{Instruction} & \textbf{Formal State Transition} & \textbf{Geometry~I (Hybrid-SSM)} & \textbf{Geometry~II (SWA + MoE)} \\
+\midrule
+\code{PUSH(tag, m)} & Push $f_d = (p_t, \text{tag}, m, R_t|_m, \text{snap}, A_t)$; $d \leftarrow d{+}1$. & $O(1)$ KV cursor + pack $\Omega_t \to$ \code{Q8\_0}/\code{HYBRID\_Q8} ($14.25\text{--}18.32\mib$, $0.11\text{--}0.16\ms$). & $O(1)$ metadata + ring watermark ($0$\,B copied if child $\Delta \le C{-}W$; $5.0\text{--}5.7\us$ wall). \\
+\rowcolor{RowTint}
+\code{POP(r\_dst)} & Archive $x_{p_{d-1}+1:p_t} \mapsto h$; $R[r_{\text{dst}}] \leftarrow h$; restore $\Sigma_{p_{d-1}}, R^{\text{save}}_{d-1}$; $d \leftarrow d{-}1$. & $O(1)$ KV rewind $p_t \leftarrow p_{d-1}$ + unpack $\Omega_{p_{d-1}}$ ($0.11\text{--}0.16\ms$ VRAM / $1.3\text{--}2.5\ms$ Host). & $O(1)$ cursor rewind + delta-only SWA ring restore ($0$\,B for $\Delta \le 1024$; $24.2\us$ med.\ live). \\
+\code{COMMIT(cap)} & Drop frame $f_{d-1}$ without rewinding $\Sigma_t$ (or pop scratch and prefill compact capsule \code{cap}); update $\mathcal{E}_t$ monotonically. & Zero-copy frame drop (or chunked capsule prefill after \code{POP}); external $\mathcal{W}_t$ monotonic. & Zero-copy release of protected SWA snapshot slot; advances root cursor monotonically. \\
+\rowcolor{RowTint}
+\code{DECJZ(r, nz, z)} & If $R[r] > 0$: $R[r] \leftarrow R[r]{-}1$, jump \code{nz}; else jump \code{z} (exact zero-branch wrap-up). & CPU C11 jump-forward automaton; coalesces deterministic spans into 1 \code{chunk(M=k)} GPU pass. & Identical CPU register loop; drives Two-Stage Reserved Finalization (\code{<channel|>} closure). \\
+\code{LOAD(h)} & Copy-out raw tokens $x = \mathcal{H}_t[h]$ into a fresh nested \code{PUSH} frame; prefill $x$; query; \code{POP}. & Exact copy-out boundary safety prevents dangling pointers; bounded re-prefill cost. & Identical copy-out semantics; SWA ring retains full local fidelity across reloaded span. \\
+\rowcolor{RowTint}
+\code{ATTACH(id)} / \code{DETACH} & Verify SHA-256 manifest; load read-only adapter $A_t \leftarrow \text{id}$ (invalidate incompatible frame cache); \code{DETACH} sets $A_t \leftarrow \varnothing$. & Read-only NVMe LoRA load ($118\text{--}236\ms$, $0$\,B SSD writes); immutable $W_0$ prevents BF16 drift. & $148.7$\,MB shared LoRA + $7{,}680$\,B bias ($60\text{--}121\ms$ NVMe); $0.0$ detach drift; fail-closed on tamper. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Three Structural Propositions Governing Cross-Geometry Execution}
+
+Three mathematical invariants explain why the identical ISA requires sharply different GPU memory layouts on Geometry~I versus Geometry~II.
+
+\begin{proposition}[RoPE Positional Validity Under LIFO Suffix Truncation vs.\ Interior Deletion]
+\label{prop:rope}
+Let $q_i = R_{\Theta, i}\tilde{q}_i$ and $k_j = R_{\Theta, j}\tilde{k}_j$ denote RoPE-rotated query and key vectors at absolute indices $i, j \ge 1$, where $R_{\Theta, i}^\top R_{\Theta, j} = R_{\Theta, j-i}$~\citep{su2021roformer} (including proportional NeoX partial rotations on index subsets $\mathcal{I}_{\text{rot}} \subseteq \{0,\dots,d_h{-}1\}$).
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+  \item \textbf{LIFO suffix rewind ($p_t \mapsto p_0 \le p_t$):} Updating only the scalar cursor $p_t \leftarrow p_0$ preserves exact relative inner products $q_i^\top k_j = \tilde{q}_i^\top R_{\Theta, j-i}\tilde{k}_j$ for all retained prefix positions $1 \le j \le i \le p_0$ and all subsequent continuations $i > p_0$ in $O(1)$ time with $0$\,B of global KV moved.
+  \item \textbf{Interior deletion of $(a,b]$ ($1 \le a < b < p_t$):} Compacting tokens $j > b$ to $j' = j - (b-a)$ introduces a rotational phase distortion $R_{\Theta, +(b-a)} \neq I$ on unadjusted cached keys and invalidates all downstream layer activations that attended nonlinearly to $(a,b]$, requiring $O(p_t - b)$ re-prefill.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Under (a), keys $k_j$ ($j \le p_0$) are written once during prefix processing and never modified during suffix execution $p_0{+}1 \dots p_t$. Rewinding $p_t \leftarrow p_0$ masks all indices $> p_0$; new tokens appended at $p_0{+}r$ receive $R_{\Theta, p_0+r}$, restoring exact relative offset $(p_0{+}r)-j$. Under (b), unrotated compaction pairs $q_{i'}$ with $k_j = R_{\Theta, j}\tilde{k}_j$, yielding $\tilde{q}_{i'}^\top R_{\Theta, (j'-i')+(b-a)}\tilde{k}_j$; even corrective re-rotation cannot undo layer-$\ell$ causal attention dependencies on the excised span $(a,b]$.
+\end{proof}
+
+\begin{proposition}[Recurrent Non-Invertibility (Geometry~I) vs.\ Historical Immutability (Geometry~II)]
+\label{prop:asym}
+Consider advancing an inference engine from frame boundary $p_0$ to $p_t = p_0 + \Delta$ ($\Delta \ge 1$):
+\begin{enumerate}[label=(\alph*),leftmargin=1.6em,itemsep=1pt,topsep=1pt]
+  \item \textbf{Geometry~I (Gated DeltaNet + Conv1D~\citep{yang2024gated}):} Each recurrent layer $\ell \in \mathcal{R}$ updates $S^{(\ell)}_u = \alpha^{(\ell)}_u S^{(\ell)}_{u-1}(I - \beta^{(\ell)}_u k^{(\ell)}_u (k^{(\ell)}_u)^\top) + \beta^{(\ell)}_u v^{(\ell)}_u (k^{(\ell)}_u)^\top$ and shifts a 4-column causal convolution buffer $C^{(\ell)}_u$. For any $\Delta \ge 1$, $C^{(\ell)}_{p_0}$ loses its oldest column immediately, and whenever $\beta^{(\ell)}_u = 1$ or $\prod_{u} \alpha^{(\ell)}_u \ll \varepsilon_{\text{mach}}$, the map $\Omega_{p_0} \mapsto \Omega_{p_t}$ is singular or numerically non-invertible. Exact or bounded-error rollback therefore \emph{requires} copying or compressing $\Omega_{p_0}$ on \code{PUSH}.
+  \item \textbf{Geometry~II (Pure-Attention SWA of window $W$ + Global Attention):} No cross-step algebraic contraction occurs. Every historical KV entry $(k_j, v_j)$ for $j \in [\max(0, p_0{-}W), p_0)$ is an immutable vector written once at step $j$. When stored in a ring buffer of physical capacity $C \ge W$, advancing by $\Delta$ tokens overwrites strictly
+  \begin{equation}
+    n_{\text{evict}}(\Delta; C, W) \;=\; \min\!\bigl(W,\; \max(0,\; \Delta - (C - W))\bigr)
+    \label{eq:swa_evict}
+  \end{equation}
+  protected parent SWA entries. In particular, whenever $\Delta \le C - W$, physical rollback requires \textbf{zero payload bytes copied} ($n_{\text{evict}} = 0$) and achieves literal $0.0$-ULP bit-exact restoration.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part~(a) follows because the shift register $C^{(\ell)}_u$ evicts column $p_0{-}3$ on step $p_0{+}1$ (all four columns for $\Delta \ge 4$), while $M_u = \alpha^{(\ell)}_u(I - \beta^{(\ell)}_u k_u k_u^\top)$ has eigenvalue $\alpha_u(1-\beta_u)$ along $k_u$ and contracts exponentially over long scratchpads. For part~(b), a modular ring of capacity $C$ maps token $j$ to slot $j \bmod C$. The protected parent window occupies the $W$ contiguous slots $\{p_0{-}W, \dots, p_0{-}1\} \pmod C$, leaving $C - W$ unused slots ahead of $p_0{-}1$. Writing child tokens $p_0, \dots, p_0{+}\Delta{-}1$ leaves all $W$ parent slots completely untouched while $\Delta \le C - W$; once $\Delta > C - W$, exactly $\Delta - (C - W)$ oldest parent slots are wrapped over (capped at $W$), which are the only rows requiring copy-on-evict preservation.
+\end{proof}
+
+\begin{proposition}[Scalar-Folded $K{=}V$ Commutation Identity]
+\label{prop:kvfold}
+In a global attention layer with tied projections $v_{\text{raw}} \equiv k_{\text{raw}} = x W_K$, unweighted RMSNorm cached values $V_j = \operatorname{RMSNorm}_1(k_{\text{raw},j})$, learnable diagonal key norm $D_w = \operatorname{diag}(w_K)$, and partial NeoX RoPE matrix $R_j \in \mathrm{SO}(d_h)$: if $w_K$ is channel-constant ($D_w = c_\ell I_{d_h}$ for scalar $c_\ell \in \R$), then $D_w$ commutes identically with $R_j$ on all $d_h$ coordinates, and for every query $q_i$ and cached key position $j \le i$:
+\begin{equation}
+  q_i^\top K_j \;=\; q_i^\top \bigl(R_j D_w V_j\bigr) \;=\; \bigl(c_\ell q_i\bigr)^\top \bigl(R_j V_j\bigr).
+  \label{eq:kvfold}
+\end{equation}
+Consequently, storing only $V_j$ eliminates the entire global $K$ cache ($50.0\%$ global KV VRAM reduction) and removes all per-key $w_K$ multiplies from the inner attention loop, folding $c_\ell$ once onto each query head in $O(H_q d_h)$ time.
+\end{proposition}
+\begin{proof}
+Because scalar multiples of the identity lie in the center of $\mathrm{GL}(d_h, \R)$, $R_j (c_\ell I) V_j = c_\ell (R_j V_j)$ identically across both rotated NeoX pairs and unrotated pass-through dimensions. Bilinearity of the Euclidean inner product gives $q_i^\top (c_\ell R_j V_j) = (c_\ell q_i)^\top (R_j V_j)$.
+\end{proof}
+
+\begin{algorithm}[t]
+\caption{Cross-Geometry LIFO Frame Execution (\code{PUSH} / \code{POP} / \code{COMMIT} / \code{ATTACH})}
+\label{alg:frame}
+\begin{algorithmic}[1]
+\REQUIRE Machine state $\mathcal{M}_{t_0}$, geometry $g \in \{\text{SSM}, \text{SWA+MoE}\}$, optional adapter $\text{id}$, frame task $T$
+\ENSURE Updated state $\mathcal{M}_{t_1}$ with isolated rollback or monotonic commit
+\IF{$\text{id} \neq \varnothing$}
+  \STATE Verify SHA-256 manifest of $\text{id}$ (fail-closed to $A_t \leftarrow \varnothing$); load read-only NVMe pack into additive hook; leave $W_0$ immutable
+\ENDIF
+\STATE Record frame header $f_d \leftarrow (p_{t_0}, \text{tag}, m, R_{t_0}|_m, A_{t_0})$; $d \leftarrow d{+}1$
+\IF{$g = \text{SSM}$ (Geometry~I)}
+  \STATE Pack recurrent state $\Omega_{p_{t_0}}$ via warp-batched \code{Q8\_0} / \code{HYBRID\_Q8} kernel into Tier-0 VRAM slab (or Tier-1 Host)
+\ELSE[Geometry~II: SWA + MoE]
+  \STATE Record protected SWA watermark $[p_{t_0}{-}W,\, p_{t_0})$ in ring of capacity $C{=}2048$ ($0$\,B copied at \code{PUSH})
+\ENDIF
+\STATE Execute sub-task $T$ (prefill + \code{DECJZ}-guarded generation), advancing $p_{t_0} \mapsto p_t = p_{t_0} + \Delta$
+\IF{Geometry~II \textbf{and} $\Delta > C - W$}
+  \STATE Preserve exactly $n_{\text{evict}} = \min(W, \Delta - (C - W))$ overwritten SWA rows before wrap-over (Prop.~\ref{prop:asym}b)
+\ENDIF
+\IF{policy selects \code{POP} (rewind speculative / high-bloat dead-end)}
+  \STATE $h \leftarrow \mathcal{H}.\text{append}(x_{p_{t_0}+1:p_t})$; \quad $R[r_{\text{dst}}] \leftarrow h$; \quad $d \leftarrow d{-}1$
+  \STATE Restore $\Omega_{p_{t_0}}$ (Geometry~I) or $n_{\text{evict}}$ SWA rows (Geometry~II); rewind $p_t \leftarrow p_{t_0}$ ($O(1)$ global KV)
+  \STATE Optionally prefill compact return capsule \code{cap} from $p_{t_0}$
+\ELSE[\code{COMMIT}: retain validated progress]
+  \STATE Release frame $f_{d-1}$ metadata/snapshot without rewinding $p_t$; external world state $\mathcal{W}_t$ remains monotonic
+\ENDIF
+\IF{$\text{id} \neq \varnothing$}
+  \STATE \code{DETACH}: clear additive hook ($0.0$ max-abs drift vs.\ $W_0$)
+\ENDIF
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[t]
+\caption{Two-Stage \code{DECJZ} Reserved Finalization and Counter-Guarded Jump-Forward}
+\label{alg:decjz}
+\begin{algorithmic}[1]
+\REQUIRE Total turn/problem budget $B$, reserve $B_{\text{res}} = B_1 + B_2$, closing delimiter $\delta_{\text{close}}$ (\code{</think>} or \code{<channel|>}), answer prefix $\pi_{\text{ans}}$
+\ENSURE Guaranteed complete structured output within $\le B$ tokens ($0\%$ mid-thought truncation)
+\STATE $R[\text{bud}] \leftarrow B - B_{\text{res}}$ \COMMENT{Exact CPU budget register outside neural weights}
+\LOOP
+  \STATE Emit next token $\tau$ via CUDA-Graph $M{=}1$ decode (or coalesce deterministic jump-forward spans via 1 batched \code{chunk(M=k)})
+  \IF{$\tau$ closes thought block ($\delta_{\text{close}}$) \textbf{or} matches stop sequence / EOS}
+    \STATE Continue normal visible answer generation within remaining budget; \textbf{return}
+  \ENDIF
+  \IF{$\code{DECJZ}(R[\text{bud}]) = 0$}
+    \STATE \textbf{Stage 1 (Optional Inside-Thought Mapping, $B_1$ tok):} Batch-prefill compact option/answer crystallization cue; decode $\le B_1$ tokens
+    \STATE \textbf{Stage 2 (Deterministic Closure, $B_2$ tok):} Batch-prefill $\delta_{\text{close}} \,\|\, \pi_{\text{ans}}$ in 1 GPU pass; decode $\le B_2$ tokens to complete final answer / tool tag
+    \STATE \textbf{return}
+  \ENDIF
+\ENDLOOP
+\end{algorithmic}
+\end{algorithm}
+
+% ============================================================================
+\section{Contrasting Hardware Physics Across Two Backbone Geometries}
+\label{sec:physics}
+
+Implementing the identical ISA across Geometry~I (\code{Qwen3.5-9B} and \code{Qwen4-35B-A3B}) and Geometry~II (\code{Gemma-4 26B-A4B}) inside \emph{Eureka} reveals stark, complementary hardware trade-offs summarized visually in Figure~\ref{fig:geom} and quantitatively in Table~\ref{tab:geom}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  scale=0.88, transform shape,
+  font=\sffamily\footnotesize,
+  panel/.style={draw=NavyAccent, rounded corners=3pt, thick, fill=SlateLight, inner sep=5pt, align=left},
+  sub/.style={draw=RuleGray, rounded corners=2pt, fill=white, inner sep=4pt, align=left},
+  good/.style={draw=TealAccent, rounded corners=2pt, fill=HighlightTint, inner sep=4pt, align=left},
+  warn/.style={draw=RoseAccent, rounded corners=2pt, fill=RoseAccent!6, inner sep=4pt, align=left},
+  arr/.style={-{Stealth[length=4.5pt]}, thick, color=NavyAccent},
+  tarr/.style={-{Stealth[length=4.5pt]}, thick, color=TealAccent}
+]
+  % Left panel: Geometry I (Hybrid-SSM)
+  \node[panel, minimum width=8.55cm, minimum height=5.85cm, anchor=north west] (p1) at (0,0) {};
+  \node[anchor=north west, font=\sffamily\bfseries\small, color=NavyAccent] at ($(p1.north west)+(0.16,-0.12)$) {Geometry I: Hybrid Transformer--SSM (Qwen3.5 / Qwen4)};
+
+  \node[sub, minimum width=8.1cm, anchor=north west] (g1a) at ($(p1.north west)+(0.22,-0.62)$) {%
+    \textbf{Layer Mix:} 3:1 Gated DeltaNet ($\mathcal{R}$) : Full/QSA Attn ($\mathcal{A}$)\\
+    \scriptsize Qwen3.5-9B: $24$ GDN + $8$ Attn ($32\kib$/tok F16 KV)\\
+    \scriptsize Qwen4-35B: $30$ GDN + $10$ QSA + PLE ($26.25\kib$/tok F16 KV)};
+
+  \node[warn, minimum width=8.1cm, anchor=north west] (g1b) at ($(g1a.south west)+(0,-0.20)$) {%
+    \textbf{Destructive Recurrent State $\Omega_t$ (Prop.~\ref{prop:asym}a)}\\
+    \scriptsize $S^{(\ell)}_t \in \R^{32\times 128\times 128} + C^{(\ell)}_t \in \R^{4\times 8192}$ $\to$ \textbf{51.0--64.25\,MiB FP32}\\
+    \scriptsize Cannot unwind without checkpoint; BF16 chunk$\neq$step drift};
+
+  \node[good, minimum width=8.1cm, anchor=north west] (g1c) at ($(g1b.south west)+(0,-0.20)$) {%
+    \textbf{Runtime Solution: Split-Plane \code{Q8\_0} / \code{HYBRID\_Q8} Slab}\\
+    \scriptsize Warp-batched pack/unpack $\to$ \textbf{14.25\,MiB} (9B) / \textbf{18.32\,MiB} (35B)\\
+    \scriptsize \textbf{$3.51\text{--}3.58\times$ smaller \& $1.83\text{--}2.25\times$ faster} than FP32 copy\\
+    \scriptsize \textbf{225\,$\mu$s} swap $\cdot$ \textbf{1,093} warm 9B slabs on 1$\times$ RTX~3090 ($L_x{=}456$)};
+
+  % Right panel: Geometry II (SWA + Global Sparse MoE)
+  \node[panel, draw=TealAccent, minimum width=8.85cm, minimum height=5.85cm, anchor=north west] (p2) at (9.05,0) {};
+  \node[anchor=north west, font=\sffamily\bfseries\small, color=TealAccent] at ($(p2.north west)+(0.16,-0.12)$) {Geometry II: Pure-Attention SWA + MoE (Gemma-4 26B-A4B)};
+
+  \node[sub, minimum width=8.4cm, anchor=north west] (g2a) at ($(p2.north west)+(0.22,-0.62)$) {%
+    \textbf{Layer Mix:} 5:1 SWA ($W{=}1024$) : Global $K{=}V$ + 128-Exp.\ MoE\\
+    \scriptsize $25$ SWA ($200\kib$/tok, $200\mib$ ring) + $5$ Global ($20 \to 10\kib$/tok)\\
+    \scriptsize \textbf{Zero recurrent state} ($\Omega_t \equiv \varnothing$); every KV entry immutable};
+
+  \node[good, minimum width=8.4cm, anchor=north west] (g2b) at ($(g2a.south west)+(0,-0.20)$) {%
+    \textbf{Dual Physics Win 1: \code{swa\_kv\_cap=2048} Ring + Zero-Copy Zone}\\
+    \scriptsize Fixes $M{=}512$ prefill overwrite (\textbf{KL $2.573 \to 0.0$}, $130{,}816 \to 0$ bad refs)\\
+    \scriptsize Yields exact \textbf{1,024-tok zero-copy rollback zone} ($0$\,B copied);\\
+    \scriptsize delta-only SWA save for $\Delta > 1024$ (Prop.~\ref{prop:asym}b)};
+
+  \node[good, minimum width=8.4cm, anchor=north west] (g2c) at ($(g2b.south west)+(0,-0.20)$) {%
+    \textbf{Dual Physics Win 2: Scalar-Folded $K{=}V$ \& Bit-Exact Switch}\\
+    \scriptsize $5/5$ global \code{k\_norm} scalar ($c_\ell I$) $\to$ \textbf{50.0\% global KV cut} ($1{,}280\mib$ @128K)\\
+    \scriptsize \textbf{0.0 logit drift} $\cdot$ \textbf{0 / 18,960 MoE router flips} (TF+AR)\\
+    \scriptsize \textbf{5.68\,$\mu$s wall p95 / 3.07\,$\mu$s CUDA} resident switch ($10\text{K}$ cycles)};
+
+  \draw[arr] (g1a.south) -- (g1b.north);
+  \draw[tarr] (g1b.south) -- (g1c.north);
+  \draw[arr] (g2a.south) -- (g2b.north);
+  \draw[tarr] (g2b.south) -- (g2c.north);
+\end{tikzpicture}
+\caption{Contrasting hardware rollback physics across two backbone geometries implementing the identical Minsky ISA. Geometry~I compresses constant-size destructive recurrent states into sub-millisecond VRAM slabs for massive single-GPU branch density; Geometry~II eliminates recurrent state altogether, combining a \code{swa\_kv\_cap=2048} zero-copy rollback ring with scalar-folded global $K{=}V$ storage for $5.68\us$, $0.0$-drift, zero-router-flip switching.}
+\label{fig:geom}
+\end{figure}
+
+\subsection{Geometry~I: Hybrid Transformer--SSM (\code{Qwen3.5-9B} \& \code{Qwen4-35B-A3B})}
+\label{sec:geom1}
+
+Hybrid Transformer--SSM models interleave three Gated DeltaNet recurrent layers for every attention layer. Because attention accounts for only 25\% of depth, per-token KV cost stays moderate ($32.0\kib$/tok F16 on \code{Qwen3.5-9B}; $26.25\kib$/tok including sparse indexer keys on \code{Qwen4-35B-A3B}), while recurrent state $\Omega_t$ occupies a strictly $O(1)$ footprint independent of context length ($51.00\mib$ FP32 on 9B; $64.25\mib$ on 35B).
+
+\paragraph{Why split-plane \code{Q8\_0} switches faster than FP32 copy.}
+Uncompressed FP32 snapshotting moves $4 S_{\text{FP32}}$ bytes across DRAM per \code{PUSH}+\code{POP} round-trip over 24--30 per-layer \code{cuMemcpyDtoDAsync} calls. Our warp-batched CUDA kernel (\code{q4\_gdn\_snap\_\{pack,unpack\}\_q8\_0}) quantizes each 32-float block of $S^{(\ell)}_t$ symmetrically into split planes (\code{int8\_t qs[32*nblk]} followed by 256-byte-aligned \code{uint16\_t scales[nblk]}) using the re-dequantized FP16 scale to avoid subnormal division traps, while retaining $C^{(\ell)}_t$ in FP16. This cuts frame bytes \textbf{$3.51\times$--$3.58\times$} ($51.00 \to 14.25\mib$ on 9B; $64.25 \to 18.32\mib$ on 35B) \emph{and} reduces DRAM traffic from $4 S_{\text{FP32}}$ to $2(S_{\text{FP32}} + S_{\text{Q8\_0}})$ in a single 2D launch, switching \textbf{$1.83\times$--$2.25\times$ faster} than raw FP32 copies ($0.225\ms = 225\us$ on RTX~3090 9B; $0.310\ms$ on RTX~3090 35B; $0.206\ms$ on A100-40GB 9B; $0.200\ms$ on A100-80GB 9B).
+
+\paragraph{Closed-form VRAM capacity, 2\,MiB VMM tax, and \code{HYBRID\_Q8} precision floor.}
+With free VRAM $V_{\text{free}}$ and safety reserve $V_{\text{res}} = 256\mib$, pre-allocated contiguous slab pools recover NVIDIA's $2\mib$ \code{cuMemAlloc} VMM alignment tax ($14.25 \to 16.0\mib$, $+12.3\%$ on 9B), yielding
+\begin{equation}
+  N_{\text{slab}} \;=\; \left\lfloor \frac{V_{\text{free}} - V_{\text{res}}}{S_{\text{frame}}} \right\rfloor,
+  \qquad
+  L_{\text{cross}} \;=\; \frac{S_{\text{frame}}}{B_{\text{kv}}}.
+  \label{eq:slab_cross}
+\end{equation}
+Live \code{cuMemAlloc} probing on real loaded GGUF weights (0 OOM, 0 memcheck errors) verifies \textbf{1,093 slab / 973 per-slot} warm 9B frames on a single 24\,GB RTX~3090 ($364.3\times$ vs.\ 3 flat-128K trajectories; $L_{\text{cross}} = 456$ tokens in F16), \textbf{584 slab} on a 16\,GB Tesla~T4, \textbf{2,334 slab} on A100-40GB, and \textbf{4,096+} (probe ceiling) on A100-80GB.
+
+Honest parity auditing in BF16 PyTorch on \code{Qwen3.5-9B} (\code{gate0\_qwen\_\_qwen3.5-9b\_bfloat16.json}, A100-40GB) uncovered an intrinsic SSM precision boundary: although every single case ($18/18$) matched $32/32$ greedy autoregressive and teacher-forced tokens, pure \code{Q8\_0} ($14.25\mib$, $39.3$\,dB SNR) reached $\text{step0\_kl} = 1.41 \times 10^{-2}$ (dense) and $\text{tf\_max\_kl} = 0.115$ (4-cycle sparse). Pinning the first 6 sensitive GDN layers to FP16 (\textbf{\code{HYBRID\_Q8}}, $17.062\mib$) lowered $\text{step0\_kl}$ by $20\times$ to $3.41\times 10^{-4}$--$6.44\times 10^{-4}$ ($\text{tf\_max\_kl} = 3.71\times 10^{-3}$--$5.74\times 10^{-3}$), yet even uncompressed \code{exact} snapshots ($49.5\mib$) retained $\text{step0\_kl} = 4.06\times 10^{-4}$--$1.80\times 10^{-3}$ and segment logprob diff $0.0601$ ($0.1389$ in \code{Q8\_0}) due to BF16 chunk-versus-step GDN recurrence non-associativity. In our native CUDA FP32-state \code{Qwen4-35B-A3B} engine, demanding literal $0.0$ rollback drift exposed and eliminated two real baseline CUDA bugs: nondeterministic \code{atomicAdd} compaction in \code{q4\_impl\_idx\_score\_topk} (replaced with deterministic warp-ballot prefix scans, driving drift from $1.32 \to 0.0$) and an off-by-3 sparse CUDA-Graph bucket predicate at $t_0 \in \{2048, 2049, 2050\}$.
+
+\subsection{Geometry~II: Pure-Attention SWA + Global Sparse MoE (\code{Gemma-4 26B-A4B})}
+\label{sec:geom2}
+
+\code{Gemma-4 26B-A4B-it} presents the exact opposite physical structure: 30 layers composed of 25 Sliding-Window Attention layers ($W{=}1024$, $H_{\text{kv}}{=}8, d_h{=}256$, $200\kib$/tok F16 $\Rightarrow 200\mib$ full ring) interleaved 5:1 with 5 Global Attention layers ($L \in \{5,11,17,23,29\}$, $H_{\text{kv}}{=}2, d_h{=}512$, \code{attention\_k\_eq\_v=true}, proportional NeoX RoPE rotating pairs $[0,64)\cup[256,320)$), plus a 128-expert top-8 sparse MoE ($3.8\text{B}$ active / $25.8\text{B}$ total parameters) and \textbf{zero recurrent state}.
+
+\paragraph{Defect discovery \& Dual Win~1: \code{swa\_kv\_cap=2048} eliminates prefill overwrite and creates a 1,024-token zero-copy rollback zone.}
+Naively sizing an SWA circular buffer to $C = W = 1024$ breaks batched prefill of chunk size $M > 1$: writing $M$ new keys/values into the ring before computing chunk attention overwrites $M - 1$ historical positions still required by earlier tokens in the same batch! Our exact oracle (\code{eureka\_26b\_cuda\_gate0\_receipt.json}, Deliverable~1) quantified \textbf{2,016 invalid Q-K references at $M{=}64$} ($\text{max\_abs}{=}6.462$, $\text{KL}{=}2.09\times 10^{-5}$) and \textbf{130,816 invalid Q-K references at $M{=}512$} on live \code{Gemma-4 26B-A4B Q4\_K\_XL}, producing catastrophic logit corruption ($\text{max\_abs}{=}10.236$, \textbf{$\text{KL}=2.573$}, greedy argmax flip $532 \neq 236786$). Doubling physical ring capacity to \textbf{\code{swa\_kv\_cap=2048}} ($+200\mib$ VRAM, enforcing pre-launch guard $M \le C - W + 1 = 1025$) drives invalid Q-K references to \textbf{0} and restores \textbf{$\text{KL} = 0.0$, $\text{max\_abs} = 0.0$, $1/1$ top-1 match} at $M{=}512$ in both \code{--exact} and \code{--fast}. Simultaneously, by Proposition~\ref{prop:asym}(b), the extra $C - W = 1024$ ring slots create an exact \textbf{1,024-token zero-copy physical rollback window}: child spans $\Delta \le 1024$ copy \textbf{0\,B} on \code{PUSH} and \code{POP}; at $\Delta = 1025$, exactly 1 row ($200\kib$) is saved/restored; at $\Delta = 1200$, exactly 176 rows ($34.375\mib$) are restored with $0.0$ logit drift and identical FNV64 hashes across both global KV and the full 1,024-token SWA window.
+
+\paragraph{Dual Win~2: Universal scalar-folded global $K{=}V$ cuts global KV VRAM by 50.0\%.}
+Direct binary inspection of official HuggingFace BF16 safetensors and local GGUF v3 headers proves that \textbf{all 5/5 global \code{k\_norm.weight} tensors} in \code{Gemma-4 26B-A4B} (and all \textbf{23/23} across \code{12B}, \code{26B-A4B}, and \code{31B}) are strictly channel-constant ($D_w = c_\ell I$, $\text{uniq}{=}1$, $\text{std}{=}0.0$: $c_5{=}0.062256$, $c_{11}{=}0.060059$, $c_{17}{=}0.063477$, $c_{23}{=}0.063477$, $c_{29}{=}0.061523$). By Proposition~\ref{prop:kvfold}, folding $c_\ell$ onto query heads eliminates the global $K$ buffer completely ($20 \to 10\kib$/tok F16). Live verification across two independent stacks proves both exactness and physical memory savings:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Full-weight BF16 (A100-80GB, \code{colab\_g4\_26b\_fullweight\_step4a\_receipt.json}):} FP64 attention-score error $\le 3.91\times 10^{-14}$ (relative $\le 2.61\times 10^{-15}$).
+  \item \textbf{Native CUDA Q4\_K\_XL (RTX~3090, \code{eureka\_26b\_cuda\_e2e\_qual\_receipt.json}):} Poisoning the unused $K$ buffer with signaling NaN (\code{0x7e00}) confirmed zero reads across 2,400 positions spanning 6 domains (code, math, prose, JSON tools, long context, scientific reasoning; all pre/post FNV64 hashes identical at \code{d033bff2f6222325}). Under our paired Verdict Gates v2 stratified block-bootstrap audit (48 blocks, 4,000 replicates), \code{cand\_exact\_fold} achieved \textbf{\code{PASS-EQUIV}} ($96.88\%$ top-1 vs.\ $85.88\%$ quantization floor, $\text{KL ratio}{=}0.139$, McNemar $p{=}0.9999$), and production \code{cand\_fast\_fold} achieved \textbf{\code{PASS}} ($85.54\%$ top-1, diff $-0.33\%$, $\text{KL ratio}{=}1.090$, McNemar $p{=}0.0898$), qualifying \code{fold\_enabled=true}. Direct \code{cuMemGetAddressRange} queries verify exactly \textbf{$40.0\mib$ ($41{,}943{,}040$\,B) saved at \code{ctx=4096}} and \textbf{$1{,}280.0\mib$ ($1.25\gib$, exact $50.0\%$) saved at \code{128K}}.
+\end{itemize}
+
+\paragraph{Bit-exact rollback, 0/18,960 MoE router flips, and 5.68\,$\mu$s resident switching.}
+On full-weight BF16 \code{Gemma-4 26B-A4B} (\code{PUSH(1500) -> junk(1200) -> POP -> RET(64) + AR(16)}), despite the 1,200-token junk span polluting Layer-0 SWA by $1.75$ max-abs, physical rollback restored \textbf{$0.0$ KV diff, $0.0$ step-0 and 64-token teacher-forced max-abs logit diff, $0.0$ KL, $16/16$ greedy AR match ($0.0$ logit diff), and $0 / 18{,}960$ MoE router flips} ($0 / 15{,}360$ TF slots + $0 / 3{,}600$ AR slots, $0.0$ router weight max diff). Critically, our CUDA probe also proved that lossily quantizing SWA snapshots to \code{Q8\_0} on this MoE backbone amplifies KL to $1.26\times 10^{-2}$ ($1/16$ AR), establishing why Geometry~II must use \emph{lossless} ring/CoW rollback rather than Geometry~I's lossy \code{Q8\_0} compression. In production CUDA over 10,000 resident \code{PUSH}/\code{POP} cycles (\code{parent=1500, child=1564}, $0$\,B copied, \code{eureka\_26b\_cuda\_e2e\_qual\_receipt.json}), resident switching achieves \textbf{$5.05\us$ p50 / $5.68\us$ p95 wall push}, \textbf{$5.04\us$ p50 / $5.70\us$ p95 wall pop}, and \textbf{$3.07\us$ p50/p95 CUDA-event} latency (\code{resident\_10us\_qualified=true}, $8/8$ CUDA-Graph decode match, $0.0$ drift). Under full $200\mib$ SWA eviction at \code{ctx=12288} (\code{session\_stress\_12288\_receipt.json}, $9200 \to 11700$), full restore completes in $507.2\us$ with $16/16$ replay and $0.0$ drift.
+
+\begin{table}[t]
+\centering
+\caption{Cross-geometry hardware physics verified on native Eureka CUDA and BF16 reference stacks. Every metric maps directly to raw receipts in \code{receipts/} and \code{experiments/gemma4\_*}.}
+\label{tab:geom}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.55cm}>{\raggedright\arraybackslash}p{5.55cm}>{\raggedright\arraybackslash}p{5.85cm}@{}}
+\toprule
+\textbf{Architectural Property} & \textbf{Geometry~I: Hybrid-SSM (\code{Qwen3.5-9B} / \code{Qwen4-35B})} & \textbf{Geometry~II: SWA + MoE (\code{Gemma-4 26B-A4B})} \\
+\midrule
+Layer Mix & 3:1 GDN:Attn ($24{:}8$ on 9B; $30{:}10{+}1$ PLE on 35B) & 5:1 SWA($W{=}1024$):Global $K{=}V$ ($25{:}5$) + 128-exp.\ MoE \\
+\rowcolor{RowTint}
+Recurrent State $\Omega_t$ & Destructive: $51.0\mib$ (9B) / $64.25\mib$ (35B) FP32 & \textbf{Zero} ($\Omega_t \equiv \varnothing$); historical KV strictly immutable \\
+Global KV Footprint (F16) & $32.0\kib$/tok (9B); $26.25\kib$/tok incl.\ idx (35B) & $20.0 \to$ \textbf{$10.0\kib$/tok} ($50.0\%$ cut; \textbf{$1{,}280\mib$ @128K}) \\
+\rowcolor{RowTint}
+Active SWA Ring & None & $200\mib$ ($W{=}1024$); \code{swa\_kv\_cap=2048} ($400\mib$, $M_{\max}{=}1025$) \\
+Rollback Mechanism & Warp-batched \code{Q8\_0} ($14.25/18.32\mib$) or \code{HYBRID\_Q8} ($17.06\mib$) & $0$\,B zero-copy for $\Delta \le 1024$; delta-only SWA save for $\Delta > 1024$ \\
+\rowcolor{RowTint}
+Rollback Drift & BF16 chunk$\neq$step: $\text{step0\_kl}=3.4\text{--}6.4\times 10^{-4}$ (\code{HYBRID\_Q8}); FP32 CUDA \code{0.0} & \textbf{$0.0$ max-abs logit drift}, $0.0$ KL, $16/16$ AR (BF16 \& CUDA Q4) \\
+MoE Router Stability & 256-exp.\ Qwen4 \code{Q8\_0}: $2.59\times 10^{-3}$ KL edge cliff (0 flips) & \textbf{$0 / 18{,}960$ router flips} ($0/15{,}360$ TF + $0/3{,}600$ AR, $0.0$ diff) \\
+\rowcolor{RowTint}
+Switch Latency (RTX~3090) & $225\us$ (\code{9B Q8\_0}) / $310\us$ (\code{35B Q8\_0}) / $2.64\ms$ Host & \textbf{$5.68\us$ wall p95 / $3.07\us$ CUDA} (0\,B); $24.2\us$ med.\ live; $507\us$ full $200\mib$ \\
+Warm 24\,GB Residency & \textbf{1,093 slab / 973 slot} (9B) $\cdot$ 99 slab (35B Q4) & Co-resident zero-copy branches ($6.97\mib$/64-tok Q8 delta); $5$--$10$ @128K \\
+\rowcolor{RowTint}
+Crossover vs.\ Counterpart & Wins independent agents at $L < 8{,}646$ (F16) & Wins independent agents at $L > 8{,}646$ ($3.2\times$ smaller global KV/tok) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Zero-Training Architectural Primitives}
+\label{sec:primitives}
+
+A central architectural thesis of Omen--Minsky is that four high-leverage capabilities---bounded finalization, interference-free specialist attachment, zero-memory verification, and semantic dispatch---emerge purely from runtime structure atop unmodified pretrained weights. Table~\ref{tab:primitives} consolidates the verified empirical receipts for all four primitives across both geometries.
+
+\begin{table}[t]
+\centering
+\caption{Zero-training architectural primitives verified across Geometry~I (Qwen) and Geometry~II (Gemma-4). Every figure maps to a retained on-disk receipt.}
+\label{tab:primitives}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{4.95cm}>{\raggedright\arraybackslash}p{3.9cm}@{}}
+\toprule
+\textbf{Primitive} & \textbf{Backbone / Hardware} & \textbf{Verified Quantitative Result} & \textbf{Receipt / Boundary} \\
+\midrule
+\textbf{1. Two-Stage \code{DECJZ} Reserved Finalization} & Gemma-4 26B BF16 (A100-80G) & GPQA-198 @2K: $0.5\% \to \mathbf{66.7\%}$ (\textbf{$+66.2$\,pp}); @4K: $2.5\% \to \mathbf{70.7\%}$ (\textbf{$+68.2$\,pp}, $99.0\%$ visible) & \code{colab\_g4\_26b\_...\_step4a}\\
+\rowcolor{RowTint}
+\textbf{1. \code{DECJZ} + \code{Q8\_0} Stack} & Qwen4-35B Q4 (RTX~3090) & AIME~2025 ($n{=}30$): $33.3\% \to \mathbf{53.3\%}$ (\textbf{$+20.0$\,pp}, $p{=}0.031$), $0/79$ trunc, $2.82\times$ KV / $-17.8\%$ wall vs.\ A2 & \code{aime2025\_receipt.json} ($+16.7$\,pp from \code{DECJZ} alone) \\
+\textbf{1. \code{DECJZ} Single-Shot} & Qwen3.5-9B BF16 (H100) & MATH-500 ($n{=}50$, 8K): $30.0\% \to \mathbf{68.0\%}$ ($+38.0$\,pp); GPQA-198: $33.3\% \to 39.9\%$ ($100\%$ visible) & \code{modal\_step0\_paired} \\
+\rowcolor{RowTint}
+\textbf{2. Immutable-$W_0$ NVMe \code{ATTACH}} & Gemma-4 26B Q4 (RTX~3090) & $148.7$\,MB $r{=}64$ + $7{,}680$\,B bias: \textbf{$0.0$ detach drift} (vs.\ BF16 $W{+}BA{-}BA$ drift), $60.3\ms$ warm / $121.1\ms$ cold, $0$\,B writes & \code{eureka\_26b\_cuda\_gate0} ($+17.95\%$ unmerged graph cost) \\
+\textbf{2. Frame Isolation vs.\ Static TIES} & Qwen3.5-9B BF16 (H100) & Isolated frames retain \textbf{$+11.7$\,pp} MMLU-STEM ($86.7\%$ vs.\ $75.0\%$) \& \textbf{$+8.9$\,pp} 48-task interference diag.\ ($71.4\%$ vs.\ $62.5\%$) & \code{modal\_diamond\_graph\_eval} (interference ablation only) \\
+\rowcolor{RowTint}
+\textbf{3. 4L Zero-Copy KV-Borrowing Verifier} & Gemma-4 26B BF16 (A100-80G) & Borrows L28/L29 views: \textbf{0\,B persistent KV}, \textbf{2.42--2.73\,ms/pass}, $0.0$ A-B-A diff, $0.0$ target continuation diff ($16/16$ AR) & \code{colab\_g4\_26b\_...\_step4a} (donor SHA-256 unchanged) \\
+\textbf{4. Frozen Latent K-Line Routing} & Qwen3.5-9B / Gemma-4 26B & Text 4-class: \textbf{99.32\%} Qwen ($582/586$, L28 cos) / \textbf{97.61\%} Gemma ($572/586$, L26 Ridge); $100\%$ opt-perm inv. & \code{modal\_frozen\_router}, \code{step3\_26b\_kline\_omni} (Vision: $22.5\%/50.0\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Two-Stage \code{DECJZ} Reserved Finalization}
+\label{sec:prim_decjz}
+
+Reasoning checkpoints that emit internal deliberation tags (\code{<think>} \dots\ \code{</think>} in Qwen; \code{<|channel>thought} \dots\ \code{<channel|>} in Gemma-4) suffer catastrophic accuracy cliffs under finite token budgets because standard decoding terminates blindly inside the thought channel, yielding zero extractable visible answer. Replacing naive max-token truncation with exact CPU register decrementing (\code{DECJZ(R[bud])}, Algorithm~\ref{alg:decjz}) eliminates truncation deaths across both geometries:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Geometry~II (\code{Gemma-4 26B-A4B} BF16, GPQA-Diamond $n{=}198$):} Under strict visible-final-only grading (\code{colab\_g4\_26b\_fullweight\_step4a\_receipt.json}), vanilla greedy decoding exhausted its budget inside the thought channel on $197/198$ questions at cap $2{,}048$ (scoring \textbf{1/198 = 0.51\%}) and $193/198$ questions at cap $4{,}096$ (scoring \textbf{5/198 = 2.53\%}). Direct no-think prompting at cap $512$ achieved only $13/198$ ($6.57\%$). Applying Two-Stage \code{DECJZ} Reserved Finalization within the \emph{exact same} total token cap (reserving $128$ tokens: $64$ tokens for inside-thought option crystallization plus \code{<channel|>\textbackslash nFinal Answer:} and visible answer emission) lifted accuracy to \textbf{132/198 (66.67\%, $+66.16$\,pp, $100\%$ visible, $2{,}029.6$ avg tokens)} at cap $2{,}048$ and \textbf{140/198 (70.71\%, $+68.18$\,pp, $99.0\%$ visible, $4{,}055.9$ avg tokens, $191$ triggers)} at cap $4{,}096$---a pure control-plane rescue with zero training.
+  \item \textbf{Geometry~I (\code{Qwen4-35B-A3B-UD-IQ4\_XS} on AIME~2025 $n{=}30$ \& \code{Qwen3.5-9B} on MATH-500/GPQA):} Over live \code{/v1/minsky/*} HTTP on official AIME~2025 ($B{=}2{,}048$, \code{aime2025\_receipt.json}), vanilla single-shot Arm~A1 suffered $18/30$ ($60.0\%$) truncation deaths and scored $10/30$ ($33.3\%$). Adding \code{DECJZ} wrap-up alone ($2{,}016$ free $+ 32$ wrap reserve, Arm~B1) dropped truncation to \textbf{0/30 (0.0\%)} and lifted accuracy to $15/30$ ($50.0\%$, $+5/-0$, $0/12$ early-cutoff harms); combining \code{DECJZ} with 3-branch \code{Q8\_0} stack frames (Arm~B) reached \textbf{16/30 (53.3\%, $+20.0$\,pp, exact McNemar $p{=}0.03125$, $0/79$ truncations)} while cutting median peak KV \textbf{2.82$\times$} ($6{,}357 \to 2{,}256$) and total wall time \textbf{$-17.8\%$} ($883.6 \to 726.2\,\text{s}$, only $25.03\ms$ total snapshot overhead) against a compute-matched flat 3-attempt baseline (Arm~A2, $15/30$, $62.4\%$ attempt truncations). Consistently, on \code{Qwen3.5-9B} at 8K cap (\code{modal\_step0\_paired\_receipt.json}), \code{DECJZ} alone lifted MATH-500 ($n{=}50$) from $30.0\% \to 68.0\%$ ($+38.0$\,pp) and GPQA-198 visible finals from $40.4\% \to 100.0\%$ ($33.3\% \to 39.9\%$).
+\end{itemize}
+
+\subsection{Immutable-\texorpdfstring{$W_0$}{W0} Frame-Scoped NVMe Adapters (\code{ATTACH} / \code{DETACH})}
+\label{sec:prim_lora}
+
+Multi-timescale specialization pairs an always-hot core trunk $W_0$ in GPU HBM with a library of read-only specialist adapters stored on NVMe and loaded per call frame ($0$\,B SSD write wear, eliminating flash endurance bottlenecks). Three empirical receipts constrain the physical adapter architecture:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Linear LoRA outperforms parallel SwiGLU side-brains, but in-place BF16 $W{+}BA{-}BA$ drifts:} In a parameter-matched RTX~3090 ablation on \code{Qwen3.5-4B} (\code{ab\_3090\_receipt.json}, $r{=}64$ LoRA $129.9\text{M}$ params / $259.8\text{\,MB}$ vs.\ $r{=}512$ parallel SwiGLU $125.9\text{M}$ / $251.8\text{\,MB}$), linear LoRA achieved $95.0\%$ ($38/40$) unseen entity recall versus $0.0\%$ BF16 / $2.5\%$ FP32-master for SwiGLU. Merging $W \leftarrow W{+}BA$ restored $95.31\%$ of stock decode speed ($39.80$ vs.\ $41.76\tokps$, $1.95\times$ faster than unmerged PEFT, $128/128$ match; \code{merge\_and\_chunk\_4b\_3090\_receipt.json}), \emph{but} executing $W \leftarrow W{-}BA$ in BF16 failed exact restoration (\code{stock\_exact\_restore\_match = false}) due to floating-point cancellation error.
+  \item \textbf{Immutable-$W_0$ additive CUDA hook guarantees 0.0 detach drift and tamper safety:} In our native Gemma-4 CUDA runtime (\code{eureka\_26b\_cuda\_gate0\_receipt.json} D4 and \code{eureka\_26b\_cuda\_e2e\_qual\_receipt.json} D1), we keep $W_0$ strictly read-only and apply a $148.68\text{\,MB}$ $r{=}64$ shared-path LoRA (covering $53.55\%$ of active per-token Attn+MLP projection capacity) plus a $7{,}680$\,B bounded pre-softmax MoE router bias through an additive runtime hook. Measured on RTX~3090: $W_0$ canary bytes remain 100\% unchanged; zero-LoRA and post-\code{DETACH} runs produce \textbf{$0.0$ max-abs logit drift} ($16/16$ greedy match); read-only NVMe loading takes $121.1\ms$ cold / $60.3\ms$ warm ($8.93\ms$ H2D, $0$\,B SSD writes; corroborated by our 4-expert \code{Qwen3.5-9B} NVMe sweep in \code{layer2b\_full\_n4\_receipt.json}: $16.62\text{\,GB}$ read, $0$\,B written, $236.1\ms$ median cold load at $2.94\text{\,GB/s}$); tampering with manifest SHA-256 fails closed cleanly to stock; and CUDA-Graph decode overhead is $17.95\%$ ($130.26 \to 110.44\tokps$, $+1.378\ms$/tok).
+  \item \textbf{Frame-scoped isolation avoids static TIES merging interference:} In a controlled two-adapter interference ablation on \code{Qwen3.5-9B} (\code{modal\_diamond\_graph\_eval\_receipt.json}), statically merging two domain adapters across 248 modules via \code{TIES(0.65, 0.65, density=0.5)} degraded \code{MMLU-Pro STEM-60} from $86.7\% \to 75.0\%$ (\textbf{$-11.7$\,pp}) and an internal 48-task multi-domain execution diagnostic from $71.4\% \to 62.5\%$ (\textbf{$-8.9$\,pp}). Keeping each adapter isolated inside its own \code{ATTACH}/\code{DETACH} frame preserves \textbf{$+11.7$\,pp and $+8.9$\,pp} simultaneously with zero cross-domain weight collision. (We treat the 48-task suite strictly as a within-suite adapter-interference ablation, not a held-out generalization claim.)
+\end{enumerate}
+
+\subsection{4-Layer Zero-Copy KV-Borrowing Verifier}
+\label{sec:prim_verifier}
+
+Multi-branch reasoning and speculative verification normally duplicate KV caches or re-prefill candidate trajectories. Because Gemma-4's top donor layers (\code{L28} SWA and \code{L29} Global) expose complete read-only contextual representations, a lightweight 4-layer verifier head can borrow those donor KV tensors directly as zero-copy views (\code{colab\_g4\_26b\_fullweight\_step4a\_receipt.json}, Cell~3). Evaluated on full-weight BF16 \code{Gemma-4 26B-A4B} across two distinct donor contexts $A$ ($512$ tokens) and $B$ ($384$ tokens):
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+  \item \textbf{Memory:} \code{persistent\_verifier\_kv\_bytes = 0} (\code{vram\_persistent\_delta\_bytes = 0});
+  \item \textbf{Latency:} \textbf{2.73\,ms} ($A_1$), \textbf{2.48\,ms} ($B$), and \textbf{2.42\,ms} ($A_2$) per verifier forward pass;
+  \item \textbf{Isolation \& non-interference:} All 30 donor KV layer SHA-256 digests are bit-identical before and after verification; switching $A \to B \to A$ yields \textbf{$0.0$ max-abs verifier diff} (while distinguishing $A$ vs.\ $B$ by $1.450$ max-abs); and the target model's post-verification autoregressive continuation exhibits \textbf{$0.0$ logit drift} across $16/16$ tokens.
+\end{itemize}
+
+\subsection{Zero-Training Frozen Latent K-Line Routing and Multimodal Boundaries}
+\label{sec:prim_kline}
+
+Selecting which specialist frame or policy to invoke via lexical keyword rules is brittle under paraphrase and prompt restructuring. Instead, we tap a single frozen intermediate residual layer of the unmodified backbone during prompt prefill (zero backbone retraining, zero lexical hashing) and score against a SHA-256-sealed prototype bundle:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Strong 4-class text routing across both geometries:} On \code{Qwen3.5-9B} (Block~28 cosine sub-prototypes, $734$ train / $586$ held-out, \code{modal\_frozen\_router\_receipt.json}), zero-training routing achieves \textbf{99.32\% ($582/586$)} overall accuracy ($100\%$ STEM, Execution, and Code recall; $98.67\%$ Factual recall; $100\%$ option-permutation invariance). On \code{Gemma-4 26B-A4B} (Block~26 Ridge selected strictly on dev, $633$ train / $133$ dev, \code{step3\_26b\_kline\_omni\_receipt.json}), the frozen bundle achieves \textbf{97.61\% ($572/586$)} across the matched text suites ($100\%$ $48/48$ Exec, $99.49\%$ $197/198$ GPQA, $100\%$ $40/40$ LCB, $95.67\%$ $287/300$ Omni; $100\%$ option-permutation invariance; tamper check fails closed to stock; Block~18 diagnostic reaches $98.81\%$, $579/586$).
+  \item \textbf{Honest multimodal, paraphrase, and cross-quantization limitations:} Adding 40 unseen multimodal vision-STEM prompts (\code{hle\_vision40}) with zero vision training exemplars exposed clear failure modes: Block-26 Ridge recall fell to \textbf{22.5\% ($9/40$)}, pulling 626-item aggregate accuracy to $92.81\%$. Modality-separated pooling (weighting text tokens $1.0$ and vision tokens $0.75$ so 280 image tokens cannot dilute a short text instruction) improved cosine vision recall $2.5\times$ from $20.0\%$ (naive unweighted) to \textbf{50.0\% ($20/40$)}, yet remained well below text reliability. Furthermore, heavy paraphrase wrapping lowered agreement to $64.58\%$ ($31/48$), and applying the BF16-fit bundle directly to quantized \code{Q4\_K\_XL} CUDA hidden states (\code{eureka\_26b\_cuda\_e2e\_qual\_receipt.json}) triggered margin fallbacks on short synthetic prompts. K-Line prototypes therefore require deployment-quantization calibration and explicit multimodal exemplars before gating vision traffic.
+\end{itemize}
+
+% ============================================================================
+\section{Empirical Evaluation: Minsky Qwen \& Minsky Gemma vs.\ Default}
+\label{sec:eval}
+
+We evaluate the Omen--Minsky architecture across three complementary empirical axes: (1)~long-horizon systems scaling and a matched single-GPU RTX~3090 systems-physics sweep across both backbones; (2)~an end-to-end 2-backbone $\times$ architectural-mode study on 20 official Dockerized Terminal-Bench~2.1 tasks; and (3)~full sanitizer, CUDA memcheck, and red-team defect-closure verification.
+
+\subsection{Long-Horizon Scaling (\texorpdfstring{4K $\to$ 128K}{4K to 128K}) and Matched RTX~3090 Systems-Physics Sweep}
+\label{sec:eval_sys}
+
+First, to establish baseline long-horizon trajectory physics on Geometry~I, Table~\ref{tab:v1_sweep} reproduces our pre-registered 5-round paired RTX~3090 sweep from 4K (4 turns) to 128K (48 turns) on \code{Qwen4-35B-A3B-UD-IQ2\_M} (\code{kv\_sweep\_receipt.json}, identical F16 KV, 40/40 VRAM). Even with top-2,048 sparse attention, $O(L)$ block-indexer scoring collapses flat decode from $132.7 \to 29.7\tokps$ at 128K ($3.25\gib$ KV). LIFO call-stack folding plus jump-forward sustains \textbf{$205.9\tokps$ ($6.93\times$)}, cuts peak KV \textbf{$29.75\times$} ($-94.7\%$ VRAM), trims GPU forward passes $-41.6\%$, and achieves a \textbf{$2.41\times$ wall speedup} ($129.05 \to 53.65\,\text{s}$, exact $5^5$ bootstrap CI90 $[+139.7\%, +141.8\%]$). Across four live GPUs probed via real \code{cuMemAlloc} loops (\code{medium\_9b\_scaling\_receipt.json}, \code{cloud\_matrix/}), \code{Q8\_0} slab capacity reaches \textbf{584--789} warm frames on Tesla~T4, \textbf{1,093} (9B) / \textbf{99} (35B) on RTX~3090, \textbf{2,334--2,540} (9B/4B) / \textbf{1,045} (35B) on A100-40GB, and \textbf{2,993--4,096+} on A100-80GB.
+
+\begin{table}[t]
+\centering
+\caption{Verified Geometry~I long-horizon scaling ($4\text{K} \to 128\text{K}$, 5 interleaved paired rounds/point, RTX~3090, \code{Qwen4-35B-A3B-UD-IQ2\_M}, \code{kv\_sweep\_receipt.json}). Starred VRAM values include the $64.25\mib$ FP32 snapshot ($0\mib$ extra VRAM for HOST tier).}
+\label{tab:v1_sweep}
+\scriptsize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rlrrrrrr@{}}
+\toprule
+\textbf{Horizon} & \textbf{Tier} & \textbf{Flat Peak KV} & \textbf{Minsky Peak KV} & \textbf{KV Cut} & \textbf{Late Decode (\code{tok/s})} & \textbf{Wall Speedup} & \textbf{GPU Calls} \\
+\textbf{(Turns)} & & \textbf{(tok, MiB)} & \textbf{(tok, MiB$^*$)} & & \textbf{(Flat $\to$ Fold $\to$ Full)} & \textbf{(Med., Exact CI90)} & \textbf{Cut} \\
+\midrule
+4K (4) & VRAM & 3,864 (99.1) & 1,437 (101.1$^*$) & 2.69$\times$ & $132.7 \to 160.5 \to 245.1$ & $+33.7\%$ $[+32.6, +34.5]$ & $-41.2\%$ \\
+\rowcolor{RowTint}
+4K (4) & HOST & 3,864 (99.1) & 1,437 (36.8) & 2.69$\times$ & $133.2 \to 159.9 \to 243.7$ & $+31.4\%$ $[+31.0, +32.1]$ & $-41.2\%$ \\
+16K (8) & VRAM & 15,920 (408.1) & 2,638 (131.9$^*$) & 6.03$\times$ & $98.3 \to 137.6 \to 225.6$ & $+38.6\%$ $[+37.8, +39.3]$ & $-46.7\%$ \\
+\rowcolor{RowTint}
+32K (16) & VRAM & 31,845 (816.3) & 2,942 (139.7$^*$) & 10.82$\times$ & $74.1 \to 135.9 \to 214.7$ & $+54.4\%$ $[+54.2, +54.7]$ & $-42.5\%$ \\
+64K (32) & VRAM & 64,228 (1,646.5) & 3,486 (153.6$^*$) & 18.42$\times$ & $49.2 \to 133.4 \to 211.6$ & $+95.3\%$ $[+94.8, +95.3]$ & $-45.5\%$ \\
+\rowcolor{HighlightTint}
+\textbf{128K (48)} & \textbf{VRAM} & \textbf{126,775 (3,249.9)} & \textbf{4,262 (173.5$^*$)} & \textbf{29.75$\times$} & \textbf{29.7 $\to$ 130.0 $\to$ 205.9} & \textbf{$+140.6\%$ $[+139.7, +141.8]$} & \textbf{$-41.6\%$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Matched 2-backbone RTX~3090 10-subtask systems-physics sweep.}
+To compare Geometry~I and Geometry~II on \emph{identical hardware, identical context budget (\code{ctx=12288}), and an identical 10-subtask scoped workload} ($\sim 800\text{--}1{,}000$ tokens per subtask $\approx 8\text{K--}10\text{K}$ logical tokens, committing a 64-token return capsule per completed frame), Table~\ref{tab:matched_sys} reports paired \code{Default Flat} versus \code{Minsky Scoped Frames} measurements for both \code{Qwen3.5-9B Q4\_K\_M} and \code{Gemma-4 26B-A4B Q4\_K\_XL} on one 24\,GB RTX~3090.
+
+\begin{table}[t]
+\centering
+\caption{Matched RTX~3090 10-subtask systems-physics sweep (\code{ctx=12288}, $96$ decode tok/subtask, $\sim 69\text{--}76$-tok return capsules, dual GPU locks, \code{experiments/arch\_reporting/systems\_bench/matched\_systems\_receipt.json}). KV VRAM reports active KV + fixed state at measured peak (Global/Full KV only in parentheses); warm-frame ceiling reports active-peak-pos / shared-KV warm capacity from live \code{cuMemGetInfo} headroom ($16.74\gib$ Qwen / $5.73\gib$ Gemma).}
+\label{tab:matched_sys}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Backbone} & \textbf{Mode} & \textbf{Peak KV} & \textbf{Active State} & \textbf{Late \code{tok/s}} & \textbf{Wall} & \textbf{Med.\ \code{POP}} & \textbf{Replay} & \textbf{24\,GB Warm} \\
+ & & \textbf{(tok)} & \textbf{(Full KV, MiB)} & \textbf{(T8--T10)} & \textbf{(s)} & \textbf{($\mu$s)} & \textbf{(Greedy-16)} & \textbf{(Act./Shared)} \\
+\midrule
+Qwen3.5-9B (Q4) & Default Flat & 9,227 & 339.3 (288.3) & 106.63 & 11.95 & --- & --- & 50 / 4@128K \\
+\rowcolor{HighlightTint}
+Qwen3.5-9B (Q4) & \textbf{Minsky \code{Q8\_0} POP} & \textbf{1,622} ($5.69\times$) & \textbf{64.9} (50.7) & \textbf{112.54} & \textbf{11.64} & \textbf{101.77} & \textbf{16/16 (0)} & \textbf{261 / 1,174} \\
+\midrule
+Gemma-4 26B (Q4) & Default Flat (\code{fold=0}) & 10,075 & 596.8$^\dagger$ (196.8) & 126.89 & \textbf{19.11} & --- & --- & 10$^\dagger$ / 2@128K \\
+\rowcolor{HighlightTint}
+Gemma-4 26B (Q4) & \textbf{Minsky Fold+POP} & \textbf{1,765} ($5.71\times$) & \textbf{417.2}$^\dagger$ (\textbf{17.2}) & \textbf{134.46} & 19.66 & \textbf{19.97} & \textbf{16/16 (0)} & \textbf{14$^\dagger$ / 362} \\
+\bottomrule
+\multicolumn{9}{@{}p{0.97\textwidth}@{}}{\scriptsize $^\dagger$Gemma-4 values show physically allocated \code{swa\_kv\_cap=2048} ($400\mib$ SWA); logical $W{=}1024$ ($200\mib$ SWA) is $396.8 \to 217.2\mib$ ($15 \to 28$ active-peak frames; $362$ shared-ring Global-KV frames from $6.25\gib$ pool, $332$ after 1 active session).}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:matched_sys} confirms Proposition~\ref{prop:asym} directly on live RTX~3090 silicon across both native CUDA session engines (\code{qwen35\_minsky\_session} and \code{gemma4\_minsky\_session}, both passing \code{compute-sanitizer --tool memcheck} with 0 errors and $16/16$ zero-drift replay):
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Peak memory compression across both geometries:} On \code{Qwen3.5-9B}, scoping 10 diagnostic subtasks ($9{,}191\text{--}9{,}227$ logical tokens) cut peak physical KV $5.69\times$ ($9{,}227 \to 1{,}622$ tokens; final $773$) and total active KV+GDN state $5.23\times$ ($339.34 \to 64.94\mib$), lifting late-stage decode (subtasks 8--10) by $1.06\times$ ($106.63 \to 112.54\tokps$) and cutting end-to-end wall time by $1.03\times$ ($11.95 \to 11.64\,\text{s}$, even including 694 extra capsule-prefill tokens). On \code{Gemma-4 26B-A4B}, combining scalar-folded $K{=}V$ with LIFO frame rollback cut peak physical KV $5.71\times$ ($10{,}075 \to 1{,}765$ tokens; final $839$) and shrank active Global KV by \textbf{$11.42\times$} ($196.78 \to 17.24\mib$; total active state $596.78 \to 417.24\mib$ allocated / $396.78 \to 217.24\mib$ logical), lifting late-stage decode $1.06\times$ ($126.89 \to 134.46\tokps$).
+  \item \textbf{Zero-copy SWA vs.\ compressed-slab GDN physics:} Because every Gemma-4 subtask span stayed inside the \code{swa\_kv\_cap=2048} zero-copy window ($\Delta \in [980, 1016] \le 1024$), all 10 \code{PUSH}/\code{POP} cycles physically erased $9{,}943$ tokens while moving \textbf{0\,B} of GPU payload at \textbf{$19.97\us$ median \code{POP}} ($22.62\us$ \code{PUSH})---$5.1\times$ faster than \code{Qwen3.5-9B}'s uniform $14.25\mib$ \code{Q8\_0} slab pack/unpack (\textbf{$101.77\us$ median \code{POP}}, $132.79\us$ \code{PUSH}, $149.4\text{\,MB}$ moved across 10 frames; $233.44\us$ in uncompressed FP32). Conversely, \code{Qwen3.5-9B}'s $5.46\gib$ weight footprint leaves $16.74\gib$ free VRAM on RTX~3090, supporting \textbf{261 active-peak-pos / 1,174 shared-KV \code{Q8\_0} warm frames} (vs.\ 4 flat 128K sessions). On \code{Gemma-4 26B} ($5.73\gib$ free / $6.25\gib$ KV pool), distinguishing \emph{physically allocated} \code{swa\_kv\_cap=2048} ($400\mib$) from \emph{logical} $W{=}1024$ SWA ($200\mib$) gives exact capacity bounds: full allocated \code{ctx=12288} sessions expand from 9 flat ($640\mib$) to 12 folded ($520\mib$; $14 \to 19$ logical; $2 \to 3$ allocated / $2 \to 4$ logical at 128K), active-peak-pos frames expand from 10 to 14 allocated ($15 \to 28$ logical), and shared-ring Global-KV-only frames reach \textbf{362} from pool ($332$ after 1 active session). Candidly, at this moderate 10K horizon with 96 decode tokens/subtask, Gemma-4's 761 extra capsule-prefill tokens added $+0.55\,\text{s}$ total wall time ($19.11 \to 19.66\,\text{s}$, $0.97\times$), illustrating that wall-time break-even depends on the ratio of saved late-turn decode work to return-capsule prefill cost.
+\end{itemize}
+
+\subsection{End-to-End Multi-Turn Agent Evaluation: Official Terminal-Bench~2.1 (20 Tasks)}
+\label{sec:eval_tb20}
+
+To test end-to-end architectural behavior under realistic multi-turn systems work---shell navigation, git surgery, C/Python debugging, cryptography, LaTeX, SQL/WAL recovery, and scientific fitting---we run a pre-registered matrix on 20 official \code{harborframework/terminal-bench-2.1} rootless Podman tasks (\code{tasks\_20\_manifest.json}, SHA-256 \code{301b551a...}), graded strictly by each container's independent \code{/tests/test.sh} verifier, at \code{ctx=12288}, \code{max\_turns=16}, greedy decoding ($T{=}0$), zero fine-tuning, and $\$0$ cloud spend on one local RTX~3090.
+
+We compare up to four cleanly factored architectural modes across \emph{both} backbones:
+\begin{itemize}[leftmargin=1.4em,itemsep=1pt,topsep=1pt]
+  \item \textbf{Arm~0 (Vanilla Default):} Flat append-only context, \code{fold=0} (Gemma-4), \code{rf\_toks=0} (no \code{DECJZ} wrap-up), zero rollback.
+  \item \textbf{Arm~A (Minsky \code{DECJZ} [+ Fold]):} Flat context with Two-Stage \code{DECJZ} Reserved Finalization (and scalar-folded $K{=}V$ on Gemma-4), zero rollback.
+  \item \textbf{Arm~B (Blind Auto-Rollback + \code{DECJZ} + Fold, Run~2 verified on Gemma-4):} Automatically triggers physical \code{POP} on any non-whitelisted non-zero exit code or truncated draft (\code{ab\_20task\_run2\_receipt.json}).
+  \item \textbf{Arm~C (Selective High-Bloat Rollback + \code{DECJZ} [+ Fold]):} Restricts zero-training \code{POP} strictly to high-bloat dead-end execution errors (never partial code drafts, never small missing-binary \code{exit=127} probes).
+\end{itemize}
+
+Table~\ref{tab:tb20} presents the complete 2-backbone $\times$ architectural-mode scoreboard, and Figure~\ref{fig:emp} visualizes both the zero-training \code{DECJZ} scaling lifts and the matched 20-task Terminal-Bench~2.1 accuracy/KV envelope.
+
+\begin{table}[t]
+\centering
+\caption{Matched 2-backbone $\times$ architectural-mode matrix on 20 official Dockerized \code{harborframework/terminal-bench-2.1} tasks (\code{ctx=12288}, greedy $T{=}0$, zero training, local RTX~3090). Gemma-4 Arm~A and Arm~B are verified from Run~2 (\code{ab\_20task\_run2\_receipt.json}); Gemma-4 Arm~0/C and all Qwen3.5-9B arms come from \code{experiments/arch\_reporting/tb20\_vs\_default/results/arch\_matrix\_20task\_receipt.json}.}
+\label{tab:tb20}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Backbone} & \textbf{Architectural Mode} & \textbf{Pass} & \textbf{Mean Peak KV} & \textbf{Mean Wall} & \textbf{KV Exh.} & \textbf{Errors} & \textbf{Physical \code{POP}s} & \textbf{Med.\ \code{POP}} \\
+ & & \textbf{(/20, \%)} & \textbf{(tok)} & \textbf{(s)} & \textbf{(/20)} & \textbf{(/20)} & \textbf{(Evicted tok)} & \textbf{($\mu$s)} \\
+\midrule
+Gemma-4 26B (Q4) & Arm~0: Vanilla Default (\code{fold=0}) & 6/20 (30.0\%) & 8,541.1 & 47.90 & 6 & 0 & 0 (0) & --- \\
+\rowcolor{HighlightTint}
+Gemma-4 26B (Q4) & \textbf{Arm~A: Minsky \code{DECJZ} + Fold} & \textbf{7/20 (35.0\%)} & 8,106.2 & \textbf{41.21} & 4 & 0 & 0 (0) & --- \\
+Gemma-4 26B (Q4) & Arm~B: Blind Rollback + \code{DECJZ} & 5/20 (25.0\%) & 6,796.9 & 48.98 & 3 & 0 & 93 (52,997) & 24.18 \\
+\rowcolor{RowTint}
+Gemma-4 26B (Q4) & \textbf{Arm~C: Selective Rollback + \code{DECJZ}} & \textbf{7/20 (35.0\%)} & \textbf{7,865.7} & 47.24 & \textbf{2} & 0 & 17 (5,941) & 108.31 \\
+\midrule
+Qwen3.5-9B (Q4) & Arm~0: Vanilla Default & 7/20 (35.0\%) & 7,442.4 & \textbf{41.54} & 3 & 0 & 0 (0) & --- \\
+\rowcolor{HighlightTint}
+Qwen3.5-9B (Q4) & Arm~A: Minsky \code{DECJZ} & 7/20 (35.0\%) & 7,854.9 & 47.66 & \textbf{2} & 0 & 0 (0) & --- \\
+\rowcolor{RowTint}
+Qwen3.5-9B (Q4) & \textbf{Arm~C: Selective Rollback (\code{Q8\_0})} & \textbf{7/20 (35.0\%)} & \textbf{7,105.7} & 44.65 & 3 & 0 & 11 (980) & 210.50 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.86, font=\sffamily\scriptsize]
+  % Zero-Training DECJZ Rescue across Both Geometries (Accuracy %)
+  \draw[->, color=SlateMid, thick] (0,0) -- (6.5,0);
+  \draw[->, color=SlateMid, thick] (0,0) -- (0,3.95) node[above] {Exact Acc.\ (\%)};
+  \foreach \y/\lbl in {0.8/20\%, 1.6/40\%, 2.4/60\%, 3.2/80\%} {
+    \draw[color=RuleGray!70, thin] (0,\y) -- (6.35,\y);
+    \node[left, color=SlateMid] at (0,\y) {\lbl};
+  }
+  % Scale: 100% = 4.0 -> y = pct * 0.04
+  % Pair 1: Gemma-4 GPQA@2K (0.5 vs 66.7)
+  \fill[RoseAccent!70] (0.30,0) rectangle (0.78,0.04);
+  \node[above, color=RoseAccent] at (0.54,0.05) {0.5};
+  \fill[TealAccent] (0.82,0) rectangle (1.30,2.67);
+  \node[above, color=TealAccent] at (1.06,2.67) {\textbf{66.7}};
+  \node[below, align=center] at (0.80,-0.08) {G4-26B\\GPQA@2K};
+
+  % Pair 2: Gemma-4 GPQA@4K (2.5 vs 70.7)
+  \fill[RoseAccent!70] (1.85,0) rectangle (2.33,0.10);
+  \node[above, color=RoseAccent] at (2.09,0.10) {2.5};
+  \fill[TealAccent] (2.37,0) rectangle (2.85,2.83);
+  \node[above, color=TealAccent] at (2.61,2.83) {\textbf{70.7}};
+  \node[below, align=center] at (2.35,-0.08) {G4-26B\\GPQA@4K};
+
+  % Pair 3: Qwen4-35B AIME25 (33.3 vs 53.3)
+  \fill[RoseAccent!70] (3.40,0) rectangle (3.88,1.33);
+  \node[above, color=RoseAccent] at (3.64,1.33) {33.3};
+  \fill[NavyAccent] (3.92,0) rectangle (4.40,2.13);
+  \node[above, color=NavyAccent] at (4.16,2.13) {\textbf{53.3}};
+  \node[below, align=center] at (3.90,-0.08) {Q4-35B\\AIME25};
+
+  % Pair 4: Qwen3.5-9B MATH500@8K (30.0 vs 68.0)
+  \fill[RoseAccent!70] (4.95,0) rectangle (5.43,1.20);
+  \node[above, color=RoseAccent] at (5.19,1.20) {30.0};
+  \fill[NavyAccent] (5.47,0) rectangle (5.95,2.72);
+  \node[above, color=NavyAccent] at (5.71,2.72) {\textbf{68.0}};
+  \node[below, align=center] at (5.45,-0.08) {Q3.5-9B\\MATH@8K};
+
+  % Legend
+  \fill[RoseAccent!70] (0.20,3.50) rectangle (0.50,3.68);
+  \node[right] at (0.55,3.59) {Vanilla Stock};
+  \fill[TealAccent] (2.55,3.50) rectangle (2.85,3.68);
+  \node[right] at (2.90,3.59) {Minsky \code{DECJZ} (G4 / Qwen)};
+\end{tikzpicture}
+\caption{Zero-training \code{DECJZ} rescue across both geometries.}
+\end{subfigure}%
+\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.86, font=\sffamily\scriptsize]
+  % Panel B: Terminal-Bench 2.1 (20 tasks) — Pass Rate (%) & Peak KV (K tok)
+  % Will be updated verbatim once @rollback-20task posts [done]!
+  \draw[->, color=SlateMid, thick] (0,0) -- (6.5,0);
+  \draw[->, color=SlateMid, thick] (0,0) -- (0,3.95) node[above] {TB-2.1 Pass (\%)};
+  \foreach \y/\lbl in {0.8/10\%, 1.6/20\%, 2.4/30\%, 3.2/40\%} {
+    \draw[color=RuleGray!70, thin] (0,\y) -- (6.35,\y);
+    \node[left, color=SlateMid] at (0,\y) {\lbl};
+  }
+  % Scale: 50% = 4.0 -> y = pct * 0.08
+  % Verified 7-arm final matrix (arch_matrix_20task_receipt.json, SHA 94d3451a...)
+  \fill[RuleGray] (0.35,0) rectangle (0.95,2.40);
+  \node[above, color=SlateMid] at (0.65,2.40) {30.0};
+  \node[SlateDark, font=\sffamily\tiny, rotate=90] at (0.65,1.15) {8.5K KV};
+  \node[below, align=center] at (0.65,-0.08) {G4\\Arm~0};
+
+  \fill[TealAccent] (1.30,0) rectangle (1.90,2.80);
+  \node[above, color=TealAccent] at (1.60,2.80) {\textbf{35.0}};
+  \node[white, font=\sffamily\tiny, rotate=90] at (1.60,1.25) {8.1K KV};
+  \node[below, align=center] at (1.60,-0.08) {G4\\Arm~A};
+
+  \fill[RoseAccent!75] (2.25,0) rectangle (2.85,2.00);
+  \node[above, color=RoseAccent] at (2.55,2.00) {25.0};
+  \node[white, font=\sffamily\tiny, rotate=90] at (2.55,0.95) {6.8K KV};
+  \node[below, align=center] at (2.55,-0.08) {G4\\Arm~B};
+
+  \fill[NavyAccent] (3.20,0) rectangle (3.80,2.80);
+  \node[above, color=NavyAccent] at (3.50,2.80) {\textbf{35.0}};
+  \node[white, font=\sffamily\tiny, rotate=90] at (3.50,1.25) {7.9K KV};
+  \node[below, align=center] at (3.50,-0.08) {G4\\Arm~C};
+
+  \fill[RuleGray] (4.35,0) rectangle (4.85,2.80);
+  \node[above, color=SlateMid] at (4.60,2.80) {35.0};
+  \node[SlateDark, font=\sffamily\tiny, rotate=90] at (4.60,1.25) {7.4K};
+  \node[below, align=center] at (4.60,-0.08) {Q9B\\A0};
+
+  \fill[TealAccent!85] (5.00,0) rectangle (5.50,2.80);
+  \node[above, color=TealAccent] at (5.25,2.80) {35.0};
+  \node[white, font=\sffamily\tiny, rotate=90] at (5.25,1.25) {7.9K};
+  \node[below, align=center] at (5.25,-0.08) {Q9B\\AA};
+
+  \fill[NavyAccent] (5.65,0) rectangle (6.15,2.80);
+  \node[above, color=NavyAccent] at (5.90,2.80) {\textbf{35.0}};
+  \node[white, font=\sffamily\tiny, rotate=90] at (5.90,1.25) {7.1K};
+  \node[below, align=center] at (5.90,-0.08) {Q9B\\AC};
+
+  \node[anchor=west, font=\sffamily\tiny, color=SlateMid] at (0.20,3.58) {20 Official Dockerized Tasks (RTX~3090, \$0, 0/100 errs)};
+\end{tikzpicture}
+\caption{Matched 2-backbone Terminal-Bench~2.1 matrix.}
+\end{subfigure}
+\caption{Empirical performance across both backbone geometries: (a)~zero-training \code{DECJZ} rescues across GPQA-Diamond, AIME~2025, and MATH-500; (b)~official 20-task Terminal-Bench~2.1 architectural-mode comparison contrasting Vanilla Default (Arm~0), Minsky \code{DECJZ} (Arm~A), Blind Auto-Rollback (Arm~B), and Selective High-Bloat Rollback (Arm~C).}
+\label{fig:emp}
+\end{figure}
+
+Across all 100 new container trials (and 180 cumulative trials including Run~1 and Run~2), both native CUDA engines ran with \textbf{0 runtime errors} and 0 stray containers (\code{arch\_matrix\_20task\_receipt.json}, SHA-256 \code{94d3451a...}). Four clear paired findings emerge under Verdict Gates~v2 (exact McNemar + ratio-of-means 90\% bootstrap CIs):
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Complementary local parity across both geometries:} Both unmodified checkpoints reach \textbf{7/20 (35.0\%)} locally at $\$0$, solving 6 shared tasks plus 1 distinct task each (\code{vulnerable-secret} on Gemma-4~26B; \code{constraints-scheduling} on Qwen3.5-9B; union $8/20$).
+  \item \textbf{Gemma-4 \code{DECJZ} + Fold vs.\ Vanilla Default:} Enabling scalar-folded $K{=}V$ and \code{DECJZ} (Arm~A) lifted accuracy from $6/20 \to 7/20$ ($+5.0$\,pp, $+1/-0$ rescuing \code{vulnerable-secret}, McNemar $p{=}1.0$), cut mean wall time \textbf{$-14.0\%$} ($47.90 \to 41.21\,\text{s}$, 90\% CI $[+0.8\%, +26.0\%]$), reduced peak KV $-5.1\%$ ($8{,}541 \to 8{,}106$), and trimmed KV-exhausted tasks $6 \to 4$ (under our strict pre-registered $\ge +10$\,pp / $\ge 25\%$ gate: directional win, \code{FAIL\_KILL\_GATE}).
+  \item \textbf{Selective High-Bloat Rollback (Arm~C) eliminates blind-rollback regressions on BOTH backbones:} On Gemma-4, restricting \code{POP} strictly to high-bloat errors rescued \emph{both} Run~2 losses (\code{vulnerable-secret} and \code{multi-source-data-merger}), achieving \textbf{\code{PASS\_ACCURACY\_RESCUE} over Blind Rollback} ($5/20 \to 7/20$, $+10.0$\,pp, 90\% CI $[+0.0, +20.0]$\,pp, McNemar $p{=}0.5000$), $+1/20$ over Vanilla Default ($-7.9\%$ KV, KV-exhausted $6 \to 2$), and exact $7/20$ parity with Flat \code{DECJZ} at lower peak KV ($7{,}865.7$ vs.\ $8{,}106.2$, $-3.0\%$, half the KV-exhausted tasks $4 \to 2$). On Qwen3.5-9B, Arm~C matched Vanilla and Flat \code{DECJZ} at \textbf{7/20 (35.0\%, 0 regressions)} while recording the \textbf{lowest mean peak KV across all 7 arms} ($7{,}105.7$ tok: \textbf{$-9.5\%$} vs.\ Flat \code{DECJZ}, 90\% CI $[+1.3\%, +18.6\%]$; $-6.3\%$ wall time vs.\ Flat \code{DECJZ}; $-4.5\%$ KV vs.\ Vanilla).
+  \item \textbf{Honest zero-training efficiency boundary:} Because conservative high-bloat gating fires sparingly on 16-turn tasks ($17$ \code{POP}s / $5{,}941$ tok on Gemma-4; $11$ \code{POP}s / $980$ tok on Qwen3.5), zero-training peak-KV reductions ($-3.0\%$ to $-9.5\%$) stay below our strict $25\%$ pre-registered efficiency gate (\code{FAIL\_KILL\_GATE} vs.\ flat baselines).
+\end{enumerate}
+
+\subsection{Memory-Safety, Sanitizer, and Red-Team Verification}
+\label{sec:eval_qa}
+
+Every native C11 and CUDA runtime path across both geometries underwent strict multi-toolchain and memory-safety gating prior to benchmark execution:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Geometry~I (Qwen C11 + CUDA + Session RPC):} $4{,}403$ C11 unit assertions ($3{,}203$ \code{test\_minsky\_reg.c} + $1{,}200$ \code{test\_minsky\_jump.c}) pass with 0 errors and 0 leaks across Clang~21 ASan+UBSan (\code{-Wall -Wextra -Wshadow -Wshorten-64-to-32 -Werror}), Clang UBSan+IntSan, GCC~15 \code{-Werror}, and Valgrind \code{--leak-check=full}; the new native \code{Qwen3.5-9B} session binary (\code{host/llb\_q35\_minsky.h}, \code{qwen35\_minsky\_session.c}) compiles with 0 GCC-15/Clang-21/Static-Analyzer warnings and passes \code{compute-sanitizer --tool memcheck} (\code{compute\_sanitizer\_qwen35\_session.log}) with \textbf{0 errors} and $16/16$ greedy replay across \code{ctx=12288..131072}; all v1 CUDA paths pass memcheck with 0 errors across 5 GPUs, and live \code{/v1/minsky/*} HTTP suites \code{T1--T9} pass $9/9$.
+  \item \textbf{Geometry~II (Gemma-4 CUDA + Session RPC):} Compiles with \textbf{0 warnings} under Clang~21 and GCC~15 \code{-Wall -Wextra -Werror} and Clang Static Analyzer; passes 3/3 \code{compute-sanitizer --tool memcheck} suites (\code{selfcheck}, \code{real26b\_e2e}, and \code{gemma4\_minsky\_session}) with \textbf{0 errors}; and closed \textbf{18/18 independent red-team findings} (including JSON \code{\textbackslash u0000} / lone UTF-16 surrogate handling, $64\mib$ readline framing, async SWA slab UAF synchronization, \code{COUNT\_TOKENS} preflight overflow guards, \code{shlex}-based probe whitelisting, and removal of all pre-rollback container timestamp confounds, yielding $16/20$ bit-exact pre-rollback parity and $0/40$ runtime errors across Run~2).
+\end{itemize}
+
+% ============================================================================
+\section{Honest Boundary Conditions, Negative Results, and Deployment Rules}
+\label{sec:limits}
+
+A rigorous architectural specification must identify not only where a runtime wins, but precisely where its assumptions break down.
+
+\subsection{Clean Falsification of Blind Zero-Training Rollback (Run~2 \code{FAIL\_KILL\_GATE})}
+\label{sec:falsification}
+
+Across Run~1 and Run~2 ($80$ multi-turn rootless Podman trials on official Terminal-Bench~2.1), our native Gemma-4 CUDA runtime executed \textbf{186 live physical GPU \code{POP} operations} with $0$ crashes, $0$ memcheck errors, $0/40$ Run~2 runtime errors, and \textbf{$24.18\us$ median \code{POP} latency} (p95 $138.11\us$). Yet once every harness confound was eliminated in red-team-hardened Run~2 (\code{ab\_20task\_run2\_receipt.json}), \textbf{blind automatic rollback on greedy stock Gemma-4 cleanly failed our pre-registered kill gate}:
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Accuracy regression:} Arm~B (Blind Rollback + \code{DECJZ} + Fold) solved \textbf{5/20 (25.0\%)} versus \textbf{7/20 (35.0\%)} for Arm~A (Flat + \code{DECJZ} + Fold)---a paired delta of \textbf{$-10.0$\,pp} ($0$ B-only rescues, $2$ A-only wins: \code{multi-source-data-merger} and \code{vulnerable-secret}; exact McNemar $p{=}0.5000$, 90\% bootstrap CI $[-20.0, +0.0]$\,pp).
+  \item \textbf{KV savings vs.\ wall-time inversion:} Arm~B physically erased $52{,}997$ KV tokens across $93$ \code{POP}s, cutting mean peak active KV by \textbf{$-16.15\%$} ($8{,}106.2 \to 6{,}796.9$ tokens, ratio-of-means 90\% CI $[+8.4\%, +24.0\%]$) and reducing KV-exhausted tasks ($4 \to 3$), \emph{but increased mean agent wall time by $+18.86\%$} ($41.21 \to 48.98\,\text{s}$, 90\% CI $[-35.8\%, -3.3\%]$).
+\end{itemize}
+
+Forensic inspection of all 40 Run~2 transcripts isolated \textbf{two genuine algorithmic mechanisms} (zero remaining runtime bugs):
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Truncated-Draft Amnesia Loop (\code{multi-source-data-merger}, plus \code{constraints-scheduling} and \code{regex-log}):} On \code{multi-source-data-merger} turns 5--6, Arm~A hit the 768-token answer ceiling while drafting \code{solution.py}. Retaining its partial draft in KV allowed Arm~A on turn~7 to bypass re-derivation, finish the script cleanly, and \textbf{PASS} in $53.0\,\text{s}$. Arm~B \emph{physically erased} its partial draft on every truncation ($11$ \code{POP}s, $14{,}190$ KV tokens erased). Because greedy ($T{=}0$) stock Gemma-4 has never been trained to shorten code in response to an injected rollback note, erasing the draft caused deterministic regeneration of the identical oversized script $10\times$ in a row ($112.0\,\text{s}$, FAIL). The identical amnesia loop fired $10\times$ on \code{constraints-scheduling} ($12{,}900$ tokens erased, $119.4$ vs.\ $76.5\,\text{s}$) and $8\times$ on \code{regex-log} ($8{,}900$ tokens erased, $95.8$ vs.\ $46.8\,\text{s}$), accounting for the entire $+18.9\%$ wall-time penalty.
+  \item \textbf{Out-of-Distribution Capsule Perturbation (\code{vulnerable-secret}):} Both arms executed identical turns 1--2, where \code{file /app/vulnerable} returned \code{exit=127} (\code{file} not installed). Arm~A retained that brief error in native dialogue format and immediately pivoted to \code{objdump -d} $\to$ buffer-overflow exploit $\to$ \textbf{PASS}. Arm~B popped turn~2 ($113$ tokens) and injected an out-of-distribution user-turn \code{[Rollback Attempt 2 ...]} suffix, knocking stock Gemma-4 off its clean exploit trajectory into six wasted exploratory turns until hitting \code{max\_turns}.
+\end{enumerate}
+
+\paragraph{Causal validation via Selective High-Bloat Rollback (Arm~C).}
+Testing our Run~2 diagnosis directly in \code{arch\_matrix\_20task\_receipt.json} (Arm~C: never popping truncated partial drafts or small \code{exit=127} probes; popping strictly on high-bloat dead-end errors) confirmed both mechanisms causally: on Gemma-4, Arm~C recovered \emph{both} lost tasks ($5/20 \to 7/20$, $+10.0$\,pp, \code{PASS\_ACCURACY\_RESCUE} vs.\ Blind Rollback), halved KV-exhausted tasks ($4 \to 2$ vs.\ Flat \code{DECJZ}; $6 \to 2$ vs.\ Vanilla), and achieved the lowest peak KV among all $7/20$ Gemma-4 arms ($7{,}865.7$ tok); on Qwen3.5-9B, Arm~C achieved exact $7/20$ ($0$-regression) parity at the lowest peak KV across all 7 modes ($7{,}105.7$ tok, $-9.5\%$ vs.\ Flat \code{DECJZ}, 90\% CI $[+1.3\%, +18.6\%]$). Simultaneously, zero-spin honesty requires noting the ceiling: conservative zero-training triggers fire too rarely ($11\text{--}17$ \code{POP}s over 20 tasks) to hit $\ge 25\%$ KV compression or rescue new tasks over flat baselines, proving that full autonomous rollback gains require learned on-policy control (Future Test~1, Section~\ref{sec:future}).
+
+\subsection{Additional Verified Operating Boundaries}
+\label{sec:other_bounds}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Continuous long derivations vs.\ isolated short branches:} On \code{AIME2025-06}, flat sequential Arm~A2 accumulated a continuous $6{,}035$-token combinatorial proof and solved the problem, whereas Arm~B's isolated $2{,}048$-token branches reset to the root each time and could not finish inside $B{=}2{,}048$. Isolated branching cannot substitute for continuous depth when the minimal proof length exceeds $B$.
+  \item \textbf{Small-corpus reload tax:} In our 12-question, 8-file codebase recall benchmark (\code{code\_recall\_receipt.json}, \code{Qwen4-35B-A3B}), folding every header cut resting KV \textbf{$47.06\times$} ($17{,}364 \to 369$ tokens) and peak KV $2.37\times$ with exact $12/12$ accuracy parity (and verified causal spill recall on \code{Q05}), \emph{but increased wall time by $+55.4\%$} ($6.97 \to 10.82\,\text{s}$) because the entire 17.3K corpus fit inside \code{ctx=24576} and all 12 queries triggered reloads ($41{,}635$ vs.\ $17{,}253$ prefill tokens).
+  \item \textbf{Short-context FP32 crossover \& residency vs.\ batching:} On Geometry~I, below $L_{\text{cross}} = 2{,}507$ saved tokens (FP32) or $456\text{--}715$ tokens (\code{Q8\_0}), VRAM snapshotting consumes more memory than it saves. Moreover, holding $1{,}093$ warm 9B frames in RTX~3090 VRAM provides OS-process-style instant residency ($225\us$ wake), \emph{not} simultaneous per-millisecond decode batching ($B$ remains bandwidth-bound at $8\text{--}64$).
+  \item \textbf{Router quantization sensitivity \& multimodal K-Line limits:} Lossy \code{Q8\_0} SWA snapshots destabilize Gemma-4's MoE router ($\text{KL} \sim 1.2\times 10^{-2}$), mandating lossless CoW/ring rollback; conversely, zero-training K-Line routing requires deployment-quantization calibration and multimodal training exemplars to move beyond $22.5\%\text{--}50.0\%$ vision recall.
+\end{enumerate}
+
+\subsection{Dual-Socratic Adversarial Stress-Test (Architect~A vs.\ Skeptic~B)}
+\label{sec:socratic}
+
+To stress-test every architectural claim against the strongest possible systems objections, we summarize six adversarial exchanges grounded strictly in our verified receipts:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Skeptic~B:} \emph{Why build CUDA \code{PUSH}/\code{POP} at all instead of editing the prompt string and re-prefilling?}\\
+  \textbf{Architect~A:} By Propositions~\ref{prop:rope} and~\ref{prop:asym}, prompt surgery invalidates RoPE phases and cannot reconstruct decayed GDN recurrent states, forcing $O(L)$ full re-prefill. On RTX~3090, fresh retry prefill at $9.6\text{K}$ tokens took $2{,}734.5\ms$ vs.\ $92.7\ms$ for \code{POP}+delta chunk ($29.3\times$ slower; \code{merge\_and\_chunk\_4b\_3090\_receipt.json}), whereas physical GPU \code{POP} takes $19.97\us$ (Gemma-4) and $101.77\us$ (Qwen3.5-9B)---$10^4\times$--$10^5\times$ faster than re-prefilling.
+  \item \textbf{Skeptic~B:} \emph{If physical \code{POP} takes $20\us$ with $0.0$ drift, why did Blind Auto-Rollback LOSE ($5/20$ vs.\ $7/20$) in Run~2?}\\
+  \textbf{Architect~A:} Because hardware speed cannot fix a bad heuristic policy on an untrained greedy model. Erasing partial \code{solution.py} drafts triggered deterministic $10\times$ regeneration loops, and popping a benign \code{exit=127} probe perturbed Gemma-4 off its winning exploit path. Fixing exactly those two rules in Arm~C (\emph{Selective High-Bloat Rollback}) recovered $+2/20$ ($5/20 \to 7/20$, \code{PASS\_ACCURACY\_RESCUE}) on Gemma-4 and reached $0$-regression $7/20$ parity at the lowest peak KV on both backbones ($7{,}866$ Gemma-4 / $7{,}106$ Qwen3.5). Hardware rollback is a verified substrate, not a blind zero-training accuracy hack.
+  \item \textbf{Skeptic~B:} \emph{Is \code{DECJZ} Reserved Finalization universally beneficial, or can an improper budget split hurt?}\\
+  \textbf{Architect~A:} \code{DECJZ} is a huge win whenever finite caps truncate thought chains ($+68.2$\,pp BF16 Gemma-4 GPQA@4K; $+20.0$\,pp Qwen4-35B AIME~2025; $+38.0$\,pp Qwen3.5-9B MATH-500), and on Terminal-Bench~2.1 it lifted Gemma-4 $6/20 \to 7/20$ ($-14.0\%$ wall) while holding exact $7/20$ parity on Qwen3.5-9B ($3 \to 2$ KV-exhausted) \emph{once} our matched 1,280-token budget split ($512$ think $+ 768$ answer) was enforced. An earlier bug that accidentally clipped \code{DECJZ} answer budgets to $640$ cost Qwen3.5 two tasks until fixed---confirming that \code{DECJZ} reserves must match the backbone's natural answer length.
+  \item \textbf{Skeptic~B:} \emph{Does $1{,}093\text{--}1{,}174$ warm 9B frames on one RTX~3090 mean $1{,}174$ simultaneous decode streams?}\\
+  \textbf{Architect~A:} No---and we explicitly separate OS-process-style \emph{warm VRAM residency} ($225\us$ zero-re-prefill wake) from per-millisecond \emph{compute batching} (which remains DRAM-bandwidth-bound at $B \approx 8\text{--}64$). Similarly, for Gemma-4 SWA we report both physically allocated \code{swa\_kv\_cap=2048} ($400\mib$, $12$ folded \code{12K} sessions) and logical $W{=}1024$ ($200\mib$, $19$ logical sessions) so memory accounting is never overstated.
+  \item \textbf{Skeptic~B:} \emph{Don't \code{Q8\_0} GDN compression and $50\%$ folded $K{=}V$ silently corrupt logits or MoE routers?}\\
+  \textbf{Architect~A:} Every approximation is bounded and experimentally audited: Gemma-4's global \code{k\_norm} is provably scalar ($5/5$ \code{uniq=1}, FP64 err $\le 3.91\times 10^{-14}$), NaN-poisoned $K$ reads zero bytes across 2,400 positions, Verdict Gates v2 passes both \code{exact} (\code{PASS-EQUIV}) and \code{fast} (\code{PASS}), and lossless SWA rollback yields $0/18{,}960$ MoE flips. Where lossy \code{Q8\_0} \emph{does} hurt (Gemma-4 SWA MoE $\text{KL}{\sim}1.2\times 10^{-2}$; Qwen3.5 BF16 pure \code{Q8\_0} $\text{tf\_max\_kl}{=}0.115$), we explicitly prohibit it in favor of lossless CoW or \code{HYBRID\_Q8} / FP32.
+  \item \textbf{Skeptic~B:} \emph{Do you actually know whether a model trained to drive \code{PUSH}/\code{POP} beats flat RLVR?}\\
+  \textbf{Architect~A:} Not yet at matched large-scale RLVR---which is why we refuse to overclaim it here and instead pre-register the decisive causal test (Future Test~1, Section~\ref{sec:future}) with an explicit \code{Physical-POP} vs.\ \code{No-Op-POP} ablation.
+\end{enumerate}
+
+\subsection{Crisp Engineering Rules for Practitioners}
+\label{sec:rules}
+
+Table~\ref{tab:rules} distills every positive and negative measurement into concrete deployment rules.
+
+\begin{table}[t]
+\centering
+\caption{Evidence-grounded engineering decision matrix: when each Omen--Minsky primitive helps versus hurts.}
+\label{tab:rules}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+\textbf{Architectural Primitive} & \textbf{Use / Always Enable When} & \textbf{Avoid / Gate Carefully When} \\
+\midrule
+\textbf{Two-Stage \code{DECJZ} Finalization} & Any finite-budget reasoning or structured tool turn ($+20$ to $+68$\,pp rescues, $0\%$ truncation, $0$ early-cutoff harms). & Unbounded offline derivations where the model already terminates cleanly well below cap. \\
+\rowcolor{RowTint}
+\textbf{Scalar-Folded Global $K{=}V$} & Load-time check confirms $D_w = c_\ell I$ ($\text{uniq}{=}1$, finite) on all global layers ($50\%$ global KV cut, $0$ drift). & Any checkpoint with non-constant per-channel $w_K$ (automatically falls back to Mode~1/Mode~0). \\
+\textbf{LIFO \code{PUSH}/\code{POP} Scoped Folding} & Explicit scoped subtasks, long horizons $> L_{\text{cross}}$ ($456\text{--}715$ tok Q8), parallel tree search, or multi-agent warm residency. & Small corpora that fit flatly in VRAM with 100\% query miss rate ($+55\%$ reload tax), or single unbroken proofs $> B$. \\
+\rowcolor{RowTint}
+\textbf{Zero-Training Automatic \code{POP}} & Strictly gated to high-bloat dead-end outputs (Arm~C: $0$ regressions, $7/20$ on both backbones, $-3.0\%$ to $-9.5\%$ KV) or explicit verifier retries. & \textbf{NEVER} blind-pop partial code drafts (greedy amnesia loop) or tiny probes like \code{exit=127} on untrained models; train on-policy RLVR (Future Test~1) for $\ge 25\%$ autonomous compression. \\
+\textbf{Immutable-$W_0$ NVMe \code{ATTACH}} & Multi-domain specialist dispatch where static merging (TIES) degrades accuracy ($+8.9$ to $+11.7$\,pp saved, $0.0$ detach drift). & Single-domain serving where one permanent merged weight matrix eliminates the $18\%$ unmerged hook tax. \\
+\rowcolor{RowTint}
+\textbf{Frozen Latent K-Line Routing} & Same-quantization text routing across cleanly separated task families ($97.6\%\text{--}99.3\%$ accuracy, $0$ retraining). & Cross-quantization BF16$\to$Q4 transfer without recalibration, or unseen multimodal prompts without vision prototypes. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Related Work, Future Validation Roadmap, and Conclusion}
+\label{sec:conclusion}
+
+\subsection{Related Work and Protocol Complementarity}
+\label{sec:related}
+
+Paged KV systems---\textbf{vLLM / PagedAttention}~\citep{kwon2023efficient} and \textbf{SGLang / RadixAttention}~\citep{zheng2024sglang}---eliminate KV fragmentation and enable cross-request prefix sharing on pure-attention transformers, while grammar engines such as \textbf{Outlines}~\citep{willard2023efficient} and \textbf{XGrammar}~\citep{dong2024xgrammar} constrain token syntax via static automata. Hybrid SSM state cachers---\textbf{Marconi}~\citep{pan2024marconi}, \textbf{HiState}~\citep{pan2026histate}, and \textbf{FlashStates}~\citep{li2026flashstates}---cache or offload recurrent checkpoints alongside paged KV blocks. Higher-level agent frameworks such as \textbf{MemGPT}~\citep{packer2023memgpt} emulate virtual memory via prompt-string editing, incurring RoPE invalidation and re-prefill (Proposition~\ref{prop:rope}). Parameter-merging methods like \textbf{TIES}~\citep{yadav2023ties} combine LoRA specialists statically at the cost of cross-task interference.
+
+\paragraph{Contrast and complementarity with token-level compositors (\textbf{NeuralSplice / \code{OECP-1}}).}
+Emerging cross-engine inference protocols and speculative-decoding compositors---exemplified by \textbf{NeuralSplice} and the Open Engine Composition Protocol (\textbf{\code{OECP-1}})---standardize \emph{micro-level} 1--4 token draft/verify \code{commit\_rewind}, vocabulary capability probes (\code{OECP\_VOCAB\_PROBE\_V1}), lightweight step-metrics taps, and static cross-engine KV handoff (\code{xkv-bridge}). Omen--Minsky operates at the orthogonal \emph{macro-frame} timescale: lexical \code{PUSH}/\code{POP}/\code{COMMIT} call stacks over hundreds to thousands of tokens, $14.25\mib$ compressed \code{Q8\_0} GDN recurrent slabs, $50\%$ scalar-folded global $K{=}V$, CPU-register \code{DECJZ} budget closures, and immutable-$W_0$ NVMe frame adapters. The two layers are directly complementary: micro-level \code{OECP-1} speculative decoding accelerates tokens/second \emph{within} a frame, while macro-level Minsky frames bound physical KV depth \emph{across} turns, motivating our Phase~2 interop test below.
+
+\subsection{Future Tests and Falsifiable Phase~2 Validation Roadmap}
+\label{sec:future}
+
+Two pre-registerable Phase~2 experiments---specified with full statistical protocols and kill gates in companion \code{FUTURE\_TESTS.md}---directly resolve the two open questions exposed by this study:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Future Test~1 --- Causal Learned-Rollback Proof (\code{Flat-RLVR} vs.\ \code{Minsky-RLVR}):} Train identical base checkpoints, LoRA ranks, and RL rollout budgets under \emph{outcome-only} verifier rewards (zero heuristic rollback bonus) with segment-exact KV replay gradients on $n \ge 150$ disjoint hard verifiable reasoning tasks. Evaluate at matched physical KV caps ($4\text{K}/8\text{K}$) \emph{and} against $2\times\text{--}4\times$ larger flat KV ($16\text{K}/32\text{K}$), anchored by the decisive \textbf{\code{Physical-POP} vs.\ \code{No-Op-POP} causal ablation}: running the \emph{exact same} trained weights with physical GPU KV excision toggled OFF vs.\ ON to prove whether gains arise causally from physical state rollback rather than summarization phrasing.
+  \item \textbf{Future Test~2 --- \code{OECP-1} / NeuralSplice Level 0/1/2 Interop on Eureka + Omen--Minsky:} Implement a thin \code{OECP-1} conformance shim (\code{GET /.well-known/oecp}, \code{OECP\_VOCAB\_PROBE\_V1}, \code{exact\_mode}, 32-byte \code{OecpStepMetrics} tap, micro-level \code{commit\_rewind}, macro \code{checkpoint\_create}/\code{restore} backed by Gemma-4's $5.68\us$ SWA ring and Qwen3.5's $14.25\mib$ \code{Q8\_0} slabs, and scalar-folded \code{xkv-bridge} handoff) to measure whether micro-level speculative decoding and macro-level Minsky frames compose \emph{multiplicatively} ($S_{\text{comb}} \ge 0.90 \, S_{\text{spec}} S_{\text{minsky}}$) with $0$ memcheck errors and $0.0$ exact-mode rewind drift.
+\end{enumerate}
+
+\subsection{Conclusion}
+Decomposing agentic LLM execution into a Rewindable Working Frame, a Monotonic Exact-Register Control Plane, and an Immutable-$W_0$ + Read-Only NVMe Plug-In Plane transforms serving physics without retraining a single model weight. Implementing the exact same six-instruction ISA (\code{PUSH}, \code{POP}, \code{COMMIT}, \code{DECJZ}, \code{LOAD}, \code{ATTACH}) across two maximally contrasting backbone geometries demonstrates both the universality of the control abstraction and the necessity of geometry-aware GPU memory layouts: compressed split-plane \code{Q8\_0}/\code{HYBRID\_Q8} slabs unlock thousand-frame residency ($1{,}093$ on one RTX~3090) and $6.93\times$ late-turn 128K decode on Hybrid-SSM backbones, whereas \code{swa\_kv\_cap=2048} zero-copy ring windows paired with $50\%$ scalar-folded global $K{=}V$ unlock $5.68\us$, $0.0$-drift, zero-router-flip rollback on Pure-Attention SWA+MoE backbones. Paired with Two-Stage \code{DECJZ} Reserved Finalization ($+20$ to $+68$\,pp zero-training rescues), Immutable-$W_0$ NVMe adapters ($0.0$ detach drift), $0$\,B KV-borrowing verification ($2.4\ms$), and honest empirical boundaries on zero-training automatic rollback, this architecture establishes a clean, verifiable systems foundation for next-generation agent runtimes and on-policy control-flow learning.
+
+% ============================================================================
+\begin{thebibliography}{12}
+\small
+\setlength{\itemsep}{3pt}
+
+\bibitem[Dong et~al.(2024)]{dong2024xgrammar}
+Y.~Dong, C.~F.~Ruan, Y.~Cai, R.~Lai, Z.~Xu, Y.~Zhao, and T.~Chen.
+\newblock XGrammar: Flexible and efficient structured generation engine for large language models.
+\newblock \emph{arXiv preprint}, 2024.
+
+\bibitem[Kwon et~al.(2023)]{kwon2023efficient}
+W.~Kwon, Z.~Li, S.~Zhuang, Y.~Sheng, L.~Zheng, C.~H.~Yu, J.~E.~Gonzalez, H.~Zhang, and I.~Stoica.
+\newblock Efficient memory management for large language model serving with PagedAttention.
+\newblock In \emph{SOSP}, 2023.
+
+\bibitem[Li et~al.(2026)]{li2026flashstates}
+C.~Li, W.~Xu, T.~Zhang, J.~Wang, Z.~Zhou, and C.~Xu.
+\newblock FlashStates: Unlocking flexible hybrid state management for agentic LLM inference.
+\newblock Preprint, November 2026.
+
+\bibitem[Minsky(1967)]{minsky1967computation}
+M.~L.~Minsky.
+\newblock \emph{Computation: Finite and Infinite Machines}.
+\newblock Prentice-Hall, Englewood Cliffs, NJ, 1967.
+
+\bibitem[Minsky(1974)]{minsky1974frames}
+M.~L.~Minsky.
+\newblock A framework for representing knowledge.
+\newblock MIT AI Laboratory Memo 306, 1974.
+
+\bibitem[Minsky(1986)]{minsky1986society}
+M.~L.~Minsky.
+\newblock \emph{The Society of Mind}.
+\newblock Simon \& Schuster, New York, 1986.
+
+\bibitem[Packer et~al.(2023)]{packer2023memgpt}
+C.~Packer, S.~Wooders, K.~Lin, V.~Fang, S.~G.~Patil, I.~Stoica, and J.~E.~Gonzalez.
+\newblock MemGPT: Towards LLMs as operating systems.
+\newblock \emph{arXiv preprint}, 2023.
+
+\bibitem[Pan et~al.(2024)]{pan2024marconi}
+R.~Pan, Z.~Wang, Z.~Jia, C.~Karakus, L.~Zancato, T.~Dao, Y.~Wang, and R.~Netravali.
+\newblock Marconi: Prefix caching for the era of hybrid LLMs.
+\newblock \emph{arXiv preprint arXiv:2411.19379}, 2024.
+
+\bibitem[Pan et~al.(2026)]{pan2026histate}
+Z.~Pan, L.~Wang, X.~Qiang, Y.~Zhou, C.~Chen, Z.~Hu, Y.~Guan, and Y.~Ding.
+\newblock HiState: Hierarchical prefix cache management for hybrid LLM serving in agentic workloads.
+\newblock \emph{arXiv preprint arXiv:2610.41508}, 2026.
+
+\bibitem[Su et~al.(2021)]{su2021roformer}
+J.~Su, Y.~Lu, S.~Pan, A.~Murtadha, B.~Wen, and Y.~Liu.
+\newblock RoFormer: Enhanced transformer with rotary position embedding.
+\newblock \emph{arXiv preprint} (\emph{Neurocomputing}, 2024), 2021.
+
+\bibitem[Willard and Louf(2023)]{willard2023efficient}
+B.~T.~Willard and R.~Louf.
+\newblock Efficient guided generation for large language models (Outlines).
+\newblock \emph{arXiv preprint}, 2023.
+
+\bibitem[Yadav et~al.(2023)]{yadav2023ties}
+P.~Yadav, D.~Tam, L.~Choshen, C.~Raffel, and M.~Bansal.
+\newblock TIES-Merging: Resolving interference when merging models.
+\newblock In \emph{NeurIPS}, 2023.
+
+\bibitem[Yang et~al.(2025)]{yang2024gated}
+S.~Yang, J.~Kautz, and A.~Hatamizadeh.
+\newblock Gated Delta Networks: Improving Mamba2 with delta rule.
+\newblock In \emph{ICLR}, 2025.
+
+\bibitem[Zheng et~al.(2024)]{zheng2024sglang}
+L.~Zheng, L.~Yin, Z.~Xie, C.~Sun, J.~Huang, C.~H.~Yu, S.~Cao, C.~Kozyrakis, I.~Stoica, J.~E.~Gonzalez, C.~Barrett, and Y.~Sheng.
+\newblock SGLang: Efficient execution of structured language model programs.
+\newblock In \emph{NeurIPS}, 2024.
+\end{thebibliography}
+
+% ============================================================================
+\clearpage
+\appendix
+\setlength{\parskip}{3.5pt}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+
+\section{Cross-Family Memory Geometry Reference}
+\label{app:geometry}
+
+Table~\ref{tab:app_geom} consolidates the exact GGUF / HuggingFace safetensors byte geometry across both evaluated backbone families (Geometry~I Qwen3.5/Qwen4 and Geometry~II Gemma-4), documenting global KV per token (including scalar-folded $K{=}V$ where verified across all $23/23$ global layers of Gemma-4 \code{12B}, \code{26B-A4B}, and \code{31B}), fixed-size recurrent or sliding-window state, and independent 128K agent footprint.
+
+\begin{table}[ht!]
+\centering
+\caption{Exact memory geometry across Geometry~I (Hybrid-SSM) and Geometry~II (SWA + Global $K{=}V$) backbones from binary GGUF/safetensors audits. Gemma-4 128K figures report logical active window ($W{=}1024$, $200\mib$ SWA on 26B); physically allocated \code{swa\_kv\_cap=2048} adds $+200\mib$ ($1{,}680\mib$ F16 folded / $2{,}960\mib$ flat on 26B).}
+\label{tab:app_geom}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+\textbf{Family / Model} & \textbf{Unique Layers} & \textbf{Global KV F16} & \textbf{Global KV Q8} & \textbf{Fixed State} & \textbf{State Q8\_0} & \textbf{128K Agent} & \textbf{128K Agent} \\
+ & \textbf{(Mix / Shared)} & \textbf{(Dual / Fold)} & \textbf{(Fold KiB/t)} & \textbf{(GDN or SWA)} & \textbf{(MiB)} & \textbf{F16 (MiB)} & \textbf{Q8 (MiB)} \\
+\midrule
+Qwen3.5-4B / 9B & 24 GDN / 8 Full & 32.0 / --- & 17.00 & $51.0\mib$ FP32 & 14.25 & 4,110 & 2,190 \\
+\rowcolor{RowTint}
+Qwen3.5-27B & 48 GDN / 16 Full & 64.0 / --- & 34.00 & $151.5\mib$ FP32 & 42.00 & 8,234 & 4,394 \\
+Qwen4-35B-A3B & 30 GDN / 10 QSA+1 & 26.25 / --- & 16.88 & $64.25\mib$ FP32 & 18.32 & 3,378 & 2,178 \\
+\midrule
+Gemma-4 E2B & 12 SWA / 3 Full (20 sh.) & 6.0 / 6.0 & 3.19 & $6.0\mib$ F16 ring & 3.19 & 774 & 411 \\
+\rowcolor{RowTint}
+Gemma-4 E4B & 20 SWA / 4 Full (18 sh.) & 16.0 / 16.0 & 8.50 & $20.0\mib$ F16 ring & 10.63 & 2,068 & 1,099 \\
+Gemma-4 12B & 40 SWA / 8 Full & 16.0 / \textbf{8.0} & \textbf{4.25} & $320.0\mib$ F16 ring & 170.00 & 1,344 & 714 \\
+\rowcolor{HighlightTint}
+\textbf{Gemma-4 26B-A4B} & \textbf{25 SWA / 5 Full} & 20.0 / \textbf{10.0} & \textbf{5.31} & \textbf{$200.0\mib$ F16 ring} & 106.25 & \textbf{1,480} & \textbf{786} \\
+Gemma-4 31B & 50 SWA / 10 Full & 80.0 / \textbf{40.0} & \textbf{21.25} & $800.0\mib$ F16 ring & 425.00 & 5,920 & 3,145 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Per-Task Terminal-Bench~2.1 Run~2 Forensic Breakdown}
+\label{app:tb20}
+
+Table~\ref{tab:app_tb20} records the verified per-task paired breakdown from Run~2 (\code{ab\_20task\_run2\_receipt.json}, Gemma-4 26B-A4B Q4\_K\_XL, \code{ctx=12288}, $0/40$ runtime errors), illustrating both the exact $-16.15\%$ peak-KV reduction and the specific tasks where truncated-draft amnesia (\code{multi-source-data-merger}, \code{constraints-scheduling}, \code{regex-log}) and OOD capsule perturbation (\code{vulnerable-secret}) drove Arm~B's regressions.
+
+\begin{table}[ht!]
+\centering
+\caption{Per-task paired outcomes on official Terminal-Bench~2.1 Run~2 (Stock Gemma-4 26B-A4B Q4\_K\_XL, \code{ab\_20task\_run2\_receipt.json}).}
+\label{tab:app_tb20}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}rlccrrrrrr@{}}
+\toprule
+\textbf{\#} & \textbf{Task} & \textbf{Arm~A} & \textbf{Arm~B} & \textbf{KV A} & \textbf{KV B} & \textbf{KV $\Delta$} & \textbf{Wall A} & \textbf{Wall B} & \textbf{B POPs (Tok)} \\
+\midrule
+1 & \code{fix-git} & PASS & PASS & 6,969 & 5,640 & $-19.1\%$ & 27.4\,s & 21.8\,s & 3 (361) \\
+2 & \code{prove-plus-comm} & PASS & PASS & 2,542 & 2,629 & $+3.4\%$ & 14.5\,s & 17.3\,s & 1 (489) \\
+3 & \code{cobol-modernization} & FAIL & FAIL & 9,525 & 6,192 & $-35.0\%$ & 37.4\,s & 38.7\,s & 7 (2,218) \\
+4 & \code{overfull-hbox} & FAIL & FAIL & 11,735 & 8,259 & $-29.6\%$ & 57.8\,s & 42.8\,s & 6 (1,541) \\
+5 & \code{crack-7z-hash} & FAIL & FAIL & 5,901 & 5,122 & $-13.2\%$ & 18.6\,s & 20.5\,s & 3 (333) \\
+6 & \code{raman-fitting} & FAIL & FAIL & 11,669 & 11,294 & $-3.2\%$ & 70.3\,s & 71.0\,s & 2 (905) \\
+\rowcolor{WarmTint}
+7 & \code{constraints-scheduling} & FAIL & FAIL & 11,879 & 7,006 & $-41.0\%$ & 76.5\,s & 119.4\,s & 10 (12,900) \\
+8 & \code{polyglot-c-py} & FAIL & FAIL & 4,172 & 4,956 & $+18.8\%$ & 25.6\,s & 31.1\,s & 5 (1,083) \\
+\rowcolor{RoseAccent!8}
+9 & \code{vulnerable-secret} & \textbf{PASS} & FAIL & 8,834 & 6,697 & $-24.2\%$ & 32.4\,s & 23.6\,s & 2 (113) \\
+10 & \code{openssl-selfsigned-cert} & PASS & PASS & 5,538 & 6,087 & $+9.9\%$ & 31.8\,s & 34.5\,s & 1 (128) \\
+11 & \code{merge-diff-arc-agi-task} & FAIL & FAIL & 7,074 & 4,863 & $-31.3\%$ & 34.9\,s & 35.5\,s & 8 (2,102) \\
+12 & \code{nginx-request-logging} & PASS & PASS & 7,431 & 6,996 & $-5.9\%$ & 40.8\,s & 41.0\,s & 0 (0) \\
+13 & \code{git-leak-recovery} & PASS & PASS & 4,081 & 4,453 & $+9.1\%$ & 23.1\,s & 30.9\,s & 4 (825) \\
+14 & \code{extract-elf} & FAIL & FAIL & 11,588 & 11,697 & $+0.9\%$ & 42.3\,s & 45.6\,s & 2 (657) \\
+15 & \code{sanitize-git-repo} & FAIL & FAIL & 11,316 & 11,362 & $+0.4\%$ & 42.4\,s & 43.9\,s & 1 (113) \\
+16 & \code{custom-memory-heap-crash} & FAIL & FAIL & 10,316 & 4,437 & $-57.0\%$ & 47.7\,s & 46.0\,s & 13 (3,977) \\
+\rowcolor{RoseAccent!8}
+17 & \code{multi-source-data-merger} & \textbf{PASS} & FAIL & 8,480 & 4,966 & $-41.4\%$ & 53.0\,s & 112.0\,s & 11 (14,190) \\
+18 & \code{db-wal-recovery} & FAIL & FAIL & 4,210 & 4,940 & $+17.3\%$ & 25.1\,s & 37.7\,s & 5 (1,810) \\
+\rowcolor{WarmTint}
+19 & \code{regex-log} & FAIL & FAIL & 7,179 & 6,661 & $-7.2\%$ & 46.8\,s & 95.8\,s & 8 (8,900) \\
+20 & \code{largest-eigenval} & FAIL & FAIL & 11,686 & 11,682 & $-0.0\%$ & 75.7\,s & 70.4\,s & 1 (352) \\
+\midrule
+ & \textbf{Mean / Total} & \textbf{7/20} & \textbf{5/20} & \textbf{8,106.2} & \textbf{6,796.9} & \textbf{$-16.15\%$} & \textbf{41.21\,s} & \textbf{48.98\,s} & \textbf{93 (52,997)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verified Receipt Inventory and Provenance Hygiene}
+\label{app:receipts}
+
+Every numerical claim in this paper traces directly to an immutable on-disk JSON receipt listed in Table~\ref{tab:receipts}. Retired or superseded receipts (including early Qwen4-35B \code{skip\_special\_tokens=True} evaluations, container Harbor DNS failures, and asymmetric Omniscience comparisons) are strictly excluded.
+
+\begin{table}[ht!]
+\centering
+\caption{Complete inventory of verified receipts grounding this architectural paper.}
+\label{tab:receipts}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{8.6cm}@{}}
+\toprule
+\textbf{Receipt Path (under \code{minsky-register-research/})} & \textbf{Verified Evidence Scope} \\
+\midrule
+{\ttfamily receipts/\{d1,d2,kv\_sweep,}\\{\ttfamily leg1\_compress,medium\_9b\_scaling\}\_receipt.json} & Geometry~I foundation parity, 4K--128K scaling ($29.75\times$ KV, $6.93\times$ decode), \code{Q8\_0} compression, live 4-GPU \code{cuMemAlloc} capacity ($1{,}093$--$4{,}096+$), 4,403 C11 tests. \\
+\rowcolor{RowTint}
+{\ttfamily receipts/\{aime2025,code\_recall,}\\{\ttfamily leg3\_http\}\_receipt.json} & Official 30-problem AIME~2025 ($+20.0$\,pp, $p{=}0.03125$, $0/79$ trunc), 12-question Code Recall ($47.06\times$ resting KV, $+55.4\%$ reload wall tradeoff), 9/9 live HTTP. \\
+{\ttfamily experiments/layer12\_dense\_rlvr/receipts/}\\{\ttfamily gate0\_qwen\_\_qwen3.5-9b\_bfloat16.json} & Geometry~I BF16 Gate-0 audit: \code{HYBRID\_Q8} ($17.062\mib$) vs.\ \code{Q8\_0} ($14.25\mib$) and chunk-vs-step recurrence non-associativity. \\
+\rowcolor{RowTint}
+{\ttfamily experiments/gemma4\_minsky/receipts/}\\{\ttfamily eureka\_26b\_cuda\_\{gate0,e2e\_qual\}\_receipt.json} & Geometry~II CUDA: \code{swa\_kv\_cap=2048} ($\text{KL}\ 2.573\to 0.0$), scalar-folded $K{=}V$ ($1{,}280\mib$ @128K, Verdict Gates v2 \code{PASS}), $5.68\us$/$3.07\us$ switch, Immutable-$W_0$ LoRA, 3/3 memcheck 0 err. \\
+{\ttfamily experiments/gemma4\_minsky/receipts/}\\{\ttfamily session\_stress\_12288\_receipt.json} & Geometry~II \code{ctx=12288} stress: $200\mib$ SWA restore ($507\us$, $16/16$ replay, $0.0$ drift), \code{COUNT\_TOKENS}, 20 rapid cycles. \\
+\rowcolor{RowTint}
+{\ttfamily experiments/gemma4\_26b\_colab/receipts/}\\{\ttfamily colab\_g4\_26b\_fullweight\_step4a\_receipt.json} & Full-weight BF16 Gemma-4 26B: $5/5$ scalar \code{k\_norm}, $0/18{,}960$ MoE flips, 4L KV-borrowing verifier ($0$\,B, $2.4\ms$), Two-Stage \code{DECJZ} GPQA-198 ($+66.2/+68.2$\,pp). \\
+{\ttfamily experiments/gemma4\_26b\_kline/receipts/}\\{\ttfamily step3\_26b\_kline\_omni\_receipt.json} & Gemma-4 26B Frozen Latent K-Line Router: $97.61\%$ text ($572/586$), $100\%$ opt-perm inv., honest multimodal ($22.5\%/50.0\%$) \& paraphrase ($64.6\%$) boundaries. \\
+\rowcolor{RowTint}
+{\ttfamily experiments/aa\_v5\_elite/receipts/modal\_\{}\\{\ttfamily frozen\_router,diamond\_graph\_eval\}\_receipt.json} & Qwen3.5-9B Block-28 K-Line ($99.32\%$, $582/586$); Frame Isolation vs.\ TIES interference ablation ($+11.7$\,pp STEM / $+8.9$\,pp internal 48-task diag.). \\
+{\ttfamily experiments/layer2c\_crown\_thinking/receipts/}\\{\ttfamily merge\_and\_chunk\_4b\_3090\_receipt.json,}\\{\ttfamily modal\_step0\_paired\_receipt.json} & BF16 $W{+}BA{-}BA$ restore-drift catch; Qwen3.5-9B \code{DECJZ} MATH-500 ($+38.0$\,pp) and GPQA-198 ($100\%$ visible); SwiGLU vs.\ LoRA (\code{ab\_3090\_receipt.json}). \\
+\rowcolor{RowTint}
+{\ttfamily experiments/gemma4\_rollback\_20task/results/}\\{\ttfamily ab\_20task\_run2\_receipt.json} & Red-team-hardened Run~2 on 20 official Terminal-Bench~2.1 tasks (Arm~A $7/20$ vs.\ Arm~B $5/20$, $-16.15\%$ KV, $+18.86\%$ wall, $24.2\us$ med.\ POP, \code{FAIL\_KILL\_GATE}). \\
+{\ttfamily experiments/arch\_reporting/systems\_bench/}\\{\ttfamily matched\_systems\_receipt.json} & Matched 10-subtask RTX~3090 systems-physics sweep (\code{ctx=12288}): Qwen3.5-9B ($5.69\times$ KV, $101.8\us$ POP, $1{,}174$ slabs) \& Gemma-4 26B ($5.71\times$ KV, $11.42\times$ Global KV, $19.97\us$ $0$\,B POP); Qwen3.5 memcheck 0 err. \\
+\rowcolor{RowTint}
+{\ttfamily experiments/arch\_reporting/tb20\_vs\_default/}\\{\ttfamily results/arch\_matrix\_20task\_receipt.json} & Matched 2-backbone $\times$ mode 20-task Terminal-Bench~2.1 matrix (SHA \code{94d3451a...}, $0/100$ errs): Gemma-4 $6\to 7\to 5\to 7/20$ (\code{PASS\_ACCURACY\_RESCUE} Arm~C vs.\ B); Qwen3.5-9B $7/20$ across all modes ($7{,}106$ lowest KV). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -1,0 +1,268 @@
+{
+  "lane": "lane_a_eureka_26b_cuda",
+  "revision": "v2_post_step4_audit_b1_b8",
+  "architecture_lock": "G4P2-20261218",
+  "model_gguf": "/mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "model_name": "Gemma-4-26B-A4B-It",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "sm": "sm_86",
+  "ctx_cap": 4096,
+  "vram_total_mib": 24121.19,
+  "vram_free_after_init_mib": 2458.69,
+  "wall_s": 256.916,
+  "optional_qualification_flags": {
+    "fold_enabled": false,
+    "resident_10us_qualified": false,
+    "cold_q8_enabled": false,
+    "mtp_enabled": false
+  },
+  "deliverable_1_swa_ring_fix": {
+    "sliding_window_W": 1024,
+    "m_max_runtime": 512,
+    "swa_kv_cap": 2048,
+    "swa_kv_mask": 2047,
+    "m_max_safe": 1025,
+    "extra_vram_mib": 200.0,
+    "oracle_invalid_qk_refs": {
+      "C1024_M64": 2016,
+      "C1024_M512": 130816,
+      "C2048_M64": 0,
+      "C2048_M512": 0,
+      "C2048_M1025": 0,
+      "C2048_M1026": 1
+    },
+    "pre_launch_guard": {
+      "M512_allowed": true,
+      "M1025_allowed": true,
+      "M1026_rejected": true,
+      "checked_overflow_guards_pass": true
+    },
+    "real_26b_pos1500_m64_exact_vs_b1": {"max_abs": 2.618789673e-03, "kl": 1.394841887e-11, "top1_match": 1, "argmax_b1": 236743, "argmax_batched": 236743},
+    "real_26b_pos1500_m64_buggy_C1024_vs_b1": {"max_abs": 6.461944580e+00, "kl": 2.094419414e-05, "top1_match": 1, "argmax_buggy": 236743},
+    "real_26b_pos1500_m512_exact_vs_8x64": {"max_abs": 0.000000000e+00, "kl": 0.000000000e+00, "top1_match": 1, "argmax_8x64": 236786, "argmax_m512": 236786},
+    "real_26b_pos1500_m512_buggy_C1024_vs_8x64": {"max_abs": 1.023591518e+01, "kl": 2.572778671e+00, "top1_match": 0, "argmax_buggy": 532},
+    "real_26b_pos1500_m512_fast_vs_8x64": {"max_abs": 0.000000000e+00, "kl": 0.000000000e+00, "top1_match": 1, "argmax_8x64": 236759, "argmax_m512": 236759},
+    "pass": true
+  },
+  "deliverable_2_lossless_physical_rollback": {
+    "native_protected_window_rows": 1024,
+    "saved_pos": 1500,
+    "protected_interval": "[476, 1500)",
+    "zero_copy_physical_boundary_C_minus_W": 1024,
+    "junk_len": 1200,
+    "peak_pos": 2700,
+    "pos_after_pop": 1500,
+    "delta_eviction": {
+      "evicted_swa_tokens": 176,
+      "saved_bytes": 36044800,
+      "restored_bytes": 36044800,
+      "global_kv_hash_equal": true,
+      "swa_full_W1024_window_hash_equal": true,
+      "ret_tf16_max_abs": 0.000000000e+00,
+      "ret_tf16_max_kl": 0.000000000e+00,
+      "ret_tf16_top1_match": 16,
+      "ret_ar_step0_max_abs": 0.000000000e+00,
+      "ret_ar_step15_max_abs": 0.000000000e+00,
+      "greedy_16_match": 16
+    },
+    "eager_full_window_1024": {
+      "saved_bytes": 209715200,
+      "restored_bytes": 209715200,
+      "global_kv_hash_equal": true,
+      "swa_full_W1024_window_hash_equal": true,
+      "ret_tf16_max_abs": 0.000000000e+00,
+      "ret_tf16_top1_match": 16,
+      "ret_ar_step0_max_abs": 0.000000000e+00,
+      "ret_ar_step15_max_abs": 0.000000000e+00,
+      "greedy_16_match": 16
+    },
+    "zero_copy_boundary_sweep": {
+      "junk64_saved_bytes": 0,
+      "junk64_ret_step0_max_abs": 0.000000000e+00,
+      "junk1024_saved_bytes": 0,
+      "junk1024_swa_hash_equal": true,
+      "junk1024_ret_step0_max_abs": 0.000000000e+00,
+      "junk1025_saved_bytes": 204800,
+      "junk1025_restored_bytes": 204800,
+      "junk1025_swa_hash_equal": true,
+      "junk1025_ret_step0_max_abs": 0.000000000e+00
+    },
+    "nested_depth2_inner_evicting_peak3200": {
+      "peak_pos": 3200,
+      "inner_evicted_rows": 76,
+      "inner_restored_bytes": 15564800,
+      "outer_evicted_rows": 676,
+      "outer_restored_bytes": 138444800,
+      "pos_mid": 2100,
+      "mid_global_kv_hash_equal": true,
+      "mid_swa_W1024_hash_equal": true,
+      "pos_outer": 1500,
+      "outer_global_kv_hash_equal": true,
+      "outer_swa_W1024_hash_equal": true,
+      "ret_step0_max_abs": 0.000000000e+00
+    },
+    "pass": true
+  },
+  "deliverable_3_global_scalar_fold": {
+    "n_global_layers": 5,
+    "n_global_knorm_verified": 5,
+    "all_global_knorm_scalar": true,
+    "per_layer_scalars": [{"layer":5,"c":0.0622558594},{"layer":11,"c":0.0600585938},{"layer":17,"c":0.0634765625},{"layer":23,"c":0.0634765625},{"layer":29,"c":0.0615234375}],
+    "kv_k_nan_poison_verified_vs_host_expected": true,
+    "analytic_global_kv_vram_saved_ctx4096_mib": 40.00,
+    "analytic_global_kv_vram_saved_128k_mib": 1280.00,
+    "canary_alloc_note": "canary_run_retains_kv_k_for_nan_poison_proof; analytic_savings_apply_when_fold_init=1",
+    "chat_prompt_tokens": 92,
+    "exact_prefill_vs_dual": {"max_abs": 4.381638765e-02, "kl": 4.623509706e-06, "top1_match": 1},
+    "exact_teacher_forced_32_vs_dual": {"mean_kl": 4.717490619e-04, "max_kl": 6.387090507e-03, "max_abs": 1.175001144e+00, "top1_match": 32},
+    "exact_autoregressive_32_greedy_match": 32,
+    "fast_tg32_at_1500": {"dual_tps": 123.89, "fold_tps": 121.69},
+    "local_smoke_kl_lt_1e4": false,
+    "fold_enabled_qualified": false,
+    "production_qualification_status": "UNQUALIFIED_PENDING_VERDICT_GATES_V2_2300POS_PAIRED_CI"
+  },
+  "deliverable_4_immutable_lora_and_router_bias": {
+    "rank": 64,
+    "total_lora_bytes": 148684800,
+    "total_lora_mb": 148.6848,
+    "router_bias_bytes": 7680,
+    "w0_immutable_canary_match": true,
+    "fail_closed_nan_rejection": {"lora_bf16": true, "router_bias_bf16": true, "alpha": true},
+    "zero_lora_prefill_max_abs": 0.000000000e+00,
+    "zero_lora_decode15_max_abs": 0.000000000e+00,
+    "zero_lora_greedy_16_match": 16,
+    "nonzero_lora_bias_logit_shift_max_abs": 5.390874100e+01,
+    "live_layer0_actual_input_additive_wq_lora_vs_fp64": {"full_rel": 7.076646197e-07, "delta_rel": 7.894045206e-07, "delta_rms": 3.349571775e+01},
+    "lane_b_export_compat_alpha128_r64": {
+      "prescaled_flag_set_dir": true,
+      "lane_b_dir_vs_unscaled_max_abs": 0.000000000e+00,
+      "prescaled_flag_set_g4la": true,
+      "converted_g4la_vs_unscaled_max_abs": 0.000000000e+00,
+      "naive_double_scale_negative_control_max_abs": 5.778509903e+01
+    },
+    "detach_restores_baseline_max_abs": 0.000000000e+00,
+    "nvme_load_readonly": {
+      "cold_io_ms": 112.152,
+      "cold_h2d_ms": 8.927,
+      "cold_total_ms": 121.079,
+      "warm_io_ms": 51.419,
+      "warm_h2d_ms": 8.926,
+      "warm_total_ms": 60.344
+    },
+    "decode_overhead_tg64_at_512": {
+      "stock_ms": 491.322,
+      "stock_tps": 130.26,
+      "stock_graph": 1,
+      "lora_ms": 579.490,
+      "lora_tps": 110.44,
+      "lora_graph": 1,
+      "overhead_pct": 17.95,
+      "delta_ms_per_tok": 1.378
+    },
+    "pass": true
+  },
+  "deliverable_5_cuda_event_10k_switches": {
+    "architecture": "single_ring_co_resident_dpos_switched",
+    "n_switches": 10000,
+    "parent_pos": 1500,
+    "child_pos": 1564,
+    "delta_len": 64,
+    "measured_total_push_copy_bytes": 0,
+    "measured_total_pop_copy_bytes": 0,
+    "device_state_verification": {
+      "child_gpu_dpos_1564_verified_count": 2,
+      "post_10k_gpu_dpos": 1500,
+      "post_10k_frame_meta_pos": 1500,
+      "post_10k_global_kv_hash_equal": true,
+      "post_10k_swa_W1024_hash_equal": true,
+      "post_10k_graph_decode_used": 1,
+      "post_10k_graph_decode_8tok_match": 8,
+      "post_10k_ret_step0_max_abs": 0.000000000e+00
+    },
+    "push_cuda_event_us": {
+      "min": 2.048,
+      "p50": 3.072,
+      "p95": 3.072,
+      "p99": 8.192,
+      "max": 345.728,
+      "mean": 3.127
+    },
+    "pop_cuda_event_us": {
+      "min": 2.048,
+      "p50": 3.072,
+      "p95": 3.168,
+      "p99": 6.144,
+      "max": 259.072,
+      "mean": 3.081
+    },
+    "push_host_wall_sync_us": {
+      "min": 7.063,
+      "p50": 7.774,
+      "p95": 10.711,
+      "p99": 168.900,
+      "max": 350.804,
+      "mean": 10.141
+    },
+    "pop_host_wall_sync_us": {
+      "min": 7.524,
+      "p50": 8.586,
+      "p95": 9.598,
+      "p99": 30.290,
+      "max": 483.906,
+      "mean": 10.654
+    },
+    "resident_10us_cuda_event_p95_pass": true,
+    "resident_10us_host_wall_p95_pass": false,
+    "resident_10us_qualified": false,
+    "swa_copy_roundtrip_gpu_event_us": {
+      "delta_176tok_34_375mib_p50": 178.93,
+      "delta_176tok_34_375mib_p99": 237.42,
+      "full_1024tok_200mib_p50": 1011.89,
+      "full_1024tok_200mib_p99": 1058.84
+    },
+    "pass": true
+  },
+  "compute_sanitizer_memcheck": {
+  "tool_version": "Version 2025.4.0.0 (build 36782660) (public-release)",
+  "compiler_clang": "clang version 21.1.8 (Fedora 21.1.8-6.fc43)",
+  "compiler_gcc_syntax_check": "gcc (GCC) 15.2.1 20260123 (Red Hat 15.2.1-7)",
+  "clang_static_analyzer_warnings": 0,
+  "gcc_wall_wextra_werror_warnings": 0,
+  "selfcheck_run": {
+    "command": "compute-sanitizer --tool memcheck --error-exitcode 97 /var/tmp/eureka-gemma4-minsky/gemma4_smoke --selfcheck",
+    "binary_path": "/var/tmp/eureka-gemma4-minsky/gemma4_smoke",
+    "binary_sha256": "404e1afa90e6cf79ba168f19450332d119fd3ca648d846e811a7ad33d2799828",
+    "exit_code": 0,
+    "error_summary": "========= ERROR SUMMARY: 0 errors",
+    "retained_log_path": "/home/omen/minsky-register-research/experiments/gemma4_minsky/receipts/compute_sanitizer_selfcheck.log",
+    "scratch_log_path": "/var/tmp/eureka-gemma4-minsky/compute_sanitizer_selfcheck.log",
+    "log_sha256": "fb8ccce112a954522c438d6ec70f75e2482169a5dbcd16238b8481da3263a9fe"
+  },
+  "real_26b_workload_run": {
+    "command": "compute-sanitizer --tool memcheck --error-exitcode 97 /var/tmp/eureka-gemma4-minsky/test_gemma4_minsky_cuda --memcheck-smoke --gguf /mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf --ctx 2048",
+    "binary_path": "/var/tmp/eureka-gemma4-minsky/test_gemma4_minsky_cuda",
+    "binary_sha256": "8256ddf19741acdaf55d06f741e4d5569262e5805078d2d976fd4d70c990bc23",
+    "exit_code": 0,
+    "error_summary": "========= ERROR SUMMARY: 0 errors",
+    "retained_log_path": "/home/omen/minsky-register-research/experiments/gemma4_minsky/receipts/compute_sanitizer_real26b_memcheck.log",
+    "scratch_log_path": "/var/tmp/eureka-gemma4-minsky/compute_sanitizer_real26b_memcheck.log",
+    "log_sha256": "5c2c6e49a1ed0b808488ee735a2a35c2de42a7c0b71b7ab3e0ab8b17b48fedce",
+    "paths_covered": [
+      "real_26B_A4B_Q4_K_XL_load_C2048_SWA_ring",
+      "fast_batched_prefill_M32_IMMA_TCFA2_geglu_inplace_router_topk8",
+      "physical_eager_PUSH_POP_swa_ring_copy_batch_set_pos_and_frame",
+      "exact_FP32_scalar_folded_global_K_eq_V_with_NaN_poisoned_kv_k",
+      "immutable_W0_r64_LoRA_148_685MB_and_7680B_router_bias_via_Lane_B_export_dir",
+      "resident_device_state_switch_and_CUDA_graph_B1_decode"
+    ]
+  }
+},
+  "verdict": {
+    "D1_swa_ring_fix": true,
+    "D2_lossless_physical_rollback": true,
+    "D3_global_scalar_fold_qualified": false,
+    "D4_immutable_lora_and_router_bias": true,
+    "D5_cuda_event_10k_switches": true,
+    "OVERALL_LANE_A_PASS": true
+  }
+}
