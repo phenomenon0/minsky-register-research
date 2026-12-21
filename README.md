@@ -128,7 +128,33 @@ Receipt: [`paged_swa_128k_receipt.json`](receipts/cross_geometry/gemma4_v2_upgra
 </details>
 
 <details>
-<summary><b>3 · Gemma-4 26B Hardware Discoveries — Constant k_norm, M=512 Ring Fix, MoE & NVMe LoRA</b></summary>
+<summary><b>3 · Gemma-4 26B Counterfactual Search — AIME 2025 (n=30) & Terminal-Bench 2.1 (n=20)</b></summary>
+
+Reports & frozen receipts: [`AIME_REPORT.md`](receipts/cross_geometry/gemma4_v2_upgrades/counterfactual_search/AIME_REPORT.md) · [`TB20_REPORT.md`](receipts/cross_geometry/gemma4_v2_upgrades/counterfactual_search/TB20_REPORT.md) · [`PREREG_COUNTERFACTUAL.md`](receipts/cross_geometry/gemma4_v2_upgrades/counterfactual_search/PREREG_COUNTERFACTUAL.md) · [`aime2025_gemma4_counterfactual_receipt.json`](receipts/cross_geometry/gemma4_v2_upgrades/counterfactual_search/aime2025_gemma4_counterfactual_receipt.json) · [`tb20_gemma4_counterfactual_receipt.json`](receipts/cross_geometry/gemma4_v2_upgrades/counterfactual_search/tb20_gemma4_counterfactual_receipt.json)
+
+### Suite A — Official AIME 2025 (`n=30`, Stock `Gemma-4 26B Q4_K_XL`, `30/30` Zero-Drift Canary, `81` GPU POPs @ `130.9 µs`)
+
+| Arm | Tools | Pass | Mean Peak KV | Verdict / Key Signal |
+|---|---|---:|---:|---|
+| Arm 0 — Vanilla (`≤2048`) | `0` | `0/30` (`0.0%`) | `2,237` | `100%` cutoff death without `DECJZ` |
+| Arm 1 — Single `DECJZ` | `0` | **`7/30` (`23.3%`)** | `2,176` | **`PASS`** (`+23.3 pp`, `p=0.0156`) |
+| Arm 2 — Flat 3-Attempt (`≤6144`) | `0` | **`14/30` (`46.7%`)** | `4,955` | Best 0-tool score, `19/30` anchored early exits |
+| Arm 3A — Minsky Counterfactual | `0` | `12/30` (`40.0%`) | **`2,370` (`-52.2%`)** | **`PASS`** vs Arm 0/1; **`FAIL`** vs Arm 2 (`-2` on `#08, #17`) |
+| Arm 3B — Minsky + 5s Python *(separate row)* | Python | `12/30` (`40.0%`) | `2,378` (`-52.0%`) | Broke anchoring (`9/30` vs `19/30`); **`5/5` (`100%`) Python precision** solving **4 unique hard problems (`#21, #22, #24, #27`)** |
+
+### Suite B — Official Terminal-Bench 2.1 (`n=20`, `0/40` Errors, `19` GPU POPs @ `354.2 µs`)
+
+| Arm | Pass | Mean Peak KV | Mean Wall | KV Exhaustions |
+|---|---:|---:|---:|---:|
+| Arm A2 — Flat Extended (`28t`) | **`7/20`** | `9,987` | `60.9 s` | `11` |
+| Arm D — Minsky Counterfactual (`16+12=28t`) | `6/20` *(oracle `7/20`)* | **`9,302`** (`-6.9%`) | `96.2 s` | **`4` (`-63.6%`)** |
+
+*Honest conclusion:* Zero-training prompt-only branching hits `FAIL_KILL_GATE` against flat multi-turn on stock Gemma-4 (`12` vs `14` AIME; `6` vs `7` TB-2.1) while cutting Peak KV `-52.2%` / KV exhaustion `-63.6%` and breaking confirmation-bias anchoring (`19/30 → 9/30`). Pairing Tier-1 branching with executable verifiers (`5/5` precision) or Phase 2 `Minsky-RLVR` is the frontier accuracy lever.
+
+</details>
+
+<details>
+<summary><b>4 · Gemma-4 26B Hardware Discoveries — Constant k_norm, M=512 Ring Fix, MoE & NVMe LoRA</b></summary>
 
 | Discovery / Primitive | Verified Result (`Gemma-4 26B-A4B`) | Receipt |
 |---|---|---|
@@ -140,7 +166,7 @@ Receipt: [`paged_swa_128k_receipt.json`](receipts/cross_geometry/gemma4_v2_upgra
 </details>
 
 <details>
-<summary><b>4 · Matched RTX 3090 Systems Sweep — Qwen3.5-9B vs. Gemma-4 26B (10 Subtasks, ctx=12288)</b></summary>
+<summary><b>5 · Matched RTX 3090 Systems Sweep — Qwen3.5-9B vs. Gemma-4 26B (10 Subtasks, ctx=12288)</b></summary>
 
 Receipt: [`matched_systems_receipt.json`](receipts/cross_geometry/systems_bench/matched_systems_receipt.json) · [`SUMMARY.md`](receipts/cross_geometry/systems_bench/SUMMARY.md)
 
@@ -154,7 +180,7 @@ Receipt: [`matched_systems_receipt.json`](receipts/cross_geometry/systems_bench/
 </details>
 
 <details>
-<summary><b>5 · Dockerized Terminal-Bench 2.1 (n=20) — 7 Arms, 2 Backbones, 0/100 Errors</b></summary>
+<summary><b>6 · Dockerized Terminal-Bench 2.1 (n=20) — 7 Arms, 2 Backbones, 0/100 Errors</b></summary>
 
 Receipts: [`arch_matrix_20task_receipt.json`](receipts/cross_geometry/tb20_vs_default/arch_matrix_20task_receipt.json) · [`REPORT.md`](receipts/cross_geometry/tb20_vs_default/REPORT.md) · [`ab_20task_run2_receipt.json`](receipts/cross_geometry/gemma4_rollback_20task/ab_20task_run2_receipt.json)
 
@@ -171,7 +197,7 @@ Receipts: [`arch_matrix_20task_receipt.json`](receipts/cross_geometry/tb20_vs_de
 </details>
 
 <details>
-<summary><b>6 · v1 Hybrid-SSM Multi-GPU Matrix — Qwen4-35B & Qwen3.5-9B (T4 / L4 / 3090 / A100)</b></summary>
+<summary><b>7 · v1 Hybrid-SSM Multi-GPU Matrix — Qwen4-35B & Qwen3.5-9B (T4 / L4 / 3090 / A100)</b></summary>
 
 Frozen pre-registration SHA-256: `1e62ad0c890acb9f...` ([`receipts/PREREG.md`](receipts/PREREG.md))
 
@@ -185,7 +211,7 @@ Frozen pre-registration SHA-256: `1e62ad0c890acb9f...` ([`receipts/PREREG.md`](r
 </details>
 
 <details>
-<summary><b>7 · Technical Diagrams (Three-Lifetime Architecture & Cross-Geometry Physics)</b></summary>
+<summary><b>8 · Technical Diagrams (Three-Lifetime Architecture & Cross-Geometry Physics)</b></summary>
 
 <p align="center">
   <img src="assets/three_lifetime_architecture.png" alt="OMEN Minsky Three-Lifetime State Separation Architecture" width="96%">
@@ -197,7 +223,7 @@ Frozen pre-registration SHA-256: `1e62ad0c890acb9f...` ([`receipts/PREREG.md`](r
 </details>
 
 <details>
-<summary><b>8 · Repository Map & BibTeX Citation</b></summary>
+<summary><b>9 · Repository Map & BibTeX Citation</b></summary>
 
 | Path | Contents |
 |---|---|
