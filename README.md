@@ -2,9 +2,7 @@
 
 # OMEN Minsky Register Runtime
 
-**Gradient-free CUDA serving, `Paged-SWA-CoW` KV rollback, and 4-layer KV-borrowing MTP<br>on unmodified `Gemma-4 26B-A4B` & `Qwen3.5 / Qwen4`.**
-
-*Zero retraining · `$0` cloud spend · Single RTX 3090 · Built with Gemini 4 Neon*
+**Faster decoding, 12×–30× less memory at 128K, and no mid-thought cutoffs —<br>on unmodified `Gemma-4 26B` & `Qwen4-35B` with zero retraining.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 &nbsp;·&nbsp;
@@ -12,49 +10,70 @@
 &nbsp;·&nbsp;
 **[20p Paper (PDF)](paper_arch/omen_minsky_architecture.pdf)**
 &nbsp;·&nbsp;
-**[9p ELI15 Digest (PDF)](paper_arch/omen_minsky_digest_eli15.pdf)**
+**[9p ELI15 Guide (PDF)](paper_arch/omen_minsky_digest_eli15.pdf)**
 &nbsp;·&nbsp;
-**[Quickstart](#quickstart)**
+**[Quickstart](#quickstart-5-seconds-zero-gpu)**
 
 </div>
 
 <p align="center">
-  <img src="assets/gemma4_vs_qwen35_physics.png" alt="Geometry I Blended-Smoothie Memory (Qwen3.5/Qwen4) vs Geometry II Index-Card Sticky Notes (Gemma-4 26B-A4B)" width="92%">
+  <img src="assets/minsky_overview.png" alt="OMEN Minsky Single RTX 3090 Overview: Speed, 128K Memory, Warm Branches, GPQA and AIME 2025" width="100%">
 </p>
 
 ---
 
-## Highest-Level Facts (`Gemma-4 26B-A4B`, Single RTX 3090)
+## 1. Speed on One RTX 3090 (`Gemma-4 26B`, Zero Retraining)
 
-*Baseline on one RTX 3090 (`llama.cpp` / Ollama): `90–145 tok/s`, `8–11` flat 12K sessions.*
+| Setup | Speed | vs. Standard |
+|---|---:|---:|
+| Ollama / `llama.cpp` *(typical RTX 3090 baseline)* | `90 – 145 tok/s` | `1.0×` |
+| Our Plain CUDA Baseline *(1 token/step)* | `141 tok/s` | `1.0×` |
+| **OMEN Minsky — Code** | **`244 tok/s`** | **`1.73×`** |
+| **OMEN Minsky — Average (all tasks)** | **`254 tok/s`** | **`1.80×`** |
+| **OMEN Minsky — JSON** | **`312 tok/s`** | **`2.21×`** |
+| **OMEN Minsky — Math** | **`327 tok/s`** | **`2.31×`** |
 
-### 1. `254–327 tok/s` Speculation with `0 B` Extra KV
-> Google's official 4-layer `-assistant` drafter wired directly into Gemma-4's live `L28`/`L29` KV cache with CUDA-Graph batched verify.
-
-- **Speed (`q8_all`, `425 MiB`):** **`254.1 tok/s`** avg (`1.80×`) — **`311.7`** JSON, **`326.9`** Math, **`243.9`** Code.
-- **Correctness:** **`512/512`** bit-exact (`--exact`), **`1.53 µs`** rollback, **`0`** `compute-sanitizer` errors.
-- **Details:** [MTP Summary](receipts/cross_geometry/gemma4_v2_upgrades/GEMMA4_MTP_SUMMARY.md) · [Raw JSON](receipts/cross_geometry/gemma4_v2_upgrades/gemma4_mtp_receipt.json)
-
-### 2. `420–781` Warm Branches & `12.1×` Less KV at `128K`
-> `16`-token `Paged-SWA-CoW` page tables, `50%` scalar-folded global `K=V` (`5/5` constant `k_norm`), and a fix for a live `M=512` SWA ring overwrite (`KL 2.57 → 0.0`).
-
-- **Concurrency (`cuMemAlloc`):** **`420` lossless F16** (`3.07 µs` GPU switch) / **`781` cold `Q8_0`** warm branches on one 3090.
-- **`128K` Scaling:** **`245 MiB`** KV (`12.1×` less), **`114.6 tok/s`** late decode (`1.84×–3.05×`), **`1.40×`** faster wall.
-- **Bit-Exactness:** `0.0` drift across nested `PUSH`/`POP` & sibling forks, **`0/18,960`** MoE router flips, **`0`** sanitizer errors.
-- **Details:** [Paged-SWA Summary](receipts/cross_geometry/gemma4_v2_upgrades/PAGED_SWA_SUMMARY.md) · [Raw JSON](receipts/cross_geometry/gemma4_v2_upgrades/paged_swa_128k_receipt.json)
-
-### 3. Exact Control (`DECJZ`) & Honest Agentic Limits
-> Six control-plane instructions (`PUSH`, `POP`, `COMMIT`, `DECJZ`, `LOAD`, `ATTACH`) separate scratchpad KV, disk state, and budgets with zero weight training.
-
-- **Stopping Cutoffs:** Lifts BF16 Gemma-4 GPQA@4K **`2.5% → 70.7%`**, Qwen4 AIME **`33.3% → 53.3%`**, and Terminal-Bench 2.1 **`6/20 → 7/20`** (`-14%` wall).
-- **Honest Limit (`TB-2.1`, `n=20`, `0/100` errs):** Blindly rolling back failed edits **hurts** stock greedy agents (`5/20` *amnesia loops*).
-- **Selective Rescue:** Popping only high-bloat turns recovers **`7/20`** with **`3×` fewer KV crashes** (`6 → 2`), motivating Phase 2 [`Minsky-RLVR`](paper_arch/FUTURE_TESTS.md).
+*Exact same greedy output tokens (`512/512` bit-exact in `--exact` mode), `0 B` extra KV cache, `0` CUDA sanitizer errors.*
 
 ---
 
-## Quickstart
+## 2. Long Context & Memory at `128K` (Single RTX 3090)
 
-Zero GPU required — verifies `4,403` C11 checks, Clang ASan/UBSan/LSan, and SHA-256 dataset receipts in 5 seconds:
+| Model & Metric | Standard Flat | **OMEN Minsky** | Gain |
+|---|---:|---:|---:|
+| **Gemma-4 26B** — KV memory at `128K` | `2,961 MiB` | **`245 MiB`** | **`12.1×` less memory** |
+| **Gemma-4 26B** — Speed at `128K` | `62 tok/s` (`38` folded) | **`115 tok/s`** | **`1.8× – 3.1×` faster** |
+| **Gemma-4 26B** — Total run time at `128K` | `253 s` | **`181 s`** | **`1.40×` faster** |
+| **Gemma-4 26B** — Warm branches in 24 GB | `8 – 11` | **`420` F16 / `781` Q8** | **`38× – 98×` more** |
+| **Qwen4-35B** — KV memory at `128K` | `3,250 MiB` | **`174 MiB`** | **`18.7×` less** (`29.8×` tokens) |
+| **Qwen4-35B** — Speed at `128K` | `30 tok/s` | **`206 tok/s`** | **`6.9×` faster** (`2.41×` wall) |
+
+---
+
+## 3. Accuracy Without Retraining (Stopping Cutoffs)
+
+| Benchmark (Zero Retraining) | Standard Default | **OMEN Minsky** | Gain |
+|---|---:|---:|---|
+| **GPQA-Diamond @ 4K** *(Gemma-4 26B BF16)* | `2.5%` | **`70.7%`** | **`+68.2 pp`** |
+| **AIME 2025** *(Qwen4-35B, `n=30`)* | `10 / 30` (`33.3%`) | **`16 / 30` (`53.3%`)** | **`+20.0 pp`** (`2.8×` less KV) |
+| **Terminal-Bench 2.1** *(Gemma-4 26B, Docker)* | `6 / 20` (`47.9 s`) | **`7 / 20` (`41.2 s`)** | **`+1` solve, `-14%` faster** |
+| **Codebase Recall** *(Qwen4-35B, 12 cross-file)* | `12 / 12` (`17,364` KV) | **`12 / 12` (`369` resting)** | **`47×` less resting KV** |
+
+> **Honest limit (Terminal-Bench 2.1, `n=20`):** Blindly erasing failed edits hurts untrained greedy agents (`7/20 → 5/20`, retry loops). Only dropping bloated turns keeps **`7/20`** with **`3×` fewer memory crashes** (`6 → 2`).
+
+---
+
+## How It Works (3 Plain-English Ideas)
+
+1. **Throw away finished scratchpads (`PUSH` / `POP`):** Share the prompt once, erase dead reasoning branches in `3 µs`, and keep only the clean answer in VRAM.
+2. **Borrow live memory to draft ahead (MTP):** Wire Gemma-4's official 4-layer assistant directly into the live KV cache (`0 B` extra memory) to verify 4–6 tokens per step.
+3. **Hard token stop clock (`DECJZ`):** Warn the model before its token budget runs out so it writes its final answer instead of cutting off mid-thought.
+
+---
+
+## Quickstart (5 Seconds, Zero GPU)
+
+Verify `4,403` C11 tests, Clang ASan/UBSan/LSan memory safety, and SHA-256 dataset receipts locally:
 
 ```bash
 make test            # 4,403 C11 register-VM & jump-forward checks (-Wall -Wextra -Werror)
@@ -64,25 +83,18 @@ make verify-dataset  # HuggingFace JSONL schemas, scores & SHA-256 checksums
 
 ---
 
-## Start Reading
+## Go Deeper (Papers & CUDA Code)
 
-- **20-Page Paper:** [`omen_minsky_architecture.pdf`](paper_arch/omen_minsky_architecture.pdf) ([TeX](paper_arch/omen_minsky_architecture.tex)) — ISA, formal proofs, Gemma-4 vs. Qwen3.5 physics, 7-arm TB-2.1, Dual-Socratic audit.
-- **9-Page ELI15 Primer:** [`omen_minsky_digest_eli15.pdf`](paper_arch/omen_minsky_digest_eli15.pdf) ([Markdown](paper_arch/ARCHITECTURE_DIGEST_ELI15.md)) — ground-up mental models and Architect vs. Skeptic Q&A.
-- **Native CUDA Branch:** [`phenomenon0/eureka-engine` (`feat/gemma4-26b-minsky`)](https://github.com/phenomenon0/eureka-engine/tree/feat/gemma4-26b-minsky) — `llb_gemma4_paged.h`, `llb_gemma4_mtp.{cuh,h}`, `llb_gemma4.{cuh,h}`.
-- **Further Docs:** [Executive Report](paper_arch/ARCHITECTURE_REPORT.md) · [Phase 2 Future Tests](paper_arch/FUTURE_TESTS.md) · [v1 Hybrid-SSM Paper (18 pp)](paper/minsky_register_runtime.pdf)
-
-<details>
-<summary><b>Architecture Diagram — Three-Lifetime State Separation</b></summary>
-<p align="center">
-  <img src="assets/three_lifetime_architecture.png" alt="OMEN Minsky Three-Lifetime State Separation Architecture" width="92%">
-</p>
-</details>
+- **20-Page Paper:** [`omen_minsky_architecture.pdf`](paper_arch/omen_minsky_architecture.pdf) ([TeX](paper_arch/omen_minsky_architecture.tex)) — full ISA, proofs, Gemma-4 vs. Qwen3.5 physics, 7-arm TB-2.1, Dual-Socratic audit.
+- **9-Page ELI15 Guide:** [`omen_minsky_digest_eli15.pdf`](paper_arch/omen_minsky_digest_eli15.pdf) ([Markdown](paper_arch/ARCHITECTURE_DIGEST_ELI15.md)) — ground-up mental models and Architect vs. Skeptic Q&A.
+- **Native CUDA Kernels:** [`phenomenon0/eureka-engine` (`feat/gemma4-26b-minsky`)](https://github.com/phenomenon0/eureka-engine/tree/feat/gemma4-26b-minsky) — `llb_gemma4_paged.h`, `llb_gemma4_mtp.{cuh,h}`, `llb_gemma4.{cuh,h}`.
+- **More:** [Executive Report](paper_arch/ARCHITECTURE_REPORT.md) · [Phase 2 Future Tests](paper_arch/FUTURE_TESTS.md) · [v1 Paper (18 pp)](paper/minsky_register_runtime.pdf)
 
 ---
 
-## Benchmarks & Raw Receipts
+## Detailed Benchmarks, Diagrams & Raw Receipts
 
-Click any section below to inspect the full tables and frozen verification logs.
+Click any section below to dig into the full hardware numbers, technical diagrams, and frozen logs.
 
 <details>
 <summary><b>1 · Gemma-4 26B MTP Speculation — 254.1 avg / 311.7 JSON / 326.9 Math tok/s</b></summary>
@@ -171,7 +183,19 @@ Frozen pre-registration SHA-256: `1e62ad0c890acb9f...` ([`receipts/PREREG.md`](r
 </details>
 
 <details>
-<summary><b>7 · Repository Map & BibTeX Citation</b></summary>
+<summary><b>7 · Technical Diagrams (Three-Lifetime Architecture & Cross-Geometry Physics)</b></summary>
+
+<p align="center">
+  <img src="assets/three_lifetime_architecture.png" alt="OMEN Minsky Three-Lifetime State Separation Architecture" width="96%">
+</p>
+<p align="center">
+  <img src="assets/gemma4_vs_qwen35_physics.png" alt="Geometry I Blended-Smoothie Memory (Qwen3.5/Qwen4) vs Geometry II Index-Card Sticky Notes (Gemma-4 26B-A4B)" width="96%">
+</p>
+
+</details>
+
+<details>
+<summary><b>8 · Repository Map & BibTeX Citation</b></summary>
 
 | Path | Contents |
 |---|---|
