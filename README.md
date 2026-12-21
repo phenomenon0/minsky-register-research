@@ -22,6 +22,16 @@
 
 ---
 
+## What Is OMEN Minsky?
+
+Standard LLM servers run on one endless scroll: every dead end, tool dump, and abandoned calculation stays glued in GPU memory until VRAM fills up, decoding slows to a crawl, and reasoning models ramble past their limit and cut off mid-sentence. **OMEN Minsky** gives unmodified open-weight models basic working-memory hygiene with zero retraining — a **rewritable whiteboard** that wipes finished scratchpads from VRAM in microseconds while keeping only the clean result, a **filing cabinet** in host RAM that stores evicted details under exact handles (`12/12` codebase recall at `47×` less resting VRAM), and a **hard CPU stopwatch** that warns the model before its budget runs out (`2.5% → 70.7%` on GPQA@4K; `10/30 → 16/30` on AIME 2025).
+
+It also separates two ceilings people constantly confuse: **how many agents can generate tokens at once** versus **how many agents can stay warm in memory**. Like a laptop holding hundreds of browser tabs warm while eight CPU cores execute, real agents spend most of their lives waiting on tests, tools, and humans. By folding paused branches into compact paged or quantized snapshots instead of multi-gigabyte flat caches, one 24 GB RTX 3090 jumps from **`8–11` flat sessions** to **`420` lossless / `781` Q8 warm branches** on Gemma-4 26B (`1,093` on Qwen3.5), holds **`115–206 tok/s` at `128K`** with **`12×–30×` less memory**, and wakes any paused branch in microseconds instead of re-reading for 37 seconds. On Gemma-4, borrowing that same live cache lets Google's official 4-layer draft head push single-3090 speed from **`141` to `254–327 tok/s`** (`512/512` bit-exact) with **`0 B`** extra memory.
+
+Because models store memory differently — full attention is a **numbered binder** (instant tail rewind), hybrid recurrent models like Qwen are a **chalkboard** (snapshot the chalk before branching), and Gemma-4's sliding window is a stack of **immutable sticky notes** — the runtime adapts to each architecture automatically. Just as important, we proved where it *doesn't* help: blindly wiping failed edits gives an untrained greedy coding agent amnesia (`7/20 → 5/20` retry loops on Terminal-Bench 2.1), whereas dropping only bloated turns preserves **`7/20`** with **`3×` fewer memory crashes**. Use Minsky to clear finished scratchpads, keep hundreds of waiting agents warm, and enforce hard token clocks — never to erase the error trail an agent still needs to learn from.
+
+---
+
 ## 1. Speed on One RTX 3090 (`Gemma-4 26B`, Zero Retraining)
 
 | Setup | Speed | vs. Standard |
@@ -60,14 +70,6 @@
 | **Codebase Recall** *(Qwen4-35B, 12 cross-file)* | `12 / 12` (`17,364` KV) | **`12 / 12` (`369` resting)** | **`47×` less resting KV** |
 
 > **Honest limit (Terminal-Bench 2.1, `n=20`):** Blindly erasing failed edits hurts untrained greedy agents (`7/20 → 5/20`, retry loops). Only dropping bloated turns keeps **`7/20`** with **`3×` fewer memory crashes** (`6 → 2`).
-
----
-
-## How It Works (3 Plain-English Ideas)
-
-1. **Throw away finished scratchpads (`PUSH` / `POP`):** Share the prompt once, erase dead reasoning branches in `3 µs`, and keep only the clean answer in VRAM.
-2. **Borrow live memory to draft ahead (MTP):** Wire Gemma-4's official 4-layer assistant directly into the live KV cache (`0 B` extra memory) to verify 4–6 tokens per step.
-3. **Hard token stop clock (`DECJZ`):** Warn the model before its token budget runs out so it writes its final answer instead of cutting off mid-thought.
 
 ---
 
