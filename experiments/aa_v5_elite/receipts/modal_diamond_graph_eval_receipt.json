@@ -1,0 +1,57 @@
+{
+  "wall_s": 1835.52,
+  "vector_router_audit": {
+    "gpqa198_routed_to_E_stem": "1/198 (0.5%)",
+    "blind48_routed_to_E_exec": "48/48 (100.0%)"
+  },
+  "gpqa198_combinatorial_graph": {
+    "n": 198,
+    "gpqa_letter_dist": {
+      "A": 55,
+      "B": 54,
+      "C": 48,
+      "D": 41
+    },
+    "E_stem_p1": 0.6869,
+    "E_stem_maj3": 0.7323,
+    "E_math_p1": 0.5354,
+    "stock_rf_p1": 0.2929,
+    "combinatorial_3expert_vote": 0.7374,
+    "diamond_fork_tms_arbiter": 0.7374,
+    "union_oracle_3experts": 0.8586,
+    "agree_early_stop_rate": 0.5455,
+    "arbiter_called_n": 90,
+    "arb_vs_stem_p1_rescues_losses": [
+      18,
+      8
+    ],
+    "vote_vs_stem_p1_rescues_losses": [
+      17,
+      7
+    ]
+  },
+  "ties_weight_merge_ablation": {
+    "merge_meta": {
+      "merged_modules": 248,
+      "adapters": [
+        [
+          "/tmp/minsky_dg/adapters/E_stem_think",
+          0.65
+        ],
+        [
+          "/tmp/minsky_dg/adapters/adapter_E_exec_recover",
+          0.65
+        ]
+      ],
+      "density": 0.5,
+      "out_dir": "/tmp/dg_ties_stem_exec"
+    },
+    "mmlu_stem_p1": 0.75,
+    "blind48_weighted": 0.625,
+    "blind48_domains": {
+      "cli_repo": 0.5625,
+      "sci_terminal": 1.0,
+      "sci_offline_py": 0.125
+    }
+  }
+}

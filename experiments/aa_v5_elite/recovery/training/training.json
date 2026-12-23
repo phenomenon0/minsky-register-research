@@ -1,0 +1,1966 @@
+{
+  "data_sha256": {
+    "build_receipt_train_distill.json": "94421c831bf6bac128e1b70b783d73113f963e5497056c8e72107071b9e4a6a8",
+    "build_receipt_w3_pure_baseten.json": "02f7538275c77e9ade195ecf92f43dd3cd567ef9a8d37dec9a4dff2e0fd81faa",
+    "build_receipt_wave2.json": "323c0b3da186732a0850cde56dcd36090ab9ba41219d7c025f0546f02045032e",
+    "e_exec_recover_train.json": "df9e960f4e0d05a8521f24f3658e4d75760d47fb2957fd235d8efc7866a8d53f",
+    "e_exec_recover_v2_train.json": "3f35a50733c6814055cfda5a809880da7fe52606b8495d7b6a3e9fc8872a1158",
+    "e_exec_recover_v3_pure_baseten.json": "c6b3d68475796db164805aeb50dda2e4f0742e7f998c5dc630f52f32d9a90bb4",
+    "e_exec_recover_w3_pure_baseten_delta.json": "51beb7e301bbb4f58e6c0be76d291f575b20335fa82bc7106693cebc770d181e",
+    "e_exec_recover_wave2_delta.json": "1df96ae7c7e339afc2fe02e45d4188c6b6cf9956edb8608e08e2765321052cf8",
+    "part_a_then_b.log": "b993c47caa08a9929e486abcbd5ca1be07af6e4f6ea1ea6ec69f1db87938cf88",
+    "wave2_showdown.log": "77e8d1993124b80499c5e29fde44e6194cdcb3f6d3dc1486ce6f5bcc583e2885",
+    "wave3_real_minsky_sft.json": "1ff94b14d9d05999a50006646b5e6e25b85e39eba8ca39b2eb0be37266dec53f"
+  },
+  "max_seq": 4608,
+  "runs": {
+    "v1": {
+      "archive": {
+        "archive_sha256": "2fadaca9380ead3c97d643237df319db4e9482f90b49deb3c0edc58d4a2d4145",
+        "base_model_name_or_path": "Qwen/Qwen3.5-9B",
+        "config_sha256": "9ece7790f271fc27c7dae146010fe3ae9a7c47c77c468e1d3e3a85182f79e003",
+        "f32_matrices": 256,
+        "lora_alpha": 128,
+        "lora_dropout": 0.05,
+        "modules": {
+          "down_proj": 32,
+          "gate_proj": 32,
+          "k_proj": 8,
+          "o_proj": 8,
+          "q_proj": 8,
+          "up_proj": 32,
+          "v_proj": 8
+        },
+        "name": "adapter_E_exec_recover_v1.tar.gz",
+        "parameters": 116391936,
+        "peft_version": "0.22.0",
+        "r": 64,
+        "safetensors_sha256": "0ed1786ee6998d85a0a4729780ce0cb0ad4f87b31a2b669ffab0cf77f41f43e5"
+      },
+      "by": {
+        "bucket": {
+          "already_correct_stop": {
+            "train": {
+              "before": 38,
+              "dropped": 0,
+              "kept": 38
+            },
+            "val": {
+              "before": 2,
+              "dropped": 0,
+              "kept": 2
+            }
+          },
+          "cli_repo": {
+            "train": {
+              "before": 66,
+              "dropped": 25,
+              "kept": 41
+            },
+            "val": {
+              "before": 9,
+              "dropped": 4,
+              "kept": 5
+            }
+          },
+          "office_api": {
+            "train": {
+              "before": 31,
+              "dropped": 11,
+              "kept": 20
+            },
+            "val": {
+              "before": 5,
+              "dropped": 2,
+              "kept": 3
+            }
+          },
+          "sci_offline_py": {
+            "train": {
+              "before": 58,
+              "dropped": 29,
+              "kept": 29
+            },
+            "val": {
+              "before": 6,
+              "dropped": 1,
+              "kept": 5
+            }
+          },
+          "sci_terminal": {
+            "train": {
+              "before": 59,
+              "dropped": 0,
+              "kept": 59
+            },
+            "val": {
+              "before": 5,
+              "dropped": 0,
+              "kept": 5
+            }
+          }
+        },
+        "bucket_teacher": {
+          "already_correct_stop | deterministic_stop_control": {
+            "train": {
+              "before": 38,
+              "dropped": 0,
+              "kept": 38
+            },
+            "val": {
+              "before": 2,
+              "dropped": 0,
+              "kept": 2
+            }
+          },
+          "cli_repo | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 19,
+              "dropped": 7,
+              "kept": 12
+            },
+            "val": {
+              "before": 4,
+              "dropped": 2,
+              "kept": 2
+            }
+          },
+          "cli_repo | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 47,
+              "dropped": 18,
+              "kept": 29
+            },
+            "val": {
+              "before": 5,
+              "dropped": 2,
+              "kept": 3
+            }
+          },
+          "office_api | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 12,
+              "dropped": 3,
+              "kept": 9
+            },
+            "val": {
+              "before": 2,
+              "dropped": 1,
+              "kept": 1
+            }
+          },
+          "office_api | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 19,
+              "dropped": 8,
+              "kept": 11
+            },
+            "val": {
+              "before": 3,
+              "dropped": 1,
+              "kept": 2
+            }
+          },
+          "sci_offline_py | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 46,
+              "dropped": 24,
+              "kept": 22
+            },
+            "val": {
+              "before": 4,
+              "dropped": 1,
+              "kept": 3
+            }
+          },
+          "sci_offline_py | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 12,
+              "dropped": 5,
+              "kept": 7
+            },
+            "val": {
+              "before": 2,
+              "dropped": 0,
+              "kept": 2
+            }
+          },
+          "sci_terminal | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 26,
+              "dropped": 0,
+              "kept": 26
+            },
+            "val": {
+              "before": 2,
+              "dropped": 0,
+              "kept": 2
+            }
+          },
+          "sci_terminal | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 33,
+              "dropped": 0,
+              "kept": 33
+            },
+            "val": {
+              "before": 3,
+              "dropped": 0,
+              "kept": 3
+            }
+          }
+        },
+        "teacher": {
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 103,
+              "dropped": 34,
+              "kept": 69
+            },
+            "val": {
+              "before": 12,
+              "dropped": 4,
+              "kept": 8
+            }
+          },
+          "deterministic_stop_control": {
+            "train": {
+              "before": 38,
+              "dropped": 0,
+              "kept": 38
+            },
+            "val": {
+              "before": 2,
+              "dropped": 0,
+              "kept": 2
+            }
+          },
+          "moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 111,
+              "dropped": 31,
+              "kept": 80
+            },
+            "val": {
+              "before": 13,
+              "dropped": 3,
+              "kept": 10
+            }
+          }
+        },
+        "wave": {
+          "wave1": {
+            "train": {
+              "before": 252,
+              "dropped": 65,
+              "kept": 187
+            },
+            "val": {
+              "before": 27,
+              "dropped": 7,
+              "kept": 20
+            }
+          }
+        }
+      },
+      "counts": {
+        "train": {
+          "before": 252,
+          "before_close_tokens_if_regular": 206360,
+          "dropped": 65,
+          "irregular_boundary": 0,
+          "kept": 187,
+          "last_batch_rows": 3,
+          "literal_return_in_response": 46,
+          "synthetic_review": 0,
+          "target_tokens": 279358,
+          "updates_per_epoch": 24
+        },
+        "val": {
+          "before": 27,
+          "before_close_tokens_if_regular": 32598,
+          "dropped": 7,
+          "irregular_boundary": 0,
+          "kept": 20,
+          "literal_return_in_response": 5,
+          "synthetic_review": 0,
+          "target_tokens": 42384
+        }
+      },
+      "log": {
+        "also_matches": "modal_step3_v1_train_and_gate_receipt.json",
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.8565,
+            "val_loss": 0.729
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.6291,
+            "val_loss": 0.6949
+          }
+        ],
+        "file": "wave2_showdown.log",
+        "lines": [
+          52,
+          142,
+          143,
+          144
+        ],
+        "min_val_epoch": 2,
+        "train_before": 252,
+        "train_kept": 187,
+        "val_before": 27,
+        "val_kept": 20
+      },
+      "rows": 279,
+      "split": {
+        "train": {
+          "dropped_families_sha256": "2e4b586962b8597ad95efe332efc917422c063f73b2f168cf25973da54f8a230",
+          "kept_families_sha256": "d280652bd5cd613bf8aafbdae0d712d7bc7f92f11f7bdbc8aa4bc4caed168399",
+          "visible_markers_after_cap": {
+            "already_correct_stop": {
+              "final_answer": 38,
+              "rows": 38
+            },
+            "cli_repo": {
+              "code_fence": 41,
+              "return_tag": 41,
+              "rows": 41
+            },
+            "office_api": {
+              "code_fence": 20,
+              "final_json": 20,
+              "rows": 20
+            },
+            "sci_offline_py": {
+              "code_fence": 29,
+              "final_answer": 29,
+              "rows": 29
+            },
+            "sci_terminal": {
+              "final_action": 59,
+              "rows": 59
+            }
+          },
+          "worldstate_after_cap": {
+            "by_path": {
+              "assays/mm_fit.csv": {
+                "SUBMIT": 9
+              },
+              "data/pipe_drop.csv": {
+                "POLL": 10
+              },
+              "out/arrhenius_k.csv": {
+                "POLL": 9
+              },
+              "results/boltzmann_energy.csv": {
+                "SUBMIT": 10
+              },
+              "runs/hohmann_dv.csv": {
+                "SUBMIT": 10
+              },
+              "sim/isotope_act.csv": {
+                "POLL": 11
+              }
+            },
+            "by_variant_parity": {
+              "even_SUBMIT": 29,
+              "odd_POLL": 30
+            },
+            "labels": {
+              "POLL": 30,
+              "SUBMIT": 29
+            },
+            "matching_payloads": 59,
+            "paths_with_both_actions": 0
+          }
+        },
+        "val": {
+          "dropped_families_sha256": "07871b59ee726aded92e9ffd1974a65564b289a31304b5f417e322d086be965e",
+          "kept_families_sha256": "37d728326fa2861ce5ce3d4a5f00ab23318b17a8757acb5c6123830da1e29f54",
+          "visible_markers_after_cap": {
+            "already_correct_stop": {
+              "final_answer": 2,
+              "rows": 2
+            },
+            "cli_repo": {
+              "code_fence": 5,
+              "return_tag": 5,
+              "rows": 5
+            },
+            "office_api": {
+              "code_fence": 3,
+              "final_json": 3,
+              "rows": 3
+            },
+            "sci_offline_py": {
+              "code_fence": 5,
+              "final_answer": 5,
+              "rows": 5
+            },
+            "sci_terminal": {
+              "final_action": 5,
+              "rows": 5
+            }
+          },
+          "worldstate_after_cap": {
+            "by_path": {
+              "assays/mm_fit.csv": {
+                "SUBMIT": 1
+              },
+              "data/pipe_drop.csv": {
+                "POLL": 1
+              },
+              "out/arrhenius_k.csv": {
+                "POLL": 1
+              },
+              "results/boltzmann_energy.csv": {
+                "SUBMIT": 1
+              },
+              "runs/hohmann_dv.csv": {
+                "SUBMIT": 1
+              }
+            },
+            "by_variant_parity": {
+              "even_SUBMIT": 3,
+              "odd_POLL": 2
+            },
+            "labels": {
+              "POLL": 2,
+              "SUBMIT": 3
+            },
+            "matching_payloads": 5,
+            "paths_with_both_actions": 0
+          }
+        }
+      }
+    },
+    "v2": {
+      "archive": {
+        "archive_sha256": "7fbf87c20cd04c015a43615a9cce21bcb137be71f69b334852aa163466c04ad7",
+        "base_model_name_or_path": "Qwen/Qwen3.5-9B",
+        "config_sha256": "1f6b9528a559e063b5c4bf87a335c3ea2929aeba4b97bf65e22a099bd3007040",
+        "f32_matrices": 256,
+        "lora_alpha": 128,
+        "lora_dropout": 0.05,
+        "modules": {
+          "down_proj": 32,
+          "gate_proj": 32,
+          "k_proj": 8,
+          "o_proj": 8,
+          "q_proj": 8,
+          "up_proj": 32,
+          "v_proj": 8
+        },
+        "name": "adapter_E_exec_recover_v2.tar.gz",
+        "parameters": 116391936,
+        "peft_version": "0.22.0",
+        "r": 64,
+        "safetensors_sha256": "cb04bf3647ff5f01016cc4aae9d168197abe362d0abe90de5bbe887fd9097450"
+      },
+      "by": {
+        "bucket": {
+          "already_correct_stop": {
+            "train": {
+              "before": 35,
+              "dropped": 0,
+              "kept": 35
+            },
+            "val": {
+              "before": 5,
+              "dropped": 0,
+              "kept": 5
+            }
+          },
+          "automation_rest": {
+            "train": {
+              "before": 52,
+              "dropped": 0,
+              "kept": 52
+            },
+            "val": {
+              "before": 8,
+              "dropped": 0,
+              "kept": 8
+            }
+          },
+          "cli_repo": {
+            "train": {
+              "before": 70,
+              "dropped": 26,
+              "kept": 44
+            },
+            "val": {
+              "before": 5,
+              "dropped": 3,
+              "kept": 2
+            }
+          },
+          "critpt_hard_sci": {
+            "train": {
+              "before": 57,
+              "dropped": 26,
+              "kept": 31
+            },
+            "val": {
+              "before": 3,
+              "dropped": 2,
+              "kept": 1
+            }
+          },
+          "multifile_repo": {
+            "train": {
+              "before": 17,
+              "dropped": 4,
+              "kept": 13
+            },
+            "val": {
+              "before": 1,
+              "dropped": 1,
+              "kept": 0
+            }
+          },
+          "office_api": {
+            "train": {
+              "before": 32,
+              "dropped": 11,
+              "kept": 21
+            },
+            "val": {
+              "before": 4,
+              "dropped": 2,
+              "kept": 2
+            }
+          },
+          "real_hermes_tool": {
+            "train": {
+              "before": 134,
+              "dropped": 0,
+              "kept": 134
+            },
+            "val": {
+              "before": 16,
+              "dropped": 0,
+              "kept": 16
+            }
+          },
+          "real_nemotron_terminal": {
+            "train": {
+              "before": 222,
+              "dropped": 0,
+              "kept": 222
+            },
+            "val": {
+              "before": 28,
+              "dropped": 0,
+              "kept": 28
+            }
+          },
+          "real_swe_smith": {
+            "train": {
+              "before": 183,
+              "dropped": 0,
+              "kept": 183
+            },
+            "val": {
+              "before": 17,
+              "dropped": 0,
+              "kept": 17
+            }
+          },
+          "sci_offline_py": {
+            "train": {
+              "before": 62,
+              "dropped": 29,
+              "kept": 33
+            },
+            "val": {
+              "before": 2,
+              "dropped": 1,
+              "kept": 1
+            }
+          },
+          "sci_terminal": {
+            "train": {
+              "before": 52,
+              "dropped": 0,
+              "kept": 52
+            },
+            "val": {
+              "before": 12,
+              "dropped": 0,
+              "kept": 12
+            }
+          }
+        },
+        "bucket_teacher": {
+          "already_correct_stop | deterministic_stop_control": {
+            "train": {
+              "before": 35,
+              "dropped": 0,
+              "kept": 35
+            },
+            "val": {
+              "before": 5,
+              "dropped": 0,
+              "kept": 5
+            }
+          },
+          "automation_rest | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 22,
+              "dropped": 0,
+              "kept": 22
+            },
+            "val": {
+              "before": 3,
+              "dropped": 0,
+              "kept": 3
+            }
+          },
+          "automation_rest | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 30,
+              "dropped": 0,
+              "kept": 30
+            },
+            "val": {
+              "before": 5,
+              "dropped": 0,
+              "kept": 5
+            }
+          },
+          "cli_repo | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 20,
+              "dropped": 7,
+              "kept": 13
+            },
+            "val": {
+              "before": 3,
+              "dropped": 2,
+              "kept": 1
+            }
+          },
+          "cli_repo | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 50,
+              "dropped": 19,
+              "kept": 31
+            },
+            "val": {
+              "before": 2,
+              "dropped": 1,
+              "kept": 1
+            }
+          },
+          "critpt_hard_sci | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 45,
+              "dropped": 23,
+              "kept": 22
+            },
+            "val": {
+              "before": 2,
+              "dropped": 2,
+              "kept": 0
+            }
+          },
+          "critpt_hard_sci | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 12,
+              "dropped": 3,
+              "kept": 9
+            },
+            "val": {
+              "before": 1,
+              "dropped": 0,
+              "kept": 1
+            }
+          },
+          "multifile_repo | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 8,
+              "dropped": 2,
+              "kept": 6
+            },
+            "val": {
+              "before": 0,
+              "dropped": 0,
+              "kept": 0
+            }
+          },
+          "multifile_repo | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 9,
+              "dropped": 2,
+              "kept": 7
+            },
+            "val": {
+              "before": 1,
+              "dropped": 1,
+              "kept": 0
+            }
+          },
+          "office_api | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 11,
+              "dropped": 2,
+              "kept": 9
+            },
+            "val": {
+              "before": 3,
+              "dropped": 2,
+              "kept": 1
+            }
+          },
+          "office_api | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 21,
+              "dropped": 9,
+              "kept": 12
+            },
+            "val": {
+              "before": 1,
+              "dropped": 0,
+              "kept": 1
+            }
+          },
+          "real_hermes_tool | hf_real:real_hermes_tool": {
+            "train": {
+              "before": 134,
+              "dropped": 0,
+              "kept": 134
+            },
+            "val": {
+              "before": 16,
+              "dropped": 0,
+              "kept": 16
+            }
+          },
+          "real_nemotron_terminal | hf_real:real_nemotron_terminal": {
+            "train": {
+              "before": 222,
+              "dropped": 0,
+              "kept": 222
+            },
+            "val": {
+              "before": 28,
+              "dropped": 0,
+              "kept": 28
+            }
+          },
+          "real_swe_smith | hf_real:real_swe_smith": {
+            "train": {
+              "before": 183,
+              "dropped": 0,
+              "kept": 183
+            },
+            "val": {
+              "before": 17,
+              "dropped": 0,
+              "kept": 17
+            }
+          },
+          "sci_offline_py | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 48,
+              "dropped": 24,
+              "kept": 24
+            },
+            "val": {
+              "before": 2,
+              "dropped": 1,
+              "kept": 1
+            }
+          },
+          "sci_offline_py | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 14,
+              "dropped": 5,
+              "kept": 9
+            },
+            "val": {
+              "before": 0,
+              "dropped": 0,
+              "kept": 0
+            }
+          },
+          "sci_terminal | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 23,
+              "dropped": 0,
+              "kept": 23
+            },
+            "val": {
+              "before": 5,
+              "dropped": 0,
+              "kept": 5
+            }
+          },
+          "sci_terminal | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 29,
+              "dropped": 0,
+              "kept": 29
+            },
+            "val": {
+              "before": 7,
+              "dropped": 0,
+              "kept": 7
+            }
+          }
+        },
+        "teacher": {
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 177,
+              "dropped": 58,
+              "kept": 119
+            },
+            "val": {
+              "before": 18,
+              "dropped": 7,
+              "kept": 11
+            }
+          },
+          "deterministic_stop_control": {
+            "train": {
+              "before": 35,
+              "dropped": 0,
+              "kept": 35
+            },
+            "val": {
+              "before": 5,
+              "dropped": 0,
+              "kept": 5
+            }
+          },
+          "hf_real:real_hermes_tool": {
+            "train": {
+              "before": 134,
+              "dropped": 0,
+              "kept": 134
+            },
+            "val": {
+              "before": 16,
+              "dropped": 0,
+              "kept": 16
+            }
+          },
+          "hf_real:real_nemotron_terminal": {
+            "train": {
+              "before": 222,
+              "dropped": 0,
+              "kept": 222
+            },
+            "val": {
+              "before": 28,
+              "dropped": 0,
+              "kept": 28
+            }
+          },
+          "hf_real:real_swe_smith": {
+            "train": {
+              "before": 183,
+              "dropped": 0,
+              "kept": 183
+            },
+            "val": {
+              "before": 17,
+              "dropped": 0,
+              "kept": 17
+            }
+          },
+          "moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 165,
+              "dropped": 38,
+              "kept": 127
+            },
+            "val": {
+              "before": 17,
+              "dropped": 2,
+              "kept": 15
+            }
+          }
+        },
+        "wave": {
+          "wave1": {
+            "train": {
+              "before": 251,
+              "dropped": 66,
+              "kept": 185
+            },
+            "val": {
+              "before": 28,
+              "dropped": 6,
+              "kept": 22
+            }
+          },
+          "wave2": {
+            "train": {
+              "before": 126,
+              "dropped": 30,
+              "kept": 96
+            },
+            "val": {
+              "before": 12,
+              "dropped": 3,
+              "kept": 9
+            }
+          },
+          "wave3_real_subset": {
+            "train": {
+              "before": 539,
+              "dropped": 0,
+              "kept": 539
+            },
+            "val": {
+              "before": 61,
+              "dropped": 0,
+              "kept": 61
+            }
+          }
+        }
+      },
+      "counts": {
+        "train": {
+          "before": 916,
+          "before_close_tokens_if_regular": 366260,
+          "dropped": 96,
+          "irregular_boundary": 6,
+          "kept": 820,
+          "last_batch_rows": 4,
+          "literal_return_in_response": 62,
+          "synthetic_review": 191,
+          "target_tokens": 515959,
+          "updates_per_epoch": 103
+        },
+        "val": {
+          "before": 101,
+          "before_close_tokens_if_regular": 24167,
+          "dropped": 9,
+          "irregular_boundary": 1,
+          "kept": 92,
+          "literal_return_in_response": 3,
+          "synthetic_review": 19,
+          "target_tokens": 37665
+        }
+      },
+      "log": {
+        "also_matches": "modal_step3_v2_train_and_gate_receipt.json",
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.6592,
+            "val_loss": 0.4893
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.4292,
+            "val_loss": 0.4626
+          }
+        ],
+        "file": "wave2_showdown.log",
+        "lines": [
+          917,
+          1008,
+          1009,
+          1010
+        ],
+        "min_val_epoch": 2,
+        "train_before": 916,
+        "train_kept": 820,
+        "val_before": 101,
+        "val_kept": 92
+      },
+      "rows": 1017,
+      "split": {
+        "train": {
+          "dropped_families_sha256": "0c30924eaecf6d09082e2b594853d994bbf6360ac3316dfd59199a650dbaf0f3",
+          "kept_families_sha256": "9842189cec0f47de8985cee4fbc335a77ff5a94293ddc7bf4cf4a4ad520371e1",
+          "visible_markers_after_cap": {
+            "already_correct_stop": {
+              "final_answer": 35,
+              "rows": 35
+            },
+            "automation_rest": {
+              "final_api_action": 52,
+              "return_tag": 1,
+              "rows": 52
+            },
+            "cli_repo": {
+              "code_fence": 44,
+              "return_tag": 44,
+              "rows": 44
+            },
+            "critpt_hard_sci": {
+              "code_fence": 31,
+              "final_answer": 31,
+              "rows": 31
+            },
+            "multifile_repo": {
+              "code_fence": 13,
+              "return_tag": 13,
+              "rows": 13
+            },
+            "office_api": {
+              "code_fence": 21,
+              "final_json": 21,
+              "rows": 21
+            },
+            "real_hermes_tool": {
+              "code_fence": 1,
+              "rows": 134
+            },
+            "real_nemotron_terminal": {
+              "rows": 222
+            },
+            "real_swe_smith": {
+              "rows": 183
+            },
+            "sci_offline_py": {
+              "code_fence": 33,
+              "final_answer": 33,
+              "rows": 33
+            },
+            "sci_terminal": {
+              "final_action": 52,
+              "rows": 52
+            }
+          },
+          "worldstate_after_cap": {
+            "by_path": {
+              "assays/mm_fit.csv": {
+                "SUBMIT": 9
+              },
+              "data/pipe_drop.csv": {
+                "POLL": 8
+              },
+              "out/arrhenius_k.csv": {
+                "POLL": 8
+              },
+              "results/boltzmann_energy.csv": {
+                "SUBMIT": 9
+              },
+              "runs/hohmann_dv.csv": {
+                "SUBMIT": 10
+              },
+              "sim/isotope_act.csv": {
+                "POLL": 8
+              }
+            },
+            "by_variant_parity": {
+              "even_SUBMIT": 28,
+              "odd_POLL": 24
+            },
+            "labels": {
+              "POLL": 24,
+              "SUBMIT": 28
+            },
+            "matching_payloads": 52,
+            "paths_with_both_actions": 0
+          }
+        },
+        "val": {
+          "dropped_families_sha256": "0526a38fef1f12b0601ae861e54c4d24ed2fe4b5767a4a01d1e44a630d6dc9f4",
+          "kept_families_sha256": "f1fc6d43ff3842d47fc17da0c494188f2fde36e4b31b73f5d5c2933c5dd739de",
+          "visible_markers_after_cap": {
+            "already_correct_stop": {
+              "final_answer": 5,
+              "rows": 5
+            },
+            "automation_rest": {
+              "final_api_action": 8,
+              "rows": 8
+            },
+            "cli_repo": {
+              "code_fence": 2,
+              "return_tag": 2,
+              "rows": 2
+            },
+            "critpt_hard_sci": {
+              "code_fence": 1,
+              "final_answer": 1,
+              "rows": 1
+            },
+            "office_api": {
+              "code_fence": 2,
+              "final_json": 2,
+              "rows": 2
+            },
+            "real_hermes_tool": {
+              "rows": 16
+            },
+            "real_nemotron_terminal": {
+              "rows": 28
+            },
+            "real_swe_smith": {
+              "rows": 17
+            },
+            "sci_offline_py": {
+              "code_fence": 1,
+              "final_answer": 1,
+              "rows": 1
+            },
+            "sci_terminal": {
+              "final_action": 12,
+              "rows": 12
+            }
+          },
+          "worldstate_after_cap": {
+            "by_path": {
+              "assays/mm_fit.csv": {
+                "SUBMIT": 1
+              },
+              "data/pipe_drop.csv": {
+                "POLL": 3
+              },
+              "out/arrhenius_k.csv": {
+                "POLL": 2
+              },
+              "results/boltzmann_energy.csv": {
+                "SUBMIT": 2
+              },
+              "runs/hohmann_dv.csv": {
+                "SUBMIT": 1
+              },
+              "sim/isotope_act.csv": {
+                "POLL": 3
+              }
+            },
+            "by_variant_parity": {
+              "even_SUBMIT": 4,
+              "odd_POLL": 8
+            },
+            "labels": {
+              "POLL": 8,
+              "SUBMIT": 4
+            },
+            "matching_payloads": 12,
+            "paths_with_both_actions": 0
+          }
+        }
+      }
+    },
+    "v3": {
+      "archive": {
+        "archive_sha256": "5d5ffc5024a72ac6b978e801e628fe5cfc64171272a4a68ce734f014d67f2dd6",
+        "base_model_name_or_path": "Qwen/Qwen3.5-9B",
+        "config_sha256": "e35b1621af34d1c73aa41ec42aedfb13ec8a3547e036ecc4db1d5c49841e3092",
+        "f32_matrices": 256,
+        "lora_alpha": 128,
+        "lora_dropout": 0.05,
+        "modules": {
+          "down_proj": 32,
+          "gate_proj": 32,
+          "k_proj": 8,
+          "o_proj": 8,
+          "q_proj": 8,
+          "up_proj": 32,
+          "v_proj": 8
+        },
+        "name": "adapter_E_exec_recover_v3.tar.gz",
+        "parameters": 116391936,
+        "peft_version": "0.22.0",
+        "r": 64,
+        "safetensors_sha256": "09d925a0b1de11355680284c3ca8f8ef4d687de4e7ae22b28c564bb8b0daf6d0"
+      },
+      "by": {
+        "bucket": {
+          "already_correct_stop": {
+            "train": {
+              "before": 34,
+              "dropped": 0,
+              "kept": 34
+            },
+            "val": {
+              "before": 6,
+              "dropped": 0,
+              "kept": 6
+            }
+          },
+          "automation_rest": {
+            "train": {
+              "before": 57,
+              "dropped": 0,
+              "kept": 57
+            },
+            "val": {
+              "before": 3,
+              "dropped": 0,
+              "kept": 3
+            }
+          },
+          "bash_sci_kimi": {
+            "train": {
+              "before": 65,
+              "dropped": 52,
+              "kept": 13
+            },
+            "val": {
+              "before": 8,
+              "dropped": 7,
+              "kept": 1
+            }
+          },
+          "cli_repo": {
+            "train": {
+              "before": 68,
+              "dropped": 25,
+              "kept": 43
+            },
+            "val": {
+              "before": 7,
+              "dropped": 4,
+              "kept": 3
+            }
+          },
+          "cli_withheld_v3": {
+            "train": {
+              "before": 74,
+              "dropped": 54,
+              "kept": 20
+            },
+            "val": {
+              "before": 10,
+              "dropped": 7,
+              "kept": 3
+            }
+          },
+          "critpt_hard_sci": {
+            "train": {
+              "before": 56,
+              "dropped": 26,
+              "kept": 30
+            },
+            "val": {
+              "before": 4,
+              "dropped": 2,
+              "kept": 2
+            }
+          },
+          "critpt_live_repl": {
+            "train": {
+              "before": 107,
+              "dropped": 38,
+              "kept": 69
+            },
+            "val": {
+              "before": 13,
+              "dropped": 4,
+              "kept": 9
+            }
+          },
+          "multifile_repo": {
+            "train": {
+              "before": 18,
+              "dropped": 5,
+              "kept": 13
+            },
+            "val": {
+              "before": 0,
+              "dropped": 0,
+              "kept": 0
+            }
+          },
+          "office_api": {
+            "train": {
+              "before": 33,
+              "dropped": 12,
+              "kept": 21
+            },
+            "val": {
+              "before": 3,
+              "dropped": 1,
+              "kept": 2
+            }
+          },
+          "sci_offline_py": {
+            "train": {
+              "before": 58,
+              "dropped": 27,
+              "kept": 31
+            },
+            "val": {
+              "before": 6,
+              "dropped": 3,
+              "kept": 3
+            }
+          },
+          "sci_terminal": {
+            "train": {
+              "before": 55,
+              "dropped": 0,
+              "kept": 55
+            },
+            "val": {
+              "before": 9,
+              "dropped": 0,
+              "kept": 9
+            }
+          }
+        },
+        "bucket_teacher": {
+          "already_correct_stop | deterministic_stop_control": {
+            "train": {
+              "before": 34,
+              "dropped": 0,
+              "kept": 34
+            },
+            "val": {
+              "before": 6,
+              "dropped": 0,
+              "kept": 6
+            }
+          },
+          "automation_rest | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 23,
+              "dropped": 0,
+              "kept": 23
+            },
+            "val": {
+              "before": 2,
+              "dropped": 0,
+              "kept": 2
+            }
+          },
+          "automation_rest | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 34,
+              "dropped": 0,
+              "kept": 34
+            },
+            "val": {
+              "before": 1,
+              "dropped": 0,
+              "kept": 1
+            }
+          },
+          "bash_sci_kimi | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 37,
+              "dropped": 30,
+              "kept": 7
+            },
+            "val": {
+              "before": 2,
+              "dropped": 2,
+              "kept": 0
+            }
+          },
+          "bash_sci_kimi | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 28,
+              "dropped": 22,
+              "kept": 6
+            },
+            "val": {
+              "before": 6,
+              "dropped": 5,
+              "kept": 1
+            }
+          },
+          "cli_repo | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 21,
+              "dropped": 7,
+              "kept": 14
+            },
+            "val": {
+              "before": 2,
+              "dropped": 2,
+              "kept": 0
+            }
+          },
+          "cli_repo | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 47,
+              "dropped": 18,
+              "kept": 29
+            },
+            "val": {
+              "before": 5,
+              "dropped": 2,
+              "kept": 3
+            }
+          },
+          "cli_withheld_v3 | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 52,
+              "dropped": 39,
+              "kept": 13
+            },
+            "val": {
+              "before": 8,
+              "dropped": 7,
+              "kept": 1
+            }
+          },
+          "cli_withheld_v3 | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 22,
+              "dropped": 15,
+              "kept": 7
+            },
+            "val": {
+              "before": 2,
+              "dropped": 0,
+              "kept": 2
+            }
+          },
+          "critpt_hard_sci | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 44,
+              "dropped": 23,
+              "kept": 21
+            },
+            "val": {
+              "before": 3,
+              "dropped": 2,
+              "kept": 1
+            }
+          },
+          "critpt_hard_sci | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 12,
+              "dropped": 3,
+              "kept": 9
+            },
+            "val": {
+              "before": 1,
+              "dropped": 0,
+              "kept": 1
+            }
+          },
+          "critpt_live_repl | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 85,
+              "dropped": 22,
+              "kept": 63
+            },
+            "val": {
+              "before": 10,
+              "dropped": 3,
+              "kept": 7
+            }
+          },
+          "critpt_live_repl | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 22,
+              "dropped": 16,
+              "kept": 6
+            },
+            "val": {
+              "before": 3,
+              "dropped": 1,
+              "kept": 2
+            }
+          },
+          "multifile_repo | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 8,
+              "dropped": 2,
+              "kept": 6
+            },
+            "val": {
+              "before": 0,
+              "dropped": 0,
+              "kept": 0
+            }
+          },
+          "multifile_repo | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 10,
+              "dropped": 3,
+              "kept": 7
+            },
+            "val": {
+              "before": 0,
+              "dropped": 0,
+              "kept": 0
+            }
+          },
+          "office_api | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 13,
+              "dropped": 4,
+              "kept": 9
+            },
+            "val": {
+              "before": 1,
+              "dropped": 0,
+              "kept": 1
+            }
+          },
+          "office_api | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 20,
+              "dropped": 8,
+              "kept": 12
+            },
+            "val": {
+              "before": 2,
+              "dropped": 1,
+              "kept": 1
+            }
+          },
+          "sci_offline_py | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 45,
+              "dropped": 22,
+              "kept": 23
+            },
+            "val": {
+              "before": 5,
+              "dropped": 3,
+              "kept": 2
+            }
+          },
+          "sci_offline_py | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 13,
+              "dropped": 5,
+              "kept": 8
+            },
+            "val": {
+              "before": 1,
+              "dropped": 0,
+              "kept": 1
+            }
+          },
+          "sci_terminal | deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 25,
+              "dropped": 0,
+              "kept": 25
+            },
+            "val": {
+              "before": 3,
+              "dropped": 0,
+              "kept": 3
+            }
+          },
+          "sci_terminal | moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 30,
+              "dropped": 0,
+              "kept": 30
+            },
+            "val": {
+              "before": 6,
+              "dropped": 0,
+              "kept": 6
+            }
+          }
+        },
+        "teacher": {
+          "deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": {
+            "train": {
+              "before": 353,
+              "dropped": 149,
+              "kept": 204
+            },
+            "val": {
+              "before": 36,
+              "dropped": 19,
+              "kept": 17
+            }
+          },
+          "deterministic_stop_control": {
+            "train": {
+              "before": 34,
+              "dropped": 0,
+              "kept": 34
+            },
+            "val": {
+              "before": 6,
+              "dropped": 0,
+              "kept": 6
+            }
+          },
+          "moonshotai/Kimi-K3.1-Pro": {
+            "train": {
+              "before": 238,
+              "dropped": 90,
+              "kept": 148
+            },
+            "val": {
+              "before": 27,
+              "dropped": 9,
+              "kept": 18
+            }
+          }
+        },
+        "wave": {
+          "wave1": {
+            "train": {
+              "before": 248,
+              "dropped": 64,
+              "kept": 184
+            },
+            "val": {
+              "before": 31,
+              "dropped": 8,
+              "kept": 23
+            }
+          },
+          "wave2": {
+            "train": {
+              "before": 131,
+              "dropped": 31,
+              "kept": 100
+            },
+            "val": {
+              "before": 7,
+              "dropped": 2,
+              "kept": 5
+            }
+          },
+          "wave3_generated": {
+            "train": {
+              "before": 246,
+              "dropped": 144,
+              "kept": 102
+            },
+            "val": {
+              "before": 31,
+              "dropped": 18,
+              "kept": 13
+            }
+          }
+        }
+      },
+      "counts": {
+        "train": {
+          "before": 625,
+          "before_close_tokens_if_regular": 490323,
+          "dropped": 239,
+          "irregular_boundary": 0,
+          "kept": 386,
+          "last_batch_rows": 2,
+          "literal_return_in_response": 94,
+          "synthetic_review": 0,
+          "target_tokens": 662193,
+          "updates_per_epoch": 49
+        },
+        "val": {
+          "before": 69,
+          "before_close_tokens_if_regular": 52741,
+          "dropped": 28,
+          "irregular_boundary": 0,
+          "kept": 41,
+          "literal_return_in_response": 9,
+          "synthetic_review": 0,
+          "target_tokens": 69349
+        }
+      },
+      "log": {
+        "epochs": [
+          {
+            "epoch": 1,
+            "train_loss": 0.7489,
+            "val_loss": 0.615
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.5354,
+            "val_loss": 0.5795
+          }
+        ],
+        "file": "part_a_then_b.log",
+        "lines": [
+          1619,
+          1709,
+          1710,
+          1711
+        ],
+        "min_val_epoch": 2,
+        "train_before": 625,
+        "train_kept": 386,
+        "val_before": 69,
+        "val_kept": 41
+      },
+      "rows": 694,
+      "split": {
+        "train": {
+          "dropped_families_sha256": "fd5ad1856bd7e9bc7951c445199826ebba73fcaa99ac22e1f00cdecc53a0df58",
+          "kept_families_sha256": "d12ea17d3da88627a975e2cca249ce3758c9e929aa2b7fd25454668d8bddcab3",
+          "visible_markers_after_cap": {
+            "already_correct_stop": {
+              "final_answer": 34,
+              "rows": 34
+            },
+            "automation_rest": {
+              "final_api_action": 57,
+              "return_tag": 1,
+              "rows": 57
+            },
+            "bash_sci_kimi": {
+              "code_fence": 13,
+              "return_tag": 12,
+              "rows": 13
+            },
+            "cli_repo": {
+              "code_fence": 43,
+              "return_tag": 43,
+              "rows": 43
+            },
+            "cli_withheld_v3": {
+              "code_fence": 20,
+              "return_tag": 20,
+              "rows": 20
+            },
+            "critpt_hard_sci": {
+              "code_fence": 30,
+              "final_answer": 30,
+              "rows": 30
+            },
+            "critpt_live_repl": {
+              "code_fence": 69,
+              "final_answer": 69,
+              "first_script_rc_0": 46,
+              "first_script_rc_1": 23,
+              "rows": 69
+            },
+            "multifile_repo": {
+              "code_fence": 13,
+              "return_tag": 13,
+              "rows": 13
+            },
+            "office_api": {
+              "code_fence": 21,
+              "final_json": 21,
+              "rows": 21
+            },
+            "sci_offline_py": {
+              "code_fence": 31,
+              "final_answer": 31,
+              "rows": 31
+            },
+            "sci_terminal": {
+              "final_action": 55,
+              "rows": 55
+            }
+          },
+          "worldstate_after_cap": {
+            "by_path": {
+              "assays/mm_fit.csv": {
+                "SUBMIT": 10
+              },
+              "data/pipe_drop.csv": {
+                "POLL": 7
+              },
+              "out/arrhenius_k.csv": {
+                "POLL": 10
+              },
+              "results/boltzmann_energy.csv": {
+                "SUBMIT": 8
+              },
+              "runs/hohmann_dv.csv": {
+                "SUBMIT": 10
+              },
+              "sim/isotope_act.csv": {
+                "POLL": 10
+              }
+            },
+            "by_variant_parity": {
+              "even_SUBMIT": 28,
+              "odd_POLL": 27
+            },
+            "labels": {
+              "POLL": 27,
+              "SUBMIT": 28
+            },
+            "matching_payloads": 55,
+            "paths_with_both_actions": 0
+          }
+        },
+        "val": {
+          "dropped_families_sha256": "0c401b1b7a3133e2cde7a309149f5d8cd738f443fc49504fce8bf5c09ad61aea",
+          "kept_families_sha256": "6d023c30e2c3ec07d6a1baf97c053095e8862b3a52ebe63aedef0a7ad6f46267",
+          "visible_markers_after_cap": {
+            "already_correct_stop": {
+              "final_answer": 6,
+              "rows": 6
+            },
+            "automation_rest": {
+              "final_api_action": 3,
+              "rows": 3
+            },
+            "bash_sci_kimi": {
+              "code_fence": 1,
+              "return_tag": 1,
+              "rows": 1
+            },
+            "cli_repo": {
+              "code_fence": 3,
+              "return_tag": 3,
+              "rows": 3
+            },
+            "cli_withheld_v3": {
+              "code_fence": 3,
+              "return_tag": 3,
+              "rows": 3
+            },
+            "critpt_hard_sci": {
+              "code_fence": 2,
+              "final_answer": 2,
+              "rows": 2
+            },
+            "critpt_live_repl": {
+              "code_fence": 9,
+              "final_answer": 9,
+              "first_script_rc_0": 8,
+              "first_script_rc_1": 1,
+              "rows": 9
+            },
+            "office_api": {
+              "code_fence": 2,
+              "final_json": 2,
+              "rows": 2
+            },
+            "sci_offline_py": {
+              "code_fence": 3,
+              "final_answer": 3,
+              "rows": 3
+            },
+            "sci_terminal": {
+              "final_action": 9,
+              "rows": 9
+            }
+          },
+          "worldstate_after_cap": {
+            "by_path": {
+              "data/pipe_drop.csv": {
+                "POLL": 4
+              },
+              "results/boltzmann_energy.csv": {
+                "SUBMIT": 3
+              },
+              "runs/hohmann_dv.csv": {
+                "SUBMIT": 1
+              },
+              "sim/isotope_act.csv": {
+                "POLL": 1
+              }
+            },
+            "by_variant_parity": {
+              "even_SUBMIT": 4,
+              "odd_POLL": 5
+            },
+            "labels": {
+              "POLL": 5,
+              "SUBMIT": 4
+            },
+            "matching_payloads": 9,
+            "paths_with_both_actions": 0
+          }
+        }
+      }
+    }
+  },
+  "seed": 20261218,
+  "sources_sha256": {
+    "build_e_exec_recover_minsky.py": "dc13d705d513e2512101186ccb420844b6aa67043b6ffdeab9ca6e5c965a42b4",
+    "build_wave2_aa_expansion.py": "71fd854219042eb6c38039762f22dfd8124a6f0ee3084d80d86d1f332b1a691f",
+    "build_wave3_pure_baseten_kimi.py": "454a3dc3ff9a4e055aa292d3fb096ae203381660c12ae7a57005caa8c53d3832",
+    "grab_wave3_real_corpora.py": "f5aed82856b80743b6ec7978cde64bb30047bafbe541b6ccd3a26ad8a663f6b5",
+    "modal_e_exec_recover_train_and_gate.py": "fae74409931ba647d0d09fb112c72fb5c8babf0cd9f68698a34fc7c5157ad700",
+    "modal_onpolicy_9b_score_repair.py": "b0adf9c4f098d27ce90cbefd4ee31cdbf9fb38fb3d134f0c03c080291535864f",
+    "receipts/modal_step3_v1_train_and_gate_receipt.json": "2b9da3dbd5ce8f4145d90bb1ca30d0e19f8bc51ad068afff905335300a4b086c",
+    "receipts/modal_step3_v2_train_and_gate_receipt.json": "7748bdfd62e3c6f32682cbd473f8f4ea8797e246c13d9e55b806993b8ddf10a5",
+    "run_part_a_then_b.py": "a52a6b5a8c7bd97ca87a1fa389b46451a38ad00840e39a21611aecc41bd397f9",
+    "run_wave2_and_showdown.py": "478854d6b85645eadfbd38d521abf7d822e55de8e3355cc03c5eb6e603121f97"
+  },
+  "tokenizer": {
+    "base_eos_not_used": "<|endoftext|>",
+    "base_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "base_vocab_before_config": 248066,
+    "control_ids": {
+      "</think>": 248069,
+      "<think>": 248068,
+      "<|im_end|>": 248046,
+      "<|im_start|>": 248045
+    },
+    "families_rendered_by_both_templates": 1294,
+    "gguf": "Qwen3.5-9B-Q8_0.gguf",
+    "gguf_header_bytes": 10943081,
+    "gguf_header_sha256": "9d97260a48503ac5ab2be006fd4f1981bccce146542a6a2a9f7c5331a9eda001",
+    "input_sha256": {
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "tokenizer.json": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+      "tokenizer_config.json": "3891e840d7dc5fca0af33d3a25083a735e36fe06214e3f707024820cb6b9f89c"
+    },
+    "instruct_eos": 248046,
+    "instruct_template_sha256": "7f0e529032c25183bcd66c7f238da2d377f43be754a94e2725a58c4e16d2ed67",
+    "jinja2": "3.1.6",
+    "matched_bpe_merges": 247587,
+    "matched_padding_ids": 243,
+    "matched_vocabulary": 248077,
+    "token_lengths_sha256": "8f11f70172768258a94d85c956b736eae3efdf25f7fe98e8130f5c337acc3ac9",
+    "tokenizers": "0.23.2"
+  },
+  "v4": {
+    "bucket_if_renamed": {
+      "cli_repo": 75,
+      "sci_offline_py": 64,
+      "sci_terminal": 64
+    },
+    "fields_present": {
+      "bucket": 694,
+      "expected_total": 36,
+      "family_id": 694,
+      "gold_float": 244,
+      "id": 694,
+      "prompt": 694,
+      "response": 694,
+      "system": 694,
+      "teacher": 694,
+      "verified_0.1pct": 64,
+      "verified_expected_total": 36,
+      "verified_stop": 40,
+      "verified_withheld_tests": 93,
+      "verified_worldstate": 64,
+      "world_state": 64
+    },
+    "file_present": false,
+    "original_domain_filter": 0
+  },
+  "worldstate_before_split_and_cap": {
+    "by_path": {
+      "assays/mm_fit.csv": {
+        "SUBMIT": 10
+      },
+      "data/pipe_drop.csv": {
+        "POLL": 11
+      },
+      "out/arrhenius_k.csv": {
+        "POLL": 10
+      },
+      "results/boltzmann_energy.csv": {
+        "SUBMIT": 11
+      },
+      "runs/hohmann_dv.csv": {
+        "SUBMIT": 11
+      },
+      "sim/isotope_act.csv": {
+        "POLL": 11
+      }
+    },
+    "by_variant_parity": {
+      "even_SUBMIT": 32,
+      "odd_POLL": 32
+    },
+    "labels": {
+      "POLL": 32,
+      "SUBMIT": 32
+    },
+    "matching_payloads": 64,
+    "paths_with_both_actions": 0
+  }
+}

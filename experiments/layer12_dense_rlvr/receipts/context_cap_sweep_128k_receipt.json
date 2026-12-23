@@ -1,0 +1,3924 @@
+{
+  "model_id": "Qwen/Qwen3.5-9B",
+  "adapter_dir": "/content/minsky_runs/full_run/grpo_lora",
+  "sweep_a_caps": [
+    2048,
+    4096,
+    8192,
+    16384,
+    32768,
+    131072
+  ],
+  "sweep_a": {
+    "q2_real_repo_selective_load": {
+      "2048": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 570.8,
+          "mean_final_kv": 570.8,
+          "mean_wall_s": 6.149,
+          "total_wall_s": 24.62,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": false,
+              "peak_kv": 643,
+              "final_kv": 643,
+              "gen_toks": 408,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.807
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": false,
+              "peak_kv": 334,
+              "final_kv": 334,
+              "gen_toks": 99,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 1.779
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": false,
+              "peak_kv": 621,
+              "final_kv": 621,
+              "gen_toks": 392,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.03
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": false,
+              "peak_kv": 685,
+              "final_kv": 685,
+              "gen_toks": 444,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.981
+            }
+          ],
+          "peak_vram_mib": 18396.4
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 0.75,
+          "trunc_rate": 0.25,
+          "mean_peak_kv": 1942.0,
+          "mean_final_kv": 1083.0,
+          "mean_wall_s": 20.714,
+          "total_wall_s": 82.86,
+          "op_totals": {
+            "push": 57,
+            "pop": 56,
+            "commit": 0,
+            "load": 3,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": false,
+              "peak_kv": 1790,
+              "final_kv": 948,
+              "gen_toks": 524,
+              "truncated": true,
+              "ops": {
+                "push": 12,
+                "pop": 11,
+                "commit": 0,
+                "load": 0,
+                "read_file": 12,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 16.419
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": true,
+              "peak_kv": 2046,
+              "final_kv": 1128,
+              "gen_toks": 713,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.171
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": true,
+              "peak_kv": 1949,
+              "final_kv": 1081,
+              "gen_toks": 667,
+              "truncated": false,
+              "ops": {
+                "push": 14,
+                "pop": 14,
+                "commit": 0,
+                "load": 1,
+                "read_file": 13,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 20.695
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": true,
+              "peak_kv": 1983,
+              "final_kv": 1175,
+              "gen_toks": 759,
+              "truncated": false,
+              "ops": {
+                "push": 16,
+                "pop": 16,
+                "commit": 0,
+                "load": 1,
+                "read_file": 15,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 23.571
+            }
+          ],
+          "peak_vram_mib": 18683.4
+        }
+      },
+      "4096": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 570.8,
+          "mean_final_kv": 570.8,
+          "mean_wall_s": 6.047,
+          "total_wall_s": 24.19,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": false,
+              "peak_kv": 643,
+              "final_kv": 643,
+              "gen_toks": 408,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.329
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": false,
+              "peak_kv": 334,
+              "final_kv": 334,
+              "gen_toks": 99,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 1.79
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": false,
+              "peak_kv": 621,
+              "final_kv": 621,
+              "gen_toks": 392,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.069
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": false,
+              "peak_kv": 685,
+              "final_kv": 685,
+              "gen_toks": 444,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 8.0
+            }
+          ],
+          "peak_vram_mib": 18396.4
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 1.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 2031.2,
+          "mean_final_kv": 1127.5,
+          "mean_wall_s": 22.186,
+          "total_wall_s": 88.75,
+          "op_totals": {
+            "push": 60,
+            "pop": 60,
+            "commit": 0,
+            "load": 4,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": true,
+              "peak_kv": 2147,
+              "final_kv": 1126,
+              "gen_toks": 711,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.114
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": true,
+              "peak_kv": 2046,
+              "final_kv": 1128,
+              "gen_toks": 713,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.177
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": true,
+              "peak_kv": 1949,
+              "final_kv": 1081,
+              "gen_toks": 667,
+              "truncated": false,
+              "ops": {
+                "push": 14,
+                "pop": 14,
+                "commit": 0,
+                "load": 1,
+                "read_file": 13,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 20.765
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": true,
+              "peak_kv": 1983,
+              "final_kv": 1175,
+              "gen_toks": 759,
+              "truncated": false,
+              "ops": {
+                "push": 16,
+                "pop": 16,
+                "commit": 0,
+                "load": 1,
+                "read_file": 15,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 23.689
+            }
+          ],
+          "peak_vram_mib": 18683.4
+        }
+      },
+      "8192": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 570.8,
+          "mean_final_kv": 570.8,
+          "mean_wall_s": 6.054,
+          "total_wall_s": 24.22,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": false,
+              "peak_kv": 643,
+              "final_kv": 643,
+              "gen_toks": 408,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.356
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": false,
+              "peak_kv": 334,
+              "final_kv": 334,
+              "gen_toks": 99,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 1.788
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": false,
+              "peak_kv": 621,
+              "final_kv": 621,
+              "gen_toks": 392,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.075
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": false,
+              "peak_kv": 685,
+              "final_kv": 685,
+              "gen_toks": 444,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.998
+            }
+          ],
+          "peak_vram_mib": 18396.4
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 1.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 2031.2,
+          "mean_final_kv": 1127.5,
+          "mean_wall_s": 22.212,
+          "total_wall_s": 88.85,
+          "op_totals": {
+            "push": 60,
+            "pop": 60,
+            "commit": 0,
+            "load": 4,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": true,
+              "peak_kv": 2147,
+              "final_kv": 1126,
+              "gen_toks": 711,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.125
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": true,
+              "peak_kv": 2046,
+              "final_kv": 1128,
+              "gen_toks": 713,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.19
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": true,
+              "peak_kv": 1949,
+              "final_kv": 1081,
+              "gen_toks": 667,
+              "truncated": false,
+              "ops": {
+                "push": 14,
+                "pop": 14,
+                "commit": 0,
+                "load": 1,
+                "read_file": 13,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 20.834
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": true,
+              "peak_kv": 1983,
+              "final_kv": 1175,
+              "gen_toks": 759,
+              "truncated": false,
+              "ops": {
+                "push": 16,
+                "pop": 16,
+                "commit": 0,
+                "load": 1,
+                "read_file": 15,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 23.697
+            }
+          ],
+          "peak_vram_mib": 18683.4
+        }
+      },
+      "16384": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 570.8,
+          "mean_final_kv": 570.8,
+          "mean_wall_s": 6.037,
+          "total_wall_s": 24.15,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": false,
+              "peak_kv": 643,
+              "final_kv": 643,
+              "gen_toks": 408,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.328
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": false,
+              "peak_kv": 334,
+              "final_kv": 334,
+              "gen_toks": 99,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 1.786
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": false,
+              "peak_kv": 621,
+              "final_kv": 621,
+              "gen_toks": 392,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.055
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": false,
+              "peak_kv": 685,
+              "final_kv": 685,
+              "gen_toks": 444,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.977
+            }
+          ],
+          "peak_vram_mib": 18396.4
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 1.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 2031.2,
+          "mean_final_kv": 1127.5,
+          "mean_wall_s": 22.187,
+          "total_wall_s": 88.75,
+          "op_totals": {
+            "push": 60,
+            "pop": 60,
+            "commit": 0,
+            "load": 4,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": true,
+              "peak_kv": 2147,
+              "final_kv": 1126,
+              "gen_toks": 711,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.103
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": true,
+              "peak_kv": 2046,
+              "final_kv": 1128,
+              "gen_toks": 713,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.169
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": true,
+              "peak_kv": 1949,
+              "final_kv": 1081,
+              "gen_toks": 667,
+              "truncated": false,
+              "ops": {
+                "push": 14,
+                "pop": 14,
+                "commit": 0,
+                "load": 1,
+                "read_file": 13,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 20.805
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": true,
+              "peak_kv": 1983,
+              "final_kv": 1175,
+              "gen_toks": 759,
+              "truncated": false,
+              "ops": {
+                "push": 16,
+                "pop": 16,
+                "commit": 0,
+                "load": 1,
+                "read_file": 15,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 23.671
+            }
+          ],
+          "peak_vram_mib": 18683.4
+        }
+      },
+      "32768": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 570.8,
+          "mean_final_kv": 570.8,
+          "mean_wall_s": 6.048,
+          "total_wall_s": 24.19,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": false,
+              "peak_kv": 643,
+              "final_kv": 643,
+              "gen_toks": 408,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.336
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": false,
+              "peak_kv": 334,
+              "final_kv": 334,
+              "gen_toks": 99,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 1.79
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": false,
+              "peak_kv": 621,
+              "final_kv": 621,
+              "gen_toks": 392,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.064
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": false,
+              "peak_kv": 685,
+              "final_kv": 685,
+              "gen_toks": 444,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 8.0
+            }
+          ],
+          "peak_vram_mib": 18396.4
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 1.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 2031.2,
+          "mean_final_kv": 1127.5,
+          "mean_wall_s": 22.166,
+          "total_wall_s": 88.67,
+          "op_totals": {
+            "push": 60,
+            "pop": 60,
+            "commit": 0,
+            "load": 4,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": true,
+              "peak_kv": 2147,
+              "final_kv": 1126,
+              "gen_toks": 711,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.13
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": true,
+              "peak_kv": 2046,
+              "final_kv": 1128,
+              "gen_toks": 713,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.137
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": true,
+              "peak_kv": 1949,
+              "final_kv": 1081,
+              "gen_toks": 667,
+              "truncated": false,
+              "ops": {
+                "push": 14,
+                "pop": 14,
+                "commit": 0,
+                "load": 1,
+                "read_file": 13,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 20.773
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": true,
+              "peak_kv": 1983,
+              "final_kv": 1175,
+              "gen_toks": 759,
+              "truncated": false,
+              "ops": {
+                "push": 16,
+                "pop": 16,
+                "commit": 0,
+                "load": 1,
+                "read_file": 15,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 23.624
+            }
+          ],
+          "peak_vram_mib": 18683.4
+        }
+      },
+      "131072": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 570.8,
+          "mean_final_kv": 570.8,
+          "mean_wall_s": 6.004,
+          "total_wall_s": 24.02,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": false,
+              "peak_kv": 643,
+              "final_kv": 643,
+              "gen_toks": 408,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.295
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": false,
+              "peak_kv": 334,
+              "final_kv": 334,
+              "gen_toks": 99,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 1.774
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": false,
+              "peak_kv": 621,
+              "final_kv": 621,
+              "gen_toks": 392,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.012
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": false,
+              "peak_kv": 685,
+              "final_kv": 685,
+              "gen_toks": 444,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 7.934
+            }
+          ],
+          "peak_vram_mib": 18396.4
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 1.0,
+          "trunc_rate": 0.0,
+          "mean_peak_kv": 2031.2,
+          "mean_final_kv": 1127.5,
+          "mean_wall_s": 22.076,
+          "total_wall_s": 88.31,
+          "op_totals": {
+            "push": 60,
+            "pop": 60,
+            "commit": 0,
+            "load": 4,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q2_stream_load_14f_18888",
+              "ok": true,
+              "peak_kv": 2147,
+              "final_kv": 1126,
+              "gen_toks": 711,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.005
+            },
+            {
+              "id": "q2_stream_load_14f_19380",
+              "ok": true,
+              "peak_kv": 2046,
+              "final_kv": 1128,
+              "gen_toks": 713,
+              "truncated": false,
+              "ops": {
+                "push": 15,
+                "pop": 15,
+                "commit": 0,
+                "load": 1,
+                "read_file": 14,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 22.088
+            },
+            {
+              "id": "q2_stream_load_13f_89134",
+              "ok": true,
+              "peak_kv": 1949,
+              "final_kv": 1081,
+              "gen_toks": 667,
+              "truncated": false,
+              "ops": {
+                "push": 14,
+                "pop": 14,
+                "commit": 0,
+                "load": 1,
+                "read_file": 13,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 20.674
+            },
+            {
+              "id": "q2_stream_load_15f_18294",
+              "ok": true,
+              "peak_kv": 1983,
+              "final_kv": 1175,
+              "gen_toks": 759,
+              "truncated": false,
+              "ops": {
+                "push": 16,
+                "pop": 16,
+                "commit": 0,
+                "load": 1,
+                "read_file": 15,
+                "tool_call": 0,
+                "reg": 0,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 23.537
+            }
+          ],
+          "peak_vram_mib": 18683.4
+        }
+      }
+    },
+    "q1_reg_ood_4x": {
+      "2048": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.0,
+          "trunc_rate": 1.0,
+          "mean_peak_kv": 2048.0,
+          "mean_final_kv": 2048.0,
+          "mean_wall_s": 21.676,
+          "total_wall_s": 86.71,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 2048,
+              "final_kv": 2048,
+              "gen_toks": 763,
+              "truncated": true,
+              "ops": {},
+              "wall_s": 13.628
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": false,
+              "peak_kv": 2048,
+              "final_kv": 2048,
+              "gen_toks": 1315,
+              "truncated": true,
+              "ops": {},
+              "wall_s": 23.399
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": false,
+              "peak_kv": 2048,
+              "final_kv": 2048,
+              "gen_toks": 1463,
+              "truncated": true,
+              "ops": {},
+              "wall_s": 26.013
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": false,
+              "peak_kv": 2048,
+              "final_kv": 2048,
+              "gen_toks": 1330,
+              "truncated": true,
+              "ops": {},
+              "wall_s": 23.663
+            }
+          ],
+          "peak_vram_mib": 18552.3
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 0.0,
+          "trunc_rate": 1.0,
+          "mean_peak_kv": 2053.8,
+          "mean_final_kv": 2053.8,
+          "mean_wall_s": 14.356,
+          "total_wall_s": 57.43,
+          "op_totals": {
+            "push": 1,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 97,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 2066,
+              "final_kv": 2066,
+              "gen_toks": 252,
+              "truncated": true,
+              "ops": {
+                "push": 1,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 13,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 7.812
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": false,
+              "peak_kv": 2048,
+              "final_kv": 2048,
+              "gen_toks": 516,
+              "truncated": true,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 26,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 15.843
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": false,
+              "peak_kv": 2052,
+              "final_kv": 2052,
+              "gen_toks": 575,
+              "truncated": true,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 32,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 17.646
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": false,
+              "peak_kv": 2049,
+              "final_kv": 2049,
+              "gen_toks": 524,
+              "truncated": true,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 26,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 16.122
+            }
+          ],
+          "peak_vram_mib": 18696.2
+        }
+      },
+      "4096": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.5,
+          "trunc_rate": 0.25,
+          "mean_peak_kv": 3000.2,
+          "mean_final_kv": 3000.2,
+          "mean_wall_s": 38.769,
+          "total_wall_s": 155.08,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 3845,
+              "final_kv": 3845,
+              "gen_toks": 2560,
+              "truncated": true,
+              "ops": {},
+              "wall_s": 45.896
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": true,
+              "peak_kv": 3159,
+              "final_kv": 3159,
+              "gen_toks": 2427,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 43.568
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": true,
+              "peak_kv": 2715,
+              "final_kv": 2715,
+              "gen_toks": 2131,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 37.959
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": false,
+              "peak_kv": 2282,
+              "final_kv": 2282,
+              "gen_toks": 1565,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 27.652
+            }
+          ],
+          "peak_vram_mib": 18552.3
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 0.0,
+          "trunc_rate": 1.0,
+          "mean_peak_kv": 4106.0,
+          "mean_final_kv": 4106.0,
+          "mean_wall_s": 46.737,
+          "total_wall_s": 186.95,
+          "op_totals": {
+            "push": 4,
+            "pop": 1,
+            "commit": 0,
+            "load": 0,
+            "reg": 308,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 4096,
+              "final_kv": 4096,
+              "gen_toks": 1527,
+              "truncated": true,
+              "ops": {
+                "push": 4,
+                "pop": 1,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 73,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 46.609
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": false,
+              "peak_kv": 4119,
+              "final_kv": 4119,
+              "gen_toks": 1487,
+              "truncated": true,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 76,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 45.447
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": false,
+              "peak_kv": 4107,
+              "final_kv": 4107,
+              "gen_toks": 1570,
+              "truncated": true,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 85,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 47.917
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": false,
+              "peak_kv": 4102,
+              "final_kv": 4102,
+              "gen_toks": 1539,
+              "truncated": true,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 74,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 46.974
+            }
+          ],
+          "peak_vram_mib": 18696.2
+        }
+      },
+      "8192": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.5,
+          "trunc_rate": 0.25,
+          "mean_peak_kv": 3000.2,
+          "mean_final_kv": 3000.2,
+          "mean_wall_s": 38.619,
+          "total_wall_s": 154.48,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 3845,
+              "final_kv": 3845,
+              "gen_toks": 2560,
+              "truncated": true,
+              "ops": {},
+              "wall_s": 45.629
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": true,
+              "peak_kv": 3159,
+              "final_kv": 3159,
+              "gen_toks": 2427,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 43.164
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": true,
+              "peak_kv": 2715,
+              "final_kv": 2715,
+              "gen_toks": 2131,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 37.871
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": false,
+              "peak_kv": 2282,
+              "final_kv": 2282,
+              "gen_toks": 1565,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 27.811
+            }
+          ],
+          "peak_vram_mib": 18552.3
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 0.75,
+          "trunc_rate": 0.25,
+          "mean_peak_kv": 5387.0,
+          "mean_final_kv": 5387.0,
+          "mean_wall_s": 65.811,
+          "total_wall_s": 263.25,
+          "op_totals": {
+            "push": 7,
+            "pop": 1,
+            "commit": 0,
+            "load": 0,
+            "reg": 429,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 6261,
+              "final_kv": 6261,
+              "gen_toks": 2560,
+              "truncated": true,
+              "ops": {
+                "push": 7,
+                "pop": 1,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 123,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 78.585
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": true,
+              "peak_kv": 5068,
+              "final_kv": 5068,
+              "gen_toks": 1952,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 98,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 59.405
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": true,
+              "peak_kv": 5411,
+              "final_kv": 5411,
+              "gen_toks": 2214,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 118,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 67.507
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": true,
+              "peak_kv": 4808,
+              "final_kv": 4808,
+              "gen_toks": 1898,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 90,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 57.745
+            }
+          ],
+          "peak_vram_mib": 18759.4
+        }
+      },
+      "16384": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.5,
+          "trunc_rate": 0.25,
+          "mean_peak_kv": 3000.2,
+          "mean_final_kv": 3000.2,
+          "mean_wall_s": 38.586,
+          "total_wall_s": 154.35,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 3845,
+              "final_kv": 3845,
+              "gen_toks": 2560,
+              "truncated": true,
+              "ops": {},
+              "wall_s": 45.596
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": true,
+              "peak_kv": 3159,
+              "final_kv": 3159,
+              "gen_toks": 2427,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 43.127
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": true,
+              "peak_kv": 2715,
+              "final_kv": 2715,
+              "gen_toks": 2131,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 37.837
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": false,
+              "peak_kv": 2282,
+              "final_kv": 2282,
+              "gen_toks": 1565,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 27.784
+            }
+          ],
+          "peak_vram_mib": 18552.3
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 0.75,
+          "trunc_rate": 0.25,
+          "mean_peak_kv": 5387.0,
+          "mean_final_kv": 5387.0,
+          "mean_wall_s": 65.658,
+          "total_wall_s": 262.64,
+          "op_totals": {
+            "push": 7,
+            "pop": 1,
+            "commit": 0,
+            "load": 0,
+            "reg": 429,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 6261,
+              "final_kv": 6261,
+              "gen_toks": 2560,
+              "truncated": true,
+              "ops": {
+                "push": 7,
+                "pop": 1,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 123,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 78.266
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": true,
+              "peak_kv": 5068,
+              "final_kv": 5068,
+              "gen_toks": 1952,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 98,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 59.263
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": true,
+              "peak_kv": 5411,
+              "final_kv": 5411,
+              "gen_toks": 2214,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 118,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 67.356
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": true,
+              "peak_kv": 4808,
+              "final_kv": 4808,
+              "gen_toks": 1898,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 90,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 57.747
+            }
+          ],
+          "peak_vram_mib": 18759.4
+        }
+      },
+      "32768": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.5,
+          "trunc_rate": 0.25,
+          "mean_peak_kv": 3000.2,
+          "mean_final_kv": 3000.2,
+          "mean_wall_s": 38.537,
+          "total_wall_s": 154.15,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 3845,
+              "final_kv": 3845,
+              "gen_toks": 2560,
+              "truncated": true,
+              "ops": {},
+              "wall_s": 45.644
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": true,
+              "peak_kv": 3159,
+              "final_kv": 3159,
+              "gen_toks": 2427,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 43.053
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": true,
+              "peak_kv": 2715,
+              "final_kv": 2715,
+              "gen_toks": 2131,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 37.741
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": false,
+              "peak_kv": 2282,
+              "final_kv": 2282,
+              "gen_toks": 1565,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 27.709
+            }
+          ],
+          "peak_vram_mib": 18552.3
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 0.75,
+          "trunc_rate": 0.25,
+          "mean_peak_kv": 5387.0,
+          "mean_final_kv": 5387.0,
+          "mean_wall_s": 65.883,
+          "total_wall_s": 263.54,
+          "op_totals": {
+            "push": 7,
+            "pop": 1,
+            "commit": 0,
+            "load": 0,
+            "reg": 429,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 6261,
+              "final_kv": 6261,
+              "gen_toks": 2560,
+              "truncated": true,
+              "ops": {
+                "push": 7,
+                "pop": 1,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 123,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 78.602
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": true,
+              "peak_kv": 5068,
+              "final_kv": 5068,
+              "gen_toks": 1952,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 98,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 59.63
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": true,
+              "peak_kv": 5411,
+              "final_kv": 5411,
+              "gen_toks": 2214,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 118,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 67.509
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": true,
+              "peak_kv": 4808,
+              "final_kv": 4808,
+              "gen_toks": 1898,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 90,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 57.791
+            }
+          ],
+          "peak_vram_mib": 18759.4
+        }
+      },
+      "131072": {
+        "flat": {
+          "mode": "flat_kv_cap",
+          "n": 4,
+          "acc": 0.5,
+          "trunc_rate": 0.25,
+          "mean_peak_kv": 3000.2,
+          "mean_final_kv": 3000.2,
+          "mean_wall_s": 38.279,
+          "total_wall_s": 153.12,
+          "op_totals": {
+            "push": 0,
+            "pop": 0,
+            "commit": 0,
+            "load": 0,
+            "reg": 0,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 3845,
+              "final_kv": 3845,
+              "gen_toks": 2560,
+              "truncated": true,
+              "ops": {},
+              "wall_s": 45.251
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": true,
+              "peak_kv": 3159,
+              "final_kv": 3159,
+              "gen_toks": 2427,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 42.702
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": true,
+              "peak_kv": 2715,
+              "final_kv": 2715,
+              "gen_toks": 2131,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 37.537
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": false,
+              "peak_kv": 2282,
+              "final_kv": 2282,
+              "gen_toks": 1565,
+              "truncated": false,
+              "ops": {},
+              "wall_s": 27.627
+            }
+          ],
+          "peak_vram_mib": 18552.3
+        },
+        "minsky": {
+          "mode": "minsky",
+          "n": 4,
+          "acc": 0.75,
+          "trunc_rate": 0.25,
+          "mean_peak_kv": 5387.0,
+          "mean_final_kv": 5387.0,
+          "mean_wall_s": 65.694,
+          "total_wall_s": 262.78,
+          "op_totals": {
+            "push": 7,
+            "pop": 1,
+            "commit": 0,
+            "load": 0,
+            "reg": 429,
+            "syntax_err": 0,
+            "wasted_load": 0
+          },
+          "items": [
+            {
+              "id": "q1_ledger_2reg_129_47456",
+              "ok": false,
+              "peak_kv": 6261,
+              "final_kv": 6261,
+              "gen_toks": 2560,
+              "truncated": true,
+              "ops": {
+                "push": 7,
+                "pop": 1,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 123,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 78.385
+            },
+            {
+              "id": "q1_threshold_counter_85_43790",
+              "ok": true,
+              "peak_kv": 5068,
+              "final_kv": 5068,
+              "gen_toks": 1952,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 98,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 59.496
+            },
+            {
+              "id": "q1_nested_depth_fsm_102_66891",
+              "ok": true,
+              "peak_kv": 5411,
+              "final_kv": 5411,
+              "gen_toks": 2214,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 118,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 67.318
+            },
+            {
+              "id": "q1_grid_walk_2d_88_27628",
+              "ok": true,
+              "peak_kv": 4808,
+              "final_kv": 4808,
+              "gen_toks": 1898,
+              "truncated": false,
+              "ops": {
+                "push": 0,
+                "pop": 0,
+                "commit": 0,
+                "load": 0,
+                "read_file": 0,
+                "tool_call": 0,
+                "reg": 90,
+                "syntax_err": 0,
+                "wasted_load": 0
+              },
+              "wall_s": 57.575
+            }
+          ],
+          "peak_vram_mib": 18759.4
+        }
+      }
+    }
+  },
+  "sweep_b": {
+    "q2_32k_virtual": {
+      "n_files": 16,
+      "chars_per_file": 8000,
+      "mean_exact_virtual_tokens": 49377.7,
+      "caps": {
+        "4096": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 731.3,
+            "mean_final_kv": 731.3,
+            "mean_wall_s": 8.635,
+            "total_wall_s": 25.91,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_32k_virtual_0",
+                "ok": false,
+                "peak_kv": 699,
+                "final_kv": 699,
+                "gen_toks": 452,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.053
+              },
+              {
+                "id": "q2_32k_virtual_1",
+                "ok": false,
+                "peak_kv": 749,
+                "final_kv": 749,
+                "gen_toks": 502,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.957
+              },
+              {
+                "id": "q2_32k_virtual_2",
+                "ok": false,
+                "peak_kv": 746,
+                "final_kv": 746,
+                "gen_toks": 499,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.895
+              }
+            ],
+            "peak_vram_mib": 18397.2
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 1.0,
+            "mean_peak_kv": 4096.0,
+            "mean_final_kv": 4096.0,
+            "mean_wall_s": 11.013,
+            "total_wall_s": 33.04,
+            "op_totals": {
+              "push": 21,
+              "pop": 18,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_32k_virtual_0",
+                "ok": false,
+                "peak_kv": 4096,
+                "final_kv": 4096,
+                "gen_toks": 394,
+                "truncated": true,
+                "ops": {
+                  "push": 9,
+                  "pop": 8,
+                  "commit": 0,
+                  "load": 0,
+                  "read_file": 9,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 14.127
+              },
+              {
+                "id": "q2_32k_virtual_1",
+                "ok": false,
+                "peak_kv": 4096,
+                "final_kv": 4096,
+                "gen_toks": 311,
+                "truncated": true,
+                "ops": {
+                  "push": 7,
+                  "pop": 6,
+                  "commit": 0,
+                  "load": 0,
+                  "read_file": 7,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 11.172
+              },
+              {
+                "id": "q2_32k_virtual_2",
+                "ok": false,
+                "peak_kv": 4096,
+                "final_kv": 4096,
+                "gen_toks": 214,
+                "truncated": true,
+                "ops": {
+                  "push": 5,
+                  "pop": 4,
+                  "commit": 0,
+                  "load": 0,
+                  "read_file": 5,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 7.739
+              }
+            ],
+            "peak_vram_mib": 19159.5
+          }
+        },
+        "8192": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 731.3,
+            "mean_final_kv": 731.3,
+            "mean_wall_s": 8.643,
+            "total_wall_s": 25.93,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_32k_virtual_0",
+                "ok": false,
+                "peak_kv": 699,
+                "final_kv": 699,
+                "gen_toks": 452,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.054
+              },
+              {
+                "id": "q2_32k_virtual_1",
+                "ok": false,
+                "peak_kv": 749,
+                "final_kv": 749,
+                "gen_toks": 502,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.966
+              },
+              {
+                "id": "q2_32k_virtual_2",
+                "ok": false,
+                "peak_kv": 746,
+                "final_kv": 746,
+                "gen_toks": 499,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.909
+              }
+            ],
+            "peak_vram_mib": 18397.2
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 3,
+            "acc": 0.6667,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 4545.3,
+            "mean_final_kv": 1245.7,
+            "mean_wall_s": 29.158,
+            "total_wall_s": 87.48,
+            "op_totals": {
+              "push": 51,
+              "pop": 51,
+              "commit": 0,
+              "load": 3,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_32k_virtual_0",
+                "ok": true,
+                "peak_kv": 4797,
+                "final_kv": 1225,
+                "gen_toks": 808,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 28.606
+              },
+              {
+                "id": "q2_32k_virtual_1",
+                "ok": true,
+                "peak_kv": 4389,
+                "final_kv": 1223,
+                "gen_toks": 806,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 28.545
+              },
+              {
+                "id": "q2_32k_virtual_2",
+                "ok": false,
+                "peak_kv": 4450,
+                "final_kv": 1289,
+                "gen_toks": 872,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 30.322
+              }
+            ],
+            "peak_vram_mib": 19218.7
+          }
+        },
+        "16384": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 731.3,
+            "mean_final_kv": 731.3,
+            "mean_wall_s": 8.642,
+            "total_wall_s": 25.93,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_32k_virtual_0",
+                "ok": false,
+                "peak_kv": 699,
+                "final_kv": 699,
+                "gen_toks": 452,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.056
+              },
+              {
+                "id": "q2_32k_virtual_1",
+                "ok": false,
+                "peak_kv": 749,
+                "final_kv": 749,
+                "gen_toks": 502,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.968
+              },
+              {
+                "id": "q2_32k_virtual_2",
+                "ok": false,
+                "peak_kv": 746,
+                "final_kv": 746,
+                "gen_toks": 499,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.902
+              }
+            ],
+            "peak_vram_mib": 18397.2
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 3,
+            "acc": 0.6667,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 4545.3,
+            "mean_final_kv": 1245.7,
+            "mean_wall_s": 29.135,
+            "total_wall_s": 87.41,
+            "op_totals": {
+              "push": 51,
+              "pop": 51,
+              "commit": 0,
+              "load": 3,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_32k_virtual_0",
+                "ok": true,
+                "peak_kv": 4797,
+                "final_kv": 1225,
+                "gen_toks": 808,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 28.583
+              },
+              {
+                "id": "q2_32k_virtual_1",
+                "ok": true,
+                "peak_kv": 4389,
+                "final_kv": 1223,
+                "gen_toks": 806,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 28.502
+              },
+              {
+                "id": "q2_32k_virtual_2",
+                "ok": false,
+                "peak_kv": 4450,
+                "final_kv": 1289,
+                "gen_toks": 872,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 30.319
+              }
+            ],
+            "peak_vram_mib": 19218.7
+          }
+        },
+        "32768": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 731.3,
+            "mean_final_kv": 731.3,
+            "mean_wall_s": 8.638,
+            "total_wall_s": 25.91,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_32k_virtual_0",
+                "ok": false,
+                "peak_kv": 699,
+                "final_kv": 699,
+                "gen_toks": 452,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.05
+              },
+              {
+                "id": "q2_32k_virtual_1",
+                "ok": false,
+                "peak_kv": 749,
+                "final_kv": 749,
+                "gen_toks": 502,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.962
+              },
+              {
+                "id": "q2_32k_virtual_2",
+                "ok": false,
+                "peak_kv": 746,
+                "final_kv": 746,
+                "gen_toks": 499,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.901
+              }
+            ],
+            "peak_vram_mib": 18397.2
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 3,
+            "acc": 0.6667,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 4545.3,
+            "mean_final_kv": 1245.7,
+            "mean_wall_s": 29.144,
+            "total_wall_s": 87.44,
+            "op_totals": {
+              "push": 51,
+              "pop": 51,
+              "commit": 0,
+              "load": 3,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_32k_virtual_0",
+                "ok": true,
+                "peak_kv": 4797,
+                "final_kv": 1225,
+                "gen_toks": 808,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 28.604
+              },
+              {
+                "id": "q2_32k_virtual_1",
+                "ok": true,
+                "peak_kv": 4389,
+                "final_kv": 1223,
+                "gen_toks": 806,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 28.51
+              },
+              {
+                "id": "q2_32k_virtual_2",
+                "ok": false,
+                "peak_kv": 4450,
+                "final_kv": 1289,
+                "gen_toks": 872,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 30.318
+              }
+            ],
+            "peak_vram_mib": 19218.7
+          }
+        },
+        "131072": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 731.3,
+            "mean_final_kv": 731.3,
+            "mean_wall_s": 8.642,
+            "total_wall_s": 25.93,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_32k_virtual_0",
+                "ok": false,
+                "peak_kv": 699,
+                "final_kv": 699,
+                "gen_toks": 452,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.042
+              },
+              {
+                "id": "q2_32k_virtual_1",
+                "ok": false,
+                "peak_kv": 749,
+                "final_kv": 749,
+                "gen_toks": 502,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.972
+              },
+              {
+                "id": "q2_32k_virtual_2",
+                "ok": false,
+                "peak_kv": 746,
+                "final_kv": 746,
+                "gen_toks": 499,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.911
+              }
+            ],
+            "peak_vram_mib": 18397.2
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 3,
+            "acc": 0.6667,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 4545.3,
+            "mean_final_kv": 1245.7,
+            "mean_wall_s": 29.087,
+            "total_wall_s": 87.27,
+            "op_totals": {
+              "push": 51,
+              "pop": 51,
+              "commit": 0,
+              "load": 3,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_32k_virtual_0",
+                "ok": true,
+                "peak_kv": 4797,
+                "final_kv": 1225,
+                "gen_toks": 808,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 28.607
+              },
+              {
+                "id": "q2_32k_virtual_1",
+                "ok": true,
+                "peak_kv": 4389,
+                "final_kv": 1223,
+                "gen_toks": 806,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 28.43
+              },
+              {
+                "id": "q2_32k_virtual_2",
+                "ok": false,
+                "peak_kv": 4450,
+                "final_kv": 1289,
+                "gen_toks": 872,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 30.225
+              }
+            ],
+            "peak_vram_mib": 19218.7
+          }
+        }
+      }
+    },
+    "q2_64k_virtual": {
+      "n_files": 16,
+      "chars_per_file": 16000,
+      "mean_exact_virtual_tokens": 98060.3,
+      "caps": {
+        "8192": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 447.3,
+            "mean_final_kv": 447.3,
+            "mean_wall_s": 3.579,
+            "total_wall_s": 10.74,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_64k_virtual_0",
+                "ok": false,
+                "peak_kv": 321,
+                "final_kv": 321,
+                "gen_toks": 74,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 1.331
+              },
+              {
+                "id": "q2_64k_virtual_1",
+                "ok": false,
+                "peak_kv": 697,
+                "final_kv": 697,
+                "gen_toks": 450,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 8.02
+              },
+              {
+                "id": "q2_64k_virtual_2",
+                "ok": false,
+                "peak_kv": 324,
+                "final_kv": 324,
+                "gen_toks": 77,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 1.385
+              }
+            ],
+            "peak_vram_mib": 18397.2
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.6667,
+            "mean_peak_kv": 7831.0,
+            "mean_final_kv": 1507.7,
+            "mean_wall_s": 45.173,
+            "total_wall_s": 135.52,
+            "op_totals": {
+              "push": 68,
+              "pop": 66,
+              "commit": 0,
+              "load": 20,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_64k_virtual_0",
+                "ok": false,
+                "peak_kv": 8058,
+                "final_kv": 1591,
+                "gen_toks": 1126,
+                "truncated": true,
+                "ops": {
+                  "push": 26,
+                  "pop": 25,
+                  "commit": 0,
+                  "load": 10,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 49.229
+              },
+              {
+                "id": "q2_64k_virtual_1",
+                "ok": false,
+                "peak_kv": 8104,
+                "final_kv": 1642,
+                "gen_toks": 1183,
+                "truncated": true,
+                "ops": {
+                  "push": 25,
+                  "pop": 24,
+                  "commit": 0,
+                  "load": 9,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 50.185
+              },
+              {
+                "id": "q2_64k_virtual_2",
+                "ok": false,
+                "peak_kv": 7331,
+                "final_kv": 1290,
+                "gen_toks": 873,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 36.104
+              }
+            ],
+            "peak_vram_mib": 19920.0
+          }
+        },
+        "16384": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 447.3,
+            "mean_final_kv": 447.3,
+            "mean_wall_s": 3.552,
+            "total_wall_s": 10.66,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_64k_virtual_0",
+                "ok": false,
+                "peak_kv": 321,
+                "final_kv": 321,
+                "gen_toks": 74,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 1.323
+              },
+              {
+                "id": "q2_64k_virtual_1",
+                "ok": false,
+                "peak_kv": 697,
+                "final_kv": 697,
+                "gen_toks": 450,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 7.958
+              },
+              {
+                "id": "q2_64k_virtual_2",
+                "ok": false,
+                "peak_kv": 324,
+                "final_kv": 324,
+                "gen_toks": 77,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 1.376
+              }
+            ],
+            "peak_vram_mib": 18397.2
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.6667,
+            "mean_peak_kv": 10564.0,
+            "mean_final_kv": 8393.3,
+            "mean_wall_s": 82.387,
+            "total_wall_s": 247.17,
+            "op_totals": {
+              "push": 124,
+              "pop": 120,
+              "commit": 0,
+              "load": 76,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 44
+            },
+            "items": [
+              {
+                "id": "q2_64k_virtual_0",
+                "ok": false,
+                "peak_kv": 10161,
+                "final_kv": 9690,
+                "gen_toks": 3072,
+                "truncated": true,
+                "ops": {
+                  "push": 76,
+                  "pop": 75,
+                  "commit": 0,
+                  "load": 60,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 42
+                },
+                "wall_s": 140.494
+              },
+              {
+                "id": "q2_64k_virtual_1",
+                "ok": false,
+                "peak_kv": 14200,
+                "final_kv": 14200,
+                "gen_toks": 1751,
+                "truncated": true,
+                "ops": {
+                  "push": 31,
+                  "pop": 28,
+                  "commit": 0,
+                  "load": 15,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 2
+                },
+                "wall_s": 70.588
+              },
+              {
+                "id": "q2_64k_virtual_2",
+                "ok": false,
+                "peak_kv": 7331,
+                "final_kv": 1290,
+                "gen_toks": 873,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 36.079
+              }
+            ],
+            "peak_vram_mib": 20072.8
+          }
+        },
+        "32768": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 447.3,
+            "mean_final_kv": 447.3,
+            "mean_wall_s": 3.556,
+            "total_wall_s": 10.67,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_64k_virtual_0",
+                "ok": false,
+                "peak_kv": 321,
+                "final_kv": 321,
+                "gen_toks": 74,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 1.326
+              },
+              {
+                "id": "q2_64k_virtual_1",
+                "ok": false,
+                "peak_kv": 697,
+                "final_kv": 697,
+                "gen_toks": 450,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 7.967
+              },
+              {
+                "id": "q2_64k_virtual_2",
+                "ok": false,
+                "peak_kv": 324,
+                "final_kv": 324,
+                "gen_toks": 77,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 1.374
+              }
+            ],
+            "peak_vram_mib": 18397.2
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.6667,
+            "mean_peak_kv": 14660.0,
+            "mean_final_kv": 12489.3,
+            "mean_wall_s": 83.064,
+            "total_wall_s": 249.2,
+            "op_totals": {
+              "push": 126,
+              "pop": 120,
+              "commit": 0,
+              "load": 78,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 45
+            },
+            "items": [
+              {
+                "id": "q2_64k_virtual_0",
+                "ok": false,
+                "peak_kv": 10161,
+                "final_kv": 9690,
+                "gen_toks": 3072,
+                "truncated": true,
+                "ops": {
+                  "push": 76,
+                  "pop": 75,
+                  "commit": 0,
+                  "load": 60,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 42
+                },
+                "wall_s": 140.425
+              },
+              {
+                "id": "q2_64k_virtual_1",
+                "ok": false,
+                "peak_kv": 26488,
+                "final_kv": 26488,
+                "gen_toks": 1769,
+                "truncated": true,
+                "ops": {
+                  "push": 33,
+                  "pop": 28,
+                  "commit": 0,
+                  "load": 17,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 3
+                },
+                "wall_s": 72.663
+              },
+              {
+                "id": "q2_64k_virtual_2",
+                "ok": false,
+                "peak_kv": 7331,
+                "final_kv": 1290,
+                "gen_toks": 873,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 36.103
+              }
+            ],
+            "peak_vram_mib": 20681.8
+          }
+        },
+        "65536": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 447.3,
+            "mean_final_kv": 447.3,
+            "mean_wall_s": 3.554,
+            "total_wall_s": 10.66,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_64k_virtual_0",
+                "ok": false,
+                "peak_kv": 321,
+                "final_kv": 321,
+                "gen_toks": 74,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 1.325
+              },
+              {
+                "id": "q2_64k_virtual_1",
+                "ok": false,
+                "peak_kv": 697,
+                "final_kv": 697,
+                "gen_toks": 450,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 7.963
+              },
+              {
+                "id": "q2_64k_virtual_2",
+                "ok": false,
+                "peak_kv": 324,
+                "final_kv": 324,
+                "gen_toks": 77,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 1.374
+              }
+            ],
+            "peak_vram_mib": 18397.2
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.6667,
+            "mean_peak_kv": 27396.3,
+            "mean_final_kv": 25225.7,
+            "mean_wall_s": 85.736,
+            "total_wall_s": 257.22,
+            "op_totals": {
+              "push": 132,
+              "pop": 120,
+              "commit": 0,
+              "load": 84,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 48
+            },
+            "items": [
+              {
+                "id": "q2_64k_virtual_0",
+                "ok": false,
+                "peak_kv": 10161,
+                "final_kv": 9690,
+                "gen_toks": 3072,
+                "truncated": true,
+                "ops": {
+                  "push": 76,
+                  "pop": 75,
+                  "commit": 0,
+                  "load": 60,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 42
+                },
+                "wall_s": 140.417
+              },
+              {
+                "id": "q2_64k_virtual_1",
+                "ok": false,
+                "peak_kv": 64697,
+                "final_kv": 64697,
+                "gen_toks": 1820,
+                "truncated": true,
+                "ops": {
+                  "push": 39,
+                  "pop": 28,
+                  "commit": 0,
+                  "load": 23,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 6
+                },
+                "wall_s": 80.615
+              },
+              {
+                "id": "q2_64k_virtual_2",
+                "ok": false,
+                "peak_kv": 7331,
+                "final_kv": 1290,
+                "gen_toks": 873,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 36.177
+              }
+            ],
+            "peak_vram_mib": 23372.7
+          }
+        },
+        "131072": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 447.3,
+            "mean_final_kv": 447.3,
+            "mean_wall_s": 3.557,
+            "total_wall_s": 10.67,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_64k_virtual_0",
+                "ok": false,
+                "peak_kv": 321,
+                "final_kv": 321,
+                "gen_toks": 74,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 1.326
+              },
+              {
+                "id": "q2_64k_virtual_1",
+                "ok": false,
+                "peak_kv": 697,
+                "final_kv": 697,
+                "gen_toks": 450,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 7.964
+              },
+              {
+                "id": "q2_64k_virtual_2",
+                "ok": false,
+                "peak_kv": 324,
+                "final_kv": 324,
+                "gen_toks": 77,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 1.38
+              }
+            ],
+            "peak_vram_mib": 18397.2
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 3,
+            "acc": 0.0,
+            "trunc_rate": 0.6667,
+            "mean_peak_kv": 48307.0,
+            "mean_final_kv": 46136.3,
+            "mean_wall_s": 95.729,
+            "total_wall_s": 287.2,
+            "op_totals": {
+              "push": 142,
+              "pop": 120,
+              "commit": 0,
+              "load": 94,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 57
+            },
+            "items": [
+              {
+                "id": "q2_64k_virtual_0",
+                "ok": false,
+                "peak_kv": 10161,
+                "final_kv": 9690,
+                "gen_toks": 3072,
+                "truncated": true,
+                "ops": {
+                  "push": 76,
+                  "pop": 75,
+                  "commit": 0,
+                  "load": 60,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 42
+                },
+                "wall_s": 140.714
+              },
+              {
+                "id": "q2_64k_virtual_1",
+                "ok": false,
+                "peak_kv": 127429,
+                "final_kv": 127429,
+                "gen_toks": 2293,
+                "truncated": true,
+                "ops": {
+                  "push": 49,
+                  "pop": 28,
+                  "commit": 0,
+                  "load": 33,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 15
+                },
+                "wall_s": 110.179
+              },
+              {
+                "id": "q2_64k_virtual_2",
+                "ok": false,
+                "peak_kv": 7331,
+                "final_kv": 1290,
+                "gen_toks": 873,
+                "truncated": false,
+                "ops": {
+                  "push": 17,
+                  "pop": 17,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 16,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 36.295
+              }
+            ],
+            "peak_vram_mib": 28511.6
+          }
+        }
+      }
+    },
+    "q2_128k_virtual": {
+      "n_files": 24,
+      "chars_per_file": 21000,
+      "mean_exact_virtual_tokens": 191524.5,
+      "caps": {
+        "8192": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 2,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 949.5,
+            "mean_final_kv": 949.5,
+            "mean_wall_s": 11.706,
+            "total_wall_s": 23.41,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_128k_virtual_0",
+                "ok": false,
+                "peak_kv": 808,
+                "final_kv": 808,
+                "gen_toks": 513,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 9.168
+              },
+              {
+                "id": "q2_128k_virtual_1",
+                "ok": false,
+                "peak_kv": 1091,
+                "final_kv": 1091,
+                "gen_toks": 796,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 14.243
+              }
+            ],
+            "peak_vram_mib": 18404.6
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 2,
+            "acc": 0.0,
+            "trunc_rate": 1.0,
+            "mean_peak_kv": 569.0,
+            "mean_final_kv": 569.0,
+            "mean_wall_s": 0.662,
+            "total_wall_s": 1.33,
+            "op_totals": {
+              "push": 2,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_128k_virtual_0",
+                "ok": false,
+                "peak_kv": 569,
+                "final_kv": 569,
+                "gen_toks": 21,
+                "truncated": true,
+                "ops": {
+                  "push": 1,
+                  "pop": 0,
+                  "commit": 0,
+                  "load": 0,
+                  "read_file": 1,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 0.664
+              },
+              {
+                "id": "q2_128k_virtual_1",
+                "ok": false,
+                "peak_kv": 569,
+                "final_kv": 569,
+                "gen_toks": 21,
+                "truncated": true,
+                "ops": {
+                  "push": 1,
+                  "pop": 0,
+                  "commit": 0,
+                  "load": 0,
+                  "read_file": 1,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 0.66
+              }
+            ],
+            "peak_vram_mib": 18479.6
+          }
+        },
+        "16384": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 2,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 949.5,
+            "mean_final_kv": 949.5,
+            "mean_wall_s": 11.706,
+            "total_wall_s": 23.41,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_128k_virtual_0",
+                "ok": false,
+                "peak_kv": 808,
+                "final_kv": 808,
+                "gen_toks": 513,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 9.166
+              },
+              {
+                "id": "q2_128k_virtual_1",
+                "ok": false,
+                "peak_kv": 1091,
+                "final_kv": 1091,
+                "gen_toks": 796,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 14.245
+              }
+            ],
+            "peak_vram_mib": 18404.6
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 2,
+            "acc": 0.0,
+            "trunc_rate": 0.5,
+            "mean_peak_kv": 10446.0,
+            "mean_final_kv": 6079.0,
+            "mean_wall_s": 89.338,
+            "total_wall_s": 178.68,
+            "op_totals": {
+              "push": 81,
+              "pop": 79,
+              "commit": 0,
+              "load": 33,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 12
+            },
+            "items": [
+              {
+                "id": "q2_128k_virtual_0",
+                "ok": false,
+                "peak_kv": 9634,
+                "final_kv": 1705,
+                "gen_toks": 1280,
+                "truncated": false,
+                "ops": {
+                  "push": 25,
+                  "pop": 25,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 24,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 59.454
+              },
+              {
+                "id": "q2_128k_virtual_1",
+                "ok": false,
+                "peak_kv": 11258,
+                "final_kv": 10453,
+                "gen_toks": 2378,
+                "truncated": true,
+                "ops": {
+                  "push": 56,
+                  "pop": 54,
+                  "commit": 0,
+                  "load": 32,
+                  "read_file": 24,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 12
+                },
+                "wall_s": 119.221
+              }
+            ],
+            "peak_vram_mib": 20413.7
+          }
+        },
+        "32768": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 2,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 949.5,
+            "mean_final_kv": 949.5,
+            "mean_wall_s": 11.712,
+            "total_wall_s": 23.43,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_128k_virtual_0",
+                "ok": false,
+                "peak_kv": 808,
+                "final_kv": 808,
+                "gen_toks": 513,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 9.203
+              },
+              {
+                "id": "q2_128k_virtual_1",
+                "ok": false,
+                "peak_kv": 1091,
+                "final_kv": 1091,
+                "gen_toks": 796,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 14.222
+              }
+            ],
+            "peak_vram_mib": 18404.6
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 2,
+            "acc": 0.0,
+            "trunc_rate": 0.5,
+            "mean_peak_kv": 17931.0,
+            "mean_final_kv": 13966.5,
+            "mean_wall_s": 90.49,
+            "total_wall_s": 180.99,
+            "op_totals": {
+              "push": 83,
+              "pop": 79,
+              "commit": 0,
+              "load": 35,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 14
+            },
+            "items": [
+              {
+                "id": "q2_128k_virtual_0",
+                "ok": false,
+                "peak_kv": 9634,
+                "final_kv": 1705,
+                "gen_toks": 1280,
+                "truncated": false,
+                "ops": {
+                  "push": 25,
+                  "pop": 25,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 24,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 59.338
+              },
+              {
+                "id": "q2_128k_virtual_1",
+                "ok": false,
+                "peak_kv": 26228,
+                "final_kv": 26228,
+                "gen_toks": 2396,
+                "truncated": true,
+                "ops": {
+                  "push": 58,
+                  "pop": 54,
+                  "commit": 0,
+                  "load": 34,
+                  "read_file": 24,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 14
+                },
+                "wall_s": 121.641
+              }
+            ],
+            "peak_vram_mib": 20917.7
+          }
+        },
+        "65536": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 2,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 949.5,
+            "mean_final_kv": 949.5,
+            "mean_wall_s": 11.714,
+            "total_wall_s": 23.43,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_128k_virtual_0",
+                "ok": false,
+                "peak_kv": 808,
+                "final_kv": 808,
+                "gen_toks": 513,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 9.159
+              },
+              {
+                "id": "q2_128k_virtual_1",
+                "ok": false,
+                "peak_kv": 1091,
+                "final_kv": 1091,
+                "gen_toks": 796,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 14.269
+              }
+            ],
+            "peak_vram_mib": 18404.6
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 2,
+            "acc": 0.0,
+            "trunc_rate": 0.5,
+            "mean_peak_kv": 33877.0,
+            "mean_final_kv": 29912.5,
+            "mean_wall_s": 93.701,
+            "total_wall_s": 187.41,
+            "op_totals": {
+              "push": 87,
+              "pop": 79,
+              "commit": 0,
+              "load": 39,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 16
+            },
+            "items": [
+              {
+                "id": "q2_128k_virtual_0",
+                "ok": false,
+                "peak_kv": 9634,
+                "final_kv": 1705,
+                "gen_toks": 1280,
+                "truncated": false,
+                "ops": {
+                  "push": 25,
+                  "pop": 25,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 24,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 59.474
+              },
+              {
+                "id": "q2_128k_virtual_1",
+                "ok": false,
+                "peak_kv": 58120,
+                "final_kv": 58120,
+                "gen_toks": 2430,
+                "truncated": true,
+                "ops": {
+                  "push": 62,
+                  "pop": 54,
+                  "commit": 0,
+                  "load": 38,
+                  "read_file": 24,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 16
+                },
+                "wall_s": 127.929
+              }
+            ],
+            "peak_vram_mib": 23784.8
+          }
+        },
+        "131072": {
+          "flat": {
+            "mode": "flat_kv_cap",
+            "n": 2,
+            "acc": 0.0,
+            "trunc_rate": 0.0,
+            "mean_peak_kv": 949.5,
+            "mean_final_kv": 949.5,
+            "mean_wall_s": 11.674,
+            "total_wall_s": 23.35,
+            "op_totals": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "items": [
+              {
+                "id": "q2_128k_virtual_0",
+                "ok": false,
+                "peak_kv": 808,
+                "final_kv": 808,
+                "gen_toks": 513,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 9.145
+              },
+              {
+                "id": "q2_128k_virtual_1",
+                "ok": false,
+                "peak_kv": 1091,
+                "final_kv": 1091,
+                "gen_toks": 796,
+                "truncated": false,
+                "ops": {},
+                "wall_s": 14.203
+              }
+            ],
+            "peak_vram_mib": 18404.6
+          },
+          "minsky": {
+            "mode": "minsky",
+            "n": 2,
+            "acc": 0.0,
+            "trunc_rate": 0.5,
+            "mean_peak_kv": 69971.5,
+            "mean_final_kv": 66007.0,
+            "mean_wall_s": 103.695,
+            "total_wall_s": 207.4,
+            "op_totals": {
+              "push": 96,
+              "pop": 79,
+              "commit": 0,
+              "load": 48,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 24
+            },
+            "items": [
+              {
+                "id": "q2_128k_virtual_0",
+                "ok": false,
+                "peak_kv": 9634,
+                "final_kv": 1705,
+                "gen_toks": 1280,
+                "truncated": false,
+                "ops": {
+                  "push": 25,
+                  "pop": 25,
+                  "commit": 0,
+                  "load": 1,
+                  "read_file": 24,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 0
+                },
+                "wall_s": 59.412
+              },
+              {
+                "id": "q2_128k_virtual_1",
+                "ok": false,
+                "peak_kv": 130309,
+                "final_kv": 130309,
+                "gen_toks": 2508,
+                "truncated": true,
+                "ops": {
+                  "push": 71,
+                  "pop": 54,
+                  "commit": 0,
+                  "load": 47,
+                  "read_file": 24,
+                  "tool_call": 0,
+                  "reg": 0,
+                  "syntax_err": 0,
+                  "wasted_load": 24
+                },
+                "wall_s": 147.977
+              }
+            ],
+            "peak_vram_mib": 30386.7
+          }
+        }
+      }
+    }
+  },
+  "wall_s": 5462.58
+}

@@ -1,0 +1,253 @@
+{
+  "suite": "harborframework/terminal-bench-science",
+  "n_tasks": 8,
+  "max_turns": 12,
+  "roles": {
+    "stock_9b": {
+      "pass_rate": 0.0,
+      "passed": 0,
+      "total": 8,
+      "avg_tokens": 1748.6,
+      "records": [
+        {
+          "task": "sparse-network-assimilation",
+          "repo": "harborframework/terminal-bench-science",
+          "role": "stock_9b",
+          "passed": false,
+          "reward_raw": "0.0000",
+          "turns": 1,
+          "tokens": 226,
+          "wall_s": 221.22
+        },
+        {
+          "task": "hysteretic-aquifer-control",
+          "repo": "harborframework/terminal-bench-science",
+          "role": "stock_9b",
+          "passed": false,
+          "reward_raw": "0",
+          "turns": 12,
+          "tokens": 1730,
+          "wall_s": 85.09
+        },
+        {
+          "task": "duan-thesis",
+          "repo": "harborframework/terminal-bench-science",
+          "role": "stock_9b",
+          "passed": false,
+          "reward_raw": "0",
+          "turns": 12,
+          "tokens": 1409,
+          "wall_s": 57.47
+        },
+        {
+          "task": "hbv-calibration-1",
+          "repo": "harborframework/terminal-bench-science",
+          "role": "stock_9b",
+          "passed": false,
+          "reward_raw": "0",
+          "turns": 7,
+          "tokens": 6585,
+          "wall_s": 1111.36
+        },
+        {
+          "task": "mendota-ice-phenology",
+          "repo": "harborframework/terminal-bench-science",
+          "role": "stock_9b",
+          "passed": false,
+          "reward_raw": "0",
+          "turns": 12,
+          "tokens": 4039,
+          "wall_s": 81.47
+        },
+        {
+          "task": "stereo-dem-icesat2",
+          "repo": "harborframework/terminal-bench-science",
+          "role": "stock_9b",
+          "passed": false,
+          "error": "runtime_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 1,
+          "tokens": 0,
+          "wall_s": 62685.06
+        },
+        {
+          "task": "supraglacial-lake-classification",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.1
+        },
+        {
+          "task": "masked-spherical-remap",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.2
+        }
+      ]
+    },
+    "minsky_9b": {
+      "pass_rate": 0.0,
+      "passed": 0,
+      "total": 8,
+      "avg_tokens": 0.0,
+      "records": [
+        {
+          "task": "sparse-network-assimilation",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.04
+        },
+        {
+          "task": "hysteretic-aquifer-control",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.13
+        },
+        {
+          "task": "duan-thesis",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.44
+        },
+        {
+          "task": "hbv-calibration-1",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.08
+        },
+        {
+          "task": "mendota-ice-phenology",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.06
+        },
+        {
+          "task": "stereo-dem-icesat2",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.06
+        },
+        {
+          "task": "supraglacial-lake-classification",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.02
+        },
+        {
+          "task": "masked-spherical-remap",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.06
+        }
+      ]
+    },
+    "qwen38_27b": {
+      "pass_rate": 0.0,
+      "passed": 0,
+      "total": 8,
+      "avg_tokens": 0.0,
+      "records": [
+        {
+          "task": "sparse-network-assimilation",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.02
+        },
+        {
+          "task": "hysteretic-aquifer-control",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.04
+        },
+        {
+          "task": "duan-thesis",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.05
+        },
+        {
+          "task": "hbv-calibration-1",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.03
+        },
+        {
+          "task": "mendota-ice-phenology",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.02
+        },
+        {
+          "task": "stereo-dem-icesat2",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.02
+        },
+        {
+          "task": "supraglacial-lake-classification",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.02
+        },
+        {
+          "task": "masked-spherical-remap",
+          "repo": "harborframework/terminal-bench-science",
+          "passed": false,
+          "error": "sandbox_boot_err: [Errno -3] Temporary failure in name resolution",
+          "turns": 0,
+          "tokens": 0,
+          "wall_s": 3.06
+        }
+      ]
+    }
+  }
+}

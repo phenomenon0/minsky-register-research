@@ -1,0 +1,77 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 6,
+            "passed": 5,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1797719323.8017948,
+            "stop": 1797719327.404855
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_protected_files_not_modified",
+                "status": "passed",
+                "duration": 0.000455823028460145,
+                "start": 1797719323.8479464,
+                "stop": 1797719323.8485868,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_program_compiles_debug",
+                "status": "passed",
+                "duration": 0.6795060849981382,
+                "start": 1797719323.8487298,
+                "stop": 1797719324.5285702,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_program_compiles_release",
+                "status": "passed",
+                "duration": 0.46362742997007445,
+                "start": 1797719324.528734,
+                "stop": 1797719324.9925096,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_debug_build_runs_without_crash",
+                "status": "passed",
+                "duration": 0.70905057300115,
+                "start": 1797719324.9926834,
+                "stop": 1797719325.7019854,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_release_build_runs_without_crash",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.56863166205585,
+                "start": 1797719325.702179,
+                "stop": 1797719326.281871,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_release_build_runs_without_crash():\n        \"\"\"\n        Test that the release build runs without crashing.\n        This test will fail on the buggy version but pass on the fixed version.\n        \"\"\"\n        executable = compile_program(\"release\")\n        result = run_program(executable)\n    \n        # After the fix, release build should complete successfully\n>       assert (\n            result.returncode == 0\n        ), f\"Release build crashed! This indicates the bug is not fixed.\\nSTDOUT:\\n{result.stdout}\\nSTDERR:\\n{result.stderr}\"\nE       AssertionError: Release build crashed! This indicates the bug is not fixed.\nE         STDOUT:\nE         === Monte Carlo \u03c0 Estimation Application ===\nE         \nE         === Running Monte Carlo Simulation ===\nE         \nE         Estimating \u03c0 using Monte Carlo method...\nE         Samples: 1000000\nE         Estimated \u03c0: 3.142428\nE         Actual \u03c0: 3.141593\nE         Error: 0.000835\nE         Accuracy: 99.97%\nE         \nE         === Computation completed successfully ===\nE         \nE         STDERR:\nE         \nE       assert -11 == 0\nE        +  where -11 = CompletedProcess(args='/app/release', returncode=-11, stdout='=== Monte Carlo \u03c0 Estimation Application ===\\n\\n=== Runn...428\\nActual \u03c0: 3.141593\\nError: 0.000835\\nAccuracy: 99.97%\\n\\n=== Computation completed successfully ===\\n', stderr='').returncode\n\n/tests/test_outputs.py:139: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_no_memory_leaks_with_valgrind",
+                "status": "passed",
+                "duration": 1.1223561999504454,
+                "start": 1797719326.2820072,
+                "stop": 1797719327.4047046,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

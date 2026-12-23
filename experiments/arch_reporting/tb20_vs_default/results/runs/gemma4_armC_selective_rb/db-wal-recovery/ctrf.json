@@ -1,0 +1,104 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 7,
+            "passed": 0,
+            "failed": 7,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1797802498.3875215,
+            "stop": 1797802498.4420333
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_recovered_json_exists",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003524489584378898,
+                "start": 1797802498.4241338,
+                "stop": 1797802498.434185,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_recovered_json_exists():\n        \"\"\"Test that the recovered.json file exists.\"\"\"\n>       assert os.path.exists(\"/app/recovered.json\"), \"recovered.json file does not exist\"\nE       AssertionError: recovered.json file does not exist\nE       assert False\nE        +  where False = <function exists at 0x7f8e8d607240>('/app/recovered.json')\nE        +    where <function exists at 0x7f8e8d607240> = <module 'posixpath' (frozen)>.exists\nE        +      where <module 'posixpath' (frozen)> = os.path\n\n/tests/test_outputs.py:9: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_recovered_json_is_valid",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0002287430688738823,
+                "start": 1797802498.4342828,
+                "stop": 1797802498.4355462,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_recovered_json_is_valid():\n        \"\"\"Test that the recovered.json file is valid JSON.\"\"\"\n>       with open(\"/app/recovered.json\", \"r\") as f:\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/recovered.json'\n\n/tests/test_outputs.py:14: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_recovered_data_structure",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00019329501083120704,
+                "start": 1797802498.435634,
+                "stop": 1797802498.4367993,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_recovered_data_structure():\n        \"\"\"Test that the recovered data has the correct structure.\"\"\"\n>       with open(\"/app/recovered.json\", \"r\") as f:\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/recovered.json'\n\n/tests/test_outputs.py:23: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_recovered_data_sorted",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00018921901937574148,
+                "start": 1797802498.4368775,
+                "stop": 1797802498.4380472,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_recovered_data_sorted():\n        \"\"\"Test that the recovered data is sorted by id.\"\"\"\n>       with open(\"/app/recovered.json\", \"r\") as f:\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/recovered.json'\n\n/tests/test_outputs.py:40: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_recovered_data_completeness",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00018964899936690927,
+                "start": 1797802498.4381251,
+                "stop": 1797802498.4392846,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_recovered_data_completeness():\n        \"\"\"Test that all expected data is recovered including WAL changes.\"\"\"\n>       with open(\"/app/recovered.json\", \"r\") as f:\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/recovered.json'\n\n/tests/test_outputs.py:49: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_no_duplicate_ids",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00019496993627399206,
+                "start": 1797802498.4393616,
+                "stop": 1797802498.4406924,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_no_duplicate_ids():\n        \"\"\"Test that there are no duplicate IDs in the recovered data.\"\"\"\n>       with open(\"/app/recovered.json\", \"r\") as f:\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/recovered.json'\n\n/tests/test_outputs.py:85: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_wal_was_decrypted",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0001897299662232399,
+                "start": 1797802498.4407713,
+                "stop": 1797802498.441952,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_wal_was_decrypted():\n        \"\"\"Test that the agent successfully decrypted the WAL file.\"\"\"\n>       with open(\"/app/recovered.json\", \"r\") as f:\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/recovered.json'\n\n/tests/test_outputs.py:94: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

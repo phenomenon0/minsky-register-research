@@ -1,0 +1,133 @@
+{
+  "method": "Descriptive review only after first results. Counts on the identical original greedy generations. No score or gate changes. For state pairs, classify unparsed outputs by thinking boundary, presence of fence, missing label or remaining syntax, in that order.",
+  "first_pass_q8": {
+    "stock": {
+      "config": "925e58daceaaf22cbf87d82f075bc4aaa053441a9fdda6c01b9745b6ab272170",
+      "domains": {
+        "cli_repo": {
+          "items": 16,
+          "reserve_used": 5,
+          "budget_hit": 5,
+          "visible": 16,
+          "python_fence": 11,
+          "final_marker": 0,
+          "action_marker": 0,
+          "tokens": 46150
+        },
+        "sci_terminal": {
+          "items": 16,
+          "reserve_used": 0,
+          "budget_hit": 0,
+          "visible": 16,
+          "python_fence": 5,
+          "final_marker": 0,
+          "action_marker": 14,
+          "tokens": 12442
+        },
+        "sci_offline_py": {
+          "items": 16,
+          "reserve_used": 3,
+          "budget_hit": 3,
+          "visible": 16,
+          "python_fence": 6,
+          "final_marker": 10,
+          "action_marker": 0,
+          "tokens": 89709
+        }
+      }
+    },
+    "v3": {
+      "config": "7b4fe5c00bc8e2ca2576aa444f8be909c3c98f06e3c7465a9f76437933636b03",
+      "domains": {
+        "cli_repo": {
+          "items": 16,
+          "reserve_used": 16,
+          "budget_hit": 16,
+          "visible": 16,
+          "python_fence": 0,
+          "final_marker": 0,
+          "action_marker": 0,
+          "tokens": 98304
+        },
+        "sci_terminal": {
+          "items": 16,
+          "reserve_used": 0,
+          "budget_hit": 0,
+          "visible": 16,
+          "python_fence": 0,
+          "final_marker": 0,
+          "action_marker": 16,
+          "tokens": 6712
+        },
+        "sci_offline_py": {
+          "items": 16,
+          "reserve_used": 8,
+          "budget_hit": 8,
+          "visible": 16,
+          "python_fence": 8,
+          "final_marker": 8,
+          "action_marker": 0,
+          "tokens": 62512
+        }
+      }
+    },
+    "v1": {
+      "config": "55d63f6fffe25d721690b7fdc2229b97e714419ce7d673941564cb627761dd77",
+      "domains": {
+        "cli_repo": {
+          "items": 16,
+          "reserve_used": 6,
+          "budget_hit": 6,
+          "visible": 16,
+          "python_fence": 10,
+          "final_marker": 0,
+          "action_marker": 0,
+          "tokens": 45348
+        },
+        "sci_terminal": {
+          "items": 16,
+          "reserve_used": 1,
+          "budget_hit": 0,
+          "visible": 16,
+          "python_fence": 0,
+          "final_marker": 0,
+          "action_marker": 16,
+          "tokens": 11173
+        },
+        "sci_offline_py": {
+          "items": 16,
+          "reserve_used": 5,
+          "budget_hit": 3,
+          "visible": 16,
+          "python_fence": 8,
+          "final_marker": 10,
+          "action_marker": 0,
+          "tokens": 58445
+        }
+      }
+    }
+  },
+  "state_pair_format": {
+    "stock_q8": {
+      "unparsed_with_fence": 15,
+      "parsed": 16,
+      "thinking_boundary": 1
+    },
+    "stock_bf16": {
+      "parsed": 13,
+      "unparsed_with_fence": 11,
+      "thinking_boundary": 5,
+      "other_unparsed": 3
+    },
+    "v3_q8": {
+      "parsed": 32
+    },
+    "v3_bf16": {
+      "parsed": 30,
+      "missing_literal_marker": 2
+    },
+    "v1_q8": {
+      "parsed": 32
+    }
+  }
+}

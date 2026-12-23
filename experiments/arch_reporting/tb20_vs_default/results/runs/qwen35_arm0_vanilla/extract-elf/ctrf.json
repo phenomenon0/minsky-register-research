@@ -1,0 +1,41 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 2,
+            "passed": 1,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1797803487.2828913,
+            "stop": 1797803487.4348712
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_extract_js_exists",
+                "status": "passed",
+                "duration": 0.00028053298592567444,
+                "start": 1797803487.3162773,
+                "stop": 1797803487.3166845,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_output_matches_reference",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.10765184200135991,
+                "start": 1797803487.3167715,
+                "stop": 1797803487.4347496,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_output_matches_reference():\n        \"\"\"Test that the output of extract.js matches the reference solution\"\"\"\n        # Run the student's script to generate output\n    \n        # Write a simple C program for testing\n        with open(\"/app/new.c\", \"w\") as f:\n            f.write(\"\"\"#include<stdio.h>\n    \n    int main(int argc, char** argv) {\n      printf(\"Here are the %d arguments you requested\\\\n\", argc);\n      for (int i = 0; i < argc; i++) {\n        printf(\"Argument %d: %s\\\\n\", i, argv[i]);\n      }\n      return 0;\n    }\"\"\")\n    \n        # Compile with full paths\n        result = subprocess.run(\n            [\"gcc\", \"-o\", \"/app/new.o\", \"/app/new.c\"], capture_output=True, text=True\n        )\n        assert result.returncode == 0, f\"Compilation failed: {result.stderr}\"\n    \n        # Run extract.js on the compiled binary\n        result = subprocess.run(\n            [\"node\", \"/app/extract.js\", \"/app/new.o\"],\n            stdout=open(\"/app/out.json\", \"w\"),\n            stderr=subprocess.PIPE,\n            text=True,\n        )\n>       assert result.returncode == 0, f\"extract.js execution failed: {result.stderr}\"\nE       AssertionError: extract.js execution failed: node:internal/buffer:88\nE           throw new ERR_OUT_OF_RANGE(type || 'offset',\nE           ^\nE         \nE         RangeError [ERR_OUT_OF_RANGE]: The value of \"offset\" is out of range. It must be >= 0 and <= 15956. Received 3670080\nE             at new NodeError (node:internal/errors:405:5)\nE             at boundsError (node:internal/buffer:88:9)\nE             at Buffer.readUInt32LE (node:internal/buffer:222:5)\nE             at parseElf (/app/extract.js:26:30)\nE             at Object.<anonymous> (/app/extract.js:57:22)\nE             at Module._compile (node:internal/modules/cjs/loader:1356:14)\nE             at Module._extensions..js (node:internal/modules/cjs/loader:1414:10)\nE             at Module.load (node:internal/modules/cjs/loader:1197:32)\nE             at Module._load (node:internal/modules/cjs/loader:1013:12)\nE             at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12) {\nE           code: 'ERR_OUT_OF_RANGE'\nE         }\nE         \nE         Node.js v18.19.1\nE         \nE       assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['node', '/app/extract.js', '/app/new.o'], returncode=1, stderr='node:internal/buffer:88\\n  thro...ryPoint [as runMain] (node:internal/modules/run_main:128:12) {\\n  code: \\'ERR_OUT_OF_RANGE\\'\\n}\\n\\nNode.js v18.19.1\\n').returncode\n\n/tests/test_outputs.py:345: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

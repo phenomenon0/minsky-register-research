@@ -1,0 +1,124 @@
+{
+  "method": "Check normalized prefixes (first 120 characters, minimum 32) or any stride-1 13-word run independently for system, prompt and response. For generated panels check IDs and full normalized prompt containment in training prompts or responses. This cannot exclude paraphrases, shared templates, private tests or topic overlap.",
+  "source_sha256": {
+    "scratch/layer2b/E_code_bundle.json": "9f9259c76721679440657ec80bbec2d53e08cc8bea514522dbe42660b25802da",
+    "scratch/layer2b/E_stem_bundle.json": "6c8e938fddaee67a451b06e83cbb15c75eeb7e1b0ed664a3c087e657a1a8fb06",
+    "scratch/layer2b/E_math_bundle.json": "c280b622b22c6f4673e2bdf80eff144394ba2f1c54d66091a1767f620266a1d3",
+    "scratch/layer2b/E_tools_bundle.json": "31ced7373949f43461f08fa7f24e4482f7568fcfabe47f3c213a7db513ebf6e0",
+    "scratch/aa_v5_exec_recover/e_exec_recover_v3_pure_baseten.json": "c6b3d68475796db164805aeb50dda2e4f0742e7f998c5dc630f52f32d9a90bb4",
+    "scratch/aa_v5_exec_recover/dev_panel.json": "1e7e14bb8d991127c1a22065f90ec9065e1ea058b946b997dbe3b9c4e6d3a15c",
+    "scratch/aa_v5_exec_recover/blind_panel.json": "1de6e4ad5ddc75242d2ddbe7c7d11701a28b6a4f5f03355389e012544b8e5d8f",
+    "scratch/aa_v5_exec_recover/factual_cal_panel.json": "3f3ec6d83762908bbd3d9d85d22b7db845e617598fc6b237b8a30bda8951ec5c"
+  },
+  "corpus": {
+    "local:livecodebench_lite_eval": {
+      "n": 120,
+      "source": "scratch/layer2b/E_code_bundle.json",
+      "text_sha256": "fb1797d9969178a64e9adf3ced58cb7179d43791de9cc4c42d5494e52c6a27b5"
+    },
+    "local:mmlu_pro_stem_eval": {
+      "n": 120,
+      "source": "scratch/layer2b/E_stem_bundle.json",
+      "text_sha256": "9e5752171d2de1936f976939b109cd78ab7a9c3613bf96bc225551718a4b6c0c"
+    },
+    "local:math500_all": {
+      "n": 500,
+      "source": "scratch/layer2b/E_math_bundle.json",
+      "text_sha256": "8ea6f5cc5b130299040c9d117592f26fb70cb71706152a115bfa310e817e5e25"
+    },
+    "local:aime24_eval": {
+      "n": 30,
+      "source": "scratch/layer2b/E_math_bundle.json",
+      "text_sha256": "93d12e3d42c74232a20546f3c10f54bc6bca754810ff2932d305b142798e8b62"
+    },
+    "local:aime25_eval": {
+      "n": 30,
+      "source": "scratch/layer2b/E_math_bundle.json",
+      "text_sha256": "d5bb97807028823b90745423f0c9774904df21c2c6bdc5c1a70f45a5b75b3c6c"
+    },
+    "local:bfcl_parallel_multiple_eval": {
+      "n": 40,
+      "source": "scratch/layer2b/E_tools_bundle.json",
+      "text_sha256": "ee774a3cf9395f2a5c83fc21c7ca4cb937d9b773de658762842c1d8df841cee2"
+    },
+    "local:bfcl_irrelevance_eval": {
+      "n": 40,
+      "source": "scratch/layer2b/E_tools_bundle.json",
+      "text_sha256": "f9be7807e3da2e902ad24313ebcd46cd71722608aff3d9a2db3fcc9bf4283d27"
+    },
+    "local:bfcl_mt_long_ctx_eval": {
+      "n": 24,
+      "source": "scratch/layer2b/E_tools_bundle.json",
+      "text_sha256": "b597f60b4466208235dcdf9075ab0b80272ff3961458bcc5fd256f02330e749d"
+    },
+    "gpqa-diamond-test": {
+      "n": 198,
+      "source": "cache/datasets/fingertap___gpqa-diamond/default/0.0.0/68be7564497676e07a77a042fdb587deb88c51c3/gpqa-diamond-test.arrow",
+      "text_sha256": "d15af2df8499def7abcadb6a5838868dfbcddabf33fa79c438b1ffe1de259fb3"
+    },
+    "aa-omniscience-public-v1.1-test": {
+      "n": 300,
+      "source": "cache/datasets/ArtificialAnalysis___aa-omniscience-public-v1.1/default/0.0.0/1f9cbcec472000b28f9782205f1ef9498b45bd21/aa-omniscience-public-v1.1-test.arrow",
+      "text_sha256": "068a3fcc9042585005ebfaa6b2c9442367671044668b06ae3acc40e62ba3075b"
+    },
+    "gdp.pdf-test": {
+      "n": 100,
+      "source": "cache/datasets/Oitaaa___gdp.pdf/default/0.0.0/7f7657830967e418091b010bc4ba0550a87d5e09/gdp.pdf-test.arrow",
+      "text_sha256": "bab02085b48e9218635a2d8491d5842166d1871c21cf7d11952c7f46aa737f95"
+    },
+    "hle-diamond-test": {
+      "n": 1000,
+      "source": "cache/datasets/cais___hle-diamond/default/0.0.0/04eeb7efa7e3e4f83a00cbd5ce436a38fd5dda23/hle-diamond-test.arrow",
+      "text_sha256": "54cb17511892fd673c9f33a324c8b7eb91360ff6d36af48ec0b499c7117b29d5"
+    },
+    "hle-test": {
+      "n": 2500,
+      "source": "cache/datasets/cais___hle/default/0.0.0/5a81a4c7271a2a2a312b9a690f0c2fde837e4c29/hle-test.arrow",
+      "text_sha256": "e04e851ac7947acbf6be7f9f8fae3583095acf8c86357d231cdaaaefabcf4b78"
+    },
+    "aa-briefcase-lite-train": {
+      "n": 63,
+      "source": "cache/datasets/ArtificialAnalysis___aa-briefcase-lite/checks/0.0.0/4dec557b47d43867a1648c0974db1d8208c8b677/aa-briefcase-lite-train.arrow",
+      "text_sha256": "e177cfa8b0792844afa0e35cad705d9b42e0f9550e2973d419fb8bc1bb9a6ffc"
+    },
+    "terminal-bench-science": {
+      "n": 70,
+      "source": "cache/hub/datasets--harborframework--terminal-bench-science/snapshots/3fa37d3e709a156f5e61e0c6f03d110362172a12",
+      "text_sha256": "6d1f964297007bae72f7eaf76ea248ca69e912240318269895beed657c5f80eb"
+    },
+    "terminal-bench-3.0": {
+      "n": 74,
+      "source": "cache/hub/datasets--harborframework--terminal-bench-3.0/snapshots/2ee5a897d6be85513b41f44b945c4ff4d3e04a1d",
+      "text_sha256": "901a2e26ecda8f5a4afafa3aa497f9e3b007f1ddf2289a10fef0244c1c971de1"
+    }
+  },
+  "n_prompts": 5209,
+  "ngram_count": 525330,
+  "checked": {
+    "system": 694,
+    "prompt": 694,
+    "response": 694
+  },
+  "v3_rows": 694,
+  "public_or_local_hits": {},
+  "synthetic": {
+    "dev_panel": {
+      "n": 38,
+      "same_id": 0,
+      "full_eval_in_training_prompt": 0,
+      "full_eval_in_training_response": 0
+    },
+    "blind_panel": {
+      "n": 48,
+      "same_id": 0,
+      "full_eval_in_training_prompt": 0,
+      "full_eval_in_training_response": 0
+    },
+    "factual_cal_panel": {
+      "n": 100,
+      "same_id": 0,
+      "full_eval_in_training_prompt": 0,
+      "full_eval_in_training_response": 0
+    }
+  }
+}

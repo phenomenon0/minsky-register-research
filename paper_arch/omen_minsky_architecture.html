@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omen–Minsky Register Architecture: A Deterministic Call Stack and Memory Plane for LLM Inference</title>
+<meta name="description" content="Technical report on the Omen–Minsky Register Architecture: progressive separation into a Rewindable Scratch Stack, a Monotonic Control Plane, and an Immutable Weight Trunk, evaluated across Hybrid-SSM and SWA+MoE GPUs.">
+<link rel="alternate" type="text/markdown" href="omen_minsky_architecture_explainer.md" title="Markdown version">
+<style>
+  :root, html[data-theme="dark"] {
+    --paper: #121211;
+    --ink: #ecebe6;
+    --ink-2: #c6c3ba;
+    --muted: #8f8c84;
+    --rule: #ecebe6;
+    --hair: #2f2e2b;
+    --grid: #252522;
+    --axis: #3e3d38;
+    --link: #e39b82;
+    --code-bg: #1c1c1a;
+    --fill-1: rgba(236, 235, 230, 0.055);
+    --fill-2: rgba(236, 235, 230, 0.13);
+    --accent: #e07b47;
+    --accent-soft: rgba(224, 123, 71, 0.14);
+    --err: #d16868;
+    --err-soft: rgba(209, 104, 104, 0.12);
+    --s2: #e07b47;
+    --critical-soft: rgba(209, 104, 104, 0.10);
+    --serif: "Iowan Old Style", "Charter", "Bitstream Charter", Georgia, "Times New Roman", "Liberation Serif", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --measure: 740px;
+    --wide: 940px;
+    color-scheme: dark;
+  }
+
+  html[data-theme="light"] {
+    --paper: #fbfaf6;
+    --ink: #1b1a17;
+    --ink-2: #47453f;
+    --muted: #656159;
+    --rule: #1b1a17;
+    --hair: #dedace;
+    --grid: #e7e4da;
+    --axis: #b8b5a8;
+    --link: #7a2e1d;
+    --code-bg: #f2f0e8;
+    --fill-1: rgba(27, 26, 23, 0.045);
+    --fill-2: rgba(27, 26, 23, 0.105);
+    --accent: #b84418;
+    --accent-soft: rgba(184, 68, 24, 0.10);
+    --err: #ad3434;
+    --err-soft: rgba(173, 52, 52, 0.085);
+    --s2: #b84418;
+    --critical-soft: rgba(173, 52, 52, 0.075);
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; background: var(--paper); color: var(--ink); scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 18px/1.62 var(--serif);
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  a { color: var(--link); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.16em; }
+  code, pre { font-family: var(--mono); font-size: 0.8em; font-variant-numeric: lining-nums tabular-nums; }
+  code { overflow-wrap: anywhere; padding: 0.05em 0.26em; border-radius: 3px; background: var(--code-bg); }
+  pre { background: var(--code-bg); padding: 14px 16px; border-radius: 3px; overflow-x: auto; line-height: 1.5; margin: 1.2em auto; }
+  pre code { padding: 0; background: none; font-size: 1em; }
+  strong { font-weight: 650; }
+  :focus-visible { outline: 2px solid var(--s2); outline-offset: 2px; border-radius: 2px; }
+
+  article.journal-paper {
+    display: block;
+    max-width: calc(var(--wide) + 36px);
+    margin: 0 auto;
+    padding: 28px 18px 88px;
+  }
+  article.journal-paper > header > *,
+  article.journal-paper > nav,
+  article.journal-paper section > *,
+  article.journal-paper > footer > * {
+    max-width: var(--measure);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  article.journal-paper section > figure,
+  article.journal-paper section > .wide {
+    max-width: var(--wide);
+  }
+  article.journal-paper section > figure.jp-table:not(.wide) {
+    max-width: var(--measure);
+  }
+
+  /* Front matter */
+  .jp-venue {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font: 500 12px/1.4 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--hair);
+    padding-bottom: 10px;
+    margin-bottom: 28px;
+  }
+  .theme-btn {
+    font: 500 12px/1.2 var(--sans);
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    background: none;
+    border: 1px solid var(--hair);
+    border-radius: 3px;
+    padding: 5px 10px;
+    cursor: pointer;
+    text-transform: none;
+    flex-shrink: 0;
+  }
+  .theme-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+
+  h1 {
+    font: 600 clamp(27px, 4.3vw, 39px)/1.15 var(--serif);
+    letter-spacing: -0.012em;
+    margin: 0 auto 14px;
+    text-wrap: balance;
+  }
+  .jp-byline { font-size: 1em; color: var(--ink-2); margin: 0 auto 22px; }
+  .jp-byline strong { color: var(--ink); font-weight: 600; }
+
+  dl.jp-meta {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 5px 20px;
+    margin: 0 auto 26px;
+    padding: 13px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--hair);
+    font: 13.5px/1.5 var(--sans);
+  }
+  dl.jp-meta dt { color: var(--muted); font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; padding-top: 2px; }
+  dl.jp-meta dd { margin: 0; min-width: 0; color: var(--ink-2); }
+  dl.jp-meta code { font-size: 12.5px; background: none; padding: 0; color: var(--ink); }
+
+  .jp-teaser { margin: -4px auto 28px; padding: 0 0 14px; border-bottom: 1px solid var(--hair); font-family: var(--sans); }
+  .jp-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jp-stats > div { padding: 0 14px; min-width: 0; }
+  .jp-stats > div:first-child { padding-left: 0; }
+  .jp-stats > div + div { border-left: 1px solid var(--hair); }
+  .jp-stats p { margin: 0; }
+  .jp-num { font: 600 1.28em/1.25 var(--serif); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+  .jp-num span { display: block; font: 400 12.5px/1.4 var(--sans); color: var(--muted); margin-top: 2px; }
+  .jp-cap { font-size: 12.5px; line-height: 1.45; color: var(--ink-2); margin-top: 5px; }
+
+  .jp-abstract { margin: 0 auto 30px; padding: 0 22px; }
+  .jp-abstract h2 {
+    display: block;
+    font: 600 12px/1.4 var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 10px;
+    color: var(--ink-2);
+  }
+  .jp-abstract p { font-size: 0.95em; line-height: 1.6; margin: 0 0 0.85em; color: var(--ink); }
+  .jp-abstract p:last-child { margin-bottom: 0; }
+
+  nav.jp-toc {
+    margin-bottom: 36px;
+    padding: 12px 0 10px;
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    font: 14px/1.55 var(--sans);
+  }
+  .toc-label { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  nav.jp-toc ol { list-style: none; margin: 0; padding: 0; columns: 2 240px; column-gap: 32px; }
+  nav.jp-toc li { margin: 3px 0; break-inside: avoid; }
+  nav.jp-toc a { color: var(--ink-2); text-decoration: none; }
+  nav.jp-toc a:hover { color: var(--link); text-decoration: underline; }
+  nav.jp-toc .n { display: inline-block; min-width: 1.8em; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  /* Sections & prose */
+  section { margin-top: 2.5em; }
+  section h2 {
+    font: 600 1.4em/1.25 var(--serif);
+    margin: 0 0 0.65em;
+    letter-spacing: -0.005em;
+    display: flex;
+    gap: 0.55em;
+    scroll-margin-top: 16px;
+  }
+  section h3 {
+    font: 600 1.09em/1.3 var(--serif);
+    margin: 1.9em 0 0.52em;
+    display: flex;
+    gap: 0.55em;
+    scroll-margin-top: 16px;
+  }
+  .secno { color: var(--muted); font-weight: 500; font-variant-numeric: lining-nums; flex-shrink: 0; }
+  p { margin: 0 0 1em; }
+  ul.plain-list { margin: 0.3em auto 1.1em; padding-left: 1.3em; }
+  ul.plain-list li { margin: 0.35em 0; }
+
+  .eq-line {
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--code-bg);
+    padding: 11px 15px;
+    border-radius: 3px;
+    margin: 1.1em auto 1.25em;
+    overflow-x: auto;
+  }
+
+  /* Borderless figures sitting directly on the page ground */
+  figure { margin: 2.1em auto 2.4em; }
+  .svg-host { width: 100%; max-width: 860px; margin: 0 auto; }
+  figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+  figcaption {
+    font: 14px/1.52 var(--sans);
+    color: var(--ink-2);
+    margin: 11px auto 0;
+    max-width: var(--measure);
+  }
+  figure.jp-table > figcaption { margin: 0 auto 9px; }
+  .fig-label { font-weight: 650; color: var(--ink); margin-right: 0.35em; }
+
+  /* Booktabs academic tables */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font: 14.5px/1.42 var(--serif);
+    font-variant-numeric: lining-nums tabular-nums;
+    border-block: 2px solid var(--rule);
+    margin: 0;
+  }
+  thead th {
+    border-bottom: 1px solid var(--ink-2);
+    font: 600 12px/1.35 var(--sans);
+    letter-spacing: 0.03em;
+    color: var(--ink-2);
+    vertical-align: bottom;
+    padding: 8px 10px 7px;
+    text-align: left;
+  }
+  tbody td, tbody th {
+    text-align: left;
+    vertical-align: top;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--hair);
+  }
+  thead th:first-child, tbody td:first-child { padding-left: 2px; }
+  thead th:last-child, tbody td:last-child { padding-right: 2px; }
+  tbody tr:last-child td { border-bottom: 0; padding-bottom: 8px; }
+  .num { text-align: right; white-space: nowrap; }
+  tr.group-row td {
+    font: 600 12.5px/1.4 var(--sans);
+    color: var(--muted);
+    padding-top: 11px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--hair);
+  }
+  tr.lead td { font-weight: 650; }
+  tr.warn-row td { background: var(--critical-soft); }
+  table code { font-size: 0.85em; background: none; padding: 0; }
+
+  /* Explicit SVG text styles */
+  .svg-title { fill: var(--ink); font-family: var(--sans); font-weight: 600; }
+  .svg-label { fill: var(--ink); font-family: var(--sans); font-weight: 500; }
+  .svg-muted { fill: var(--ink-2); font-family: var(--sans); font-weight: 400; }
+  .svg-dim   { fill: var(--muted); font-family: var(--sans); font-weight: 400; }
+  .svg-mono  { fill: var(--ink-2); font-family: var(--mono); font-weight: 400; }
+  .svg-acc   { fill: var(--accent); font-family: var(--sans); font-weight: 600; }
+  .svg-err   { fill: var(--err); font-family: var(--sans); font-weight: 600; }
+  .svg-halo  { paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+
+  @media (max-width: 640px) {
+    .jp-stats { grid-template-columns: 1fr; gap: 14px; }
+    .jp-stats > div { padding: 0; }
+    .jp-stats > div + div { border-left: 0; border-top: 1px solid var(--hair); padding-top: 12px; }
+    .jp-abstract { padding: 0; }
+    dl.jp-meta { grid-template-columns: 1fr; gap: 2px 0; }
+    dl.jp-meta dd { margin-bottom: 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  @media print {
+    .theme-btn { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<article class="journal-paper">
+  <header>
+    <div class="jp-venue">
+      <span>Omenworks · Eureka Engine · Technical Report</span>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Switch color theme">Paper mode</button>
+    </div>
+
+    <h1>Omen–Minsky Register Architecture: A Deterministic Call Stack and Memory Plane for LLM Inference</h1>
+    <p class="jp-byline">Architecture &amp; empirical systems report · <strong>Eureka Engine</strong> · $0 model retraining</p>
+
+    <dl class="jp-meta">
+      <dt>Control Plane</dt>
+      <dd><code>host/llb_minsky_reg.h</code>, <code>host/llb_minsky_jump.h</code>, <code>host/llb_minsky_sys1.h</code> (4,403/4,403 C11 assertions)</dd>
+      <dt>Geometry I</dt>
+      <dd><code>Qwen3.5-9B</code> (24 Gated DeltaNet + 8 Full-Attention) and <code>Qwen4-35B-A3B</code> (<code>UD-IQ2_M</code> / <code>Q4_K_M</code>)</dd>
+      <dt>Geometry II</dt>
+      <dd><code>Gemma-4 26B-A4B</code> (25 Sliding-Window <code>W=1,024</code> + 5 Global <code>K=V</code> + 128-expert top-8 MoE)</dd>
+      <dt>Hardware</dt>
+      <dd>Local <code>NVIDIA GeForce RTX 3090</code> (24 GiB) and <code>Colab A100-SXM4-80GB</code> (BF16 parity &amp; GPQA)</dd>
+      <dt>Receipts</dt>
+      <dd>10 frozen JSON receipts under <code>receipts/</code> and <code>experiments/</code> · <code>omen_minsky_claims.json</code> (13/13 checks)</dd>
+    </dl>
+
+    <div class="jp-teaser">
+      <div class="jp-stats">
+        <div>
+          <p class="jp-num">14.25 MiB<span>3.58× smaller, 1.83× faster switch</span></p>
+          <p class="jp-cap">Qwen3.5-9B Q8_0 frame; 1,093 warm slabs on one RTX 3090</p>
+        </div>
+        <div>
+          <p class="jp-num">5.68 / 5.70 µs<span>0 B copied, 0/18,960 MoE flips</span></p>
+          <p class="jp-cap">Gemma-4 26B p95 push/pop inside C=2,048 ring runway</p>
+        </div>
+        <div>
+          <p class="jp-num">+68.2 pp<span>2.5% → 70.7% on GPQA-Diamond</span></p>
+          <p class="jp-cap">Two-stage DECJZ wrap-up at 4K cap; 6.93× decode at 128K</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="jp-abstract">
+      <h2>Abstract</h2>
+      <p>We implement and evaluate the Omen–Minsky Register Architecture, a zero-retraining inference runtime that separates language-model execution into three hardware planes: a rewindable GPU scratch stack, a strictly forward CPU control plane (32 signed 64-bit registers, a lossless spill archive, and persistent disk state), and an immutable weight trunk with read-only NVMe adapters. Separating those concerns allows a serving engine to discard transient diagnostic work in microseconds without losing disk edits, loop budgets, or pretrained weights.</p>
+      <p>On hybrid state-space models (Qwen3.5-9B), warp-batched <code>Q8_0</code> snapshot compression cuts recurrent state 3.58× from 51.00 MiB to 14.25 MiB, accelerates round-trip switching 1.83× from 0.4119 ms to 0.2249 ms, and packs 1,093 warm instant-switch slabs onto a single 24 GiB RTX 3090 (versus 3 flat 128K sessions). On sliding-window Mixture-of-Experts models (Gemma-4 26B-A4B), doubling the physical sliding-window ring from C = 1,024 to C = 2,048 eliminates 130,816 invalid query-key references during M = 512 prefill (dropping KL from 2.573 to 0.0) and creates a 1,024-token zero-copy rollback runway switching in 5.68 / 5.70 µs p95 wall time with 0/18,960 MoE router flips on Colab A100 BF16. Algebraic scalar folding of constant global <code>k_norm.weight</code> vectors removes the global K cache for an exact 50.0% reduction (1,280.0 MiB saved at 128K). Across 4K to 128K on Qwen4-35B, KV folding yields 4.37× faster late decode and combined folding plus counter-guarded jump-forward reaches 6.93× late decode and 29.75× lower peak KV. Deterministic two-stage <code>DECJZ</code> finalization lifts BF16 Gemma-4 on GPQA-Diamond (n = 198) from 2.5% to 70.7% at a 4K token budget and Qwen4-35B on AIME 2025 (n = 30) from 33.3% to 53.3% (p = 0.03125).</p>
+      <p>Live evaluation also establishes an explicit boundary. On the official 20-task Terminal-Bench 2.1 matrix (140 local Docker runs, 0 errors), applying zero-training blind automatic rollback to stock greedy Gemma-4 cut peak KV by 16.15% relative to <code>DECJZ+Fold</code> but dropped solved tasks from 7/20 to 5/20 and added +18.86% wall time because erasing partial code drafts induced deterministic regeneration loops. Restricting rollback to high-bloat dead ends restored 7/20 on both backbones (7,105.7 lowest mean peak KV on Qwen3.5-9B) but remained below a pre-registered 25% peak-KV reduction gate without reinforcement learning.</p>
+    </div>
+  </header>
+
+  <nav class="jp-toc" aria-label="Contents">
+    <div class="toc-label">Contents</div>
+    <ol>
+      <li><a href="#intro"><span class="n">1</span>Introduction</a></li>
+      <li><a href="#why-flat-breaks"><span class="n">2</span>Why an append-only KV cache breaks on agent loops</a></li>
+      <li><a href="#architecture"><span class="n">3</span>Separating runtime state, one plane at a time</a></li>
+      <li><a href="#geometries"><span class="n">4</span>Two silicon memory geometries</a></li>
+      <li><a href="#results"><span class="n">5</span>Results</a></li>
+      <li><a href="#limitations"><span class="n">6</span>Limitations and failure modes</a></li>
+      <li><a href="#reproducibility"><span class="n">7</span>Reproducibility and frozen receipts</a></li>
+    </ol>
+  </nav>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 1: INTRODUCTION                                                -->
+  <!-- ====================================================================== -->
+  <section id="intro">
+    <h2><span class="secno">1</span>Introduction</h2>
+    <p>Standard language-model serving engines store every prompt, tool output, compiler traceback, and intermediate thought inside one append-only key-value (KV) cache. Each generated token allocates GPU memory, and the runtime exposes no primitive to release transient work once a subtask finishes. To reclaim memory, a serving engine must either drop tokens destructively or discard the session and recompute the prompt from scratch.</p>
+    <p>This layout forces four incompatible kinds of state into the same growing token buffer: exact integer budgets, temporary diagnostic scratchpads, permanent edits made to files on disk, and static model weights. Neural networks reason effectively over source code and error logs, yet they fail reliably at exact integer countdowns and frequently run out of context mid-thought before writing a final answer.</p>
+    <p>The Omen–Minsky Register Architecture breaks this coupling without retraining model weights. Rather than inventing a monolithic runtime all at once, we derive three distinct state planes sequentially from the concrete failure each one prevents: a Rewindable Scratch Stack on the GPU, a Monotonic Control Plane on the CPU, and an Immutable Weight Trunk backed by read-only NVMe lenses. Section 2 quantifies how flat serving degrades under long trajectories. Section 3 motivates and names each plane one at a time before tracing them together. Section 4 shows why hybrid state-space models and sliding-window attention models require opposite GPU rollback mechanics. Section 5 reports empirical results across all benchmarks, and Section 6 documents every measured failure mode.</p>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 2: WHY APPEND-ONLY BREAKS                                      -->
+  <!-- ====================================================================== -->
+  <section id="why-flat-breaks">
+    <h2><span class="secno">2</span>Why an append-only KV cache breaks on agent loops</h2>
+    <p>During autoregressive decoding, generating one token requires streaming the entire active KV cache across GPU memory bandwidth. On an RTX 3090 serving a 35B quantized model with FP16 KV cache, late-turn decode speed drops steadily from 132.7 tok/s at 4K context down to 29.7 tok/s at 128K context because every generated token reads gigabytes of stale diagnostic output across GDDR6X.</p>
+    <p>The penalty is equally sharp for multi-agent residency. On Qwen3.5-9B, a single 128K FP16 session occupies 4,096 MiB of KV cache plus 51 MiB of recurrent state (4,147 MiB total), limiting a 24 GiB RTX 3090 to only three resident sessions once weights are loaded. In real coding loops, most of those cached tokens are temporary compiler dumps, failed test traces, and file listings that stop mattering the moment a fix lands on disk.</p>
+    <p>A second breakdown occurs under finite generation budgets. Reasoning models emit long internal thought blocks before writing an answer. Under a fixed token cap such as 2,048 or 4,096 tokens, stock decoding runs straight into the ceiling mid-sentence and halts without closing its thought channel, converting correct derivations into scored zeros. Counting remaining tokens inside floating-point weights is unreliable; counting them inside a CPU integer register is exact.</p>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 3: PROGRESSIVE 3-PLANE ARCHITECTURE                            -->
+  <!-- ====================================================================== -->
+  <section id="architecture">
+    <h2><span class="secno">3</span>Separating runtime state, one plane at a time</h2>
+    <p>When a serving runtime fails on long agent loops, it fails for three independent reasons: transient tokens cannot be freed, forward progress and budgets cannot survive a rewind, and specialist domain weights cannot be loaded without risking the base model or wearing out storage. We solve these three problems one at a time so each architectural plane earns its place.</p>
+
+    <h3 id="plane-scratch"><span class="secno">3.1</span>The Rewindable Scratch Stack (GPU working memory)</h3>
+    <p>The first problem is memory bloat from temporary work. Suppose an agent has a clean 420-token task specification, runs a test suite, reads an 890-token pytest traceback, and edits one buggy line in <code>src/parser.c</code>. Once the test passes, those 890 tokens of error output are dead weight, yet an append-only KV cache forces the GPU to carry and re-read them on every future turn.</p>
+    <p>Causal Transformers with Rotary Position Embeddings (RoPE) give us a direct way to free that work. Because causal attention masks out every future token, appending tokens at positions p₀ through p₁ never modifies a single key or value vector already written at positions 0 .. p₀ − 1. Rolling a global KV cache back to p₀ therefore takes O(1) time and moves 0 B of global KV memory.</p>
+    <p>We expose that property as a Last-In, First-Out (LIFO) <strong>Rewindable Scratch Stack</strong> in GPU VRAM, controlled by three stack operations. Calling <code>PUSH</code> records the parent cursor p₀ (and snapshots recurrent state on hybrid models where required). The model then runs its noisy subtask freely inside the child frame. Calling <code>POP</code> snaps the sequence cursor back to p₀ in microseconds, erasing the transient scratchpad. Calling <code>COMMIT</code> appends a concise verified summary — for example, 74 tokens recording the root cause and fix — directly onto the clean parent prefix, leaving the subtask 92.5% smaller.</p>
+    <p><strong>What breaks with a scratch stack alone:</strong> If <code>POP</code> unwound everything in the process, two fatal bugs would appear on the very first turn. First, erasing the child frame would undo the real bug fix written to <code>src/parser.c</code> on disk. Second, rewinding any token budget counter back to its parent value would trap the agent in an infinite retry loop. State that records real progress, hard budgets, or external side effects must never roll back with the GPU.</p>
+
+    <h3 id="plane-control"><span class="secno">3.2</span>The Monotonic Control Plane (CPU registers, spill archive, and disk)</h3>
+    <p>To prevent rollback from erasing progress or resetting budgets, we place every non-rewindable variable behind a strict boundary on the CPU: the <strong>Monotonic Control Plane</strong>. Nothing on this plane is ever undone by a GPU <code>POP</code>. It is implemented as a standalone C11 Minsky register virtual machine (<code>host/llb_minsky_reg.h</code> and <code>host/llb_minsky_jump.h</code>, verified by 4,403/4,403 unit assertions under Clang 21 ASan, UBSan, IntSan, and Valgrind with zero errors) and holds three concrete structures.</p>
+    <p>First, it provides 32 signed 64-bit integer registers <code>R[0..31]</code> driven by <code>DECJZ</code> (decrement a register and branch deterministically if zero). Tracking remaining token caps, retry limits, and structured-output field offsets in integer registers removes neural counting failures completely: when a thought budget reaches its reserve threshold, the CPU forces a clean closing delimiter and final answer deterministically.</p>
+    <p>Second, it maintains a lossless CPU <strong>Spill Archive</strong>. Before a GPU <code>POP</code> discards transient tokens from VRAM, the runtime copies their raw token IDs into CPU RAM under an integer handle h &gt; 0. If a later turn unexpectedly needs a verbatim traceback or source file that was previously popped, calling <code>LOAD</code> with handle h re-prefills the archived span on demand without losing a single byte of evidence.</p>
+    <p>Third, real workspace mutations on disk — edited files, compiled binaries, and passing test states — live on this monotonic plane by construction. When the GPU discards 986 tokens of debugging output from VRAM, the patch saved to <code>src/parser.c</code> stays intact.</p>
+    <p><strong>What breaks without isolating weights:</strong> With a rewindable scratch stack and a monotonic control plane, one runtime pressure remains. Specialist tasks such as kernel debugging or formal mathematics often benefit from domain-tuned weights, yet updating base weights in place degrades general capabilities and inflicts continuous SSD write wear when switching specialists.</p>
+
+    <h3 id="plane-trunk"><span class="secno">3.3</span>The Immutable Weight Trunk and Swappable NVMe Lenses</h3>
+    <p>Our third plane solves specialization without mutating the model. We lock the base checkpoint W₀ strictly read-only as an <strong>Immutable Weight Trunk</strong> so no agent action, frame rollback, or adapter swap can alter pretrained parameters.</p>
+    <p>Domain specialization is handled by <strong>Swappable NVMe Lenses</strong>: read-only low-rank adapters (LoRA) and optional Mixture-of-Experts router biases stored on local NVMe and verified fail-closed by SHA-256 before mapping. Calling <code>ATTACH</code> maps a specialist lens into an additive forward hook <code>y = W₀x + Δₐ(x)</code> in 60.3 ms warm (121.1 ms cold) with 0 B of SSD writes. Calling <code>DETACH</code> removes the hook at the end of a specialist frame, restoring exact 0.0 logit drift against W₀.</p>
+
+    <h3 id="plane-unified"><span class="secno">3.4</span>Tracing all three planes together on one debugging subtask</h3>
+    <p>With each plane individually motivated, Figure 1 traces how a single container debugging episode flows simultaneously across the Rewindable Scratch Stack, across the Rollback Wall into the Monotonic Control Plane, and through the Immutable Weight Trunk.</p>
+
+    <figure id="fig-1">
+      <div class="svg-host" id="fig1Host">
+        <svg id="fig1Svg" viewBox="0 0 820 430" role="img" aria-label="Mechanistic three-plane architecture schematic showing the GPU Rewindable Scratch Stack KV tape rewinding from 1406 to 420 on POP, a dashed Rollback Wall protecting the CPU Monotonic Control Plane register file, Spill Archive slot #1, and patched disk file, and the Immutable Weight Trunk additive hook below">
+          <text x="410" y="215" text-anchor="middle" font-size="14" class="svg-title">Omen–Minsky Three-Plane Execution Schematic</text>
+        </svg>
+      </div>
+      <figcaption><span class="fig-label">Figure 1.</span>Execution flow across the three planes during one container debugging subtask. Top: the GPU Rewindable Scratch Stack absorbs an 890-token pytest trace and 96-token fix attempt (cursor 420 → 1,406), rewinds to p₀ = 420 on <code>POP</code> (20 µs on Gemma-4, 102 µs on Qwen3.5-9B, 0 B global KV moved), and commits a 74-token summary (−92.5% subtask footprint). Middle: the Rollback Wall ensures <code>POP</code> never unwinds CPU registers (<code>R[0]</code> 512 → 416), the Spill Archive (handle #1), or the patched <code>src/parser.c</code> on disk. Bottom: the Immutable Weight Trunk keeps W₀ read-only behind an optional additive <code>ATTACH</code> hook.</figcaption>
+    </figure>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 4: TWO SILICON MEMORY GEOMETRIES                               -->
+  <!-- ====================================================================== -->
+  <section id="geometries">
+    <h2><span class="secno">4</span>Two silicon memory geometries</h2>
+    <p>Implementing the exact same six instructions (<code>PUSH</code>, <code>POP</code>, <code>COMMIT</code>, <code>DECJZ</code>, <code>LOAD</code>, <code>ATTACH</code>/<code>DETACH</code>) on two frontier model families exposed a fundamental hardware split. Modern open-weight models divide into two opposite recurrent-versus-windowed memory geometries, summarized in Table 1.</p>
+
+    <figure class="jp-table wide" id="tab-geometries">
+      <figcaption><span class="fig-label">Table 1.</span>Comparison of the two GPU memory geometries verified in Eureka Engine. Both expose the same six Minsky instructions while obeying opposite physical rollback laws.</figcaption>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Property</th>
+              <th>Geometry I: Hybrid-SSM (Qwen3.5-9B)</th>
+              <th>Geometry II: SWA + MoE (Gemma-4 26B-A4B)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Layer topology</td>
+              <td>24 Gated DeltaNet recurrent + 8 Full-Attention</td>
+              <td>25 Sliding-Window (W = 1,024) + 5 Global K=V + 128-exp top-8 MoE</td>
+            </tr>
+            <tr>
+              <td>Mutation on append</td>
+              <td>Destructive in-place update of fixed-size FP32 recurrent matrices</td>
+              <td>Immutable write to ring slot; prior tokens untouched inside runway</td>
+            </tr>
+            <tr>
+              <td><code>PUSH</code> / <code>POP</code> mechanism</td>
+              <td>Warp-batched <code>Q8_0</code> pack/unpack snapshot of 24 GDN layers</td>
+              <td>Zero-copy cursor rewind for Δ ≤ 1,024; lossless delta ring past 1,024</td>
+            </tr>
+            <tr>
+              <td>Snapshot footprint</td>
+              <td>14.25 MiB (3.58× below 51.00 MiB FP32 raw)</td>
+              <td>0 B for Δ ≤ 1,024; 200 KiB/row past 1,024 (34.375 MiB at 1,200)</td>
+            </tr>
+            <tr>
+              <td>Measured switch speed</td>
+              <td>224.9 µs round-trip (101.77 µs live Q4 median <code>POP</code>)</td>
+              <td>5.68 µs push / 5.70 µs pop p95 wall (3.07 µs CUDA-event)</td>
+            </tr>
+            <tr>
+              <td>Verified replay parity</td>
+              <td>16/16 greedy Q4 replay, 0 drift; <code>HYBRID_Q8</code> cuts BF16 KL 20×</td>
+              <td>0.0 logit drift, identical <code>FNV64</code> hashes, 0/18,960 MoE router flips</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <h3 id="geo1"><span class="secno">4.1</span>Geometry I: Bandwidth-bound Q8_0 compression on Hybrid-SSM</h3>
+    <p>In Qwen3.5-9B, 24 of the 32 layers are Gated DeltaNet (GDN) linear-recurrence layers. Every token multiplies and adds into fixed-size FP32 recurrent state matrices in place. Because those matrices overwrite prior history destructively, rewinding the integer cursor alone corrupts the recurrent state; <code>PUSH</code> must copy all 24 GDN states and convolution buffers out of live VRAM, and <code>POP</code> must restore them.</p>
+    <p>Storing those 24 layers in raw FP32 requires 51.00 MiB (53,477,376 B; 64.25 MiB on 35B) and takes 0.4119 ms per round-trip switch on an RTX 3090. Rather than copying raw FP32 tensors across GDDR6X, our fused warp-batched CUDA kernel packs every 32-float GDN block on the fly into <code>Q8_0</code> — one 2-byte FP16 scale header plus 32 1-byte integers (34 B instead of 128 B, 544 KiB/layer) — while keeping the small convolution buffer in FP16 (64 KiB/layer).</p>
+    <p>Total frame size shrinks 3.58× to 14.25 MiB (18.32 MiB on 35B). Because switching is strictly memory-bandwidth bound on GDDR6X, moving 3.58× fewer bytes makes switching 1.83× faster rather than slower: round-trip latency drops from 0.4119 ms to 0.2249 ms (4,446 switches/s; FP16 at 25.50 MiB switches in 0.2072 ms at 1.79× the footprint). At 14.25 MiB, a compressed recurrent frame becomes smaller than flat 32.0 KiB/tok FP16 KV cache after 456 tokens, allowing live RTX 3090 <code>cuMemAlloc</code> probing (<code>ctx = 16,384</code>) to fit 1,093 contiguous warm-switch slabs (973 per-slot after NVIDIA's 2 MiB VMM page tax) versus 3 flat 128K sessions (Figure 2).</p>
+
+    <figure id="fig-2">
+      <div class="svg-host" id="fig2Host">
+        <svg id="fig2Svg" viewBox="0 0 820 380" role="img" aria-label="Mechanistic diagram of Qwen3.5-9B Q8_0 block-32 packing from 128 B FP32 to 34 B Q8_0, GDDR6X bandwidth pipe constriction speeding switch from 411.9 to 224.9 microseconds, and RTX 3090 24 GiB VRAM slab packing map comparing 3 Flat-128K sessions against 305 FP32, 610 FP16, and 1,093 Q8_0 slabs">
+          <text x="410" y="190" text-anchor="middle" font-size="14" class="svg-title">Q8_0 Block-32 Packing, Memory-Bus Constriction, and RTX 3090 Residency</text>
+        </svg>
+      </div>
+      <figcaption><span class="fig-label">Figure 2.</span>Top: byte-level anatomy of warp-batched <code>Q8_0</code> GDN packing (128 B raw FP32 → 34 B per 32-element block) and its effect on GDDR6X transfer latency (51.00 MiB at 411.9 µs → 14.25 MiB at 224.9 µs, 1.83× faster). Bottom: live RTX 3090 <code>cuMemAlloc</code> residency map (<code>medium_9b_scaling_receipt.json</code>), comparing 3 flat 128K sessions (4,147 MiB each) against 305 FP32, 610 FP16, and 1,093 <code>Q8_0</code> warm-switch slabs (456-token KV breakeven).</figcaption>
+    </figure>
+
+    <p>Two caveats scope this result accurately. First, 1,093 measures warm instant-switch residency (suspended contexts resuming in 225 µs), not simultaneous per-step batched decode, which fits 108–109 active agents with dedicated 4K FP16 KV buffers. Second, on BF16 PyTorch Gate-0, uniform <code>Q8_0</code> exhibited elevated divergence (<code>step0_kl = 1.41×10⁻²</code>) on sensitive early GDN layers; pinning the first 6 GDN layers to FP16 (<code>HYBRID_Q8</code>, 17.062 MiB) cut KL 20× down to 3.4–6.4×10⁻⁴, while live Q4_K_M CUDA replay matched 16/16 greedy tokens with 0 drift.</p>
+
+    <h3 id="geo2"><span class="secno">4.2</span>Geometry II: Fixing the SWA ring bug yields a zero-copy runway</h3>
+    <p>Gemma-4 26B-A4B has zero recurrent layers. Twenty-five of its 30 layers use Sliding-Window Attention (SWA) over the most recent W = 1,024 tokens, paired with 5 Global Attention layers and a 128-expert top-8 Sparse Mixture-of-Experts (MoE) MLP. Because past key-value rows are never mutated after write, rollback becomes a circular ring-buffer geometry problem.</p>
+    <p>Allocating the SWA circular ring with exactly C = 1,024 physical slots works for single-token decode (M = 1) but breaks during chunked prefill. When a chunk of M = 512 tokens writes all 512 new keys and values into a 1,024-slot ring before attention executes, the write head sweeps over 511 live slots that earlier queries inside the exact same chunk still attend to. That overwrite produces 511 × 512 / 2 = 130,816 invalid query-key pairs. On live RTX 3090 Gemma-4 26B-A4B, Kullback–Leibler divergence spiked to KL = 2.573 and the top-1 next token flipped outright (532 ≠ 236786).</p>
+    <p>Doubling physical ring capacity to C = 2,048 slots (spending 200.0 MiB of extra static VRAM, 400.0 MiB allocated versus 200.0 MiB logical) and enforcing the launch guard M ≤ C − W + 1 = 1,025 eliminates every invalid reference (KL = 0.0, exact argmax match). The same 1,024 spare slots also form a zero-copy rollback runway governed by the exact eviction formula:</p>
+
+    <div class="eq-line">
+      n_evict(Δ; C, W) = min(W, max(0, Δ − (C − W))) · 200 KiB (204,800 B) per evicted SWA row
+    </div>
+
+    <figure id="fig-3">
+      <div class="svg-host" id="fig3Host">
+        <svg id="fig3Svg" viewBox="0 0 820 470" role="img" aria-label="Circular SWA ring buffer diagrams comparing naive C=1024 with red corrupted attention chords across overwritten slots against fixed C=2048 with protected parent semicircle and green zero-copy runway, paired with the exact piecewise rollback copy-cost curve across child length delta 0 to 2048">
+          <text x="410" y="235" text-anchor="middle" font-size="14" class="svg-title">Circular SWA Ring Buffer Geometry and Exact Eviction Cliff</text>
+        </svg>
+      </div>
+      <figcaption><span class="fig-label">Figure 3.</span>Top left: the naive C = 1,024 circular ring during an M = 512 prefill; the clockwise write sweep overwrites slots 0..510, corrupting 130,816 query-key attention chords (KL = 2.573, argmax 532 ≠ 236786). Top right: doubling to C = 2,048 isolates the parent window W = 1,024 in the left semicircle and leaves 1,024 empty slots as a zero-copy runway (KL = 0.0). Bottom: exact lossless rollback copy cost across child branch length Δ, flat at 0 B through Δ = 1,024 and rising at 200 KiB/row thereafter (34.38 MiB at Δ = 1,200).</figcaption>
+    </figure>
+
+    <p>For any child branch of length Δ ≤ 1,024 tokens, every child token lands in the spare semicircle and zero parent slots are touched, so both <code>PUSH</code> and <code>POP</code> copy 0 B. Across 10,000 live resident switch cycles on RTX 3090 Q4 (Δ = 64), Gemma-4 recorded 5.68 µs p95 wall push and 5.70 µs p95 wall pop (3.07 µs CUDA-event), with 0.0 logit drift and identical <code>FNV64</code> KV hashes. On Colab A100-SXM4-80GB BF16 past the runway boundary (Δ = 1,200, saving 176 rows = 34.375 MiB), lossless delta rollback achieved 0.0 logit diff and 0/18,960 MoE router flips (15,360 teacher-forced plus 3,600 autoregressive). Quantizing Gemma-4's SWA snapshots to lossy <code>Q8_0</code> caused MoE routing cliffs (KL = 1.26×10⁻², collapsing greedy autoregressive match to 1/16), so Gemma-4 snapshots must stay lossless.</p>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 5: RESULTS                                                     -->
+  <!-- ====================================================================== -->
+  <section id="results">
+    <h2><span class="secno">5</span>Results</h2>
+
+    <h3 id="res-fold"><span class="secno">5.1</span>Exact 50% global K=V folding on Gemma-4 26B</h3>
+    <p>Inspecting the binary checkpoint of Gemma-4 26B-A4B showed that its 5 global attention layers share a single projection for keys and values (<code>k_eq_v = true</code>), separated only by <code>k_norm.weight</code> and RoPE. Measuring all five global <code>k_norm.weight</code> vectors confirmed that every vector is an exact constant scalar (std = 0.0: 0.0623, 0.0601, 0.0635, 0.0635, 0.0615). Because multiplying every coordinate by one scalar cₗ commutes with RoPE rotation, the inner product satisfies:</p>
+
+    <div class="eq-line">
+      ⟨ RoPE(q), RoPE(cₗ · v) ⟩ = ⟨ RoPE(cₗ · q), RoPE(v) ⟩  ⇒  global K cache deleted (20.0 → 10.0 KiB/tok)
+    </div>
+
+    <p>Multiplying cₗ into the query once lets the runtime delete the entire global K cache. Global KV VRAM drops cleanly by 50.0% from 20.0 to 10.0 KiB/tok (FP16), reclaiming 40.0 MiB at 4K and 1,280.0 MiB at 128K (Figure 4). Filling the removed K buffer with signaling <code>0x7e00</code> NaN values across 2,400 paired positions produced zero NaN reads, and paired acceptance gates passed at 96.88% top-1 (exact) and 85.54% top-1 (fast).</p>
+
+    <figure id="fig-4">
+      <div class="svg-host" id="fig4Host">
+        <svg id="fig4Svg" viewBox="0 0 820 280" role="img" aria-label="Two-panel figure showing the algebraic K=V scalar commutativity circuit deleting the global K cache stamped with 0x7e00 NaN poison next to the 4K to 128K global KV VRAM savings wedge reclaiming 1,280.0 MiB">
+          <text x="410" y="140" text-anchor="middle" font-size="14" class="svg-title">Algebraic K=V Commutativity Circuit and 50% VRAM Wedge</text>
+        </svg>
+      </div>
+      <figcaption><span class="fig-label">Figure 4.</span>Left: operator commutativity circuit for Gemma-4's five global layers. Because <code>k_norm.weight</code> has std = 0.0, scaling commutes across RoPE onto q, eliminating the global K cache (verified by <code>0x7e00</code> NaN poisoning with 0 reads). Right: exact 50.0% VRAM reduction across 4K–128K (<code>eureka_26b_cuda_e2e_qual_receipt.json</code>), reclaiming 1,280.0 MiB at 128K.</figcaption>
+    </figure>
+
+    <h3 id="res-scale"><span class="secno">5.2</span>Long-horizon decode scaling (4K–128K) and matched 10-subtask sweep</h3>
+    <p>To measure throughput as context approaches 128K, we ran a 5-round interleaved AB/BA sweep on Qwen4-35B-A3B (<code>UD-IQ2_M</code>, 40/40 VRAM layers, identical FP16 KV) on RTX 3090 across 4K, 16K, 32K, 64K, and 128K horizons (Figure 5). Flat decoding decayed from 132.73 tok/s at 4K down to 29.72 tok/s at 128K (129.05 s wall time, 126,775 peak KV tokens = 3,249.85 MiB).</p>
+    <p>Applying pure <strong>D1 KV folding</strong> (<code>PUSH</code>/<code>POP</code>/<code>COMMIT</code>) held peak KV at 4,262 tokens (29.75× reduction; 173.51 MiB including snapshot), flattening late decode at 129.99 tok/s (4.37× faster than flat) and cutting wall time 2.05× to 63.00 s. Adding <strong>D2 counter-guarded jump-forward</strong> — emitting deterministic JSON keys and schema delimiters from CPU registers in zero GPU calls (−41.59% GPU calls) — lifted effective late decode to 205.85 tok/s (6.93×) and total wall speedup to 2.41× (53.65 s). At short 4K context, pure D1 wall speedup is modest (+5.76%, 160.54 tok/s) while D2 supplies most of the +33.72% (245.10 tok/s) gain.</p>
+
+    <figure id="fig-5">
+      <div class="svg-host" id="fig5Host">
+        <svg id="fig5Svg" viewBox="0 0 820 290" role="img" aria-label="Layered attribution chart of Qwen4-35B late-turn decode throughput across 4K to 128K with shaded D1 KV folding gain band reaching 4.37x and shaded D2 jump-forward band reaching 6.93x">
+          <text x="410" y="145" text-anchor="middle" font-size="14" class="svg-title">4K–128K Bandwidth Wall and Shaded D1/D2 Gain Attribution</text>
+        </svg>
+      </div>
+      <figcaption><span class="fig-label">Figure 5.</span>Measured 5-round AB/BA late-turn decode curves on RTX 3090 (<code>kv_sweep_receipt.json</code>, Qwen4-35B <code>UD-IQ2_M</code>). Shaded bands decompose the 128K speedup into its two distinct mechanisms: D1 KV folding (29.75× smaller KV → 4.37× decode) and D2 register-guarded jump-forward (−41.59% GPU calls → 6.93× effective decode).</figcaption>
+    </figure>
+
+    <p>We also ran a matched 10-subtask engineering workload (<code>ctx = 12,288</code>, ~800–900 token diagnostic log plus 96-token decode per subtask) on both silicon geometries under identical conditions (Table 2). Both backbones cut peak KV by 5.7× with 16/16 bit-exact greedy replay. On Gemma-4 at this moderate 12K horizon, prefilling 761 summary capsule tokens added +2.9% wall time (19.11 s → 19.66 s) even though late decode was 1.06× faster and global KV dropped 11.42× (196.78 → 17.24 MiB).</p>
+
+    <figure class="jp-table wide" id="tab-matched">
+      <figcaption><span class="fig-label">Table 2.</span>Matched 10-subtask RTX 3090 systems benchmark at <code>ctx = 12,288</code> (<code>matched_systems_receipt.json</code>). Active decode on Qwen3.5-9B retains 51.0 MiB live FP32 GDN tensors alongside the 14.25 MiB <code>Q8_0</code> snapshot.</figcaption>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Backbone &amp; mode</th>
+              <th class="num">Peak KV (tok)</th>
+              <th class="num">KV + 1 frame (MiB)</th>
+              <th class="num">Late tok/s</th>
+              <th class="num">Wall (s)</th>
+              <th class="num">Median POP</th>
+              <th class="num">Replay</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Qwen3.5-9B Default Flat</td>
+              <td class="num">9,227</td>
+              <td class="num">339.3 (288.3 + 51.0)</td>
+              <td class="num">106.63</td>
+              <td class="num">11.95</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+            </tr>
+            <tr class="lead">
+              <td>Qwen3.5-9B Minsky (5.69× KV)</td>
+              <td class="num">1,622</td>
+              <td class="num">64.9 (50.7 + 14.25)</td>
+              <td class="num">109.76</td>
+              <td class="num">11.64</td>
+              <td class="num">101.77 µs</td>
+              <td class="num">16/16</td>
+            </tr>
+            <tr>
+              <td>Gemma-4 26B Default Flat</td>
+              <td class="num">10,075</td>
+              <td class="num">196.78 global KV</td>
+              <td class="num">72.42</td>
+              <td class="num">19.11</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+            </tr>
+            <tr class="lead">
+              <td>Gemma-4 26B Minsky + Fold (5.71× KV)</td>
+              <td class="num">1,765</td>
+              <td class="num">17.24 global (0 B snap)</td>
+              <td class="num">76.59</td>
+              <td class="num">19.66</td>
+              <td class="num">19.97 µs</td>
+              <td class="num">16/16</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <h3 id="res-decjz"><span class="secno">5.3</span>Two-stage DECJZ finalization on GPQA-Diamond and AIME 2025</h3>
+    <p>Under tight token caps, stock reasoning models exhaust their budget inside internal thought channels before emitting an answer. Two-stage <code>DECJZ</code> finalization tracks remaining budget inside CPU register <code>R[0]</code>: when <code>R[0]</code> hits a reserve threshold, the runtime deterministically injects the closing thought delimiter and forces a compact final answer from the reasoning already generated.</p>
+    <p>On GPQA-Diamond (n = 198, BF16 Gemma-4 26B-A4B on Colab A100, greedy decoding), stock decoding scored 0.5% (1/198) at a 2K cap and 2.5% (5/198 visible answers; only 8/198 closed thought) at a 4K cap. Enabling <code>DECJZ</code> lifted accuracy to 66.7% (132/198, +66.2 pp) at 2K and 70.7% (140/198, +68.2 pp) at 4K. On Official AIME 2025 (n = 30, Qwen4-35B Q4 on RTX 3090), pairing <code>DECJZ</code> with a <code>Q8_0</code> call-stack tree lifted accuracy from 33.3% (10/30, 18 truncated) to 53.3% (16/30, +20.0 pp, exact McNemar p = 0.03125), with 0/79 truncated branches, 2.82× lower peak KV, and −17.81% wall time against flat 3-attempt decoding (Figure 6). <code>DECJZ</code> does not add new scientific knowledge; it prevents truncation from discarding valid derivations already present in the trace.</p>
+
+    <figure id="fig-6">
+      <div class="svg-host" id="fig6Host">
+        <svg id="fig6Svg" viewBox="0 0 820 348" role="img" aria-label="Two-part diagram showing the DECJZ register countdown circuit interrupting thought before the 4K ceiling above a paired dumbbell arrow-jump chart on 0 to 100 percent scale for GPQA-Diamond 2K, GPQA-Diamond 4K, and AIME 2025">
+          <text x="410" y="174" text-anchor="middle" font-size="14" class="svg-title">DECJZ Register Trigger Mechanism and Paired Exam Gains</text>
+        </svg>
+      </div>
+      <figcaption><span class="fig-label">Figure 6.</span>Top: stock decoding hits the 4,096-token wall mid-thought, whereas <code>DECJZ</code> decrements CPU register <code>R[0]</code> to a reserve threshold and deterministically injects <code>&lt;/think&gt;</code> to emit a scored answer. Bottom: paired before-and-after pass@1 jumps on a true 0–100% scale (<code>colab_g4_26b_fullweight_step4a_receipt.json</code> and <code>aime2025_receipt.json</code>).</figcaption>
+    </figure>
+
+    <h3 id="res-tb20"><span class="secno">5.4</span>Live 20-task Terminal-Bench 2.1 ablation and blind rollback failure</h3>
+    <p>Microsecond bit-exact rollback does not automatically improve live coding agents. We tested seven runtime configurations across the official 20-task Terminal-Bench 2.1 Docker suite on RTX 3090 (140 total container runs, 0/140 harness errors; Figure 7 and Table 3).</p>
+    <p><strong>Blind zero-training rollback (Arm B) failed its pre-registered kill-gate.</strong> On stock greedy Gemma-4 26B, automatically calling <code>POP</code> on failed tool turns reduced mean peak KV by −16.15% relative to Arm A (<code>DECJZ+Fold</code>), yet solved tasks dropped from 7/20 to 5/20 (−10.0 pp) and mean wall time increased +18.86% (41.21 s → 48.98 s).</p>
+    <p>Transcript auditing ruled out GPU corruption (Section 4.2 established 0.0 logit drift and 0/18,960 router flips) and isolated two behavioral failure mechanisms. On <code>multi-source-data-merger</code>, popping a truncated Python script erased the model's memory of having written an oversized draft, causing greedy decoding to regenerate the exact same failing draft ten times in a row (11 POPs, 14,190 evicted tokens, 112.0 s versus 53.0 s). On <code>vulnerable-secret</code>, popping a tiny <code>exit=127</code> command probe perturbed subsequent tool selection.</p>
+    <p>Replacing blind rollback with <strong>Selective High-Bloat Rollback (Arm C)</strong> — firing <code>POP</code> only on oversized dead ends while preserving partial drafts and small probes — immediately rescued both failures back to 7/20 on Gemma-4 (7,865.7 mean peak KV; KV-exhausted tasks cut from 6 to 2) and reached 7/20 on Qwen3.5-9B at the lowest mean peak KV of all seven arms (7,105.7 tokens, −9.5% versus flat <code>DECJZ</code>). Because conservative zero-training triggers fire sparingly (11–17 POPs across 20 tasks), Arm C stayed below our strict 25% peak-KV efficiency gate, showing that aggressive rollback on live agents requires training the model to control <code>PUSH</code>/<code>POP</code> natively via reinforcement learning.</p>
+
+    <figure id="fig-7">
+      <div class="svg-host" id="fig7Host">
+        <svg id="fig7Svg" viewBox="0 0 820 432" role="img" aria-label="Two-part figure showing the blind rollback amnesia regeneration loop contrasted with the selective high-bloat decision gate above a 2D accuracy versus mean peak KV Pareto trajectory scatter across all seven Terminal-Bench 2.1 arms">
+          <text x="410" y="216" text-anchor="middle" font-size="14" class="svg-title">Blind-Rollback Amnesia Cycle and 2D Terminal-Bench 2.1 Pareto Frontier</text>
+        </svg>
+      </div>
+      <figcaption><span class="fig-label">Figure 7.</span>Top: mechanistic contrast between Arm B's blind-rollback amnesia loop (erasing truncated drafts triggers 10× identical greedy regeneration on <code>multi-source-data-merger</code>) and Arm C's selective gate keeping partial drafts and tiny <code>exit=127</code> probes intact. Bottom: 2D accuracy vs. mean peak KV trajectory across all seven Terminal-Bench 2.1 arms (<code>arch_matrix_20task_receipt.json</code>, 140 local runs, 0/140 errors); upper-left is better.</figcaption>
+    </figure>
+
+    <figure class="jp-table wide" id="tab-tb20">
+      <figcaption><span class="fig-label">Table 3.</span>Official 20-task Terminal-Bench 2.1 matrix on RTX 3090 (<code>arch_matrix_20task_receipt.json</code>). All seven arms ran locally inside Docker with $0 external API cost.</figcaption>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Backbone &amp; arm</th>
+              <th class="num">Pass (/20)</th>
+              <th class="num">Mean peak KV</th>
+              <th class="num">Mean wall (s)</th>
+              <th class="num">KV exhausted</th>
+              <th class="num">POPs (median)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td colspan="6">Geometry II · Gemma-4 26B-A4B</td></tr>
+            <tr>
+              <td>Arm 0: Vanilla Default</td>
+              <td class="num">6/20 (30%)</td>
+              <td class="num">8,541.1</td>
+              <td class="num">47.90</td>
+              <td class="num">6</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td>Arm A: DECJZ + K=V Fold</td>
+              <td class="num">7/20 (35%)</td>
+              <td class="num">8,106.2</td>
+              <td class="num">41.21</td>
+              <td class="num">4</td>
+              <td class="num">0</td>
+            </tr>
+            <tr class="warn-row">
+              <td>Arm B: Blind Rollback (FAIL)</td>
+              <td class="num">5/20 (25%)</td>
+              <td class="num">6,796.9</td>
+              <td class="num">48.98</td>
+              <td class="num">3</td>
+              <td class="num">93 (24.2 µs)</td>
+            </tr>
+            <tr class="lead">
+              <td>Arm C: Selective High-Bloat (RESCUE)</td>
+              <td class="num">7/20 (35%)</td>
+              <td class="num">7,865.7</td>
+              <td class="num">46.47</td>
+              <td class="num">2</td>
+              <td class="num">11 (19.6 µs)</td>
+            </tr>
+            <tr class="group-row"><td colspan="6">Geometry I · Qwen3.5-9B</td></tr>
+            <tr>
+              <td>Arm 0: Vanilla Default</td>
+              <td class="num">7/20 (35%)</td>
+              <td class="num">7,441.5</td>
+              <td class="num">29.40</td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td>Arm A: Flat DECJZ</td>
+              <td class="num">7/20 (35%)</td>
+              <td class="num">7,854.9</td>
+              <td class="num">27.71</td>
+              <td class="num">1</td>
+              <td class="num">0</td>
+            </tr>
+            <tr class="lead">
+              <td>Arm C: Selective High-Bloat</td>
+              <td class="num">7/20 (35%)</td>
+              <td class="num">7,105.7</td>
+              <td class="num">28.93</td>
+              <td class="num">1</td>
+              <td class="num">17 (101.6 µs)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <h3 id="res-aux"><span class="secno">5.5</span>Read-only NVMe lenses and multi-file spill recall</h3>
+    <p>Two additional experiments tested the Immutable Weight Trunk's adapter swaps and the Monotonic Control Plane's Spill Archive. On Gemma-4 26B-A4B, attaching a 148.68 MB (141.80 MiB) rank-64 LoRA plus 7,680 B MoE router bias from local NVMe took 60.3 ms warm and 121.1 ms cold, wrote 0 B to SSD, and restored 0.0 logit drift against base weights W₀ upon <code>DETACH</code>. While attached, the rank-64 additive hook adds +17.95% active decode latency (130.26 → 110.44 tok/s, +1.378 ms/tok), so lenses should attach only inside specialist frames.</p>
+    <p>On Multi-File Codebase Recall (12 cross-file questions on Qwen4-35B Q4, RTX 3090), spilling inspected source files on <code>POP</code> and reloading them on demand via <code>LOAD</code> preserved 12/12 exact accuracy while cutting resting KV 47.06× (17,364 → 369 tokens) and GPU calls by −32.43%. Because every question forced a spill reload, total wall time carried a +55.4% reload tax: for small corpora that fit cleanly in VRAM with 100% cache-miss reloads, keeping KV resident is faster than spilling.</p>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 6: LIMITATIONS AND FAILURE MODES                               -->
+  <!-- ====================================================================== -->
+  <section id="limitations">
+    <h2><span class="secno">6</span>Limitations and failure modes</h2>
+    <p>Every performance claim in Section 5 has a measured regime where the advantage reverses or disappears. Table 4 collects the exact boundaries observed in our receipts.</p>
+
+    <figure class="jp-table wide" id="tab-limits">
+      <figcaption><span class="fig-label">Table 4.</span>Measured regime boundaries and failure modes across all 10 frozen receipts.</figcaption>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Failure regime</th>
+              <th>Trigger condition</th>
+              <th>Measured outcome and mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Blind rollback amnesia</td>
+              <td>Auto-popping truncated drafts or small <code>exit=127</code> probes on stock greedy models</td>
+              <td>Regeneration loops drop TB20 accuracy 7/20 → 5/20 (+18.86% wall vs Arm A). Restrict zero-training <code>POP</code> to high-bloat dead ends (Arm C) or train RLVR control.</td>
+            </tr>
+            <tr>
+              <td>Short-context &amp; forced reloads</td>
+              <td>Context &lt; 456 tokens (Qwen3.5-9B <code>Q8_0</code>) or small corpus with 100% cache-miss reloads</td>
+              <td>Snapshot bytes exceed flat KV below 456 tokens; 12 forced spill reloads in Codebase Recall traded 47.06× resting KV reduction for +55.4% wall time.</td>
+            </tr>
+            <tr>
+              <td>Lossy MoE SWA &amp; runway overflow</td>
+              <td>Quantizing Gemma-4 SWA snapshots to <code>Q8_0</code>, or child span Δ &gt; 1,024</td>
+              <td>Lossy SWA spikes KL to 1.26×10⁻² (1/16 autoregressive match). Keep Gemma-4 snapshots lossless and budget 200 KiB/row past Δ = 1,024.</td>
+            </tr>
+            <tr>
+              <td>Active adapter overhead</td>
+              <td>Leaving rank-64 NVMe LoRA attached outside specialist subtasks</td>
+              <td>Adds +17.95% decode latency (+1.378 ms/tok) while active; <code>DETACH</code> immediately after frame completion.</td>
+            </tr>
+            <tr>
+              <td>Monolithic linear proofs</td>
+              <td>Single unbroken derivation exceeding branch cap (e.g., <code>AIME2025-06</code>, 6,035 tokens)</td>
+              <td>Forcing 2,048-token popped branches discards required intermediate derivations unless <code>COMMIT</code> promotes the winning branch in place.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <p>Two additional scope limits apply to this report. First, the 1,093 warm-slab residency figure on Qwen3.5-9B measures suspended contexts resuming in 225 µs, not simultaneous batched decode (108–109 dedicated-4K agents). Second, Terminal-Bench 2.1 tested zero-training heuristic policies only; training native RLVR policies to issue <code>PUSH</code>, <code>POP</code>, and <code>COMMIT</code> remains future work.</p>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- SECTION 7: REPRODUCIBILITY AND FROZEN RECEIPTS                         -->
+  <!-- ====================================================================== -->
+  <section id="reproducibility" aria-label="Reproducibility and frozen receipts">
+    <h2><span class="secno">7</span>Reproducibility and frozen receipts</h2>
+    <p>Every numerical claim in this report traces directly to C11 implementation headers at <code>HEAD</code> and 10 frozen JSON receipts in the repository, cross-checked by 13 deterministic assertions in <code>paper_arch/omen_minsky_claims.json</code>.</p>
+    <ul class="plain-list">
+      <li><strong>C11 control plane (M1):</strong> <code>host/llb_minsky_reg.h</code>, <code>host/llb_minsky_jump.h</code>, <code>host/llb_minsky_sys1.h</code> · <code>receipts/leg1_compress_receipt.json</code> (3,203 checks) · <code>receipts/d2_receipt.json</code> (1,200 checks; 4,403/4,403 total, 0 sanitizer/Valgrind errors).</li>
+      <li><strong>Geometry I compression &amp; 128K scaling (M2, M3, M8):</strong> <code>receipts/medium_9b_scaling_receipt.json</code> (14.25 MiB <code>Q8_0</code>, 0.2249 ms switch, 456-tok crossover, 1,093 slabs) · <code>receipts/kv_sweep_receipt.json</code> (5-round AB/BA 4K–128K, 29.75× KV cut, 4.37× D1 / 6.93× D1+D2).</li>
+      <li><strong>Geometry II ring, 10K cycles, K=V fold &amp; NVMe ATTACH (M4, M5, M6, M11):</strong> <code>experiments/gemma4_minsky/receipts/eureka_26b_cuda_gate0_receipt.json</code> · <code>experiments/gemma4_minsky/receipts/eureka_26b_cuda_e2e_qual_receipt.json</code> · <code>experiments/gemma4_26b_colab/receipts/colab_g4_26b_fullweight_step4a_receipt.json</code>.</li>
+      <li><strong>Matched systems &amp; Terminal-Bench 2.1 (M7, M10):</strong> <code>experiments/arch_reporting/systems_bench/matched_systems_receipt.json</code> · <code>experiments/arch_reporting/tb20_vs_default/results/arch_matrix_20task_receipt.json</code> (140 runs, 0/140 errors).</li>
+      <li><strong>Reasoning exams &amp; codebase recall (M9, M12):</strong> <code>receipts/aime2025_receipt.json</code> · <code>receipts/code_recall_receipt.json</code>.</li>
+    </ul>
+  </section>
+</article>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const btn = document.getElementById("themeToggle");
+  const syncTheme = () => {
+    btn.textContent = root.getAttribute("data-theme") === "light" ? "Dark mode" : "Paper mode";
+  };
+  btn.addEventListener("click", () => {
+    root.setAttribute("data-theme", root.getAttribute("data-theme") === "light" ? "dark" : "light");
+    syncTheme();
+    renderAll();
+  });
+  syncTheme();
+
+  function svgEl(tag, attrs, text) {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, String(v));
+    if (text !== undefined) el.textContent = text;
+    return el;
+  }
+
+  function addDefs(svg, prefix) {
+    const defs = svgEl("defs");
+    // Monochrome + 1 Accent + 1 Muted Error arrowheads
+    const specs = [
+      ["ink", "var(--ink)"],
+      ["muted", "var(--muted)"],
+      ["acc", "var(--accent)"],
+      ["err", "var(--err)"],
+    ];
+    for (const [name, col] of specs) {
+      const m = svgEl("marker", { id: `${prefix}-${name}`, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" });
+      m.appendChild(svgEl("path", { d: "M 0 1.5 L 8.5 5 L 0 8.5 z", fill: col }));
+      defs.appendChild(m);
+    }
+    // Diagonal hatching patterns (monochrome neutral & muted error)
+    const mkHatch = (id, col, op) => {
+      const pat = svgEl("pattern", { id, width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" });
+      pat.appendChild(svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: col, "stroke-width": 1.3, "stroke-opacity": op }));
+      defs.appendChild(pat);
+    };
+    mkHatch(`${prefix}-h-ink`, "var(--ink)", 0.22);
+    mkHatch(`${prefix}-h-err`, "var(--err)", 0.45);
+    mkHatch(`${prefix}-h-acc`, "var(--accent)", 0.35);
+    svg.appendChild(defs);
+  }
+
+  function hostW(id) {
+    const el = document.getElementById(id);
+    return Math.max(312, Math.min(840, Math.floor(el.clientWidth || 780)));
+  }
+
+  function polar(cx, cy, r, deg) {
+    const rad = (deg - 90) * Math.PI / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+
+  function ringSectorPath(cx, cy, rIn, rOut, a0, a1) {
+    const p0 = polar(cx, cy, rOut, a0), p1 = polar(cx, cy, rOut, a1);
+    const q1 = polar(cx, cy, rIn, a1),  q0 = polar(cx, cy, rIn, a0);
+    const large = (a1 - a0) > 180 ? 1 : 0;
+    return `M ${p0.x.toFixed(1)} ${p0.y.toFixed(1)} A ${rOut} ${rOut} 0 ${large} 1 ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} L ${q1.x.toFixed(1)} ${q1.y.toFixed(1)} A ${rIn} ${rIn} 0 ${large} 0 ${q0.x.toFixed(1)} ${q0.y.toFixed(1)} Z`;
+  }
+
+  // =========================================================================
+  // FIGURE 1: PICTORIAL 3-PLANE EXECUTION (MONOCHROME + 1 ACCENT)
+  // Snipped KV ribbon -> Odometer dial + Archive folder + Checked file + Padlocked slab
+  // =========================================================================
+  function renderFig1() {
+    const W = hostW("fig1Host");
+    const svg = document.getElementById("fig1Svg");
+    const narrow = W < 600;
+    const H = narrow ? 530 : 458;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = "";
+    addDefs(svg, "f1");
+
+    const pad = 10, iw = W - 2 * pad;
+
+    // ---- PLANE 1: REWINDABLE SCRATCH STACK (CONTEXT RIBBON) ----
+    svg.appendChild(svgEl("text", { x: pad, y: 18, "font-size": 12.5, class: "svg-title" }, narrow ? "1 · GPU Scratch Stack" : "1 · GPU Rewindable Scratch Stack"));
+
+    const ribY = 66, ribH = 38;
+    const p0W = Math.round(iw * (420 / 1450));
+    const trW = Math.round(iw * (986 / 1450));
+    const cmW = Math.max(28, Math.round(iw * (74 / 1450)));
+
+    // Clean parent prefix strip [0..419] with neat horizontal "prose" bars inside
+    svg.appendChild(svgEl("rect", { x: pad, y: ribY, width: p0W, height: ribH, rx: 2, fill: "var(--fill-1)", stroke: "var(--ink)", "stroke-width": 1.4 }));
+    for (let r = 0; r < 3; r++) {
+      const ly = ribY + 9 + r * 9;
+      svg.appendChild(svgEl("line", { x1: pad + 10, y1: ly, x2: pad + p0W - (r === 2 ? 26 : 12), y2: ly, stroke: "var(--ink)", "stroke-opacity": 0.22, "stroke-width": 2 }));
+    }
+
+    // Noisy transient trace strip [420..1,405] filled with messy hatched/jagged trace lines
+    svg.appendChild(svgEl("rect", { x: pad + p0W, y: ribY, width: trW, height: ribH, rx: 2, fill: "var(--accent-soft)", stroke: "var(--accent)", "stroke-width": 1.4, "stroke-dasharray": "5 3" }));
+    // Subtle noisy waveform inside transient strip
+    let waveD = "";
+    const stepW = Math.max(10, Math.round(trW / 32));
+    for (let x = pad + p0W + 8, k = 0; x < pad + p0W + trW - 8; x += stepW, k++) {
+      const wy = ribY + 19 + ((k % 3 === 0 ? -9 : k % 3 === 1 ? 8 : -3));
+      waveD += (k === 0 ? `M ${x} ${wy}` : ` L ${x} ${wy}`);
+    }
+    svg.appendChild(svgEl("path", { d: waveD, fill: "none", stroke: "var(--accent)", "stroke-opacity": 0.35, "stroke-width": 1.4 }));
+
+    // Rewind arc snapping from 1,406 back to bookmark p0 = 420
+    const arcX1 = pad + p0W + trW - 10, arcX0 = pad + p0W + 6;
+    svg.appendChild(svgEl("path", {
+      d: `M ${arcX1} ${ribY - 4} Q ${(arcX0 + arcX1) / 2} ${ribY - 40} ${arcX0} ${ribY - 4}`,
+      fill: "none", stroke: "var(--accent)", "stroke-width": 2, "marker-end": "url(#f1-acc)"
+    }));
+    svg.appendChild(svgEl("text", { x: (arcX0 + arcX1) / 2, y: ribY - 26, "text-anchor": "middle", "font-size": 12, class: "svg-acc svg-halo" }, narrow ? "POP → p₀ (20 µs)" : "POP rewinds to p₀ (20 µs · 0 B global KV)"));
+
+    // Vertical bookmark line at p0 = 420
+    svg.appendChild(svgEl("line", { x1: pad + p0W, y1: ribY - 12, x2: pad + p0W, y2: ribY + ribH + 42, stroke: "var(--ink)", "stroke-width": 1.5 }));
+
+    // Labels cleanly centered over the ribbon sections
+    svg.appendChild(svgEl("text", { x: pad + p0W / 2, y: ribY + 23, "text-anchor": "middle", "font-size": 12, class: "svg-label svg-halo" }, narrow ? "0..419" : "Parent prefix [0..419]"));
+    svg.appendChild(svgEl("text", { x: pad + p0W + trW / 2, y: ribY + 23, "text-anchor": "middle", "font-size": 12, class: "svg-acc svg-halo" }, narrow ? "+986 tok trace (freed)" : "Noisy traceback + draft (+986 tok, freed)"));
+
+    // Resulting trimmed ribbon + COMMIT summary tab
+    const cmY = ribY + ribH + 14;
+    const wallY = 176;
+    const p2Y = 204;
+
+    // Spill drop wire drawn BEFORE text so it routes cleanly to Archive Folder
+    if (!narrow) {
+      const spFromX = pad + p0W + trW - 22;
+      const folderCenterX = Math.round(W * 0.50);
+      svg.appendChild(svgEl("path", {
+        d: `M ${spFromX} ${ribY + ribH + 2} C ${spFromX} ${wallY + 6}, ${folderCenterX + 46} ${wallY - 6}, ${folderCenterX + 20} ${p2Y + 22}`,
+        fill: "none", stroke: "var(--accent)", "stroke-width": 1.5, "stroke-dasharray": "4 3", "marker-end": "url(#f1-acc)"
+      }));
+      svg.appendChild(svgEl("text", { x: spFromX - 8, y: cmY + 15, "text-anchor": "end", "font-size": 12, class: "svg-acc svg-halo" }, "evicted trace saved →"));
+    }
+
+    svg.appendChild(svgEl("rect", { x: pad, y: cmY, width: p0W, height: 22, rx: 2, fill: "var(--fill-1)", stroke: "var(--axis)", "stroke-width": 1 }));
+    svg.appendChild(svgEl("rect", { x: pad + p0W, y: cmY, width: cmW, height: 22, rx: 2, fill: "var(--accent)", stroke: "var(--accent)", "stroke-width": 1 }));
+    svg.appendChild(svgEl("text", { x: pad + p0W + cmW + 10, y: cmY + 15, "font-size": 12, class: "svg-label svg-halo" }, narrow ? "COMMIT +74 tok (−92.5%)" : "COMMIT +74-tok summary → 494 (−92.5%)"));
+
+    // ---- ROLLBACK WALL (MONOCHROME HEAVY DASHED BARRIER) ----
+    svg.appendChild(svgEl("line", { x1: pad, y1: wallY, x2: W - pad, y2: wallY, stroke: "var(--ink)", "stroke-opacity": 0.55, "stroke-width": 1.5, "stroke-dasharray": "7 5" }));
+    svg.appendChild(svgEl("text", { x: W / 2, y: wallY + 4, "text-anchor": "middle", "font-size": 12, class: "svg-label svg-halo" }, narrow ? "ROLLBACK WALL (POP stops here)" : "ROLLBACK WALL — GPU POP NEVER UNWINDS BELOW"));
+
+    // ---- PLANE 2: MONOTONIC CONTROL PLANE (PHYSICAL ICONS: ODOMETER, FOLDER, PAGE) ----
+    svg.appendChild(svgEl("text", { x: pad, y: p2Y, "font-size": 12.5, class: "svg-title svg-halo" }, narrow ? "2 · CPU Monotonic Control Plane" : "2 · CPU Monotonic Control Plane (strictly forward)"));
+
+    if (!narrow) {
+      const objY = p2Y + 26;
+      const c1 = Math.round(W * 0.17), c2 = Math.round(W * 0.50), c3 = Math.round(W * 0.83);
+
+      // 2A: Mechanical Flip-Counter Odometer (R[0]: 512 -> 416)
+      const drawOdo = (ox, oy, digits, hi) => {
+        digits.forEach((d, idx) => {
+          const dx = ox + idx * 22;
+          svg.appendChild(svgEl("rect", { x: dx, y: oy, width: 20, height: 30, rx: 2, fill: hi ? "var(--accent-soft)" : "var(--fill-1)", stroke: hi ? "var(--accent)" : "var(--ink-2)", "stroke-width": 1.25 }));
+          svg.appendChild(svgEl("line", { x1: dx, y1: oy + 15, x2: dx + 20, y2: oy + 15, stroke: "var(--paper)", "stroke-width": 1 }));
+          svg.appendChild(svgEl("text", { x: dx + 10, y: oy + 20, "text-anchor": "middle", "font-size": 13, class: hi ? "svg-acc" : "svg-mono" }, d));
+        });
+      };
+      drawOdo(c1 - 80, objY + 6, ["5", "1", "2"], false);
+      svg.appendChild(svgEl("line", { x1: c1 - 10, y1: objY + 21, x2: c1 + 10, y2: objY + 21, stroke: "var(--ink)", "stroke-width": 1.5, "marker-end": "url(#f1-ink)" }));
+      drawOdo(c1 + 16, objY + 6, ["4", "1", "6"], true);
+      svg.appendChild(svgEl("text", { x: c1, y: objY + 58, "text-anchor": "middle", "font-size": 12.5, class: "svg-label" }, "Counter R[0] (DECJZ)"));
+      svg.appendChild(svgEl("text", { x: c1, y: objY + 75, "text-anchor": "middle", "font-size": 12, class: "svg-dim" }, "32× int64 · 4,403 C11 tests"));
+
+      // 2B: Physical Tabbed Archive Folder (#1)
+      const fx = c2 - 44, fy = objY + 2;
+      svg.appendChild(svgEl("path", { d: `M ${fx} ${fy + 8} L ${fx} ${fy + 42} L ${fx + 88} ${fy + 42} L ${fx + 88} ${fy + 10} L ${fx + 42} ${fy + 10} L ${fx + 35} ${fy + 2} L ${fx + 4} ${fy + 2} Q ${fx} ${fy + 2} ${fx} ${fy + 8} Z`, fill: "var(--fill-1)", stroke: "var(--ink)", "stroke-width": 1.4 }));
+      // Paper sheet peeking inside folder
+      svg.appendChild(svgEl("rect", { x: fx + 10, y: fy + 16, width: 68, height: 18, rx: 1, fill: "var(--accent-soft)", stroke: "var(--accent)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: c2, y: fy + 29, "text-anchor": "middle", "font-size": 12, class: "svg-acc" }, "#1 · 986 tok"));
+      svg.appendChild(svgEl("text", { x: c2, y: objY + 58, "text-anchor": "middle", "font-size": 12.5, class: "svg-label" }, "Lossless Spill Archive"));
+      svg.appendChild(svgEl("text", { x: c2, y: objY + 75, "text-anchor": "middle", "font-size": 12, class: "svg-dim" }, "LOAD #1 re-prefills on demand"));
+
+      // 2C: Physical Dog-Eared Document Page (src/parser.c + checkmark)
+      const px = c3 - 26, py = objY - 2;
+      svg.appendChild(svgEl("path", { d: `M ${px} ${py} L ${px + 38} ${py} L ${px + 50} ${py + 12} L ${px + 50} ${py + 46} L ${px} ${py + 46} Z`, fill: "var(--fill-1)", stroke: "var(--ink)", "stroke-width": 1.4 }));
+      svg.appendChild(svgEl("path", { d: `M ${px + 38} ${py} L ${px + 38} ${py + 12} L ${px + 50} ${py + 12}`, fill: "none", stroke: "var(--ink)", "stroke-width": 1.1 }));
+      // Code lines inside page (middle line highlighted in accent = the bug fix!)
+      svg.appendChild(svgEl("line", { x1: px + 8, y1: py + 17, x2: px + 30, y2: py + 17, stroke: "var(--muted)", "stroke-width": 2 }));
+      svg.appendChild(svgEl("line", { x1: px + 8, y1: py + 26, x2: px + 40, y2: py + 26, stroke: "var(--accent)", "stroke-width": 2.5 }));
+      svg.appendChild(svgEl("line", { x1: px + 8, y1: py + 35, x2: px + 34, y2: py + 35, stroke: "var(--muted)", "stroke-width": 2 }));
+      // Crisp checkmark badge on bottom-right corner
+      svg.appendChild(svgEl("circle", { cx: px + 48, cy: py + 42, r: 9, fill: "var(--paper)", stroke: "var(--ink)", "stroke-width": 1.5 }));
+      svg.appendChild(svgEl("path", { d: `M ${px + 44} ${py + 42} L ${px + 47} ${py + 45} L ${px + 53} ${py + 38}`, fill: "none", stroke: "var(--accent)", "stroke-width": 2 }));
+      svg.appendChild(svgEl("text", { x: c3, y: objY + 58, "text-anchor": "middle", "font-size": 12.5, class: "svg-label" }, "src/parser.c on Disk"));
+      svg.appendChild(svgEl("text", { x: c3, y: objY + 75, "text-anchor": "middle", "font-size": 12, class: "svg-dim" }, "Bug fix survives POP intact"));
+
+      // ---- PLANE 3: IMMUTABLE WEIGHT TRUNK (PADLOCKED SLAB + SLIDING TRANSLUCENT LENS) ----
+      const p3Y = 352;
+      svg.appendChild(svgEl("line", { x1: pad, y1: p3Y - 22, x2: W - pad, y2: p3Y - 22, stroke: "var(--hair)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: pad, y: p3Y, "font-size": 12.5, class: "svg-title" }, "3 · Immutable Weight Trunk + Swappable NVMe Lens"));
+
+      const slabY = p3Y + 20, slabH = 54;
+      const inX = pad + 20, slX = pad + 88, slW = 216;
+      const lensX = slX + slW + 38, lensW = 176;
+      const sumX = lensX + lensW + 46;
+
+      svg.appendChild(svgEl("text", { x: pad, y: slabY + 31, "font-size": 12.5, class: "svg-mono" }, "x"));
+      svg.appendChild(svgEl("line", { x1: inX, y1: slabY + 27, x2: slX - 6, y2: slabY + 27, stroke: "var(--ink)", "stroke-width": 1.6, "marker-end": "url(#f1-ink)" }));
+
+      // Heavy solid monochrome base slab W0 + drawn padlock icon!
+      svg.appendChild(svgEl("rect", { x: slX, y: slabY, width: slW, height: slabH, rx: 3, fill: "var(--fill-2)", stroke: "var(--ink)", "stroke-width": 1.75 }));
+      // Padlock glyph inside left side of W0 slab
+      const lkX = slX + 16, lkY = slabY + 24;
+      svg.appendChild(svgEl("path", { d: `M ${lkX + 3} ${lkY} L ${lkX + 3} ${lkY - 5} A 5 5 0 0 1 ${lkX + 13} ${lkY - 5} L ${lkX + 13} ${lkY}`, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6 }));
+      svg.appendChild(svgEl("rect", { x: lkX, y: lkY, width: 16, height: 13, rx: 2, fill: "var(--ink)" }));
+      svg.appendChild(svgEl("text", { x: slX + 44, y: slabY + 24, "font-size": 12.5, class: "svg-title" }, "Base Weights W₀"));
+      svg.appendChild(svgEl("text", { x: slX + 44, y: slabY + 42, "font-size": 12, class: "svg-dim" }, "Read-only · 0 B SSD write"));
+
+      // Wire from W0 to summing node (+)
+      svg.appendChild(svgEl("line", { x1: slX + slW, y1: slabY + 18, x2: sumX - 18, y2: slabY + 18, stroke: "var(--ink)", "stroke-width": 1.6, "marker-end": "url(#f1-ink)" }));
+
+      // Translucent sliding lens sheet (parallelogram pane!) for NVMe ATTACH
+      svg.appendChild(svgEl("polygon", { points: `${lensX + 10},${slabY + 22} ${lensX + lensW},${slabY + 22} ${lensX + lensW - 10},${slabY + 66} ${lensX},${slabY + 66}`, fill: "var(--accent-soft)", stroke: "var(--accent)", "stroke-width": 1.4, "stroke-dasharray": "4 2" }));
+      svg.appendChild(svgEl("text", { x: lensX + lensW / 2, y: slabY + 41, "text-anchor": "middle", "font-size": 12, class: "svg-acc" }, "NVMe Lens Δₐ(x)"));
+      svg.appendChild(svgEl("text", { x: lensX + lensW / 2, y: slabY + 57, "text-anchor": "middle", "font-size": 12, class: "svg-dim" }, "60.3 ms · SHA-256"));
+      // Bypass wire into lens -> into (+)
+      svg.appendChild(svgEl("path", { d: `M ${slX - 28} ${slabY + 27} L ${slX - 28} ${slabY + 68} L ${lensX - 4} ${slabY + 52}`, fill: "none", stroke: "var(--accent)", "stroke-width": 1.4, "stroke-dasharray": "3 3", "marker-end": "url(#f1-acc)" }));
+      svg.appendChild(svgEl("path", { d: `M ${lensX + lensW - 4} ${slabY + 44} L ${sumX} ${slabY + 44} L ${sumX} ${slabY + 34}`, fill: "none", stroke: "var(--accent)", "stroke-width": 1.4, "stroke-dasharray": "3 3", "marker-end": "url(#f1-acc)" }));
+
+      // (+) Summing circle & output
+      svg.appendChild(svgEl("circle", { cx: sumX, cy: slabY + 18, r: 13, fill: "var(--paper)", stroke: "var(--ink)", "stroke-width": 1.5 }));
+      svg.appendChild(svgEl("text", { x: sumX, y: slabY + 23, "text-anchor": "middle", "font-size": 15, class: "svg-title" }, "+"));
+      svg.appendChild(svgEl("line", { x1: sumX + 13, y1: slabY + 18, x2: W - pad - 76, y2: slabY + 18, stroke: "var(--ink)", "stroke-width": 1.6, "marker-end": "url(#f1-ink)" }));
+      svg.appendChild(svgEl("text", { x: W - pad, y: slabY + 22, "text-anchor": "end", "font-size": 12, class: "svg-mono" }, "y=W₀x+Δₐ"));
+    } else {
+      // Compact pictorial vertical layout for mobile
+      const rows = [
+        { y: p2Y + 16, icon: "odo",  t: "Counter R[0]: 512 → 416", s: "DECJZ · 4,403 C11 tests" },
+        { y: p2Y + 80, icon: "dir",  t: "Spill Archive #1 (986 tok)", s: "Lossless · LOAD #1 on demand" },
+        { y: p2Y + 144, icon: "doc", t: "src/parser.c · PATCHED", s: "Disk edits survive POP" },
+      ];
+      rows.forEach((r) => {
+        // Draw small pictorial icon on left (36px wide)
+        const ix = pad + 4, iy = r.y + 4;
+        if (r.icon === "odo") {
+          svg.appendChild(svgEl("rect", { x: ix, y: iy + 4, width: 32, height: 26, rx: 2, fill: "var(--fill-1)", stroke: "var(--ink)", "stroke-width": 1.25 }));
+          svg.appendChild(svgEl("line", { x1: ix, y1: iy + 17, x2: ix + 32, y2: iy + 17, stroke: "var(--paper)", "stroke-width": 1 }));
+          svg.appendChild(svgEl("text", { x: ix + 16, y: iy + 21, "text-anchor": "middle", "font-size": 12, class: "svg-acc" }, "416"));
+        } else if (r.icon === "dir") {
+          svg.appendChild(svgEl("path", { d: `M ${ix} ${iy + 8} L ${ix} ${iy + 30} L ${ix + 32} ${iy + 30} L ${ix + 32} ${iy + 9} L ${ix + 16} ${iy + 9} L ${ix + 12} ${iy + 4} L ${ix} ${iy + 4} Z`, fill: "var(--fill-1)", stroke: "var(--ink)", "stroke-width": 1.25 }));
+        } else {
+          svg.appendChild(svgEl("path", { d: `M ${ix + 4} ${iy + 2} L ${ix + 22} ${iy + 2} L ${ix + 28} ${iy + 8} L ${ix + 28} ${iy + 30} L ${ix + 4} ${iy + 30} Z`, fill: "var(--fill-1)", stroke: "var(--ink)", "stroke-width": 1.25 }));
+          svg.appendChild(svgEl("line", { x1: ix + 9, y1: iy + 17, x2: ix + 23, y2: iy + 17, stroke: "var(--accent)", "stroke-width": 2.2 }));
+        }
+        svg.appendChild(svgEl("text", { x: pad + 48, y: r.y + 18, "font-size": 12.5, class: "svg-label" }, r.t));
+        svg.appendChild(svgEl("text", { x: pad + 48, y: r.y + 36, "font-size": 12, class: "svg-dim" }, r.s));
+      });
+      const p3Y = p2Y + 220;
+      svg.appendChild(svgEl("line", { x1: pad, y1: p3Y - 14, x2: W - pad, y2: p3Y - 14, stroke: "var(--hair)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: pad, y: p3Y + 4, "font-size": 12.5, class: "svg-title" }, "3 · Immutable Trunk W₀ + NVMe Lens"));
+      svg.appendChild(svgEl("rect", { x: pad, y: p3Y + 18, width: iw, height: 64, rx: 3, fill: "var(--fill-1)", stroke: "var(--ink)", "stroke-width": 1.4 }));
+      svg.appendChild(svgEl("text", { x: pad + 12, y: p3Y + 42, "font-size": 12, class: "svg-label" }, "Locked W₀ + sliding Δₐ(x) hook"));
+      svg.appendChild(svgEl("text", { x: pad + 12, y: p3Y + 64, "font-size": 12, class: "svg-acc" }, "60.3 ms warm · 0 B SSD · 0.0 drift"));
+    }
+  }
+
+  // =========================================================================
+  // FIGURE 2: PHYSICAL BUS BOTTLENECK + GPU DIE SILICON MAP (1 ACCENT)
+  // =========================================================================
+  function renderFig2() {
+    const W = hostW("fig2Host");
+    const svg = document.getElementById("fig2Svg");
+    const narrow = W < 580;
+    const H = narrow ? 464 : 386;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = "";
+    addDefs(svg, "f2");
+
+    const pad = 10, iw = W - 2 * pad;
+
+    // ---- TOP PICTORIAL: HEAVY FP32 BLOCKS VS PACKED Q8_0 SLIVERS THROUGH BUS ----
+    svg.appendChild(svgEl("text", { x: pad, y: 18, "font-size": 12.5, class: "svg-title" }, narrow ? "Why compressing is 1.83× faster" : "Why packing state speeds up switching (GDDR6X memory-bandwidth bottleneck)"));
+
+    if (!narrow) {
+      // Lane A: Raw FP32 (51.00 MiB -> 411.9 us)
+      const lane1Y = 48;
+      svg.appendChild(svgEl("text", { x: pad, y: lane1Y - 6, "font-size": 12, class: "svg-muted" }, "Raw FP32 · 32 heavy 4 B floats (128 B/block) · 51.00 MiB total"));
+      // Draw 16 thick monochrome blocks
+      const blkX = pad, blkCount = 16, blkW = 14, blkGap = 3;
+      for (let i = 0; i < blkCount; i++) {
+        svg.appendChild(svgEl("rect", { x: blkX + i * (blkW + blkGap), y: lane1Y + 4, width: blkW, height: 24, rx: 1, fill: "var(--fill-2)", stroke: "var(--ink-2)", "stroke-width": 1 }));
+      }
+      const busX = blkX + blkCount * (blkW + blkGap) + 18;
+      const busW = 76;
+      // Fixed-width GDDR6X bottleneck nozzle
+      svg.appendChild(svgEl("path", { d: `M ${busX} ${lane1Y - 2} L ${busX + 18} ${lane1Y + 10} L ${busX + busW - 18} ${lane1Y + 10} L ${busX + busW} ${lane1Y - 2}`, fill: "none", stroke: "var(--axis)", "stroke-width": 1.25 }));
+      svg.appendChild(svgEl("path", { d: `M ${busX} ${lane1Y + 34} L ${busX + 18} ${lane1Y + 22} L ${busX + busW - 18} ${lane1Y + 22} L ${busX + busW} ${lane1Y + 34}`, fill: "none", stroke: "var(--axis)", "stroke-width": 1.25 }));
+      svg.appendChild(svgEl("line", { x1: busX + 6, y1: lane1Y + 16, x2: busX + busW - 6, y2: lane1Y + 16, stroke: "var(--ink-2)", "stroke-width": 1.5, "marker-end": "url(#f2-ink)" }));
+
+      // Output latency dimension bar (full length = 411.9 us)
+      const tX = busX + busW + 16, maxTW = W - tX - pad - 68;
+      svg.appendChild(svgEl("rect", { x: tX, y: lane1Y + 6, width: maxTW, height: 20, rx: 2, fill: "var(--fill-2)", stroke: "var(--ink-2)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: tX + maxTW + 8, y: lane1Y + 20, "font-size": 12, class: "svg-mono" }, "411.9 µs"));
+
+      // Lane B: Packed Q8_0 (14.25 MiB -> 224.9 us)
+      const lane2Y = 114;
+      svg.appendChild(svgEl("text", { x: pad, y: lane2Y - 6, "font-size": 12, class: "svg-acc" }, "Packed Q8_0 · 2 B scale + 32 thin 1 B ints (34 B/block) · 14.25 MiB (3.58× smaller)"));
+      // 1 accent scale cap + 16 razor-thin slivers (proportional 34/128 width!)
+      svg.appendChild(svgEl("rect", { x: blkX, y: lane2Y + 4, width: 12, height: 24, rx: 1, fill: "var(--accent)", stroke: "var(--accent)", "stroke-width": 1 }));
+      for (let i = 0; i < 16; i++) {
+        svg.appendChild(svgEl("rect", { x: blkX + 16 + i * 4, y: lane2Y + 8, width: 2.8, height: 16, rx: 0.5, fill: "var(--ink-2)" }));
+      }
+      // Clear fast-arrow across empty headroom into exact same bus nozzle
+      svg.appendChild(svgEl("line", { x1: blkX + 90, y1: lane2Y + 16, x2: busX - 6, y2: lane2Y + 16, stroke: "var(--accent)", "stroke-width": 1.6, "marker-end": "url(#f2-acc)" }));
+      svg.appendChild(svgEl("path", { d: `M ${busX} ${lane2Y - 2} L ${busX + 18} ${lane2Y + 10} L ${busX + busW - 18} ${lane2Y + 10} L ${busX + busW} ${lane2Y - 2}`, fill: "none", stroke: "var(--axis)", "stroke-width": 1.25 }));
+      svg.appendChild(svgEl("path", { d: `M ${busX} ${lane2Y + 34} L ${busX + 18} ${lane2Y + 22} L ${busX + busW - 18} ${lane2Y + 22} L ${busX + busW} ${lane2Y + 34}`, fill: "none", stroke: "var(--axis)", "stroke-width": 1.25 }));
+      svg.appendChild(svgEl("line", { x1: busX + 6, y1: lane2Y + 16, x2: busX + busW - 6, y2: lane2Y + 16, stroke: "var(--accent)", "stroke-width": 2, "marker-end": "url(#f2-acc)" }));
+
+      // Output latency dimension bar (shorter by 1.83x!)
+      const qTW = Math.round(maxTW * (224.9 / 411.9));
+      svg.appendChild(svgEl("rect", { x: tX, y: lane2Y + 6, width: qTW, height: 20, rx: 2, fill: "var(--accent)", stroke: "var(--accent)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: tX + qTW + 8, y: lane2Y + 20, "font-size": 12, class: "svg-acc" }, "224.9 µs (1.83× faster)"));
+    } else {
+      // Mobile compact bus comparison
+      svg.appendChild(svgEl("text", { x: pad, y: 42, "font-size": 12, class: "svg-muted" }, "Raw FP32 (51.0 MiB) → 411.9 µs"));
+      svg.appendChild(svgEl("rect", { x: pad, y: 50, width: iw, height: 18, rx: 2, fill: "var(--fill-2)", stroke: "var(--ink-2)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: pad, y: 92, "font-size": 12, class: "svg-acc" }, "Packed Q8_0 (14.25 MiB) → 224.9 µs (1.83×)"));
+      svg.appendChild(svgEl("rect", { x: pad, y: 100, width: Math.round(iw * (224.9 / 411.9)), height: 18, rx: 2, fill: "var(--accent)" }));
+    }
+
+    // Divider
+    const divY = narrow ? 138 : 168;
+    svg.appendChild(svgEl("line", { x1: pad, y1: divY, x2: W - pad, y2: divY, stroke: "var(--hair)", "stroke-width": 1 }));
+
+    // ---- BOTTOM PICTORIAL: TWO SIDE-BY-SIDE RTX 3090 VRAM CHIP DIES ----
+    const dieHeadY = divY + 24;
+    svg.appendChild(svgEl("text", { x: pad, y: dieHeadY, "font-size": 12.5, class: "svg-title" }, narrow ? "RTX 3090 VRAM: 3 flat vs 1,093 Q8_0" : "What fits in the exact same RTX 3090 free VRAM (15.6 GiB · live cuMemAlloc)"));
+
+    const drawChipFrame = (x, y, w, h, accentBorder) => {
+      svg.appendChild(svgEl("rect", { x, y, width: w, height: h, rx: 4, fill: "var(--fill-1)", stroke: accentBorder ? "var(--accent)" : "var(--ink-2)", "stroke-width": 1.5 }));
+      // Subtle silicon pin ticks along the bottom edge so it reads immediately as a memory chip!
+      const nPins = Math.floor(w / 18);
+      for (let i = 1; i < nPins; i++) {
+        const px = x + i * 18;
+        svg.appendChild(svgEl("line", { x1: px, y1: y + h, x2: px, y2: y + h + 5, stroke: "var(--axis)", "stroke-width": 1.25 }));
+      }
+    };
+
+    if (!narrow) {
+      const gap = 36, cw = Math.round((iw - gap) / 2), cy = dieHeadY + 26, ch = 112;
+      const lx = pad, rx = pad + cw + gap;
+
+      // Left GPU Chip: Only 3 massive Flat-128K blocks
+      svg.appendChild(svgEl("text", { x: lx, y: cy - 8, "font-size": 12, class: "svg-muted" }, "Flat 128K F16 KV · 4,147 MiB each"));
+      drawChipFrame(lx, cy, cw, ch, false);
+      const bGap = 8, bW = Math.floor((cw - 20 - 2 * bGap) / 3);
+      for (let i = 0; i < 3; i++) {
+        const bx = lx + 10 + i * (bW + bGap);
+        svg.appendChild(svgEl("rect", { x: bx, y: cy + 10, width: bW, height: ch - 20, rx: 2, fill: `url(#f2-h-ink)`, stroke: "var(--ink-2)", "stroke-width": 1.25 }));
+        svg.appendChild(svgEl("text", { x: bx + bW / 2, y: cy + ch / 2 + 4, "text-anchor": "middle", "font-size": 12, class: "svg-label svg-halo" }, `#${i + 1}`));
+      }
+      svg.appendChild(svgEl("text", { x: lx, y: cy + ch + 24, "font-size": 12.5, class: "svg-label" }, "3 sessions (VRAM full)"));
+
+      // Center transformation arrow
+      svg.appendChild(svgEl("line", { x1: lx + cw + 6, y1: cy + ch / 2, x2: rx - 8, y2: cy + ch / 2, stroke: "var(--accent)", "stroke-width": 2, "marker-end": "url(#f2-acc)" }));
+
+      // Right GPU Chip: 1,093 dense Q8_0 warm-switch slabs!
+      svg.appendChild(svgEl("text", { x: rx, y: cy - 8, "font-size": 12, class: "svg-acc" }, "Q8_0 warm slabs · 14.25 MiB each (breakeven 456 tok)"));
+      drawChipFrame(rx, cy, cw, ch, true);
+      const cols = 30, rows = 8, gPad = 10, cellGap = 2.5;
+      const cellW = (cw - 2 * gPad - (cols - 1) * cellGap) / cols;
+      const cellH = (ch - 2 * gPad - (rows - 1) * cellGap) / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          svg.appendChild(svgEl("rect", {
+            x: (rx + gPad + c * (cellW + cellGap)).toFixed(1),
+            y: (cy + gPad + r * (cellH + cellGap)).toFixed(1),
+            width: cellW.toFixed(1),
+            height: cellH.toFixed(1),
+            rx: 1,
+            fill: (r === 0 && c === 0) ? "var(--accent)" : "var(--ink)",
+            "fill-opacity": (r === 0 && c === 0) ? 1 : 0.42
+          }));
+        }
+      }
+      svg.appendChild(svgEl("text", { x: rx, y: cy + ch + 24, "font-size": 12.5, class: "svg-acc" }, "1,093 slabs (305 FP32 · 610 FP16 · 973 per-slot VMM)"));
+    } else {
+      // Mobile stacked chips
+      const cy1 = dieHeadY + 24, ch = 84;
+      svg.appendChild(svgEl("text", { x: pad, y: cy1 - 6, "font-size": 12, class: "svg-muted" }, "Flat 128K · 3 sessions (4,147 MiB each)"));
+      drawChipFrame(pad, cy1, iw, ch, false);
+      const bW = Math.floor((iw - 32) / 3);
+      for (let i = 0; i < 3; i++) {
+        svg.appendChild(svgEl("rect", { x: pad + 10 + i * (bW + 6), y: cy1 + 10, width: bW, height: ch - 20, rx: 2, fill: `url(#f2-h-ink)`, stroke: "var(--ink-2)", "stroke-width": 1 }));
+      }
+      const cy2 = cy1 + ch + 46;
+      svg.appendChild(svgEl("text", { x: pad, y: cy2 - 6, "font-size": 12, class: "svg-acc" }, "Q8_0 slabs · 1,093 warm (14.25 MiB each)"));
+      drawChipFrame(pad, cy2, iw, ch, true);
+      const cols = 22, rows = 6, gPad = 8, cGap = 2.5;
+      const cellW = (iw - 2 * gPad - (cols - 1) * cGap) / cols;
+      const cellH = (ch - 2 * gPad - (rows - 1) * cGap) / rows;
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        svg.appendChild(svgEl("rect", { x: (pad + gPad + c * (cellW + cGap)).toFixed(1), y: (cy2 + gPad + r * (cellH + cGap)).toFixed(1), width: cellW.toFixed(1), height: cellH.toFixed(1), rx: 1, fill: (r === 0 && c === 0) ? "var(--accent)" : "var(--ink)", "fill-opacity": (r === 0 && c === 0) ? 1 : 0.42 }));
+      }
+      svg.appendChild(svgEl("text", { x: pad, y: cy2 + ch + 24, "font-size": 12, class: "svg-dim" }, "FP32: 305 · FP16: 610 · breakeven 456 tok"));
+    }
+  }
+
+  // =========================================================================
+  // FIGURE 3: NOTCHED WATCH-DIAL SWA RINGS + MONOCHROME EVICTION CURVE
+  // =========================================================================
+  function renderFig3() {
+    const W = hostW("fig3Host");
+    const svg = document.getElementById("fig3Svg");
+    const narrow = W < 560;
+    const H = narrow ? 630 : 468;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = "";
+    addDefs(svg, "f3");
+
+    const pad = 10;
+    const rOut = narrow ? 64 : 78, rIn = narrow ? 39 : 48;
+
+    function drawNotchedBadRing(cx, cy) {
+      svg.appendChild(svgEl("text", { x: cx, y: cy - rOut - 22, "text-anchor": "middle", "font-size": 12.5, class: "svg-err" }, narrow ? "Naive C=1,024 · KL=2.573" : "Naive C = 1,024 ring (M = 512) · KL = 2.573"));
+      // 16 discrete ring teeth (0..7 right half intact monochrome; 8..15 left half hatched overwritten!)
+      const N = 16, step = 360 / N;
+      for (let i = 0; i < N; i++) {
+        const a0 = i * step + 1.2, a1 = (i + 1) * step - 1.2;
+        const overwritten = i >= N / 2;
+        svg.appendChild(svgEl("path", {
+          d: ringSectorPath(cx, cy, rIn, rOut, a0, a1),
+          fill: overwritten ? "url(#f3-h-err)" : "var(--fill-2)",
+          stroke: overwritten ? "var(--err)" : "var(--ink-2)",
+          "stroke-width": overwritten ? 1.25 : 1
+        }));
+      }
+      // Corrupted Q->K chords shooting into hatched teeth + tiny X collision marks!
+      const chords = [[38, 215], [75, 255], [112, 295], [148, 330]];
+      for (const [aFrom, aTo] of chords) {
+        const pA = polar(cx, cy, rIn - 2, aFrom), pB = polar(cx, cy, rIn - 4, aTo);
+        svg.appendChild(svgEl("path", { d: `M ${pA.x.toFixed(1)} ${pA.y.toFixed(1)} Q ${cx} ${cy} ${pB.x.toFixed(1)} ${pB.y.toFixed(1)}`, fill: "none", stroke: "var(--err)", "stroke-width": 1.35, "stroke-dasharray": "3 2" }));
+        // Explicit X collision mark at overwritten tooth
+        svg.appendChild(svgEl("line", { x1: pB.x - 3.5, y1: pB.y - 3.5, x2: pB.x + 3.5, y2: pB.y + 3.5, stroke: "var(--err)", "stroke-width": 1.6 }));
+        svg.appendChild(svgEl("line", { x1: pB.x + 3.5, y1: pB.y - 3.5, x2: pB.x - 3.5, y2: pB.y + 3.5, stroke: "var(--err)", "stroke-width": 1.6 }));
+      }
+      // Write-head lap arrow outside left semicircle
+      const w0 = polar(cx, cy, rOut + 10, 195), w1 = polar(cx, cy, rOut + 10, 345);
+      svg.appendChild(svgEl("path", { d: `M ${w0.x.toFixed(1)} ${w0.y.toFixed(1)} A ${rOut + 10} ${rOut + 10} 0 0 1 ${w1.x.toFixed(1)} ${w1.y.toFixed(1)}`, fill: "none", stroke: "var(--err)", "stroke-width": 1.5, "marker-end": "url(#f3-err)" }));
+
+      svg.appendChild(svgEl("text", { x: cx, y: cy - 3, "text-anchor": "middle", "font-size": 12, class: "svg-err svg-halo" }, "130,816"));
+      svg.appendChild(svgEl("text", { x: cx, y: cy + 12, "text-anchor": "middle", "font-size": 12, class: "svg-err svg-halo" }, "collisions"));
+      svg.appendChild(svgEl("text", { x: cx, y: cy + rOut + 22, "text-anchor": "middle", "font-size": 12, class: "svg-muted" }, narrow ? "511 slots overwritten" : "511 live slots overwritten (argmax 532 ≠ 236786)"));
+    }
+
+    function drawNotchedGoodRing(cx, cy) {
+      svg.appendChild(svgEl("text", { x: cx, y: cy - rOut - 22, "text-anchor": "middle", "font-size": 12.5, class: "svg-title" }, narrow ? "Fixed C=2,048 · KL=0.0" : "Fixed C = 2,048 ring (M ≤ 1,025) · KL = 0.0"));
+      // 24 discrete ring teeth: Left 12 solid monochrome (Parent W=1,024); Right 12 spare runway (first 6 filled accent = active child, rest hollow!)
+      const N = 24, step = 360 / N;
+      for (let i = 0; i < N; i++) {
+        const a0 = i * step + 0.9, a1 = (i + 1) * step - 0.9;
+        const isParent = i >= N / 2;
+        const isChild = i < 6;
+        svg.appendChild(svgEl("path", {
+          d: ringSectorPath(cx, cy, rIn, rOut, a0, a1),
+          fill: isParent ? "var(--fill-2)" : (isChild ? "var(--accent-soft)" : "none"),
+          stroke: isParent ? "var(--ink)" : (isChild ? "var(--accent)" : "var(--axis)"),
+          "stroke-width": isParent ? 1.15 : (isChild ? 1.35 : 1)
+        }));
+      }
+      // Clean rewind arc inside the right runway snapping child cursor back to 12 o'clock (0 B copied!)
+      const r0 = polar(cx, cy, rOut + 10, 90), r1 = polar(cx, cy, rOut + 10, 6);
+      svg.appendChild(svgEl("path", { d: `M ${r0.x.toFixed(1)} ${r0.y.toFixed(1)} A ${rOut + 10} ${rOut + 10} 0 0 0 ${r1.x.toFixed(1)} ${r1.y.toFixed(1)}`, fill: "none", stroke: "var(--accent)", "stroke-width": 1.8, "marker-end": "url(#f3-acc)" }));
+
+      // Heavy bookmark divider at 12 o'clock & 6 o'clock
+      svg.appendChild(svgEl("line", { x1: cx, y1: cy - rOut - 5, x2: cx, y2: cy - rIn + 5, stroke: "var(--ink)", "stroke-width": 1.8 }));
+      svg.appendChild(svgEl("line", { x1: cx, y1: cy + rIn - 5, x2: cx, y2: cy + rOut + 5, stroke: "var(--ink)", "stroke-width": 1.8 }));
+
+      svg.appendChild(svgEl("text", { x: cx, y: cy - 3, "text-anchor": "middle", "font-size": 12, class: "svg-acc svg-halo" }, "0 B copy"));
+      svg.appendChild(svgEl("text", { x: cx, y: cy + 12, "text-anchor": "middle", "font-size": 12, class: "svg-mono svg-halo" }, "Δ ≤ 1,024"));
+      svg.appendChild(svgEl("text", { x: cx, y: cy + rOut + 22, "text-anchor": "middle", "font-size": 12, class: "svg-muted" }, narrow ? "Parent untouched · 5.7 µs" : "Parent W=1,024 sealed · 5.68 / 5.70 µs p95"));
+    }
+
+    let curveTop;
+    if (!narrow) {
+      drawNotchedBadRing(Math.round(W * 0.26), 122);
+      drawNotchedGoodRing(Math.round(W * 0.74), 122);
+      curveTop = 270;
+    } else {
+      drawNotchedBadRing(Math.round(W / 2), 106);
+      drawNotchedGoodRing(Math.round(W / 2), 302);
+      curveTop = 426;
+    }
+
+    svg.appendChild(svgEl("line", { x1: pad, y1: curveTop - 22, x2: W - pad, y2: curveTop - 22, stroke: "var(--hair)", "stroke-width": 1 }));
+
+    // ---- BOTTOM: CALM MONOCHROME + 1 ACCENT PIECEWISE EVICTION CURVE ----
+    const padL = narrow ? 50 : 62, padR = 18, cTop = curveTop + 14, cBot = H - 42;
+    const pw = W - padL - padR, ph = cBot - cTop;
+    const sx = (d) => padL + (d / 2048) * pw;
+    const sy = (mib) => cBot - (mib / 215) * ph;
+
+    svg.appendChild(svgEl("text", { x: padL, y: curveTop, "font-size": 12.5, class: "svg-muted" }, narrow ? "Copy cost (MiB) vs child Δ" : "Exact lossless rollback copy cost (MiB) vs child branch length Δ (fixed C = 2,048)"));
+    svg.appendChild(svgEl("rect", { x: sx(0), y: cTop, width: sx(1024) - sx(0), height: ph, fill: "var(--fill-1)" }));
+
+    for (const ty of [0, 100, 200]) {
+      const py = sy(ty);
+      svg.appendChild(svgEl("line", { x1: padL, y1: py, x2: W - padR, y2: py, stroke: "var(--grid)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: padL - 8, y: py + 4, "text-anchor": "end", "font-size": 12, class: "svg-dim" }, String(ty)));
+    }
+    for (const td of (narrow ? [0, 1024, 2048] : [0, 512, 1024, 1536, 2048])) {
+      svg.appendChild(svgEl("text", { x: sx(td), y: cBot + 18, "text-anchor": td === 2048 ? "end" : td === 0 ? "start" : "middle", "font-size": 12, class: "svg-dim" }, td.toLocaleString()));
+    }
+    svg.appendChild(svgEl("text", { x: padL + pw / 2, y: H - 4, "text-anchor": "middle", "font-size": 12, class: "svg-dim" }, "Child branch length Δ (tokens)"));
+
+    svg.appendChild(svgEl("line", { x1: sx(1024), y1: cTop, x2: sx(1024), y2: cBot, stroke: "var(--axis)", "stroke-width": 1.25, "stroke-dasharray": "3 3" }));
+    svg.appendChild(svgEl("line", { x1: sx(0), y1: sy(0), x2: sx(1024), y2: sy(0), stroke: "var(--ink)", "stroke-width": 2.75 }));
+    svg.appendChild(svgEl("line", { x1: sx(1024), y1: sy(0), x2: sx(2048), y2: sy(200), stroke: "var(--accent)", "stroke-width": 2.5 }));
+
+    svg.appendChild(svgEl("circle", { cx: sx(1024), cy: sy(0), r: 4.5, fill: "var(--ink)", stroke: "var(--paper)", "stroke-width": 1.5 }));
+    svg.appendChild(svgEl("circle", { cx: sx(1200), cy: sy(34.375), r: 4.5, fill: "var(--accent)", stroke: "var(--paper)", "stroke-width": 1.5 }));
+    svg.appendChild(svgEl("circle", { cx: sx(2048), cy: sy(200), r: 4.5, fill: "var(--accent)", stroke: "var(--paper)", "stroke-width": 1.5 }));
+
+    svg.appendChild(svgEl("text", { x: sx(512), y: cTop + 26, "text-anchor": "middle", "font-size": 12, class: "svg-label" }, narrow ? "Zero-copy (0 B)" : "Zero-copy runway (0 B copied)"));
+    svg.appendChild(svgEl("text", { x: sx(1200) + 10, y: sy(34.375) + 4, "font-size": 12, class: "svg-acc" }, narrow ? "Δ=1,200: 34.4 MiB" : "Δ=1,200: 34.38 MiB (0/18,960 MoE flips)"));
+    svg.appendChild(svgEl("text", { x: sx(2048) - 8, y: sy(200) - 8, "text-anchor": "end", "font-size": 12, class: "svg-acc" }, "200.0 MiB (full W)"));
+  }
+
+  // =========================================================================
+  // FIGURE 4: PHYSICAL K & V CACHE MATRICES LITERALLY CUT IN HALF (1 ACCENT)
+  // =========================================================================
+  function renderFig4() {
+    const W = hostW("fig4Host");
+    const svg = document.getElementById("fig4Svg");
+    const narrow = W < 620;
+    const H = narrow ? 510 : 286;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = "";
+    addDefs(svg, "f4");
+
+    const pad = 10;
+    const cW = narrow ? (W - 2 * pad) : Math.round(W * 0.48);
+
+    function drawMatrix(x, y, w, h, cols, rows, ghost, title) {
+      svg.appendChild(svgEl("rect", {
+        x, y, width: w, height: h, rx: 2,
+        fill: ghost ? "url(#f4-h-ink)" : "var(--fill-2)",
+        stroke: ghost ? "var(--muted)" : "var(--ink)",
+        "stroke-width": ghost ? 1.2 : 1.4,
+        "stroke-dasharray": ghost ? "4 3" : "none"
+      }));
+      if (!ghost) {
+        for (let c = 1; c < cols; c++) svg.appendChild(svgEl("line", { x1: x + (w * c) / cols, y1: y, x2: x + (w * c) / cols, y2: y + h, stroke: "var(--paper)", "stroke-width": 1 }));
+        for (let r = 1; r < rows; r++) svg.appendChild(svgEl("line", { x1: x, y1: y + (h * r) / rows, x2: x + w, y2: y + (h * r) / rows, stroke: "var(--paper)", "stroke-width": 1 }));
+      }
+      svg.appendChild(svgEl("text", { x: x + w / 2, y: y + h / 2 + 4, "text-anchor": "middle", "font-size": 12, class: ghost ? "svg-dim svg-halo" : "svg-label svg-halo" }, title));
+    }
+
+    // ---- LEFT/TOP: PHYSICAL MATRICES BEFORE & AFTER ----
+    svg.appendChild(svgEl("text", { x: pad, y: 18, "font-size": 12.5, class: "svg-title" }, "Deleting half of global KV (std = 0.0)"));
+
+    const mW = narrow ? Math.floor((cW - 18) / 2) : 114, mH = 56;
+    // BEFORE: [ K = c_l * V ] + [ V ]
+    svg.appendChild(svgEl("text", { x: pad, y: 42, "font-size": 12, class: "svg-muted" }, "Before · 20 KiB/tok (two full matrices)"));
+    drawMatrix(pad, 50, mW, mH, 5, 3, false, "K = cₗ · V");
+    drawMatrix(pad + mW + 14, 50, mW, mH, 5, 3, false, "V Cache");
+
+    // Curved accent arrow pulling scalar c_l out of K onto tiny query q!
+    const qX = pad + 2 * mW + 30;
+    const arrowY = 128;
+    svg.appendChild(svgEl("path", { d: `M ${pad + mW / 2} 108 L ${pad + mW / 2} ${arrowY} L ${pad + mW + 24} ${arrowY}`, fill: "none", stroke: "var(--accent)", "stroke-width": 1.8, "marker-end": "url(#f4-acc)" }));
+    svg.appendChild(svgEl("text", { x: pad + mW + 32, y: arrowY + 4, "font-size": 12, class: "svg-acc" }, narrow ? "move scalar cₗ → q" : "fold scalar cₗ onto query q"));
+
+    // AFTER: [ K ghosted / 0x7e00 NaN ] + [ V alone ]
+    svg.appendChild(svgEl("text", { x: pad, y: 162, "font-size": 12, class: "svg-acc" }, "After · 10 KiB/tok (K deleted · 0x7e00 NaN)"));
+    drawMatrix(pad, 170, mW, mH, 5, 3, true, "K deleted");
+    drawMatrix(pad + mW + 14, 170, mW, mH, 5, 3, false, "V Cache");
+    // Tiny accent query chip attending directly into V!
+    svg.appendChild(svgEl("rect", { x: pad + mW + 14, y: 238, width: mW, height: 22, rx: 2, fill: "var(--accent-soft)", stroke: "var(--accent)", "stroke-width": 1.25 }));
+    svg.appendChild(svgEl("text", { x: pad + mW + 14 + mW / 2, y: 253, "text-anchor": "middle", "font-size": 12, class: "svg-acc" }, "q · cₗ attends V"));
+    svg.appendChild(svgEl("text", { x: pad + mW / 2, y: 253, "text-anchor": "middle", "font-size": 12, class: "svg-dim" }, "0 NaN reads"));
+
+    // ---- RIGHT/BOTTOM: MONOCHROME + 1 ACCENT 4K–128K WEDGE ----
+    const chartX = narrow ? pad : (cW + 24);
+    const chartTop = narrow ? 298 : 38;
+    const chartBot = H - 42;
+    const padL = chartX + 48, padR = 16;
+    const pw = W - padL - padR, ph = chartBot - chartTop;
+    const sx = (c) => padL + (c / 131072) * pw;
+    const sy = (m) => chartBot - (m / 3000) * ph;
+
+    svg.appendChild(svgEl("text", { x: padL, y: chartTop - 16, "font-size": 12.5, class: "svg-muted" }, "Global KV VRAM (MiB, F16)"));
+    for (const ty of [0, 1280, 2560]) {
+      const py = sy(ty);
+      svg.appendChild(svgEl("line", { x1: padL, y1: py, x2: W - padR, y2: py, stroke: "var(--grid)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: padL - 8, y: py + 4, "text-anchor": "end", "font-size": 12, class: "svg-dim" }, String(ty)));
+    }
+    for (const tx of [4096, 65536, 131072]) {
+      svg.appendChild(svgEl("text", { x: sx(tx), y: chartBot + 18, "text-anchor": tx === 131072 ? "end" : tx === 4096 ? "start" : "middle", "font-size": 12, class: "svg-dim" }, `${Math.round(tx / 1024)}K`));
+    }
+    svg.appendChild(svgEl("text", { x: padL + pw / 2, y: H - 4, "text-anchor": "middle", "font-size": 12, class: "svg-dim" }, "Context length (tokens)"));
+
+    svg.appendChild(svgEl("polygon", { points: `${sx(0)},${sy(0)} ${sx(131072)},${sy(2560)} ${sx(131072)},${sy(1280)}`, fill: "var(--accent-soft)" }));
+    svg.appendChild(svgEl("line", { x1: sx(0), y1: sy(0), x2: sx(131072), y2: sy(2560), stroke: "var(--muted)", "stroke-width": 1.75, "stroke-dasharray": "5 3" }));
+    svg.appendChild(svgEl("line", { x1: sx(0), y1: sy(0), x2: sx(131072), y2: sy(1280), stroke: "var(--accent)", "stroke-width": 2.5 }));
+    const bx = sx(131072) - 8;
+    svg.appendChild(svgEl("line", { x1: bx, y1: sy(2480), x2: bx, y2: sy(1360), stroke: "var(--accent)", "stroke-width": 1.5, "marker-start": "url(#f4-acc)", "marker-end": "url(#f4-acc)" }));
+    svg.appendChild(svgEl("circle", { cx: sx(131072), cy: sy(2560), r: 4, fill: "var(--muted)", stroke: "var(--paper)", "stroke-width": 1.5 }));
+    svg.appendChild(svgEl("circle", { cx: sx(131072), cy: sy(1280), r: 4.5, fill: "var(--accent)", stroke: "var(--paper)", "stroke-width": 1.5 }));
+
+    svg.appendChild(svgEl("text", { x: sx(131072) - 8, y: sy(2560) - 9, "text-anchor": "end", "font-size": 12, class: "svg-muted" }, "Unfolded: 2,560 MiB"));
+    svg.appendChild(svgEl("text", { x: bx - 10, y: sy(1560), "text-anchor": "end", "font-size": 12, class: "svg-acc svg-halo" }, "−1,280 MiB (−50%)"));
+    svg.appendChild(svgEl("text", { x: sx(131072) - 8, y: sy(0) - 10, "text-anchor": "end", "font-size": 12, class: "svg-acc" }, "Folded: 1,280 MiB"));
+  }
+
+  // =========================================================================
+  // FIGURE 5: TUFTE MONOCHROME + 1 ACCENT 4K–128K ATTRIBUTION CURVES
+  // =========================================================================
+  const KV_SWEEP = [
+    { ctx: 4096,   flatTps: 132.73, d1Tps: 160.54, combTps: 245.10 },
+    { ctx: 16384,  flatTps: 98.35,  d1Tps: 137.60, combTps: 225.60 },
+    { ctx: 32768,  flatTps: 74.12,  d1Tps: 135.90, combTps: 214.69 },
+    { ctx: 65536,  flatTps: 49.23,  d1Tps: 133.40, combTps: 211.60 },
+    { ctx: 131072, flatTps: 29.72,  d1Tps: 129.99, combTps: 205.85 },
+  ];
+
+  function renderFig5() {
+    const W = hostW("fig5Host");
+    const svg = document.getElementById("fig5Svg");
+    const narrow = W < 540;
+    const H = 290;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = "";
+
+    const padL = narrow ? 44 : 56, padR = narrow ? 18 : 96, padT = 36, padB = 44;
+    const pw = W - padL - padR, ph = H - padT - padB;
+    const sx = (c) => padL + (c / 131072) * pw;
+    const sy = (y) => padT + ph - (y / 280) * ph;
+
+    for (const ty of [0, 140, 280]) {
+      const py = sy(ty);
+      svg.appendChild(svgEl("line", { x1: padL, y1: py, x2: padL + pw, y2: py, stroke: "var(--grid)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: padL - 8, y: py + 4, "text-anchor": "end", "font-size": 12, class: "svg-dim" }, String(ty)));
+    }
+    for (const tx of (narrow ? [4096, 65536, 131072] : [4096, 32768, 65536, 98304, 131072])) {
+      svg.appendChild(svgEl("text", { x: sx(tx), y: padT + ph + 20, "text-anchor": tx === 131072 ? "end" : tx === 4096 ? "start" : "middle", "font-size": 12, class: "svg-dim" }, `${Math.round(tx / 1024)}K`));
+    }
+    svg.appendChild(svgEl("text", { x: padL, y: 18, "font-size": 12.5, class: "svg-title" }, narrow ? "Late decode (tok/s) · D1 vs D1+D2" : "Late-turn decode throughput (tok/s) · D1 KV Folding and D2 Jump-Forward"));
+    svg.appendChild(svgEl("text", { x: padL + pw / 2, y: H - 4, "text-anchor": "middle", "font-size": 12, class: "svg-dim" }, narrow ? "Context (Qwen4-35B IQ2_M)" : "Target context horizon (Qwen4-35B UD-IQ2_M, F16 KV, RTX 3090)"));
+
+    const bandPoly = (kTop, kBot) => {
+      const fwd = KV_SWEEP.map(p => `${sx(p.ctx).toFixed(1)},${sy(p[kTop]).toFixed(1)}`);
+      const rev = [...KV_SWEEP].reverse().map(p => `${sx(p.ctx).toFixed(1)},${sy(p[kBot]).toFixed(1)}`);
+      return fwd.concat(rev).join(" ");
+    };
+    // Quiet monochrome shading for D1 + single accent shading for D2!
+    svg.appendChild(svgEl("polygon", { points: bandPoly("d1Tps", "flatTps"), fill: "var(--fill-1)" }));
+    svg.appendChild(svgEl("polygon", { points: bandPoly("combTps", "d1Tps"), fill: "var(--accent-soft)" }));
+
+    const mkPath = (k) => KV_SWEEP.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p.ctx).toFixed(1)} ${sy(p[k]).toFixed(1)}`).join(" ");
+    svg.appendChild(svgEl("path", { d: mkPath("flatTps"), fill: "none", stroke: "var(--muted)", "stroke-width": 1.75, "stroke-dasharray": "5 3" }));
+    svg.appendChild(svgEl("path", { d: mkPath("d1Tps"),   fill: "none", stroke: "var(--ink)", "stroke-width": 2.2 }));
+    svg.appendChild(svgEl("path", { d: mkPath("combTps"), fill: "none", stroke: "var(--accent)", "stroke-width": 2.5 }));
+
+    for (const pt of KV_SWEEP) {
+      svg.appendChild(svgEl("circle", { cx: sx(pt.ctx), cy: sy(pt.flatTps), r: 3.8, fill: "var(--muted)", stroke: "var(--paper)", "stroke-width": 1.5 }));
+      svg.appendChild(svgEl("circle", { cx: sx(pt.ctx), cy: sy(pt.d1Tps),   r: 4, fill: "var(--ink)", stroke: "var(--paper)", "stroke-width": 1.5 }));
+      svg.appendChild(svgEl("circle", { cx: sx(pt.ctx), cy: sy(pt.combTps), r: 4.2, fill: "var(--accent)", stroke: "var(--paper)", "stroke-width": 1.5 }));
+    }
+
+    svg.appendChild(svgEl("text", { x: sx(96000), y: sy(170), "text-anchor": "middle", "font-size": 12, class: "svg-acc svg-halo" }, narrow ? "D2: −41.6% GPU" : "D2 jump-forward (−41.59% GPU calls)"));
+    svg.appendChild(svgEl("text", { x: sx(96000), y: sy(84),  "text-anchor": "middle", "font-size": 12, class: "svg-label svg-halo" }, narrow ? "D1: 29.75× KV cut" : "D1 KV folding (29.75× KV cut)"));
+
+    if (!narrow) {
+      const bx1 = sx(131072) + 12, bx2 = sx(131072) + 52;
+      svg.appendChild(svgEl("path", { d: `M ${bx1 - 4} ${sy(129.99)} L ${bx1} ${sy(129.99)} L ${bx1} ${sy(29.72)} L ${bx1 - 4} ${sy(29.72)}`, fill: "none", stroke: "var(--ink-2)", "stroke-width": 1.4 }));
+      svg.appendChild(svgEl("text", { x: bx1 + 6, y: (sy(129.99) + sy(29.72)) / 2 + 4, "font-size": 12, class: "svg-label" }, "4.37×"));
+
+      svg.appendChild(svgEl("path", { d: `M ${bx2 - 4} ${sy(205.85)} L ${bx2} ${sy(205.85)} L ${bx2} ${sy(29.72)} L ${bx2 - 4} ${sy(29.72)}`, fill: "none", stroke: "var(--accent)", "stroke-width": 1.6 }));
+      svg.appendChild(svgEl("text", { x: bx2 + 6, y: (sy(205.85) + sy(129.99)) / 2 + 4, "font-size": 12, class: "svg-acc" }, "6.93×"));
+
+      svg.appendChild(svgEl("text", { x: sx(131072) - 8, y: sy(205.85) - 10, "text-anchor": "end", "font-size": 12, class: "svg-acc" }, "205.9 tok/s"));
+      svg.appendChild(svgEl("text", { x: sx(131072) - 8, y: sy(29.72) - 9,   "text-anchor": "end", "font-size": 12, class: "svg-muted" }, "Flat: 29.7 tok/s"));
+    } else {
+      svg.appendChild(svgEl("text", { x: sx(131072) - 4, y: sy(205.85) - 10, "text-anchor": "end", "font-size": 12, class: "svg-acc" }, "D1+D2: 205.9 (6.93×)"));
+      svg.appendChild(svgEl("text", { x: sx(131072) - 4, y: sy(29.72) - 10,  "text-anchor": "end", "font-size": 12, class: "svg-muted" }, "Flat: 29.7"));
+    }
+  }
+
+  // =========================================================================
+  // FIGURE 6: PRINTED THOUGHT STRIP + GATE PIN + 1-ACCENT DUMBBELL JUMPS
+  // =========================================================================
+  function renderFig6() {
+    const W = hostW("fig6Host");
+    const svg = document.getElementById("fig6Svg");
+    const narrow = W < 540;
+    const H = narrow ? 374 : 362;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = "";
+    addDefs(svg, "f6");
+
+    const pad = 10;
+
+    // ---- TOP PICTORIAL: TEXT STRIP SLAMMING INTO HATCHED WALL VS GATE PIN ----
+    svg.appendChild(svgEl("text", { x: pad, y: 18, "font-size": 12.5, class: "svg-title" }, narrow ? "Stock 4K wall vs DECJZ gate" : "How DECJZ prevents mid-thought truncation at the 4,096-token ceiling"));
+
+    const railX = pad + (narrow ? 62 : 90), railW = W - railX - 24;
+    const wallX = railX + railW;
+    const trigX = railX + Math.round(railW * 0.78);
+
+    // Hatched physical brick wall at 4,096
+    svg.appendChild(svgEl("rect", { x: wallX, y: 30, width: 12, height: 92, fill: "url(#f6-h-ink)", stroke: "var(--ink)", "stroke-width": 1.4 }));
+    svg.appendChild(svgEl("text", { x: wallX + 6, y: 138, "text-anchor": "end", "font-size": 12, class: "svg-dim" }, "4,096 cap"));
+
+    // Helper to draw subtle "prose lines" inside a thought strip
+    const drawProseTicks = (x0, x1, yMid) => {
+      for (let x = x0 + 8, k = 0; x < x1 - 14; x += 22, k++) {
+        const w = (k % 3 === 0) ? 16 : (k % 3 === 1 ? 12 : 18);
+        svg.appendChild(svgEl("line", { x1: x, y1: yMid - 4, x2: Math.min(x + w, x1 - 6), y2: yMid - 4, stroke: "var(--ink)", "stroke-opacity": 0.16, "stroke-width": 2 }));
+        svg.appendChild(svgEl("line", { x1: x + 3, y1: yMid + 4, x2: Math.min(x + w - 2, x1 - 6), y2: yMid + 4, stroke: "var(--ink)", "stroke-opacity": 0.16, "stroke-width": 2 }));
+      }
+    };
+
+    // Row 1: Stock thought stream slams into the wall
+    svg.appendChild(svgEl("text", { x: pad, y: 54, "font-size": 12, class: "svg-muted" }, narrow ? "Stock" : "Stock 4K"));
+    svg.appendChild(svgEl("rect", { x: railX, y: 36, width: railW, height: 26, rx: 2, fill: "var(--fill-1)", stroke: "var(--axis)", "stroke-width": 1.25 }));
+    drawProseTicks(railX, wallX - 24, 49);
+    // Crisp red X impact mark right against the wall
+    svg.appendChild(svgEl("line", { x1: wallX - 16, y1: 43, x2: wallX - 6, y2: 55, stroke: "var(--err)", "stroke-width": 2 }));
+    svg.appendChild(svgEl("line", { x1: wallX - 6, y1: 43, x2: wallX - 16, y2: 55, stroke: "var(--err)", "stroke-width": 2 }));
+    svg.appendChild(svgEl("text", { x: railX + 10, y: 53, "font-size": 12, class: "svg-err svg-halo" }, narrow ? "cut off mid-thought (2.5%)" : "internal reasoning hits 4,096 wall — no answer emitted (2.5%)"));
+
+    // Row 2: DECJZ gate pin drops cleanly before wall -> Answer card
+    svg.appendChild(svgEl("text", { x: pad, y: 102, "font-size": 12, class: "svg-acc" }, narrow ? "DECJZ" : "DECJZ 4K"));
+    svg.appendChild(svgEl("rect", { x: railX, y: 84, width: trigX - railX, height: 26, rx: 2, fill: "var(--fill-1)", stroke: "var(--ink-2)", "stroke-width": 1.25 }));
+    drawProseTicks(railX, trigX - 8, 97);
+    svg.appendChild(svgEl("rect", { x: trigX, y: 84, width: wallX - trigX - 4, height: 26, rx: 2, fill: "var(--accent)", stroke: "var(--accent)", "stroke-width": 1 }));
+    // Accent vertical gate pin with handle circle on top
+    svg.appendChild(svgEl("line", { x1: trigX, y1: 72, x2: trigX, y2: 122, stroke: "var(--accent)", "stroke-width": 2 }));
+    svg.appendChild(svgEl("circle", { cx: trigX, cy: 70, r: 4, fill: "var(--accent)" }));
+    svg.appendChild(svgEl("text", { x: railX + 10, y: 101, "font-size": 12, class: "svg-label svg-halo" }, narrow ? "R[0] counts down" : "reasoning while CPU register R[0] counts down"));
+    svg.appendChild(svgEl("text", { x: trigX + (wallX - trigX - 4) / 2, y: 101, "text-anchor": "middle", "font-size": 12, class: "svg-title svg-halo" }, narrow ? "Ans ✓" : "Answer ✓"));
+    svg.appendChild(svgEl("text", { x: trigX - 8, y: 138, "text-anchor": "end", "font-size": 12, class: "svg-acc" }, narrow ? "R[0]==0 → </think>" : "R[0] hits reserve → inject </think>"));
+
+    // Divider
+    svg.appendChild(svgEl("line", { x1: pad, y1: 154, x2: W - pad, y2: 154, stroke: "var(--hair)", "stroke-width": 1 }));
+
+    // ---- BOTTOM: 1-ACCENT PAIRED DUMBBELL JUMP PLOT (0–100%) ----
+    const dTop = 178, lblW = narrow ? 88 : 148, valW = narrow ? 62 : 122;
+    const pX = pad + lblW, pW = Math.max(100, W - pad - lblW - valW - 10);
+    const sx = (pct) => pX + (pct / 100) * pW;
+
+    svg.appendChild(svgEl("text", { x: pad, y: dTop, "font-size": 12.5, class: "svg-muted" }, narrow ? "Paired pass@1 jumps (0–100%)" : "Measured pass@1 jump (Stock ○ → DECJZ ●, full 0–100% scale)"));
+
+    const items = [
+      { name: narrow ? "GPQA 2K" : "GPQA-Diamond 2K", s: 0.5,  e: 66.7, delta: "+66.2 pp" },
+      { name: narrow ? "GPQA 4K" : "GPQA-Diamond 4K", s: 2.5,  e: 70.7, delta: "+68.2 pp" },
+      { name: narrow ? "AIME 25" : "AIME 2025 (Q4)",  s: 33.3, e: 53.3, delta: narrow ? "+20.0 pp" : "+20.0 pp (p = 0.031)" },
+    ];
+    const rowStep = 48, baseRowY = dTop + 34;
+
+    for (const t of [0, 25, 50, 75, 100]) {
+      const gx = sx(t);
+      svg.appendChild(svgEl("line", { x1: gx, y1: dTop + 14, x2: gx, y2: baseRowY + (items.length - 1) * rowStep + 18, stroke: "var(--grid)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: gx, y: H - 6, "text-anchor": t === 0 ? "start" : t === 100 ? "end" : "middle", "font-size": 12, class: "svg-dim" }, `${t}%`));
+    }
+
+    items.forEach((it, idx) => {
+      const ry = baseRowY + idx * rowStep;
+      const x1 = sx(it.s), x2 = sx(it.e);
+      svg.appendChild(svgEl("text", { x: pad, y: ry + 4, "font-size": 12.5, class: "svg-label" }, it.name));
+      svg.appendChild(svgEl("line", { x1: x1 + 6, y1: ry, x2: x2 - 8, y2: ry, stroke: "var(--accent)", "stroke-width": 2.4, "marker-end": "url(#f6-acc)" }));
+      svg.appendChild(svgEl("circle", { cx: x1, cy: ry, r: 5, fill: "var(--paper)", stroke: "var(--ink-2)", "stroke-width": 1.8 }));
+      svg.appendChild(svgEl("circle", { cx: x2, cy: ry, r: 5.5, fill: "var(--accent)", stroke: "var(--paper)", "stroke-width": 1.5 }));
+      svg.appendChild(svgEl("text", { x: (x1 + x2) / 2, y: ry - 10, "text-anchor": "middle", "font-size": 12, class: "svg-acc svg-halo" }, it.delta));
+      svg.appendChild(svgEl("text", { x: pX + pW + 10, y: ry + 4, "font-size": 12, class: "svg-mono" }, narrow ? `${it.e}%` : `${it.s}% → ${it.e}%`));
+    });
+  }
+
+  // =========================================================================
+  // FIGURE 7: STACKED GHOST AMNESIA PAGES VS PHYSICAL SIEVE GATE + 2D PARETO
+  // =========================================================================
+  function renderFig7() {
+    const W = hostW("fig7Host");
+    const svg = document.getElementById("fig7Svg");
+    const narrow = W < 580;
+    const H = narrow ? 566 : 458;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = "";
+    addDefs(svg, "f7");
+
+    const pad = 10, iw = W - 2 * pad;
+
+    // ---- TOP PICTORIAL: STACKED GHOST DRAFTS (AMNESIA) VS PHYSICAL SIEVE GATE ----
+    svg.appendChild(svgEl("text", { x: pad, y: 18, "font-size": 12.5, class: "svg-title" }, narrow ? "Blind POP amnesia vs Selective sieve" : "Why blind POP looped on live agents (Arm B) vs Selective High-Bloat Gate (Arm C)"));
+
+    if (!narrow) {
+      const half = Math.round((iw - 28) / 2);
+      const lx = pad, rx = pad + half + 28;
+
+      // Left: 4 cascading clipped ghost pages repeating 10x!
+      svg.appendChild(svgEl("text", { x: lx, y: 42, "font-size": 12, class: "svg-err" }, "Arm B · Blind POP erases truncated draft → 10× repeat"));
+      for (let k = 0; k < 4; k++) {
+        const px = lx + 12 + k * 28, py = 56 + k * 10;
+        const pw = 102, ph = 52;
+        const isLast = k === 3;
+        // Ragged clipped right edge path!
+        const d = `M ${px} ${py} L ${px + pw} ${py} L ${px + pw - 5} ${py + 13} L ${px + pw + 2} ${py + 26} L ${px + pw - 6} ${py + 39} L ${px + pw} ${py + ph} L ${px} ${py + ph} Z`;
+        svg.appendChild(svgEl("path", { d, fill: isLast ? "var(--err-soft)" : "var(--paper)", stroke: isLast ? "var(--err)" : "var(--axis)", "stroke-width": isLast ? 1.4 : 1.1 }));
+        // Tiny code lines on each ghost page
+        svg.appendChild(svgEl("line", { x1: px + 10, y1: py + 14, x2: px + pw - 18, y2: py + 14, stroke: "var(--muted)", "stroke-opacity": isLast ? 0.65 : 0.35, "stroke-width": 2 }));
+        svg.appendChild(svgEl("line", { x1: px + 10, y1: py + 24, x2: px + pw - 12, y2: py + 24, stroke: "var(--muted)", "stroke-opacity": isLast ? 0.65 : 0.35, "stroke-width": 2 }));
+        if (isLast) {
+          svg.appendChild(svgEl("text", { x: px + 10, y: py + 42, "font-size": 12, class: "svg-err" }, "draft #10 ✂"));
+        }
+      }
+      // Backward loop arrow cycling from page #10 right back to page #1!
+      const lpEnd = lx + 12 + 3 * 28 + 106;
+      svg.appendChild(svgEl("path", { d: `M ${lpEnd} 106 C ${lpEnd + 46} 106, ${lpEnd + 46} 56, ${lx + 120} 52`, fill: "none", stroke: "var(--err)", "stroke-width": 1.6, "stroke-dasharray": "4 2", "marker-end": "url(#f7-err)" }));
+      svg.appendChild(svgEl("text", { x: lpEnd + 16, y: 136, "font-size": 12, class: "svg-err" }, "14,190 tok · 112 s"));
+
+      // Right: Physical Vertical Slotted Sieve Gate (Arm C)
+      svg.appendChild(svgEl("text", { x: rx, y: 42, "font-size": 12, class: "svg-acc" }, "Arm C · Selective sieve keeps drafts, drops huge bloat"));
+      const sieveX = rx + 128, sTop = 54, sBot = 148;
+      // Draw actual slotted vertical grate (3 solid bars with 2 open slots!)
+      svg.appendChild(svgEl("line", { x1: sieveX, y1: sTop, x2: sieveX, y2: sTop + 14, stroke: "var(--ink)", "stroke-width": 3 }));
+      svg.appendChild(svgEl("line", { x1: sieveX, y1: sTop + 38, x2: sieveX, y2: sTop + 62, stroke: "var(--ink)", "stroke-width": 3 }));
+      svg.appendChild(svgEl("line", { x1: sieveX, y1: sTop + 74, x2: sieveX, y2: sBot, stroke: "var(--ink)", "stroke-width": 3 }));
+
+      // Small crisp draft/probe passing cleanly THROUGH the top slot -> KEEP
+      svg.appendChild(svgEl("rect", { x: rx + 10, y: sTop + 16, width: 68, height: 20, rx: 2, fill: "var(--fill-1)", stroke: "var(--ink)", "stroke-width": 1.25 }));
+      svg.appendChild(svgEl("text", { x: rx + 44, y: sTop + 30, "text-anchor": "middle", "font-size": 12, class: "svg-label" }, "draft/127"));
+      svg.appendChild(svgEl("line", { x1: rx + 78, y1: sTop + 26, x2: sieveX + 54, y2: sTop + 26, stroke: "var(--ink)", "stroke-width": 1.6, "marker-end": "url(#f7-ink)" }));
+      svg.appendChild(svgEl("text", { x: sieveX + 62, y: sTop + 30, "font-size": 12, class: "svg-label" }, "KEEP → fixes bug"));
+
+      // Giant hatched bloat block hits lower grate & deflects downward into POP!
+      svg.appendChild(svgEl("rect", { x: rx + 6, y: sTop + 50, width: 88, height: 34, rx: 2, fill: "url(#f7-h-acc)", stroke: "var(--accent)", "stroke-width": 1.4 }));
+      svg.appendChild(svgEl("text", { x: rx + 50, y: sTop + 71, "text-anchor": "middle", "font-size": 12, class: "svg-acc svg-halo" }, "huge bloat"));
+      svg.appendChild(svgEl("path", { d: `M ${rx + 94} ${sTop + 67} L ${sieveX - 8} ${sTop + 67} Q ${sieveX - 6} ${sTop + 88} ${sieveX + 44} ${sTop + 88}`, fill: "none", stroke: "var(--accent)", "stroke-width": 1.8, "marker-end": "url(#f7-acc)" }));
+      svg.appendChild(svgEl("text", { x: sieveX + 52, y: sTop + 92, "font-size": 12, class: "svg-acc" }, "POP (11–17×)"));
+    } else {
+      // Mobile pictorial stacked summary
+      svg.appendChild(svgEl("rect", { x: pad, y: 30, width: iw, height: 64, rx: 3, fill: "var(--err-soft)", stroke: "var(--err)", "stroke-width": 1.25 }));
+      svg.appendChild(svgEl("text", { x: pad + 10, y: 52, "font-size": 12, class: "svg-err" }, "Arm B · Blind POP Amnesia (5/20)"));
+      svg.appendChild(svgEl("text", { x: pad + 10, y: 74, "font-size": 12, class: "svg-label" }, "Clipped draft erased → 10× repeat (112 s)"));
+
+      svg.appendChild(svgEl("rect", { x: pad, y: 104, width: iw, height: 64, rx: 3, fill: "var(--fill-1)", stroke: "var(--accent)", "stroke-width": 1.25 }));
+      svg.appendChild(svgEl("text", { x: pad + 10, y: 126, "font-size": 12, class: "svg-acc" }, "Arm C · Selective Sieve Gate (7/20)"));
+      svg.appendChild(svgEl("text", { x: pad + 10, y: 148, "font-size": 12, class: "svg-label" }, "Keep drafts/127 probes; POP huge bloat"));
+    }
+
+    // Divider
+    const divY = narrow ? 186 : 168;
+    svg.appendChild(svgEl("line", { x1: pad, y1: divY, x2: W - pad, y2: divY, stroke: "var(--hair)", "stroke-width": 1 }));
+
+    // ---- BOTTOM: CALM MONOCHROME + 1 ACCENT 2D ACCURACY VS PEAK KV FRONTIER ----
+    const pTop = divY + 38, pBot = H - 44;
+    const padL = narrow ? 48 : 64, padR = 24;
+    const pw = W - padL - padR, ph = pBot - pTop;
+    const sx = (kv) => padL + ((kv - 6500) / (8800 - 6500)) * pw;
+    const sy = (pass) => pBot - (pass / 10) * ph;
+
+    svg.appendChild(svgEl("text", { x: padL, y: divY + 22, "font-size": 12.5, class: "svg-muted" }, narrow ? "2D Frontier: Pass (/20) vs Peak KV" : "Terminal-Bench 2.1 (140 runs) · Solved Tasks (/20) vs Mean Peak KV (upper-left is better)"));
+
+    for (const ty of [0, 5, 10]) {
+      const py = sy(ty);
+      svg.appendChild(svgEl("line", { x1: padL, y1: py, x2: W - padR, y2: py, stroke: "var(--grid)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: padL - 8, y: py + 4, "text-anchor": "end", "font-size": 12, class: "svg-dim" }, `${ty}/20`));
+    }
+    for (const tk of (narrow ? [6500, 7500, 8500] : [6500, 7000, 7500, 8000, 8500])) {
+      const gx = sx(tk);
+      svg.appendChild(svgEl("line", { x1: gx, y1: pTop, x2: gx, y2: pBot, stroke: "var(--grid)", "stroke-width": 1 }));
+      svg.appendChild(svgEl("text", { x: gx, y: pBot + 18, "text-anchor": "middle", "font-size": 12, class: "svg-dim" }, `${(tk / 1000).toFixed(1)}K`));
+    }
+    svg.appendChild(svgEl("text", { x: padL + pw / 2, y: H - 4, "text-anchor": "middle", "font-size": 12, class: "svg-dim" }, "Mean Peak KV (tokens · lower is better ←)"));
+    svg.appendChild(svgEl("text", { x: padL + 8, y: pTop + 16, "font-size": 12, class: "svg-dim" }, "↖ Better (higher pass, lower KV)"));
+
+    const g0 = { x: sx(8541.1), y: sy(6) };
+    const gA = { x: sx(8106.2), y: sy(7) };
+    const gB = { x: sx(6796.9), y: sy(5) };
+    const gC = { x: sx(7865.7), y: sy(7) };
+    const q0 = { x: sx(7441.5), y: sy(7) };
+    const qA = { x: sx(7854.9), y: sy(7) };
+    const qC = { x: sx(7105.7), y: sy(7) };
+
+    // Monochrome trajectories + muted-err drop + accent rescues!
+    svg.appendChild(svgEl("line", { x1: g0.x - 5, y1: g0.y - 4, x2: gA.x + 6, y2: gA.y + 4, stroke: "var(--ink-2)", "stroke-width": 1.5, "marker-end": "url(#f7-ink)" }));
+    svg.appendChild(svgEl("line", { x1: gA.x - 6, y1: gA.y + 4, x2: gB.x + 7, y2: gB.y - 4, stroke: "var(--err)", "stroke-width": 1.6, "stroke-dasharray": "4 3", "marker-end": "url(#f7-err)" }));
+    svg.appendChild(svgEl("path", { d: `M ${gB.x + 4} ${gB.y - 7} Q ${(gB.x + gC.x) / 2} ${sy(6.3)} ${gC.x - 6} ${gC.y + 5}`, fill: "none", stroke: "var(--accent)", "stroke-width": 1.75, "marker-end": "url(#f7-acc)" }));
+    svg.appendChild(svgEl("line", { x1: q0.x - 6, y1: q0.y, x2: qC.x + 8, y2: qC.y, stroke: "var(--accent)", "stroke-width": 1.8, "marker-end": "url(#f7-acc)" }));
+
+    // Circles = Gemma-4, Squares = Qwen3.5-9B (shape encodes backbone, NOT rainbow color!)
+    const pts = [
+      { p: g0, col: "var(--muted)",  fill: "var(--paper)", shape: "c", lbl: narrow ? "G4 0" : "G4 Vanilla (6/20)",            dx: 0,  dy: 20,  anc: "end",    cls: "svg-dim" },
+      { p: gA, col: "var(--ink)",    fill: "var(--ink)",   shape: "c", lbl: narrow ? "G4 A" : "G4 DECJZ+Fold (7/20)",         dx: 10, dy: -12, anc: "start",  cls: "svg-label" },
+      { p: gB, col: "var(--err)",    fill: "var(--err)",   shape: "c", lbl: narrow ? "G4 Blind 5/20" : "G4 Blind POP (5/20 FAIL)", dx: 0, dy: 22, anc: "start", cls: "svg-err" },
+      { p: gC, col: "var(--accent)", fill: "var(--accent)", shape: "c", lbl: narrow ? "G4 C" : "G4 Sel. C (7/20)",            dx: 0,  dy: -30, anc: "middle", cls: "svg-acc" },
+      { p: q0, col: "var(--ink-2)",  fill: "var(--paper)", shape: "s", lbl: narrow ? "Q9B 0" : "Q9B Vanilla",                 dx: 8,  dy: -14, anc: "start",  cls: "svg-dim" },
+      { p: qC, col: "var(--accent)", fill: "var(--accent)", shape: "s", lbl: narrow ? "Q9B C (min)" : "Q9B Sel. C (7/20 · min KV)", dx: -4, dy: -28, anc: "middle", cls: "svg-acc" },
+    ];
+    svg.appendChild(svgEl("rect", { x: qA.x - 4, y: qA.y - 4, width: 8, height: 8, fill: "var(--paper)", stroke: "var(--axis)", "stroke-width": 1.4 }));
+
+    for (const item of pts) {
+      if (item.shape === "c") {
+        svg.appendChild(svgEl("circle", { cx: item.p.x, cy: item.p.y, r: 5.2, fill: item.fill, stroke: item.col, "stroke-width": 1.8 }));
+      } else {
+        svg.appendChild(svgEl("rect", { x: item.p.x - 5, y: item.p.y - 5, width: 10, height: 10, fill: item.fill, stroke: item.col, "stroke-width": 1.8 }));
+      }
+    }
+    for (const item of pts) {
+      let lx = item.p.x + item.dx;
+      if (item.anc === "end") lx = Math.min(W - padR, lx);
+      if (item.anc === "start") lx = Math.max(padL, lx);
+      svg.appendChild(svgEl("text", { x: lx, y: item.p.y + item.dy, "text-anchor": item.anc, "font-size": 12, class: `${item.cls} svg-halo` }, item.lbl));
+    }
+  }
+
+  function renderAll() {
+    renderFig1();
+    renderFig2();
+    renderFig3();
+    renderFig4();
+    renderFig5();
+    renderFig6();
+    renderFig7();
+  }
+
+  const ro = new ResizeObserver(() => renderAll());
+  ro.observe(document.querySelector("article.journal-paper"));
+  renderAll();
+})();
+</script>
+</body>
+</html>

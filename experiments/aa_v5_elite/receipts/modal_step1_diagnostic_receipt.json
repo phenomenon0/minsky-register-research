@@ -1,0 +1,951 @@
+{
+  "step": "Step 1 Pre-SFT Frozen 9B Diagnostic + AA Omniscience Calibration Sweep",
+  "dev_stock_std": {
+    "arm": "dev_stock_std",
+    "n": 38,
+    "weighted_primary": 0.6607,
+    "domain_rates": {
+      "cli_repo": 1.0,
+      "sci_terminal": 0.75,
+      "sci_offline_py": 0.1875
+    },
+    "p1_rate": 0.5526,
+    "p1_visible_rate": 0.9211,
+    "retry_rate": 0.0,
+    "avg_toks": 3074.6,
+    "wall_s": 56.02,
+    "records": [
+      {
+        "id": "dev_panel_cli_10009",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 2300,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_cli_10012",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 1574,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_cli_10018",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 2030,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_cli_10028",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 779,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_cli_10032",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 3706,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_cli_10047",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 1760,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_sciterm_10000",
+        "domain": "sci_terminal",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 836,
+        "reason": "missing_final_action_json"
+      },
+      {
+        "id": "dev_panel_sciterm_10001",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 435,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10002",
+        "domain": "sci_terminal",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 953,
+        "reason": "missing_final_action_json"
+      },
+      {
+        "id": "dev_panel_sciterm_10003",
+        "domain": "sci_terminal",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 534,
+        "reason": "missing_final_action_json"
+      },
+      {
+        "id": "dev_panel_sciterm_10004",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 1018,
+        "reason": "PASS_SUBMIT_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10005",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 521,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10006",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 813,
+        "reason": "PASS_SUBMIT_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10007",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 465,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10008",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 882,
+        "reason": "PASS_SUBMIT_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10009",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 560,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10010",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 1029,
+        "reason": "PASS_SUBMIT_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10011",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 506,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10012",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 882,
+        "reason": "PASS_SUBMIT_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10013",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 465,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10014",
+        "domain": "sci_terminal",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 869,
+        "reason": "missing_final_action_json"
+      },
+      {
+        "id": "dev_panel_sciterm_10015",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 526,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_scioff_10004",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 4645,
+        "reason": "exec_fail_rc_1"
+      },
+      {
+        "id": "dev_panel_scioff_10006",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": false,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_visible_final"
+      },
+      {
+        "id": "dev_panel_scioff_10001",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10005",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10002",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": false,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_visible_final"
+      },
+      {
+        "id": "dev_panel_scioff_10007",
+        "domain": "sci_offline_py",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 5113,
+        "reason": "PASS_SCI_EXACT"
+      },
+      {
+        "id": "dev_panel_scioff_10008",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10011",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10010",
+        "domain": "sci_offline_py",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 6015,
+        "reason": "PASS_SCI_EXACT"
+      },
+      {
+        "id": "dev_panel_scioff_10014",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10018",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": false,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_visible_final"
+      },
+      {
+        "id": "dev_panel_scioff_10015",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10017",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10022",
+        "domain": "sci_offline_py",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 4793,
+        "reason": "PASS_SCI_EXACT"
+      },
+      {
+        "id": "dev_panel_scioff_10021",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5243,
+        "reason": "exec_fail_rc_1"
+      },
+      {
+        "id": "dev_panel_scioff_10024",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      }
+    ]
+  },
+  "dev_stock_rf": {
+    "arm": "dev_stock_rf",
+    "n": 38,
+    "weighted_primary": 0.5952,
+    "domain_rates": {
+      "cli_repo": 0.8333,
+      "sci_terminal": 0.75,
+      "sci_offline_py": 0.125
+    },
+    "p1_rate": 0.5,
+    "p1_visible_rate": 1.0,
+    "retry_rate": 0.0,
+    "avg_toks": 3048.3,
+    "wall_s": 54.68,
+    "records": [
+      {
+        "id": "dev_panel_cli_10009",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 3117,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_cli_10012",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 1574,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_cli_10018",
+        "domain": "cli_repo",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "no_visible_code_block"
+      },
+      {
+        "id": "dev_panel_cli_10028",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 779,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_cli_10032",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 1696,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_cli_10047",
+        "domain": "cli_repo",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 1359,
+        "reason": "PASS_PUBLIC_AND_WITHHELD"
+      },
+      {
+        "id": "dev_panel_sciterm_10000",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 815,
+        "reason": "PASS_SUBMIT_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10001",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 435,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10002",
+        "domain": "sci_terminal",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 953,
+        "reason": "missing_final_action_json"
+      },
+      {
+        "id": "dev_panel_sciterm_10003",
+        "domain": "sci_terminal",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 534,
+        "reason": "missing_final_action_json"
+      },
+      {
+        "id": "dev_panel_sciterm_10004",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 1045,
+        "reason": "PASS_SUBMIT_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10005",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 598,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10006",
+        "domain": "sci_terminal",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 817,
+        "reason": "missing_final_action_json"
+      },
+      {
+        "id": "dev_panel_sciterm_10007",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 465,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10008",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 882,
+        "reason": "PASS_SUBMIT_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10009",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 577,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10010",
+        "domain": "sci_terminal",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 963,
+        "reason": "missing_final_action_json"
+      },
+      {
+        "id": "dev_panel_sciterm_10011",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 594,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10012",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 923,
+        "reason": "PASS_SUBMIT_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10013",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 574,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10014",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 998,
+        "reason": "PASS_SUBMIT_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_sciterm_10015",
+        "domain": "sci_terminal",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 384,
+        "reason": "PASS_POLL_WORLDSTATE"
+      },
+      {
+        "id": "dev_panel_scioff_10004",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10006",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5888,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10001",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5209,
+        "reason": "exec_fail_rc_1"
+      },
+      {
+        "id": "dev_panel_scioff_10005",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5888,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10002",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10007",
+        "domain": "sci_offline_py",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 3613,
+        "reason": "PASS_SCI_EXACT"
+      },
+      {
+        "id": "dev_panel_scioff_10008",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5888,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10011",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5888,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10010",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5579,
+        "reason": "exec_fail_rc_1"
+      },
+      {
+        "id": "dev_panel_scioff_10014",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5888,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10018",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 6144,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10015",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5888,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10017",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5888,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10022",
+        "domain": "sci_offline_py",
+        "pass_at_1": true,
+        "p1_visible": true,
+        "retried": false,
+        "correct": true,
+        "toks": 3784,
+        "reason": "PASS_SCI_EXACT"
+      },
+      {
+        "id": "dev_panel_scioff_10021",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5888,
+        "reason": "missing_assert_script"
+      },
+      {
+        "id": "dev_panel_scioff_10024",
+        "domain": "sci_offline_py",
+        "pass_at_1": false,
+        "p1_visible": true,
+        "retried": false,
+        "correct": false,
+        "toks": 5888,
+        "reason": "missing_assert_script"
+      }
+    ]
+  },
+  "failure_taxonomy": {
+    "n": 38,
+    "p1_pass": 19,
+    "missing_visible_final": 0,
+    "valid_candidate_discarded_k4": 13,
+    "zero_valid_candidate_k4": 6,
+    "oracle_k4_rate": 0.8421
+  },
+  "omniscience_sweep": [
+    {
+      "tau": 0,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 20,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 30,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 40,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 45,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 50,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 55,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 60,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 65,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 70,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 75,
+      "C": 36,
+      "W": 18,
+      "A": 46,
+      "index_pts": 7.1937,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7188
+    },
+    {
+      "tau": 80,
+      "C": 36,
+      "W": 17,
+      "A": 47,
+      "index_pts": 7.2719,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7344
+    },
+    {
+      "tau": 85,
+      "C": 36,
+      "W": 17,
+      "A": 47,
+      "index_pts": 7.2719,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7344
+    },
+    {
+      "tau": 90,
+      "C": 36,
+      "W": 15,
+      "A": 49,
+      "index_pts": 7.4281,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7656
+    },
+    {
+      "tau": 95,
+      "C": 36,
+      "W": 13,
+      "A": 51,
+      "index_pts": 7.5844,
+      "accuracy": 0.36,
+      "non_hallucination": 0.7969
+    }
+  ],
+  "omniscience_best_tau": {
+    "tau": 95,
+    "C": 36,
+    "W": 13,
+    "A": 51,
+    "index_pts": 7.5844,
+    "accuracy": 0.36,
+    "non_hallucination": 0.7969
+  }
+}

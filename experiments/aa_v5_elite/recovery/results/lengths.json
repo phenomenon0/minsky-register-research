@@ -1,0 +1,310 @@
+{
+  "method": "CPU What-if only. Original v3 20261218 family split. Keep complete ChatML prompt plus teacher answer and instruct EOS if needed. Counts and tokens per epoch. No truncation, grading, training, dataset edits or inference. A higher count is not proof of quality or feasibility.",
+  "source_sha256": "c6b3d68475796db164805aeb50dda2e4f0742e7f998c5dc630f52f32d9a90bb4",
+  "script_sha256": "a1d5da04947fdd25c4ea2a168e60ee0e34641ba51ecc03afc9e1e43026c67ba9",
+  "lengths_sha256": "ec148b847ef6407d8fdc6f1dcb124e0c2051c69f143c1365a510701d5272d25c",
+  "tokenizer": {
+    "tokenizers": "0.23.2",
+    "jinja2": "3.1.6",
+    "base_eos_not_used": "<|endoftext|>",
+    "instruct_eos": 248046,
+    "base_vocab_before_config": 248066,
+    "matched_vocabulary": 248077,
+    "matched_padding_ids": 243,
+    "matched_bpe_merges": 247587,
+    "control_ids": {
+      "<|im_start|>": 248045,
+      "<|im_end|>": 248046,
+      "<think>": 248068,
+      "</think>": 248069
+    },
+    "gguf": "Qwen3.5-9B-Q8_0.gguf",
+    "gguf_header_bytes": 10943081,
+    "gguf_header_sha256": "9d97260a48503ac5ab2be006fd4f1981bccce146542a6a2a9f7c5331a9eda001",
+    "instruct_template_sha256": "7f0e529032c25183bcd66c7f238da2d377f43be754a94e2725a58c4e16d2ed67",
+    "base_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "input_sha256": {
+      "tokenizer.json": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+      "tokenizer_config.json": "3891e840d7dc5fca0af33d3a25083a735e36fe06214e3f707024820cb6b9f89c",
+      "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+    }
+  },
+  "results": {
+    "train": {
+      "count": 625,
+      "peak": 6981,
+      "caps": {
+        "2048": {
+          "rows": 150,
+          "input_plus_target_tokens": 142086,
+          "before_close_tokens": 32469
+        },
+        "4096": {
+          "rows": 340,
+          "input_plus_target_tokens": 745515,
+          "before_close_tokens": 364527
+        },
+        "4608": {
+          "rows": 386,
+          "input_plus_target_tokens": 942748,
+          "before_close_tokens": 490323
+        },
+        "6144": {
+          "rows": 584,
+          "input_plus_target_tokens": 2005737,
+          "before_close_tokens": 1205496
+        },
+        "8192": {
+          "rows": 625,
+          "input_plus_target_tokens": 2271736,
+          "before_close_tokens": 1411447
+        },
+        "12288": {
+          "rows": 625,
+          "input_plus_target_tokens": 2271736,
+          "before_close_tokens": 1411447
+        },
+        "16384": {
+          "rows": 625,
+          "input_plus_target_tokens": 2271736,
+          "before_close_tokens": 1411447
+        },
+        "32768": {
+          "rows": 625,
+          "input_plus_target_tokens": 2271736,
+          "before_close_tokens": 1411447
+        }
+      }
+    },
+    "validation": {
+      "count": 69,
+      "peak": 6928,
+      "caps": {
+        "2048": {
+          "rows": 18,
+          "input_plus_target_tokens": 18994,
+          "before_close_tokens": 4773
+        },
+        "4096": {
+          "rows": 35,
+          "input_plus_target_tokens": 74467,
+          "before_close_tokens": 35350
+        },
+        "4608": {
+          "rows": 41,
+          "input_plus_target_tokens": 100324,
+          "before_close_tokens": 52741
+        },
+        "6144": {
+          "rows": 65,
+          "input_plus_target_tokens": 228657,
+          "before_close_tokens": 138302
+        },
+        "8192": {
+          "rows": 69,
+          "input_plus_target_tokens": 254449,
+          "before_close_tokens": 158516
+        },
+        "12288": {
+          "rows": 69,
+          "input_plus_target_tokens": 254449,
+          "before_close_tokens": 158516
+        },
+        "16384": {
+          "rows": 69,
+          "input_plus_target_tokens": 254449,
+          "before_close_tokens": 158516
+        },
+        "32768": {
+          "rows": 69,
+          "input_plus_target_tokens": 254449,
+          "before_close_tokens": 158516
+        }
+      }
+    },
+    "new_train": {
+      "count": 246,
+      "peak": 6945,
+      "caps": {
+        "2048": {
+          "rows": 11,
+          "input_plus_target_tokens": 20284,
+          "before_close_tokens": 7605
+        },
+        "4096": {
+          "rows": 84,
+          "input_plus_target_tokens": 257488,
+          "before_close_tokens": 138097
+        },
+        "4608": {
+          "rows": 102,
+          "input_plus_target_tokens": 335372,
+          "before_close_tokens": 186159
+        },
+        "6144": {
+          "rows": 230,
+          "input_plus_target_tokens": 1024921,
+          "before_close_tokens": 634646
+        },
+        "8192": {
+          "rows": 246,
+          "input_plus_target_tokens": 1128418,
+          "before_close_tokens": 706771
+        },
+        "12288": {
+          "rows": 246,
+          "input_plus_target_tokens": 1128418,
+          "before_close_tokens": 706771
+        },
+        "16384": {
+          "rows": 246,
+          "input_plus_target_tokens": 1128418,
+          "before_close_tokens": 706771
+        },
+        "32768": {
+          "rows": 246,
+          "input_plus_target_tokens": 1128418,
+          "before_close_tokens": 706771
+        }
+      }
+    },
+    "new_cli_train": {
+      "count": 74,
+      "peak": 5872,
+      "caps": {
+        "2048": {
+          "rows": 0,
+          "input_plus_target_tokens": 0,
+          "before_close_tokens": 0
+        },
+        "4096": {
+          "rows": 15,
+          "input_plus_target_tokens": 51163,
+          "before_close_tokens": 27578
+        },
+        "4608": {
+          "rows": 20,
+          "input_plus_target_tokens": 72865,
+          "before_close_tokens": 41405
+        },
+        "6144": {
+          "rows": 74,
+          "input_plus_target_tokens": 356063,
+          "before_close_tokens": 228071
+        },
+        "8192": {
+          "rows": 74,
+          "input_plus_target_tokens": 356063,
+          "before_close_tokens": 228071
+        },
+        "12288": {
+          "rows": 74,
+          "input_plus_target_tokens": 356063,
+          "before_close_tokens": 228071
+        },
+        "16384": {
+          "rows": 74,
+          "input_plus_target_tokens": 356063,
+          "before_close_tokens": 228071
+        },
+        "32768": {
+          "rows": 74,
+          "input_plus_target_tokens": 356063,
+          "before_close_tokens": 228071
+        }
+      }
+    },
+    "new_repl_train": {
+      "count": 107,
+      "peak": 6945,
+      "caps": {
+        "2048": {
+          "rows": 11,
+          "input_plus_target_tokens": 20284,
+          "before_close_tokens": 7605
+        },
+        "4096": {
+          "rows": 62,
+          "input_plus_target_tokens": 180122,
+          "before_close_tokens": 97321
+        },
+        "4608": {
+          "rows": 69,
+          "input_plus_target_tokens": 210729,
+          "before_close_tokens": 119103
+        },
+        "6144": {
+          "rows": 97,
+          "input_plus_target_tokens": 360224,
+          "before_close_tokens": 226923
+        },
+        "8192": {
+          "rows": 107,
+          "input_plus_target_tokens": 425568,
+          "before_close_tokens": 278206
+        },
+        "12288": {
+          "rows": 107,
+          "input_plus_target_tokens": 425568,
+          "before_close_tokens": 278206
+        },
+        "16384": {
+          "rows": 107,
+          "input_plus_target_tokens": 425568,
+          "before_close_tokens": 278206
+        },
+        "32768": {
+          "rows": 107,
+          "input_plus_target_tokens": 425568,
+          "before_close_tokens": 278206
+        }
+      }
+    },
+    "new_bash_train": {
+      "count": 65,
+      "peak": 6666,
+      "caps": {
+        "2048": {
+          "rows": 0,
+          "input_plus_target_tokens": 0,
+          "before_close_tokens": 0
+        },
+        "4096": {
+          "rows": 7,
+          "input_plus_target_tokens": 26203,
+          "before_close_tokens": 13198
+        },
+        "4608": {
+          "rows": 13,
+          "input_plus_target_tokens": 51778,
+          "before_close_tokens": 25651
+        },
+        "6144": {
+          "rows": 59,
+          "input_plus_target_tokens": 308634,
+          "before_close_tokens": 179652
+        },
+        "8192": {
+          "rows": 65,
+          "input_plus_target_tokens": 346787,
+          "before_close_tokens": 200494
+        },
+        "12288": {
+          "rows": 65,
+          "input_plus_target_tokens": 346787,
+          "before_close_tokens": 200494
+        },
+        "16384": {
+          "rows": 65,
+          "input_plus_target_tokens": 346787,
+          "before_close_tokens": 200494
+        },
+        "32768": {
+          "rows": 65,
+          "input_plus_target_tokens": 346787,
+          "before_close_tokens": 200494
+        }
+      }
+    }
+  }
+}

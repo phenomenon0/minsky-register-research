@@ -1,0 +1,11 @@
+test_assert_statement_not_comment_or_string (__main__.StaticAudit.test_assert_statement_not_comment_or_string) ... ok
+test_duplicate_conflicts_counted_without_examples (__main__.StaticAudit.test_duplicate_conflicts_counted_without_examples) ... ok
+test_never_invokes_script (__main__.StaticAudit.test_never_invokes_script) ... ok
+test_single_scalar_observation_and_echo (__main__.StaticAudit.test_single_scalar_observation_and_echo) ... ok
+test_vacuity_is_a_narrow_syntactic_check (__main__.StaticAudit.test_vacuity_is_a_narrow_syntactic_check) ... ok
+test_visible_final_number_and_unknowns (__main__.StaticAudit.test_visible_final_number_and_unknowns) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK

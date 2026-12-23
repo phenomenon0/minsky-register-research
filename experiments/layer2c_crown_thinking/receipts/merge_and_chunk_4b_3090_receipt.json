@@ -1,0 +1,35 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "chunked_delta_7k": {
+    "pref_toks": 9620,
+    "delta_toks": 74,
+    "base_prefill_ms": 3382.63,
+    "arm_C_fresh_retry_ms": 2734.5,
+    "arm_D_old_step_ms": 1792.22,
+    "arm_D_new_chunk_ms": 92.72,
+    "arm_D_pop_ms": 0.673,
+    "speedup_vs_old_step": 19.33,
+    "speedup_vs_arm_C_retry": 29.28,
+    "chunk_vs_step_max_err": 0.125,
+    "chunk_vs_step_kl": 0.000484,
+    "chunk_vs_fused_max_err": 0.14062,
+    "chunk_vs_fused_kl": 0.000685,
+    "argmax_match_step": true,
+    "argmax_match_fused": true
+  },
+  "lora_frame_merge": {
+    "adapter": "/mnt/storage/scratch-minsky-v2/swiglu_vs_lora_ab/lora_math",
+    "stock_tok_s": 41.76,
+    "peft_unmerged_tok_s": 20.43,
+    "peft_merged_tok_s": 39.8,
+    "restored_stock_tok_s": 41.56,
+    "merge_ms": 113.82,
+    "unmerge_ms": 132.7,
+    "speedup_merged_vs_unmerged": 1.948,
+    "merged_pct_of_stock": 95.31,
+    "merged_matches_unmerged_toks": 128,
+    "merged_total_toks": 128,
+    "stock_exact_restore_match": false
+  }
+}

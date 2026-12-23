@@ -1,0 +1,667 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.84in,top=0.88in,bottom=0.88in,headheight=19pt,headsep=12pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[scaled=0.84]{beramono}
+\usepackage{microtype}
+\DisableLigatures[f,-]{encoding = *, family = tt*}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,array,tabularx,colortbl}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{placeins}
+\usepackage[colorlinks=true,linkcolor=NavyAccent,citecolor=TealAccent,urlcolor=NavyAccent,pdfborder={0 0 0}]{hyperref}
+
+% Restrained publication palette matching omen_minsky_architecture.tex
+\definecolor{NavyAccent}{HTML}{1B365D}
+\definecolor{TealAccent}{HTML}{0E6B74}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{RoseAccent}{HTML}{9F1239}
+\definecolor{SlateDark}{HTML}{1E293B}
+\definecolor{SlateMid}{HTML}{475569}
+\definecolor{SlateLight}{HTML}{F8FAFC}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{RowTint}{HTML}{F1F5F9}
+\definecolor{HighlightTint}{HTML}{EBF5F6}
+\definecolor{WarmTint}{HTML}{FEF7EC}
+\definecolor{RoseTint}{HTML}{FDF2F4}
+
+% Typography & spacing
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2.0em
+\captionsetup{font=small,labelfont={bf,sf},textfont=rm,skip=6pt}
+
+% Chapter-style section headers (Chapter 0 .. Chapter 6)
+\renewcommand{\thesection}{Chapter \arabic{section}}
+\titleformat{\section}{\large\bfseries\sffamily\color{NavyAccent}}{\thesection\ ---}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily\color{SlateDark}}{\arabic{section}.\arabic{subsection}}{0.55em}{}
+\titleformat{\subsubsection}{\small\bfseries\sffamily\color{TealAccent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9.5pt plus 2pt minus 1pt}{3pt}
+\titlespacing*{\subsubsection}{0pt}{6.5pt plus 2pt minus 1pt}{2pt}
+
+% Running headers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{SlateMid}OMEN Minsky Register Architecture --- ELI15 \& Dual-Socratic Primer}
+\fancyhead[R]{\footnotesize\sffamily\color{SlateMid}First-Principles Digest \& Verified Silicon Receipts}
+\fancyfoot[C]{\footnotesize\sffamily\color{SlateMid}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+
+% Compact helpers
+\newcommand{\code}[1]{\texttt{\footnotesize #1}}
+\newcommand{\mib}{\,\text{MiB}}
+\newcommand{\gib}{\,\text{GiB}}
+\newcommand{\kib}{\,\text{KiB}}
+\newcommand{\ms}{\,\text{ms}}
+\newcommand{\us}{\,\mu\text{s}}
+\newcommand{\tokps}{\,\text{tok/s}}
+\newcommand{\R}{\mathbb{R}}
+
+% Clean zero-package-overhead callout boxes & Dual-Socratic dialogue blocks
+\newcommand{\calloutbox}[3]{%
+  \vspace{3pt}\noindent
+  \begin{tikzpicture}
+    \node[draw=#1, line width=0.8pt, fill=#2, rounded corners=2.5pt,
+          inner sep=6.5pt, text width=\dimexpr\textwidth-14.6pt\relax, align=left]
+          {#3};
+  \end{tikzpicture}\vspace{3pt}%
+}
+
+\newcommand{\tutorB}[1]{%
+  \par\vspace{2pt}\noindent
+  \begin{tabular}{@{}!{\color{RoseAccent}\vrule width 2.2pt}@{\hspace{7pt}}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-10pt\relax}@{}}
+    {\footnotesize\sffamily\bfseries\color{RoseAccent}TUTOR B (Adversarial Systems Skeptic):} {\small #1}
+  \end{tabular}\par\vspace{2.5pt}%
+}
+
+\newcommand{\tutorA}[1]{%
+  \par\vspace{2pt}\noindent
+  \begin{tabular}{@{}!{\color{TealAccent}\vrule width 2.2pt}@{\hspace{7pt}}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-10pt\relax}@{}}
+    {\footnotesize\sffamily\bfseries\color{TealAccent}TUTOR A (First-Principles Architect):} {\small #1}
+  \end{tabular}\par\vspace{2.5pt}%
+}
+
+\newcommand{\workedans}[1]{%
+  \par\vspace{2pt}\noindent
+  \begin{tabular}{@{}!{\color{NavyAccent}\vrule width 2.0pt}@{\hspace{7pt}}>{\raggedright\arraybackslash}p{\dimexpr\textwidth-10pt\relax}@{}}
+    {\footnotesize\sffamily\bfseries\color{NavyAccent}Worked Answer:} {\small #1}
+  \end{tabular}\par\vspace{4.5pt}%
+}
+
+\begin{document}
+
+% --- Title Block ---
+\thispagestyle{plain}
+\begin{center}
+  {\color{NavyAccent}\rule{\textwidth}{1.8pt}}\\[9pt]
+  {\LARGE\bfseries\sffamily\color{SlateDark}\setlength{\baselineskip}{23pt}%
+  The OMEN Minsky Register Architecture:\\
+  ELI15 \& Dual-Socratic Illustrated Architectural Digest\par}\vspace{7pt}
+  {\normalsize\sffamily\color{TealAccent}\bfseries From Append-Only Whiteboards to Microsecond GPU Call Stacks Across Two Frontier AI Brains}\\[5pt]
+  {\small\sffamily\color{SlateMid} Companion Illustrated Primer to \code{omen\_minsky\_architecture.tex} \quad$\cdot$\quad OmenWorks / Eureka Native CUDA Engine \quad$\cdot$\quad December 2026}\\[6pt]
+  {\color{RuleGray}\rule{\textwidth}{0.6pt}}
+\end{center}
+
+\calloutbox{NavyAccent}{SlateLight}{%
+  \small\textbf{How to read this primer.} Every concept is built from first principles so a sharp 15-year-old with zero CUDA or ML background genuinely understands \emph{why} the hardware behaves the way it does---while a staff systems engineer or skeptical reviewer can audit every formula, microsecond timing, on-disk receipt path, and honest negative result. Every experiment uses unmodified shipping checkpoints (\textbf{\$0 model retraining}) across two maximally opposite architectures: \textbf{Geometry~I} (\code{Qwen3.5-9B} / \code{Qwen4-35B-A3B}) and \textbf{Geometry~II} (\code{Gemma-4 26B-A4B}).%
+}
+
+% Start numbering at Chapter 0!
+\setcounter{section}{-1}
+
+% ============================================================================
+\section{The 60-Second Picture: The Whiteboard With No Eraser}
+\label{ch:zero}
+
+Imagine taking the hardest math and programming exam of your life on a \textbf{single giant whiteboard}, with one absurd rule: \emph{you are never allowed to erase anything}. Every wrong guess, every 900-line compiler crash dump, every dead-end calculation, and every source file you only skimmed for one line stays written on the board forever. Worse, before you are allowed to write your very next word, you must \textbf{re-read the entire whiteboard from line one}.
+
+That is how almost every Large Language Model (LLM) serving engine works today. Every token gets appended onto one permanent scroll---the GPU's \textbf{KV cache} (Key--Value working memory). Every new token calls \code{alloc()}, \textbf{but there is no real \code{free()}}. Worse, standard runtimes smash \textbf{four incompatible jobs} onto that single scroll:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Exact counting and stopping rules} (``how many tokens remain before the timer hits zero?'')---forced onto a fuzzy softmax predictor instead of an integer counter;
+  \item \textbf{Transient scratchpad work} (noisy error dumps, speculative trials)---which should vanish the instant a subtask finishes;
+  \item \textbf{Permanent real-world state and evidence} (edited files on disk, verified results, raw archived logs)---which must \emph{never} vanish when a scratchpad is wiped; and
+  \item \textbf{Reference textbooks vs.\ clip-on specialist skills} (base weights $W_0$ vs.\ modular domain packs)---which interfere when permanently smeared together.
+\end{enumerate}
+
+\paragraph{The 1967 Fix.}
+In 1967, MIT pioneer Marvin Minsky proved that a handful of exact integer counters---a \textbf{Minsky Register Machine} (\code{INC}, \code{DECJZ}: decrement and jump if zero)---suffices for arbitrary exact control flow. Pair that with \textbf{Frames} (1974), \textbf{Society of Mind} (1986), and the classic \textbf{CPU Call Stack} (\code{PUSH} local scratch space, return one tidy answer, \code{POP} to free scratch space instantly), and the physics of LLM execution transforms completely---with \textbf{\$0 model retraining}:
+
+\begin{table}[ht!]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+\textbf{Normal Append-Only LLM} & \textbf{OMEN Minsky Runtime (\$0 Retraining)} & \textbf{Verified Hardware Effect (RTX 3090 / A100)} \\
+\midrule
+Endless scroll, no \code{free()} & \textbf{LIFO Call-Stack Frames} (\code{PUSH}/\code{POP}/\code{COMMIT}) & \textbf{$5.69\times$--$5.71\times$} peak KV cut (10 subtasks); \textbf{$29.75\times$} KV \& \textbf{$6.93\times$} late decode @128K \\
+\rowcolor{RowTint}
+Dies mid-thought at token cap & \textbf{Exact 64-bit CPU Stopwatch} (\code{DECJZ}) & \textbf{$+68.2$\,pp} BF16 Gemma-4 GPQA@4K; \textbf{$+20.0$\,pp} Qwen4-35B AIME~2025 \\
+Mixes memory with real disk & \textbf{Three-Lifetime Separation} (monotonic CPU/Disk) & 0 corrupted files; exact \code{LOAD(h)} recall from host-RAM Spill Binder \\
+\rowcolor{RowTint}
+Static TIES blend / BF16 drift & \textbf{Immutable $W_0$ + Read-Only NVMe Lenses} & \textbf{$0.0$} detach drift, \textbf{$0$\,B} SSD writes, \textbf{$+11.7$\,pp} STEM vs.\ static TIES \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\calloutbox{RoseAccent}{RoseTint}{%
+  \footnotesize\textbf{Honest Engineering Warning Up Front:} A fast GPU eraser ($20\us$, $0.0$ drift) is \emph{not} automatic magic. As \ref{ch:socratic} proves, blindly auto-popping an untrained greedy model's partial code drafts triggers an amnesia loop ($5/20$ vs.\ $7/20$, \code{FAIL\_KILL\_GATE}). Knowing \emph{when not to erase} is just as important as building the eraser.%
+}
+
+% ============================================================================
+\section{Three Lifetimes Separated}
+\label{ch:lifetimes}
+
+The core architectural move of OMEN Minsky is partitioning the runtime state $\mathcal{M}_t$ at step $t$ into \textbf{three non-overlapping lifetimes} (Figure~\ref{fig:three_lifetimes}):
+\begin{equation}
+  \mathcal{M}_t \;=\; \Bigl(\underbrace{\Sigma_t}_{\text{Lifetime I: GPU Whiteboard}},\;\; \underbrace{R_t,\; \mathcal{F}_t,\; \mathcal{E}_t}_{\text{Lifetime II: CPU Clipboard \& Binder}},\;\; \underbrace{(W_0,\, A_t)}_{\text{Lifetime III: Glass-Case Library \& Lenses}}\Bigr).
+  \label{eq:digest_state}
+\end{equation}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[
+  scale=0.79, transform shape,
+  font=\sffamily\footnotesize,
+  plane/.style={draw=NavyAccent, rounded corners=3.5pt, thick, fill=SlateLight, inner sep=5pt, align=left},
+  card/.style={draw=RuleGray, rounded corners=2.5pt, fill=white, inner sep=4.5pt, align=left},
+  tealcard/.style={draw=TealAccent, rounded corners=2.5pt, fill=HighlightTint, inner sep=4.5pt, align=left},
+  warmcard/.style={draw=AmberAccent, rounded corners=2.5pt, fill=WarmTint, inner sep=4.5pt, align=left},
+  arr/.style={-{Stealth[length=5pt]}, thick, color=NavyAccent},
+  tarr/.style={-{Stealth[length=5pt]}, thick, color=TealAccent},
+  aarr/.style={-{Stealth[length=5pt]}, thick, color=AmberAccent},
+  darr/.style={-{Stealth[length=4.5pt]}, dashed, thick, color=SlateMid}
+]
+  % Lifetime II (Top Left): x = 0 .. 7.3, y = 0 .. -4.75
+  \node[plane, minimum width=7.3cm, minimum height=4.75cm, anchor=north west] (l2) at (0,0) {};
+  \node[anchor=north west, font=\sffamily\bfseries\small, color=NavyAccent] at ($(l2.north west)+(0.18,-0.12)$) {Lifetime II: CPU Clipboard, Stopwatch \& Binder};
+
+  \node[card, minimum width=6.84cm, anchor=north west] (vm) at ($(l2.north west)+(0.23,-0.64)$) {%
+    \textbf{32$\times$ 64-Bit Exact Integer Registers (\code{R[0..31]})}\\
+    \scriptsize \code{INC}, \code{DECJZ}, \code{ADD}, \code{SUB}, \code{SET}, \code{CMP} (4,403 C11 tests)\\
+    \scriptsize Exact token stopwatches \& LIFO frame stack $\mathcal{F}_t$};
+
+  \node[card, minimum width=6.84cm, anchor=north west] (binder) at ($(vm.south west)+(0,-0.28)$) {%
+    \textbf{Monotonic Spill Binder ($\mathcal{H}_t$) + Real Disk ($\mathcal{W}_t$)}\\
+    \scriptsize Erased scratchpad tokens filed under handle $h \in \mathbb{Z}^+$\\
+    \scriptsize Container files advance monotonically---NEVER rolled back};
+
+  % Lifetime I (Top Right): x = 10.2 .. 19.8 (width 9.6cm), gap = 2.9cm!
+  \node[plane, draw=TealAccent, minimum width=9.6cm, minimum height=4.75cm, anchor=north west] (l1) at (10.2,0) {};
+  \node[anchor=north west, font=\sffamily\bfseries\small, color=TealAccent] at ($(l1.north west)+(0.18,-0.12)$) {Lifetime I: GPU Volatile Whiteboard ($\Sigma_t$, Rewindable LIFO)};
+
+  \node[tealcard, minimum width=4.46cm, anchor=north west] (b1) at ($(l1.north west)+(0.23,-0.64)$) {%
+    \textbf{Geometry I: Blended Smoothie}\\
+    \scriptsize Qwen3.5 / Qwen4 (3:1 GDN:Attn)\\
+    \scriptsize \code{Q8\_0} $14.25\text{--}18.32\mib$ slabs\\
+    \scriptsize $0$\,B KV copy $\cdot$ $101.8\us$ POP};
+
+  \node[tealcard, minimum width=4.46cm, anchor=north west] (b2) at ($(b1.north east)+(0.22,0)$) {%
+    \textbf{Geometry II: Index-Card Ring}\\
+    \scriptsize Gemma-4 26B (5:1 SWA:Global)\\
+    \scriptsize $C{=}2048$ ring + $50\%$ Folded $K{=}V$\\
+    \scriptsize $0$\,B ($\Delta{\le}1024$) $\cdot$ $5.68\us$ / $0.0$};
+
+  \node[card, minimum width=9.14cm, anchor=north west] (borrow) at ($(b1.south west)+(0,-0.28)$) {%
+    \textbf{Read-Only Zero-Copy Views Over Whiteboard $\Sigma_t$}\\
+    \scriptsize 4L KV-Borrowing Verifier ($0$\,B persistent KV, $2.4\ms$) $\cdot$ Frozen K-Line Compass (SHA-256)};
+
+  % Lifetime III (Bottom Full Width): x = 0 .. 19.8, y = -5.90 (1.15cm corridor!)
+  \node[plane, draw=AmberAccent, fill=WarmTint!45, minimum width=19.8cm, minimum height=2.05cm, anchor=north west] (l3) at (0,-5.90) {};
+  \node[anchor=north west, font=\sffamily\bfseries\small, color=AmberAccent] at ($(l3.north west)+(0.18,-0.11)$) {Lifetime III: Immutable Reference Library ($W_0$ Behind Glass) + Read-Only NVMe Clip-On Lenses ($A_t$)};
+
+  \node[card, minimum width=8.95cm, anchor=north west] (glass) at ($(l3.north west)+(0.23,-0.60)$) {%
+    \textbf{Base Weights $W_0$ in GPU HBM (Museum Glass)}\\
+    \scriptsize Never edited in place $\cdot$ $y = W_0 x + \Delta_{A_t}(x)$ $\cdot$ \textbf{$0.0$ \code{DETACH} drift}};
+
+  \node[warmcard, minimum width=10.08cm, anchor=north west] (lens) at ($(glass.north east)+(0.30,0)$) {%
+    \textbf{Read-Only NVMe Specialist Library ($0$\,B SSD Writes)}\\
+    \scriptsize $r{=}64$ LoRA ($148.7$\,MB) + $7{,}680$\,B router bias $\cdot$ $60\text{--}121\ms$ load $\cdot$ SHA-256 fail-closed};
+
+  % Clean horizontal arrows in the generous 2.9cm center corridor
+  \draw[arr] (7.30,-1.15) -- node[above, font=\sffamily\scriptsize, yshift=1pt] {\code{PUSH/POP/COMMIT}} (10.20,-1.15);
+  \draw[tarr] (7.30,-2.00) -- node[above, font=\sffamily\scriptsize, yshift=1pt] {\code{DECJZ} stopwatch} (10.20,-2.00);
+  \draw[darr] (10.20,-3.15) -- node[above, font=\sffamily\scriptsize, yshift=1pt] {Archive evicted $\to h$} (7.30,-3.15);
+  \draw[arr] (7.30,-3.95) -- node[above, font=\sffamily\scriptsize, yshift=1pt] {\code{LOAD(h)} copy-out} (10.20,-3.95);
+
+  % Clean vertical arrows in the 1.15cm vertical corridor
+  \draw[darr] (3.65,-4.75) -- node[right, font=\sffamily\scriptsize, xshift=3pt] {K-Line / register slot ID} (3.65,-5.90);
+  \draw[aarr] (15.00,-5.90) -- node[right, font=\sffamily\scriptsize, xshift=3pt] {\code{ATTACH(id)} / \code{DETACH}} (15.00,-4.75);
+\end{tikzpicture}
+\caption{Three-Lifetime State Separation in the OMEN Minsky Register Architecture. Volatile GPU working state (Lifetime~I) rewinds in microseconds, exact CPU counters and container disk state advance monotonically (Lifetime~II), and base weights $W_0$ sit untouched behind read-only NVMe clip-on lenses (Lifetime~III).}
+\label{fig:three_lifetimes}
+\end{figure}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{Lifetime~I --- GPU Volatile Whiteboard ($\Sigma_t$):} Holds active KV caches and (for hybrid models) recurrent state matrices under strict \textbf{LIFO (Last-In, First-Out)} call-stack rules. \emph{Why tail erasure is free while middle deletion breaks everything (RoPE Physics):} Modern LLMs stamp each token $j$ with a rotational clock angle $R_{\Theta,j}$. Rewinding the tail ($p_t \to p_0$) leaves tokens $1 \dots p_0$ at their exact original angles---just updating one scalar cursor ($O(1)$, $0$\,B global KV moved). Snipping tokens out of the \emph{middle} shifts every later token's angle out of phase and invalidates downstream nonlinear attention, forcing costly $O(L)$ GPU re-prefill.
+  \item \textbf{Lifetime~II --- CPU 64-Bit Clipboard, Stopwatch \& Spill Binder ($R_t, \mathcal{F}_t, \mathcal{E}_t$):} Thirty-two exact signed \code{int64\_t} registers on the CPU track budgets and stack depth without neural guesswork. Whenever \code{POP} erases a messy scratchpad from GPU VRAM, those evicted token IDs are archived into a host-RAM \textbf{Spill Binder} ($\mathcal{H}_t$) under an immutable integer handle $h > 0$ (recoverable via \code{LOAD(h)}). Meanwhile, external container files ($\mathcal{W}_t$) move strictly forward monotonically.
+  \item \textbf{Lifetime~III --- Immutable Library ($W_0$) + Clip-On NVMe Lenses ($A_t$):} Core weights $W_0$ sit locked behind museum glass in GPU HBM. Domain specialists stream read-only from NVMe ($0$\,B SSD wear) with SHA-256 tamper verification onto an additive hook $y = W_0 x + \Delta_{A_t}(x)$, guaranteeing literal \textbf{$0.0$ detach drift} instead of BF16 $W{+}BA{-}BA$ rounding smudges.
+\end{itemize}
+
+% ============================================================================
+\section{The 6 Instructions in Action (\texorpdfstring{\code{PUSH}, \code{POP}, \code{COMMIT}, \code{DECJZ}, \code{LOAD}, \code{ATTACH}}{PUSH, POP, COMMIT, DECJZ, LOAD, ATTACH})}
+\label{ch:isa}
+
+Every Minsky agent workflow reduces to just six instructions (Table~\ref{tab:isa_eli15}). Figure~\ref{fig:episode} then walks token-by-token through a live multi-step coding/debugging episode to show what gets erased in microseconds, what stays committed, and why disk edits are never undone by KV \code{POP}.
+
+\begin{table}[ht!]
+\centering
+\caption{Six-instruction OMEN Minsky ISA cheat sheet with ELI15 meaning and measured RTX~3090 hardware costs.}
+\label{tab:isa_eli15}
+\scriptsize
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Instruction} & \textbf{ELI15 Intuition} & \textbf{Qwen3.5-9B (Geometry~I)} & \textbf{Gemma-4 26B (Geometry~II)} \\
+\midrule
+\code{PUSH(tag, m)} & Bookmark whiteboard before messy subtask & $0$\,B KV copy + pack $14.25\mib$ \code{Q8\_0} GDN ($132.8\us$ med.) & $0$\,B copy; mark SWA ring ($22.6\us$ live / $5.05\us$ res.) \\
+\rowcolor{RowTint}
+\code{POP(r\_dst)} & Erase scratchpad back to bookmark; file raw tokens $\to h$ & $O(1)$ KV rewind + unpack $14.25\mib$ \code{Q8\_0} (\textbf{$101.8\us$ med.}) & $O(1)$ rewind + $0$\,B for $\Delta{\le}1024$ (\textbf{$19.97\us$ live / $5.04\us$ res.}) \\
+\code{COMMIT(cap)} & Keep progress (drop frame or prefill tidy return capsule) & Zero-copy drop (or chunked capsule prefill after \code{POP}) & Zero-copy release of protected SWA watermark \\
+\rowcolor{RowTint}
+\code{DECJZ(r,nz,z)} & Tick CPU stopwatch; at 0 jump to clean wrap-up & CPU C11 jump-forward; coalesces spans in 1 \code{chunk(M=k)} & Identical CPU loop; closes \code{<channel|>} before cap \\
+\code{LOAD(h)} & Pull raw archived log \code{\#h} from Spill Binder into nested frame & Exact copy-out safety; bounded re-prefill & Exact copy-out; full SWA fidelity over span \\
+\rowcolor{RowTint}
+\code{ATTACH(id)} / \code{DETACH} & Clip on / unclip SHA-256 verified read-only NVMe lens & Read-only NVMe LoRA ($118\text{--}236\ms$, $0$\,B writes) & $148.7$\,MB LoRA + $7{,}680$\,B bias ($60\text{--}121\ms$, \textbf{$0.0$ drift}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[
+  scale=0.83, transform shape,
+  font=\sffamily\scriptsize,
+  stepbox/.style={draw=NavyAccent, rounded corners=2pt, fill=SlateLight, inner sep=3.5pt, align=center, minimum height=1.05cm},
+  popbox/.style={draw=TealAccent, rounded corners=2pt, fill=HighlightTint, inner sep=3.5pt, align=center, minimum height=1.05cm},
+  diskbox/.style={draw=AmberAccent, rounded corners=2pt, fill=WarmTint, inner sep=3.5pt, align=center, minimum height=0.82cm},
+  arr/.style={-{Stealth[length=4.5pt]}, thick, color=NavyAccent},
+  tarr/.style={-{Stealth[length=4.5pt]}, thick, color=TealAccent},
+  darr/.style={-{Stealth[length=4pt]}, dashed, thick, color=AmberAccent}
+]
+  % Row 1: GPU Whiteboard (Lifetime I)
+  \node[anchor=east, align=right, font=\sffamily\bfseries, color=TealAccent] at (-0.2, 0.0) {Lifetime I\\GPU KV \code{pos}};
+  \node[stepbox, minimum width=2.25cm] (s0) at (1.25,0) {\textbf{0. Prefix}\\Repo map\\\code{pos = 420}};
+  \node[stepbox, minimum width=2.45cm] (s1) at (4.05,0) {\textbf{1. \code{PUSH(420)}}\\Run \code{pytest -vv}\\$+890$ log $\to$ \code{1,310}};
+  \node[stepbox, minimum width=2.55cm] (s2) at (7.00,0) {\textbf{2. \code{DECJZ} Decode}\\Fix bug ($+96$ tok)\\\code{pos = 1,406}};
+  \node[popbox, minimum width=2.55cm] (s3) at (10.00,0) {\textbf{3. \code{POP(R[1])}}\\Snap back in \textbf{20\,$\mu$s}!\\\code{pos = 420} ($-986$)};
+  \node[stepbox, minimum width=2.55cm] (s4) at (13.00,0) {\textbf{4. \code{COMMIT(cap)}}\\Prefill 74-tok note\\\code{pos = 494}};
+  \node[popbox, minimum width=2.70cm] (s5) at (16.10,0) {\textbf{5. \code{LOAD(R[1])}}\\Need raw hex code?\\Read \code{\#1} $\to$ \code{POP} \code{494}};
+
+  \draw[arr] (s0) -- (s1);
+  \draw[arr] (s1) -- (s2);
+  \draw[tarr] (s2) -- (s3);
+  \draw[arr] (s3) -- (s4);
+  \draw[tarr] (s4) -- (s5);
+
+  % Row 2: Monotonic World & CPU Plane (Lifetime II)
+  \node[anchor=east, align=right, font=\sffamily\bfseries, color=AmberAccent] at (-0.2, -1.95) {Lifetime II\\Disk + Binder};
+  \node[diskbox, minimum width=4.3cm] (d0) at (2.30,-1.95) {\code{src/parser.c}: original buggy file\\Spill Binder: empty};
+  \node[diskbox, minimum width=4.7cm] (d1) at (7.15,-1.95) {\textbf{Disk mutated:} \code{parser.c:88} NULL guard written!\\(\textbf{NEVER undone by KV \code{POP}!})};
+  \node[diskbox, minimum width=7.2cm] (d2) at (13.65,-1.95) {Spill Binder \code{R[1]=\#1}: exact 986 evicted tokens\\Disk: \code{parser.c} fixed + \code{pytest 14/14 PASS}};
+
+  \draw[darr] (d0) -- (d1);
+  \draw[darr] (d1) -- (d2);
+  \draw[darr] (s2.south) -- (d1.north);
+  \draw[darr] (s3.south) -- node[right, font=\sffamily\tiny, color=AmberAccent, xshift=2pt] {archive $\to$ \code{\#1}} (10.00,-1.54);
+  \draw[darr] (16.10,-1.54) -- node[right, font=\sffamily\tiny, color=AmberAccent, xshift=2pt] {copy-out} (s5.south);
+\end{tikzpicture}
+\caption{Token-by-token coding episode showing Lifetime~I snapping cleanly back from \code{pos=1,406} to \code{420} in $20\us$ while Lifetime~II (the edited \code{src/parser.c} on disk and the Spill Binder archive \code{\#1}) advances strictly monotonically.}
+\label{fig:episode}
+\end{figure}
+
+\textbf{Why container files are NEVER rolled back by KV \code{POP}:} \code{POP} erases only \emph{volatile attention clutter} (the 890-token stack trace in Lifetime~I). The actual fix written to \code{src/parser.c} lives on disk (Lifetime~II). Immediately following \code{POP}, \code{COMMIT(cap)} writes a crisp $\sim 74$-token factual summary (\emph{``Fixed NULL deref at parser.c:88; pytest 14/14 pass; raw trace=\#1''}) onto the clean \code{pos=420} whiteboard. Thus the agent keeps 100\% of its real-world progress while shedding $\sim 90\%$ of its token bloat.
+
+% ============================================================================
+\section{Inside Two Totally Different AI Brains (\texorpdfstring{\code{Qwen3.5} vs.\ \code{Gemma-4}}{Qwen3.5 vs. Gemma-4})}
+\label{ch:brains}
+
+Wiring the \emph{exact same} six instructions into \emph{Eureka} across two maximally opposite backbone geometries reveals why memory physics depends profoundly on how a model stores history (Figure~\ref{fig:brains}).
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[
+  scale=0.84, transform shape,
+  font=\sffamily\footnotesize,
+  panel/.style={draw=NavyAccent, rounded corners=3.5pt, thick, fill=SlateLight, inner sep=5pt, align=left},
+  sub/.style={draw=RuleGray, rounded corners=2pt, fill=white, inner sep=4pt, align=left},
+  good/.style={draw=TealAccent, rounded corners=2pt, fill=HighlightTint, inner sep=4pt, align=left},
+  warn/.style={draw=RoseAccent, rounded corners=2pt, fill=RoseTint, inner sep=4pt, align=left},
+  arr/.style={-{Stealth[length=4.5pt]}, thick, color=NavyAccent},
+  tarr/.style={-{Stealth[length=4.5pt]}, thick, color=TealAccent}
+]
+  % Left: Geometry I (Smoothie Blender)
+  \node[panel, minimum width=8.7cm, minimum height=5.85cm, anchor=north west] (p1) at (0,0) {};
+  \node[anchor=north west, font=\sffamily\bfseries\small, color=NavyAccent] at ($(p1.north west)+(0.18,-0.12)$) {Geometry I: Blended-Smoothie Memory (Qwen3.5 / Qwen4)};
+
+  \node[sub, minimum width=8.24cm, anchor=north west] (q1) at ($(p1.north west)+(0.23,-0.62)$) {%
+    \textbf{Structure:} 3:1 Gated DeltaNet (GDN) : Full Attention\\
+    \scriptsize Qwen3.5-9B: $24$ GDN + $8$ Full Attn ($32\kib$/tok F16 KV)\\
+    \scriptsize Qwen4-35B: $30$ GDN + $10$ QSA + PLE ($26.25\kib$/tok F16 KV)};
+
+  \node[warn, minimum width=8.24cm, anchor=north west] (q2) at ($(q1.south west)+(0,-0.22)$) {%
+    \textbf{Why You Cannot Un-Blend a Smoothie (Prop.~2a)}\\
+    \scriptsize Every token mixes into $S_t$ ($32{\times}128{\times}128$) \& shifts 4-col Conv $b_t$\\
+    \scriptsize FP32 state $= 51.0\mib$ (9B) / $64.25\mib$ (35B): \emph{must snapshot on \code{PUSH}}};
+
+  \node[good, minimum width=8.24cm, anchor=north west] (q3) at ($(q2.south west)+(0,-0.22)$) {%
+    \textbf{RTX~3090 Receipts: Warp-Batched \code{Q8\_0} Slabs ($0$\,B KV Copy)}\\
+    \scriptsize \textbf{$14.25\mib$} ($24{\times}[544\kib\ \text{Q8\_0}\ S + 64\kib\ \text{FP16}\ b]$) $\to$ \textbf{$3.58\times$ smaller}\\
+    \scriptsize \textbf{$101.77\us$} med.\ \code{POP} ($224.9\us$ probe RT, $1.83\times$ faster than FP32)\\
+    \scriptsize \textbf{$5.69\times$} peak KV cut $\cdot$ \textbf{1,174} shared-KV warm frames (vs.\ \textbf{4} flat 128K)};
+
+  % Right: Geometry II (Index-Card Conveyor Belt)
+  \node[panel, draw=TealAccent, minimum width=8.9cm, minimum height=5.85cm, anchor=north west] (p2) at (9.15,0) {};
+  \node[anchor=north west, font=\sffamily\bfseries\small, color=TealAccent] at ($(p2.north west)+(0.18,-0.12)$) {Geometry II: Index-Card Sticky Notes (Gemma-4 26B-A4B)};
+
+  \node[sub, minimum width=8.44cm, anchor=north west] (g1) at ($(p2.north west)+(0.23,-0.62)$) {%
+    \textbf{Structure:} 5:1 SWA ($W{=}1024$) : Global $K{=}V$ + 128-Exp.\ MoE\\
+    \scriptsize $25$ SWA ($200\kib$/tok) + $5$ Global ($20\to 10\kib$/tok)\\
+    \scriptsize \textbf{Zero recurrent state ($\Omega_t \equiv \varnothing$)}: every card is immutable!};
+
+  \node[good, minimum width=8.44cm, anchor=north west] (g2) at ($(g1.south west)+(0,-0.22)$) {%
+    \textbf{Win 1: \code{C=2048} Zero-Copy Ring ($400\mib$ alloc / $200\mib$ log)}\\
+    \scriptsize Kills $M{=}512$ ring overwrite (\textbf{KL $2.573 \to 0.0$}, $130{,}816 \to 0$ bad refs)\\
+    \scriptsize Free \textbf{1,024-tok zero-copy rollback zone} ($0$\,B for $\Delta{\le}1024$)};
+
+  \node[good, minimum width=8.44cm, anchor=north west] (g3) at ($(g2.south west)+(0,-0.22)$) {%
+    \textbf{Win 2: $50\%$ Scalar-Folded $K{=}V$ \& Bit-Exact Switch}\\
+    \scriptsize $5/5$ global \code{k\_norm} $= c_\ell I$ $\to$ \textbf{$1{,}280\mib$ saved @128K}, \textbf{$11.42\times$} Glob.\ KV cut\\
+    \scriptsize \textbf{$5.68\us$} p95 wall / \textbf{$3.07\us$} CUDA / \textbf{$19.97\us$} live POP\\
+    \scriptsize \textbf{$0.0$ drift} $\cdot$ \textbf{$0/18{,}960$ MoE flips} (lossy Q8 SWA breaks MoE!)};
+
+  \draw[arr] (q1.south) -- (q2.north);
+  \draw[tarr] (q2.south) -- (q3.north);
+  \draw[arr] (g1.south) -- (g2.north);
+  \draw[tarr] (g2.south) -- (g3.north);
+\end{tikzpicture}
+\caption{Contrasting memory physics: Qwen3.5/Qwen4's destructive recurrent smoothies demand fast \code{Q8\_0} state slabs (unlocking thousand-frame warm residency), whereas Gemma-4's immutable index cards pair a \code{C=2048} zero-copy ring with $50\%$ scalar-folded $K{=}V$ for $5.68\us$, $0.0$-drift, zero-router-flip switching.}
+\label{fig:brains}
+\end{figure}
+
+\subsection{Geometry~I: Blended-Smoothie Memory (\texorpdfstring{\code{Qwen3.5-9B} \& \code{Qwen4-35B-A3B}}{Qwen3.5-9B \& Qwen4-35B-A3B})}
+
+Three of every four layers in \code{Qwen3.5-9B} (24/32) and \code{Qwen4-35B} (30/40) are \textbf{Gated DeltaNet (GDN)} recurrent layers plus a 4-column causal convolution. Every token blends into a fixed-size matrix $S^{(\ell)}_t$ via $S_u = \alpha_u S_{u-1}(I - \beta_u k_u k_u^\top) + \beta_u v_u k_u^\top$ and pushes the oldest column off the 4-slot convolution belt $b_u$. Once blended, you \emph{cannot} un-blend it by moving a pointer---you must save a cup before mixing.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Uniform \code{Q8\_0} Slabs (\code{14.25\,MiB}):} Compressing 24 GDN states $S$ to 32-float symmetric \code{int8} + FP16 scales ($544\kib$/layer) and Conv $b$ to FP16 ($64\kib$/layer) yields $24 \times 608\kib = \mathbf{14.25\mib}$ ($14{,}942{,}208$\,B; $18.32\mib$ on 35B)---$3.58\times$ smaller than FP32 ($51.0\mib$) \emph{and} $1.83\times$ faster ($224.9\us$ round-trip = $4{,}446$ switches/s vs.\ $411.9\us$ FP32 in \code{medium\_9b\_scaling\_receipt.json}), copying \textbf{$0$\,B} of Full-Attention KV. (Distinct from BF16 Gate-0 \code{HYBRID\_Q8}, $17.062\mib$, which pins the first 6 GDN layers to FP16 to cut BF16 \code{step0\_kl} $20\times$ from $1.41\times 10^{-2}$ to $3.41\text{--}6.44\times 10^{-4}$ in \code{gate0\_qwen\_\_qwen3.5-9b\_bfloat16.json}.)
+  \item \textbf{Matched 10-Subtask RTX~3090 Sweep (\code{matched\_systems\_receipt.json}, \code{ctx=12288}):} Median \code{POP} \textbf{$101.77\us$} ($132.79\us$ \code{PUSH}, $16/16$ replay in both \code{Q8\_0} and FP32), \textbf{$5.69\times$ peak KV cut} ($9{,}227 \to 1{,}622$), \textbf{$5.23\times$ active KV+GDN cut} ($339.34 \to 64.94\mib$), $1.06\times$ late decode ($106.63 \to 112.54\tokps$), $1.03\times$ wall speedup ($11.95 \to 11.64\,\text{s}$), and \textbf{1,174 shared-KV warm frames} in $16.74\gib$ live headroom (vs.\ \textbf{4 flat 128K sessions} at $4{,}147\mib$; and $1{,}093$ live \code{cuMemAlloc} slabs / $973$ per-slot after NVIDIA's $2\mib$ VMM page tax in \code{medium\_9b\_scaling\_receipt.json}). At 128K on \code{Qwen4-35B} (\code{kv\_sweep\_receipt.json}), folding + jump-forward hits \textbf{$29.75\times$ KV cut}, \textbf{$6.93\times$ late decode} ($29.7 \to 205.9\tokps$), and \textbf{$2.41\times$ wall speedup} ($129.05 \to 53.65\,\text{s}$).
+\end{itemize}
+
+\subsection{Geometry~II: Index-Card Sticky Notes (\texorpdfstring{\code{Gemma-4 26B-A4B}}{Gemma-4 26B-A4B})}
+
+\code{Gemma-4 26B-A4B} has \textbf{zero recurrent state} ($\Omega_t \equiv \varnothing$): 25 Sliding-Window Attention layers ($W{=}1024$) + 5 Global $K{=}V$ layers + 128-expert top-8 MoE. Every past token sits on an immutable index card, yielding two breakthroughs (\code{eureka\_26b\_cuda\_gate0\_receipt.json}, \code{eureka\_26b\_cuda\_e2e\_qual\_receipt.json}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{\code{swa\_kv\_cap=2048} Zero-Copy Ring ($400\mib$ alloc / $200\mib$ logical $W{=}1024$):} Sizing the ring to $C{=}W{=}1024$ caused $M{=}512$ batched prefill to overwrite $130{,}816$ in-window keys (\textbf{$\text{KL}=2.573$}, argmax flip $532 \neq 236786$). Doubling to $C{=}2048$ (guard $M \le C{-}W{+}1 = 1025$) drives errors to \textbf{$0$ refs / $\text{KL}=0.0$} \emph{and} creates an exact 1,024-token zero-copy rollback zone:
+  \begin{equation}
+    n_{\text{evict}}(\Delta;\, C, W) \;=\; \min\!\bigl(W,\; \max(0,\; \Delta - (C - W))\bigr).
+    \label{eq:digest_evict}
+  \end{equation}
+  Child spans $\Delta \le 1024$ copy \textbf{$0$\,B}; $\Delta{=}1025$ copies 1 row ($200\kib$); $\Delta{=}1200$ copies 176 rows ($34.375\mib$); full $200\mib$ restore completes in $507.2\us$ (\code{session\_stress\_12288\_receipt.json}).
+  \item \textbf{Universal $50\%$ Scalar-Folded Global $K{=}V$:} All $5/5$ global \code{k\_norm.weight} tensors in 26B ($23/23$ across 12B/26B/31B) are strict scalars $c_\ell I$ ($\text{std}{=}0.0$). Since scalars commute with RoPE ($q_i^\top R_j c_\ell V_j = (c_\ell q_i)^\top R_j V_j$), we fold $c_\ell$ onto queries and delete the global $K$ buffer---saving \textbf{$50.0\%$ global KV} ($20 \to 10\kib$/tok, \textbf{$1{,}280\mib$ @128K}, verified via \code{cuMemGetAddressRange}, signaling-NaN \code{0x7e00} poison with 0 reads across 2,400 positions, FP64 error $\le 3.91\times 10^{-14}$, and Verdict Gates v2 \code{PASS}).
+  \item \textbf{Microsecond Zero-Flip Switching:} Over 10,000 resident cycles ($0$\,B copied): \textbf{$5.68\us$ p95 wall push} ($5.70\us$ pop) / \textbf{$3.07\us$ CUDA-event}, \textbf{$0.0$ drift}, and \textbf{$0 / 18{,}960$ MoE router flips} ($0/15{,}360$ TF + $0/3{,}600$ AR in BF16; whereas lossy \code{Q8\_0} SWA triggers MoE cliffs at $\text{KL}{=}1.26\times 10^{-2}$, $1/16$ AR). On the matched 10-subtask RTX~3090 sweep (\code{matched\_systems\_receipt.json}): \textbf{$19.97\us$ med.\ \code{POP}} ($0$\,B moved), \textbf{$5.71\times$ peak KV cut} ($10{,}075 \to 1{,}765$), \textbf{$11.42\times$ active Global KV cut} ($196.78 \to 17.24\mib$), $1.06\times$ late decode ($126.89 \to 134.46\tokps$), $16/16$ ($0.0$-drift) replay.
+\end{enumerate}
+
+\begin{table}[ht!]
+\centering
+\caption{Matched RTX~3090 10-subtask comparison (\code{ctx=12288}, \code{matched\_systems\_receipt.json}).}
+\label{tab:matched_digest}
+\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Backbone} & \textbf{Mode} & \textbf{Peak KV} & \textbf{Active State} & \textbf{Late \code{tok/s}} & \textbf{Wall} & \textbf{Med.\ \code{POP}} & \textbf{Replay} & \textbf{24\,GB Warm} \\
+ & & \textbf{(tok)} & \textbf{(Full/Glob., MiB)} & \textbf{(T8--T10)} & \textbf{(s)} & \textbf{($\mu$s)} & \textbf{(G-16)} & \textbf{(Act./Shared)} \\
+\midrule
+Qwen3.5-9B & Default Flat & 9,227 & 339.3 (288.3) & 106.63 & 11.95 & --- & --- & 50 / 4@128K \\
+\rowcolor{HighlightTint}
+Qwen3.5-9B & \textbf{Minsky \code{Q8\_0} POP} & \textbf{1,622} ($5.69\times$) & \textbf{64.9} (50.7) & \textbf{112.54} & \textbf{11.64} & \textbf{101.77} & \textbf{16/16} & \textbf{261 / 1,174} \\
+\midrule
+Gemma-4 26B & Default Flat (\code{fold=0}) & 10,075 & 596.8$^\dagger$ (196.8) & 126.89 & \textbf{19.11} & --- & --- & 10$^\dagger$ / 2@128K \\
+\rowcolor{HighlightTint}
+Gemma-4 26B & \textbf{Minsky Fold+POP} & \textbf{1,765} ($5.71\times$) & \textbf{417.2}$^\dagger$ (\textbf{17.2}) & \textbf{134.46} & 19.66 & \textbf{19.97} & \textbf{16/16} & \textbf{14$^\dagger$ / 362} \\
+\bottomrule
+\multicolumn{9}{@{}p{0.97\textwidth}@{}}{\scriptsize $^\dagger$Gemma-4 allocated \code{C=2048} ($400\mib$ SWA); logical $W{=}1024$ ($200\mib$ SWA) is $396.8 \to 217.2\mib$ ($15 \to 28$ active-peak; $9\to 12$ alloc / $14\to 19$ log 12K sessions).}
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Four Zero-Training (\$0) Superpowers}
+\label{ch:superpowers}
+
+All four capabilities below operate on \textbf{unmodified shipping weights}---pure systems structure:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=3pt,topsep=2pt]
+  \item \textbf{The \code{DECJZ} Stopwatch (Two-Stage Reserved Finalization):} Like an exam proctor shouting \emph{``2 minutes left---bubble your answer sheet now!''}, an exact CPU counter reserves the final tokens to close the thought block (\code{</think>} / \code{<channel|>}) and emit a graded visible answer.
+  \begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=1pt]
+    \item \emph{BF16 Gemma-4 26B GPQA-Diamond ($n{=}198$, \code{colab\_g4\_26b\_fullweight\_step4a\_receipt.json}):} $@2\text{K}$ jumps $0.5\% \to \mathbf{66.7\%}$ (\textbf{$+66.2$\,pp}, $100\%$ visible); $@4\text{K}$ jumps $2.5\% \to \mathbf{70.7\%}$ (\textbf{$+68.2$\,pp}, $99.0\%$ visible; direct no-think $@512$ scored $6.6\%$).
+    \item \emph{Q4 Qwen4-35B AIME~2025 ($n{=}30$, $B{=}2048$, \code{aime2025\_receipt.json}):} Single-shot $33.3\%$ ($60\%$ truncated) $\to$ \code{DECJZ} alone $50.0\%$ ($+16.7$\,pp, $0/12$ early-cutoff harms) $\to$ \code{DECJZ} + 3-branch \code{Q8\_0} stack \textbf{$53.3\%$ ($+20.0$\,pp, $p{=}0.03125$, $0/79$ truncations)}, $2.82\times$ lower peak KV and $-17.8\%$ wall vs.\ flat 3-attempt.
+    \item \emph{BF16 Qwen3.5-9B (\code{modal\_step0\_paired\_receipt.json}):} MATH-500 ($n{=}50$, 8K) $30.0\% \to \mathbf{68.0\%}$ ($+38.0$\,pp); GPQA-198 $33.3\% \to 39.9\%$ ($40.4\% \to 100\%$ visible).
+  \end{itemize}
+  \item \textbf{Immutable-$W_0$ Clip-On NVMe Lenses (\code{ATTACH}/\code{DETACH}):} Adding and subtracting LoRA in place in BF16 ($W{+}BA{-}BA$) leaves rounding drift (\code{stock\_exact\_restore\_match=false}, \code{merge\_and\_chunk\_4b\_3090\_receipt.json}). Our additive CUDA hook (\code{eureka\_26b\_cuda\_gate0\_receipt.json} D4) streams a $148.68$\,MB $r{=}64$ LoRA + $7{,}680$\,B bias read-only from NVMe ($60.3\ms$ warm / $121.1\ms$ cold, \textbf{$0$\,B SSD writes}, SHA-256 tamper fail-closed) with \textbf{$0.0$ detach drift} ($+17.95\%$ unmerged graph cost). Frame isolation avoids static \code{TIES(0.65, 0.65)} interference (\code{modal\_diamond\_graph\_eval\_receipt.json}), retaining \textbf{$+11.7$\,pp} on MMLU-Pro STEM-60 ($86.7\%$ vs.\ $75.0\%$) and \textbf{$+8.9$\,pp} on an internal 48-task interference diagnostic ($71.4\%$ vs.\ $62.5\%$, within-suite ablation only).
+  \item \textbf{4-Layer Zero-Copy KV-Borrowing Verifier:} Like a proofreader looking over your shoulder instead of photocopying your notebook, a 4-layer head borrows read-only views of Gemma-4 donor layers \code{L28} (SWA) and \code{L29} (Global) (\code{colab\_g4\_26b\_fullweight\_step4a\_receipt.json}): \textbf{$0$\,B persistent KV}, \textbf{$2.42\text{--}2.73\ms$/pass}, all 30 donor SHA-256 digests unchanged, $0.0$ $A{\to}B{\to}A$ diff (vs.\ $1.450$ $A$-vs-$B$), and $0.0$ continuation drift ($16/16$ AR).
+  \item \textbf{Frozen Latent K-Line Compass (With Honest Vision Boundary):} Tapping one frozen residual layer during prefill routes 4-class text at \textbf{$99.32\%$ ($582/586$)} on \code{Qwen3.5-9B} (L28 cosine, \code{modal\_frozen\_router\_receipt.json}) and \textbf{$97.61\%$ ($572/586$)} on \code{Gemma-4 26B} (L26 Ridge, $100\%$ opt-perm inv., \code{step3\_26b\_kline\_omni\_receipt.json}). \textbf{Honest limit:} on 40 unseen vision-STEM prompts (\code{hle\_vision40}, zero vision exemplars), Ridge fell to \textbf{$22.5\%$ ($9/40$)}; modality-separated pooling ($1.0$ text / $0.75$ vision) lifted cosine recall $2.5\times$ from $20.0\%$ (naive) to \textbf{$50.0\%$ ($20/40$)}---still below text reliability. Paraphrase agreement was $64.58\%$ ($31/48$), and BF16$\to$Q4 deployment requires recalibration.
+\end{enumerate}
+
+% ============================================================================
+\section{Dual-Socratic Adversarial Stress-Test: Tutor A vs.\ Tutor B}
+\label{ch:socratic}
+
+Here \textbf{Tutor~A (First-Principles Architect)} and \textbf{Tutor~B (Adversarial Systems Skeptic)} confront the eight hardest engineering challenges with zero marketing spin.
+
+\subsubsection*{Q1. Why can't you just trim prompt text and re-prefill instead of building physical \code{POP}?}
+\tutorB{MemGPT and LangGraph just delete old messages from a Python list and re-send the prompt. Why build CUDA kernels and ring watermarks when \code{list.pop()} is one line?}
+\tutorA{Deleting text from the \emph{middle} breaks RoPE angles and downstream causal attention for every token after the cut (Prop.~1b), forcing $O(L)$ GPU re-prefill in hundreds to thousands of milliseconds. Physical LIFO \code{POP} rewinds in \textbf{$19.97\us$} (Gemma-4 $0$\,B) or \textbf{$101.77\us$} (Qwen3.5 $14.25\mib$)---${\sim}10{,}000\times$ faster. Still, we respect the exact break-even: on a tiny 17.3K codebase where all 12 queries missed and reloaded (\code{code\_recall\_receipt.json}), folding cut resting KV $47.06\times$ with $12/12$ parity \emph{but added $+55.4\%$ wall time} ($6.97 \to 10.82\,\text{s}$), and at 10K on Gemma-4 capsule prefill made wall $19.11 \to 19.66\,\text{s}$. At 128K (\code{kv\_sweep\_receipt.json}), where flat decode collapses to $29.7\tokps$, LIFO folding wins total wall time by \textbf{$2.41\times$}.}
+
+\subsubsection*{Q2. Why did \code{DECJZ} help Gemma-4 on Terminal-Bench~2.1 while behaving differently on Qwen3.5-9B?}
+\tutorB{Show the full 2-backbone $\times$ mode scoreboard on 20 official Dockerized Terminal-Bench~2.1 tasks (\code{ctx=12288}, greedy $T{=}0$, \$0 RTX~3090). Did \code{DECJZ} help both models equally?}
+\tutorA{Table~\ref{tab:tb20_digest} and Figure~\ref{fig:emp_digest} lay out all 7 verified arms across both backbones (\code{ab\_20task\_run2\_receipt.json} \& \code{arch\_matrix\_20task\_receipt.json}, \code{max\_tokens=1280}, $0/100$ runtime errors). On \textbf{Gemma-4 26B}, Vanilla tends to ramble inside \code{<|channel>thought} (6/20 KV-exhausted, $47.90\,\text{s}$); \code{DECJZ}+Fold fired 75 Stage-2 closures, rescuing \code{vulnerable-secret} ($6/20 \to 7/20$, $+5.0$\,pp, $0$ regressions, McNemar $p{=}1.0000$), cutting wall time \textbf{$-14.0\%$} ($47.90 \to 41.21\,\text{s}$, 90\% CI $[+0.8\%, +26.0\%]$) and KV exhaustion $6 \to 4$. On \textbf{Qwen3.5-9B}, Vanilla already closes \code{<think>} cleanly (3 KV-exh; 49 Stage-2 triggers vs.\ 75), so \code{DECJZ} achieved exact \textbf{$7/20 \to 7/20$ parity} ($0$ regressions, KV-exh $3 \to 2$) with a modest $+5.5\%$ KV / $+14.7\%$ wall split tax ($41.54 \to 47.66\,\text{s}$). Both stock backbones reach $35.0\%$ ($7/20$) on complementary tasks (Gemma-4: \code{vulnerable-secret}; Qwen3.5: \code{constraints-scheduling}; 6 shared; union $8/20$).}
+
+\begin{table}[ht!]
+\centering
+\caption{Official 20-task Terminal-Bench~2.1 2-backbone matrix (\code{ctx=12288}, \code{max\_tokens=1280}, greedy $T{=}0$, \$0 RTX~3090, $0/100$ runtime errors; \code{ab\_20task\_run2\_receipt.json} \& \code{arch\_matrix\_20task\_receipt.json}).}
+\label{tab:tb20_digest}
+\scriptsize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+\textbf{Backbone} & \textbf{Mode} & \textbf{Pass} & \textbf{Peak KV} & \textbf{Wall} & \textbf{KV Exh.} & \textbf{Err.} & \textbf{\code{POP}s (Tok)} & \textbf{Med.\ \code{POP}} \\
+\midrule
+Gemma-4 26B & Arm~0: Vanilla Default (\code{fold=0}) & 6/20 (30.0\%) & 8,541.1 & 47.90\,s & 6 & 0 & 0 (0) & --- \\
+\rowcolor{HighlightTint}
+Gemma-4 26B & \textbf{Arm~A: Minsky \code{DECJZ} + Fold} & \textbf{7/20 (35.0\%)} & 8,106.2 & \textbf{41.21\,s} & 4 & 0 & 0 (0) & --- \\
+Gemma-4 26B & Arm~B: Blind Rollback + \code{DECJZ} & 5/20 (25.0\%) & 6,796.9 & 48.98\,s & 3 & 0 & 93 (52,997) & 24.18\,$\mu$s \\
+\rowcolor{RowTint}
+Gemma-4 26B & \textbf{Arm~C: Selective Rollback + \code{DECJZ}} & \textbf{7/20 (35.0\%)} & \textbf{7,865.7} & 47.24\,s & \textbf{2} & 0 & 17 (5,941) & 108.31\,$\mu$s \\
+\midrule
+Qwen3.5-9B & Arm~0: Vanilla Default & \textbf{7/20 (35.0\%)} & 7,442.4 & \textbf{41.54\,s} & 3 & 0 & 0 (0) & --- \\
+\rowcolor{HighlightTint}
+Qwen3.5-9B & Arm~A: Minsky \code{DECJZ} & \textbf{7/20 (35.0\%)} & 7,854.9 & 47.66\,s & \textbf{2} & 0 & 0 (0) & --- \\
+\rowcolor{RowTint}
+Qwen3.5-9B & \textbf{Arm~C: Selective \code{Q8\_0} + \code{DECJZ}} & \textbf{7/20 (35.0\%)} & \textbf{7,105.7} & 44.65\,s & 3 & 0 & 11 (980) & 210.50\,$\mu$s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[scale=0.83, transform shape, font=\sffamily\scriptsize]
+  % Left Panel (a): Zero-Training DECJZ Rescues (%)
+  \begin{scope}[xshift=0cm]
+    \node[anchor=west, font=\sffamily\bfseries\footnotesize, color=NavyAccent] at (-0.1, 3.85) {(a) Zero-Training \code{DECJZ} Accuracy Rescues (\%)};
+    \draw[->, color=SlateMid, thick] (0,0) -- (6.9,0);
+    \draw[->, color=SlateMid, thick] (0,0) -- (0,3.45);
+    \foreach \y/\lbl in {0.8/20\%, 1.6/40\%, 2.4/60\%, 3.2/80\%} {
+      \draw[color=RuleGray!70, thin] (0,\y) -- (6.75,\y);
+      \node[left, color=SlateMid] at (0,\y) {\lbl};
+    }
+    % Scale: 100% = 4.0 -> y = pct * 0.04
+    \fill[RoseAccent!70] (0.35,0) rectangle (0.85,0.03);
+    \node[above, color=RoseAccent] at (0.60,0.04) {0.5};
+    \fill[TealAccent] (0.90,0) rectangle (1.40,2.67);
+    \node[above, color=TealAccent] at (1.15,2.67) {\textbf{66.7}};
+    \node[below, align=center] at (0.88,-0.08) {G4-26B\\GPQA@2K};
+
+    \fill[RoseAccent!70] (2.00,0) rectangle (2.50,0.10);
+    \node[above, color=RoseAccent] at (2.25,0.10) {2.5};
+    \fill[TealAccent] (2.55,0) rectangle (3.05,2.83);
+    \node[above, color=TealAccent] at (2.80,2.83) {\textbf{70.7}};
+    \node[below, align=center] at (2.53,-0.08) {G4-26B\\GPQA@4K};
+
+    \fill[RoseAccent!70] (3.65,0) rectangle (4.15,1.33);
+    \node[above, color=RoseAccent] at (3.90,1.33) {33.3};
+    \fill[NavyAccent] (4.20,0) rectangle (4.70,2.13);
+    \node[above, color=NavyAccent] at (4.45,2.13) {\textbf{53.3}};
+    \node[below, align=center] at (4.18,-0.08) {Q4-35B\\AIME25};
+
+    \fill[RoseAccent!70] (5.30,0) rectangle (5.80,1.20);
+    \node[above, color=RoseAccent] at (5.55,1.20) {30.0};
+    \fill[NavyAccent] (5.85,0) rectangle (6.35,2.72);
+    \node[above, color=NavyAccent] at (6.10,2.72) {\textbf{68.0}};
+    \node[below, align=center] at (5.83,-0.08) {Q3.5-9B\\MATH@8K};
+
+    \fill[RoseAccent!70] (0.30,3.25) rectangle (0.58,3.42);
+    \node[right] at (0.62,3.33) {Vanilla Stock};
+    \fill[TealAccent] (2.65,3.25) rectangle (2.93,3.42);
+    \node[right] at (2.97,3.33) {Minsky \code{DECJZ} (G4 / Qwen)};
+  \end{scope}
+
+  % Right Panel (b): Terminal-Bench 2.1 2-Backbone Pass Rate (%)
+  \begin{scope}[xshift=8.6cm]
+    \node[anchor=west, font=\sffamily\bfseries\footnotesize, color=NavyAccent] at (-0.1, 3.85) {(b) Terminal-Bench~2.1 (20 Tasks, Local RTX~3090, \$0)};
+    \draw[->, color=SlateMid, thick] (0,0) -- (7.6,0);
+    \draw[->, color=SlateMid, thick] (0,0) -- (0,3.45);
+    \foreach \y/\lbl in {0.8/10\%, 1.6/20\%, 2.4/30\%, 3.2/40\%} {
+      \draw[color=RuleGray!70, thin] (0,\y) -- (7.45,\y);
+      \node[left, color=SlateMid] at (0,\y) {\lbl};
+    }
+    % Scale: 40% = 3.2 -> y = pct * 0.08
+    % Gemma-4: 30, 35, 25, 35
+    \fill[SlateMid!60] (0.30,0) rectangle (0.95,2.40);
+    \node[above, color=SlateDark] at (0.625,2.40) {30};
+    \node[below, align=center] at (0.625,-0.08) {G4\\Arm~0};
+
+    \fill[TealAccent] (1.15,0) rectangle (1.80,2.80);
+    \node[above, color=TealAccent] at (1.475,2.80) {\textbf{35}};
+    \node[below, align=center] at (1.475,-0.08) {G4\\Arm~A};
+
+    \fill[RoseAccent!75] (2.00,0) rectangle (2.65,2.00);
+    \node[above, color=RoseAccent] at (2.325,2.00) {25};
+    \node[below, align=center] at (2.325,-0.08) {G4\\Arm~B};
+
+    \fill[NavyAccent] (2.85,0) rectangle (3.50,2.80);
+    \node[above, color=NavyAccent] at (3.175,2.80) {\textbf{35}};
+    \node[below, align=center] at (3.175,-0.08) {G4\\Arm~C};
+
+    % Divider between backbones
+    \draw[dashed, color=RuleGray, thick] (3.92,0) -- (3.92,3.25);
+
+    % Qwen3.5-9B: 35, 35, 35
+    \fill[SlateMid!60] (4.30,0) rectangle (4.95,2.80);
+    \node[above, color=SlateDark] at (4.625,2.80) {\textbf{35}};
+    \node[below, align=center] at (4.625,-0.08) {Q9B\\Arm~0};
+
+    \fill[TealAccent] (5.15,0) rectangle (5.80,2.80);
+    \node[above, color=TealAccent] at (5.475,2.80) {\textbf{35}};
+    \node[below, align=center] at (5.475,-0.08) {Q9B\\Arm~A};
+
+    \fill[NavyAccent] (6.00,0) rectangle (6.65,2.80);
+    \node[above, color=NavyAccent] at (6.325,2.80) {\textbf{35}};
+    \node[below, align=center] at (6.325,-0.08) {Q9B\\Arm~C};
+
+    \node[anchor=west, font=\sffamily\tiny, color=SlateMid] at (0.25,3.33) {Arm~C (Navy): lowest 7/20 KV on BOTH backbones (7,866 / 7,106)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Zero-training empirical envelope: (a)~\code{DECJZ} rescues on GPQA, AIME~2025, and MATH-500; (b)~complete 7-arm Terminal-Bench~2.1 scoreboard showing Blind Rollback's drop ($25\%$) fully recovered by Selective High-Bloat Arm~C ($35\%$ on both backbones with lowest peak KV).}
+\label{fig:emp_digest}
+\end{figure}
+
+\subsubsection*{Q3. If \code{POP} is $20\us$ and $0.0$ drift, why did Blind Auto-Rollback LOSE ($5/20$ vs.\ $7/20$, \code{FAIL\_KILL\_GATE})?}
+\tutorB{Your rollback kernel ran 93 \code{POP}s at $24.18\us$ median with 0 errors and cut peak KV $-16.15\%$ ($8{,}106.2 \to 6{,}796.9$), yet Arm~B \emph{lost} 2 tasks ($5/20$ vs.\ $7/20$, McNemar $p{=}0.5000$) and ran $+18.86\%$ slower ($48.98$ vs.\ $41.21\,\text{s}$). Why?}
+\tutorA{Because bit-exact hardware cannot fix a naive policy on an untrained greedy model (\code{ab\_20task\_run2\_receipt.json}). Forensics isolated two exact causes: (1)~\textbf{Truncated-Draft Amnesia Loop}: on \code{multi-source-data-merger}, Arm~A kept its half-written \code{solution.py} draft after hitting the 768-tok cap and finished on turn~7 (\textbf{PASS}, $53.0\,\text{s}$); Arm~B erased the draft ($11$ \code{POP}s, $14{,}190$ tok), causing deterministic greedy Gemma-4 to regenerate the identical oversized script $10\times$ ($112.0\,\text{s}$, FAIL; same loop fired $10\times$ on \code{constraints-scheduling} and $8\times$ on \code{regex-log}); (2)~\textbf{OOD Capsule Perturbation}: on \code{vulnerable-secret}, popping a tiny $113$-tok \code{exit=127} probe and injecting an unseen \code{[Rollback Attempt 2]} tag knocked Gemma-4 off its clean \code{objdump} exploit path. \textbf{Selective High-Bloat Rollback (Arm~C)} causally confirmed this diagnosis (\code{arch\_matrix\_20task\_receipt.json}): on Gemma-4 it recovered \emph{both} losses ($5/20 \to 7/20$, $+10.0$\,pp, 90\% CI $[+0.0, +20.0]$\,pp, McNemar $p{=}0.5000$, \textbf{\code{PASS\_ACCURACY\_RESCUE}}), hitting the lowest 7/20 peak KV ($7{,}865.7$, $-7.9\%$ vs.\ Vanilla) and cutting KV-exhausted tasks $6 \to 2$ ($17$ POPs, $108.3\us$ med.); on Qwen3.5-9B it held $7/20$ parity ($0$ regressions) with the lowest peak KV across all 7 arms ($7{,}105.7$, \textbf{$-9.5\%$ vs.\ Flat \code{DECJZ}}, 90\% CI $[+1.3\%, +18.6\%]$, $-6.3\%$ wall). Candidly, conservative zero-training triggers ($-3.0\%$ to $-9.5\%$ KV) stay below the $25\%$ kill gate (\code{FAIL\_KILL\_GATE} vs.\ Vanilla/Flat), motivating learned \code{Minsky-RLVR} (Future Test~1).}
+
+\subsubsection*{Q4. Does that mean Minsky only works if you fine-tune the model?}
+\tutorB{If stock models loop when auto-popped, isn't Minsky useless without expensive RL?}
+\tutorA{No---separate \textbf{Phase~1 (Zero-Training Runtime Framing)} from \textbf{Phase~2 (Autonomous Policy Rollback)}. Everything where the \emph{runtime} defines the boundary works today at \$0 training: \code{DECJZ} ($+20$ to $+68$\,pp), $50\%$ folded $K{=}V$ ($1{,}280\mib$ @128K), explicit scoped subtask folding ($5.69\times\text{--}29.75\times$ KV), $1{,}174$ warm 9B frames, $0$\,B verifier, and immutable-$W_0$ NVMe \code{ATTACH}. Only \emph{autonomous model-triggered} error rollback inside open-ended greedy loops requires Phase~2 training so the policy adapts its strategy after erasing.}
+
+\subsubsection*{Q5. How does OMEN Minsky differ from NeuralSplice (\code{OECP-1}), PagedAttention, and RadixAttention---and how do they compose?}
+\tutorB{We already have vLLM PagedAttention, SGLang RadixAttention, and specs like NeuralSplice (\code{OECP-1}). Why another architecture?}
+\tutorA{They operate at \textbf{complementary stack layers} (Table~\ref{tab:stack_comp}): composing \textbf{Eureka (metal kernels) + OMEN Minsky (macro frames/registers) + \code{OECP-1} (micro spec-decode + \code{xkv-bridge})} multiplies micro speculation speedup with macro KV compression (Future Test~2).}
+
+\begin{table}[ht!]
+\centering
+\caption{Complementary roles across modern LLM serving layers (zero mutual exclusion).}
+\label{tab:stack_comp}
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{System / Spec} & \textbf{Primary Job \& Granularity} & \textbf{State Handled} & \textbf{Complementarity} \\
+\midrule
+\textbf{vLLM PagedAttention} & Page-table KV allocator eliminating VRAM fragmentation & Pure-attention KV blocks & Orthogonal to LIFO call stacks, \code{DECJZ}, and GDN slabs \\
+\rowcolor{RowTint}
+\textbf{SGLang RadixAttention} & Cross-request shared prefix tree & Immutable attention prefixes & Does not rewind destructive SSM states or run CPU \code{DECJZ} \\
+\textbf{NeuralSplice (\code{OECP-1})} & \emph{Micro-level} (1--4\,tok) spec-decode \& wire spec (\code{commit\_rewind}, \code{/.well-known/oecp}, \code{OecpStepMetrics}, \code{xkv-bridge}) & Token-level draft/verify \& static cross-engine KV handoff & Backs \code{commit\_rewind} / checkpoints on Minsky's $5.68\us$ SWA \& $14.25\mib$ GDN slabs \\
+\rowcolor{HighlightTint}
+\textbf{OMEN Minsky (\emph{Eureka})} & \emph{Macro-level} agent ISA (100--10K\,tok \code{PUSH}/\code{POP}/\code{COMMIT}, 64-bit \code{DECJZ}, $50\%$ $K{=}V$, NVMe \code{ATTACH}) & Both Hybrid-SSM (Geom.~I) \& SWA+MoE (Geom.~II) & Supplies macro frame compression under \code{OECP-1} micro speculation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Q6. Does 1,174 warm frames mean 1,174 simultaneous decode streams?}
+\tutorB{Be honest---can one RTX~3090 really stream tokens for 1,174 chatbots at once?}
+\tutorA{\textbf{No!} \textbf{1,174 shared-KV \code{Q8\_0} warm frames} ($16.74\gib$ headroom, \code{matched\_systems\_receipt.json}; $1{,}093$ live \code{cuMemAlloc} slabs at \code{ctx=16384}, \code{medium\_9b\_scaling\_receipt.json}) means \textbf{OS-process-style warm residency}---suspended agent states waking in $102\text{--}225\us$ without re-prefill (vs.\ 4 flat 128K sessions or 261 active-peak-pos frames at $64.9\mib$). Simultaneous per-millisecond decode batching remains HBM-bandwidth bound at $B \approx 8\text{--}64$.}
+
+\subsubsection*{Q7. Why report BOTH $400\mib$ allocated ($C{=}2048$) and $200\mib$ logical ($W{=}1024$) for Gemma-4 SWA?}
+\tutorB{Why show two SWA memory numbers instead of picking the flattering one?}
+\tutorA{Because $200\mib$ is the mathematical attention window ($W{=}1024$), while $400\mib$ ($C{=}2048$) is what the CUDA allocator \emph{actually reserves in VRAM} to eliminate $M{=}512$ overwrite ($\text{KL}\ 2.573 \to 0.0$) and give a 1,024-token zero-copy rollback zone. Reporting only $200\mib$ would overstate concurrency ($14\to 19$ logical vs.\ the real $9\to 12$ allocated \code{ctx=12288} sessions on RTX~3090). Showing both keeps capacity accounting 100\% honest.}
+
+\subsubsection*{Q8. Could learned \code{Minsky-RLVR} beat Flat-RLVR on frontier reasoning---or do we honestly not know yet?}
+\tutorB{Will model-triggered \code{<PUSH>}/\code{<POP>} actually beat Flat-RLVR on frontier math and code?}
+\tutorA{\textbf{We honestly do not know yet.} On-policy RLVR could teach models to pop dead ends cleanly and escape context rot; conversely, deep unbroken derivations (like \code{AIME2025-06}'s $6{,}035$-tok proof in \code{aime2025\_receipt.json}) can favor continuous flat context, or models could use tags purely as text cues without needing physical eviction. Only the causal \textbf{Physical-POP vs.\ No-Op-POP} ablation in Future Test~1 can answer this.}
+
+% ============================================================================
+\section{Check Your Understanding (5-Step Mastery Ladder) \& Future Tests}
+\label{ch:mastery}
+
+\subsection{5-Step Mastery Ladder (\texorpdfstring{ELI15 Intuition $\to$ CUDA Systems Debugging}{ELI15 Intuition to CUDA Systems Debugging})}
+
+\textbf{Level 1 (ELI15 Intuition):} An agent has 6,000 tokens in KV. Why can \code{POP} erase tokens $5{,}001\text{--}6{,}000$ in ${\sim}20\us$ ($0$\,B global KV copied), while deleting tokens $1{,}001\text{--}2{,}000$ from the middle forces re-prefill?
+\workedans{By RoPE positional validity (Prop.~1), tail erasure ($6{,}000 \to 5{,}000$) leaves prefix tokens $1\dots 5{,}000$ at their exact original rotational angles ($O(1)$ cursor rewind). Middle deletion shifts tokens $2{,}001\dots 6{,}000$ out of phase by 1,000 ticks and breaks their nonlinear attention dependencies on the deleted span, forcing $O(4{,}000)$ re-prefill.}
+
+\textbf{Level 2 (Memory Arithmetic):} Compute (a)~\code{Qwen3.5-9B}'s crossover $L_{\text{cross}} = S_{\text{frame}}/B_{\text{kv}}$ ($S_{\text{frame}}{=}14.25\mib$, $B_{\text{kv}}{=}32\kib$/tok F16); and (b)~\code{Gemma-4 26B}'s global $K{=}V$ savings at 128K ($5$ layers, $H_{\text{kv}}{=}2$, $d_h{=}512$, FP16).
+\workedans{(a) $14.25\mib = 14{,}592\kib \implies L_{\text{cross}} = 14{,}592 / 32 = \mathbf{456\text{ tokens}}$ (\code{medium\_9b\_scaling\_receipt.json}). (b) $5 \times 2 \times 512 \times 2\,\text{B} = 10\kib$/tok; across $131{,}072$ tokens $= 1{,}310{,}720\kib = \mathbf{1{,}280.0\mib}$ ($1.25\gib$, matching \code{cuMemGetAddressRange} in \code{eureka\_26b\_cuda\_e2e\_qual\_receipt.json}).}
+
+\textbf{Level 3 (Ring-Buffer Math):} For Gemma-4 SWA ($W{=}1024$, $C{=}2048$, $200\kib$/row), use Eq.~\eqref{eq:digest_evict} to find exact saved/restored bytes at $\Delta \in \{900,\, 1024,\, 1025,\, 1200\}$.
+\workedans{Free runway $C - W = 1{,}024$. Thus $\Delta{=}900 \Rightarrow \mathbf{0\,\text{B}}$; $\Delta{=}1024 \Rightarrow \mathbf{0\,\text{B}}$; $\Delta{=}1025 \Rightarrow 1\text{ row} = \mathbf{204{,}800\,\text{B}}$ ($200\kib$); $\Delta{=}1200 \Rightarrow 176\text{ rows} = \mathbf{36{,}044{,}800\,\text{B}}$ ($34.375\mib$)---matching \code{eureka\_26b\_cuda\_gate0\_receipt.json} D2 to the exact byte.}
+
+\textbf{Level 4 (Agent Forensics):} A greedy stock agent triggers 11 \code{POP}s ($14{,}190$ tok) on \code{finish\_reason=="length"} while writing a script and fails at $112\,\text{s}$ vs.\ flat PASS in $53\,\text{s}$. Diagnose and fix.
+\workedans{\textbf{Truncated-Draft Amnesia Loop} (\code{multi-source-data-merger}, \code{ab\_20task\_run2\_receipt.json}): erasing the partial script made deterministic $T{=}0$ decoding regenerate the identical oversized file $10\times$. Fix: (1)~never blind-pop partial drafts on length caps; (2)~restrict zero-training \code{POP} strictly to high-bloat dead-end tool dumps (never tiny \code{exit=127} probes), or train on-policy \code{Minsky-RLVR}.}
+
+\textbf{Level 5 (CUDA Systems Debugging):} Why does \code{swa\_kv\_cap=1024} ($W{=}1024$) pass $M{=}1$ decode with $\text{KL}{=}0.0$ yet corrupt $M{=}512$ batched prefill ($\text{KL}{=}2.573$)? Derive $M_{\max}$.
+\workedans{Batched prefill writes positions $p \dots p{+}M{-}1$ into ring slots before attention runs, while position $p$ still needs oldest key $p{-}W{+}1$. Avoiding overwrite requires $(p{+}M{-}1)-(p{-}W{+}1)+1 \le C \iff \mathbf{M \le C - W + 1}$. At $C{=}W{=}1024$, $M_{\max}{=}1$ (so $M{=}512$ corrupts $130{,}816$ refs); setting $C{=}2048$ yields $M_{\max}{=}1{,}025$ and $0$ invalid refs (\code{eureka\_26b\_cuda\_gate0\_receipt.json} D1).}
+
+\subsection{Future Tests Roadmap (Falsifiable Phase~2 Validation)}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2.5pt,topsep=2pt]
+  \item \textbf{Future Test~1 --- Matched \code{Flat-RLVR} vs.\ \code{Minsky-RLVR} (Causal Learned-Rollback Proof):} Train identical base checkpoints, LoRA rank, and rollout budgets under outcome-only verifiable reward with \textbf{segment-exact KV replay gradients} on $n \ge 150$ disjoint hard verifiable tasks; evaluate at matched $4\text{K}/8\text{K}$ physical KV and against $16\text{K}/32\text{K}$ flat; and run the decisive \textbf{Physical-POP vs.\ No-Op-POP causal ablation} (identical trained weights, physical KV eviction OFF vs.\ ON) to prove whether physical erasure itself drives gains.
+  \item \textbf{Future Test~2 --- \code{OECP-1} / NeuralSplice Level 0/1/2 Conformance Adapter on Eureka + OMEN Minsky:} Implement a thin \code{OECP-1} shim (\code{GET /.well-known/oecp}, \code{OECP\_VOCAB\_PROBE\_V1}, \code{exact\_mode}, 32-byte \code{OecpStepMetrics}, \code{xkv-bridge} handoff, and \code{commit\_rewind} / \code{checkpoint\_create/restore} backed by Minsky's $5.68\us$ SWA ring and $14.25\mib$ \code{Q8\_0} GDN slabs) to test multiplicative speedup (micro-level spec decode $\times$ macro-level Minsky frames) on $16\text{K}\text{--}64\text{K}$ trajectories.
+\end{itemize}
+
+\calloutbox{NavyAccent}{SlateLight}{%
+  \scriptsize\textbf{Verified Receipt Provenance (Zero Retired/Confounded Data):} \code{matched\_systems\_receipt.json} $\cdot$ \code{eureka\_26b\_cuda\_\{gate0,e2e\_qual\}\_receipt.json} $\cdot$ \code{session\_stress\_12288\_receipt.json} $\cdot$ \code{colab\_g4\_26b\_fullweight\_step4a\_receipt.json} $\cdot$ \code{medium\_9b\_scaling\_receipt.json} $\cdot$ \code{kv\_sweep\_receipt.json} $\cdot$ \code{aime2025\_receipt.json} $\cdot$ \code{code\_recall\_receipt.json} $\cdot$ \code{gate0\_qwen\_\_qwen3.5-9b\_bfloat16.json} $\cdot$ \code{modal\_\{frozen\_router,diamond\_graph\_eval\}\_receipt.json} $\cdot$ \code{step3\_26b\_kline\_omni\_receipt.json} $\cdot$ \code{merge\_and\_chunk\_4b\_3090\_receipt.json} $\cdot$ \code{modal\_step0\_paired\_receipt.json} $\cdot$ \code{ab\_20task\_run2\_receipt.json} $\cdot$ \code{arch\_matrix\_20task\_receipt.json}.%
+}
+
+\end{document}

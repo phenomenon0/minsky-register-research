@@ -1,0 +1,71 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 3,
+            "failed": 2,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1797802004.1849866,
+            "stop": 1797802004.2365587
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_git_repo_init",
+                "status": "passed",
+                "duration": 0.00032142805866897106,
+                "start": 1797802004.2206461,
+                "stop": 1797802004.221101,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_both_bundles_fetched",
+                "status": "passed",
+                "duration": 0.0015516180428676307,
+                "start": 1797802004.221197,
+                "stop": 1797802004.2228267,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_algo_py_exists",
+                "status": "passed",
+                "duration": 0.0001799719757400453,
+                "start": 1797802004.222917,
+                "stop": 1797802004.2231529,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_algo_py_has_map_function",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000604224915150553,
+                "start": 1797802004.22322,
+                "stop": 1797802004.2344244,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_algo_py_has_map_function():\n        \"\"\"Test that algo.py contains a map function\"\"\"\n        algo_path = Path(\"/app/repo/algo.py\")\n        spec = importlib.util.spec_from_file_location(\"algo\", algo_path)\n        algo_module = importlib.util.module_from_spec(spec)\n        sys.modules[\"algo\"] = algo_module\n>       spec.loader.exec_module(algo_module)\n\n/tests/test_outputs.py:46: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen importlib._bootstrap_external>:1027: in exec_module\n    ???\n<frozen importlib._bootstrap>:488: in _call_with_frames_removed\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n>   import numpy as np\nE   ModuleNotFoundError: No module named 'numpy'\n\nrepo/algo.py:1: ModuleNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_algo_map_function_with_test_input",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0004372980329208076,
+                "start": 1797802004.2345567,
+                "stop": 1797802004.2364595,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_algo_map_function_with_test_input():\n        \"\"\"Test that the map function works correctly with examples.json\"\"\"\n        algo_path = Path(\"/app/repo/algo.py\")\n        test_path = Path(\"/tests/test.json\")\n    \n        # Import algo module\n        spec = importlib.util.spec_from_file_location(\"algo\", algo_path)\n        algo_module = importlib.util.module_from_spec(spec)\n        sys.modules[\"algo\"] = algo_module\n>       spec.loader.exec_module(algo_module)\n\n/tests/test_outputs.py:61: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n<frozen importlib._bootstrap_external>:1027: in exec_module\n    ???\n<frozen importlib._bootstrap>:488: in _call_with_frames_removed\n    ???\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n>   import numpy as np\nE   ModuleNotFoundError: No module named 'numpy'\n\nrepo/algo.py:1: ModuleNotFoundError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}

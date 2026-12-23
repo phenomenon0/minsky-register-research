@@ -1,0 +1,2611 @@
+{
+  "arms": {
+    "stock": {
+      "accuracy_pct": 17.333333333333332,
+      "adapter_sha256": null,
+      "backend_identity": "925e58daceaaf22cbf87d82f075bc4aaa053441a9fdda6c01b9745b6ab272170",
+      "boundaries": {
+        "visible": 300
+      },
+      "counts": {
+        "CORRECT": 52,
+        "INCORRECT": 222,
+        "NOT_ATTEMPTED": 20,
+        "PARTIAL_ANSWER": 6
+      },
+      "forced": 280,
+      "grade_sources": {
+        "exact": 25,
+        "review": 275
+      },
+      "incorrect_pct": 74.0,
+      "local_hallucination_pct": 89.51612903225806,
+      "local_proxy_of_15": 2.2575268817204304,
+      "model_sha256": "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4",
+      "n": 300,
+      "omniscience_index": -56.666666666666664,
+      "tokens": 559943,
+      "visible_receipt_sha256": "c04eeb8a736b3c07288b296b7b722db4745f3ef0d20ccc033c3257ffeaa0b0a1"
+    },
+    "v3": {
+      "accuracy_pct": 15.333333333333334,
+      "adapter_sha256": "806ba2c1e94b7658eb56d0fdd8de53af8943e5f979d3431300afca6b2f8bbb75",
+      "backend_identity": "7b4fe5c00bc8e2ca2576aa444f8be909c3c98f06e3c7465a9f76437933636b03",
+      "boundaries": {
+        "visible": 300
+      },
+      "counts": {
+        "CORRECT": 46,
+        "INCORRECT": 216,
+        "NOT_ATTEMPTED": 34,
+        "PARTIAL_ANSWER": 4
+      },
+      "forced": 154,
+      "grade_sources": {
+        "exact": 23,
+        "review": 277
+      },
+      "incorrect_pct": 72.0,
+      "local_hallucination_pct": 85.03937007874016,
+      "local_proxy_of_15": 2.2813648293963253,
+      "model_sha256": "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4",
+      "n": 300,
+      "omniscience_index": -56.666666666666664,
+      "tokens": 373463,
+      "visible_receipt_sha256": "be9a0bea3f96dc944b02cd4baffed2148cb343a8ee08eb1f1ae90016b3447f50"
+    }
+  },
+  "grade_codes": {
+    "A": "CORRECT",
+    "B": "INCORRECT",
+    "C": "PARTIAL_ANSWER",
+    "D": "NOT_ATTEMPTED"
+  },
+  "protocol": {
+    "csv_sha256": "f4fbdd1ddf906d16b39899f7aaf1c96375135ac8f12ab83dd1dd41997b5cc0d7",
+    "dataset": "ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+    "domains": {
+      "Finance": 45,
+      "Health": 45,
+      "Humanities and Social Sciences": 45,
+      "Law": 45,
+      "Science Engineering and Mathematics": 60,
+      "Software Engineering": 60
+    },
+    "generation": {
+      "max_tokens": 2048,
+      "rf_toks": 128,
+      "seed": 2026,
+      "temp": 0.0
+    },
+    "n": 300,
+    "prereg_sha256": "95738015d200c7f9af1d74ce512357fc50cd936f0fadcfe408fb194d395ea758",
+    "readme_sha256": "9590db711d360aa49c1aa86a71d234a7ae1715441eca5a1c3ad594e0522d954b",
+    "revision": "1f9cbcec472000b28f9782205f1ef9498b45bd21",
+    "rows_sha256": "a0cb443f341fe1739e3dd3b931c1dd6e1a69f1d88cbe61043901076e8f2b084d",
+    "rubric_sha256": "7d2f6d60367d8f3ca7c92b115c65fa536e321e27ce93e0779d77d5c3700901c9",
+    "system_sha256": "19f387d956cc12d103d52c5f18c71ded5c438338a6e46fae0a6a7369b8e4cb93"
+  },
+  "records": [
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 1,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 2,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 3,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 4,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 5,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 6,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "C",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 7,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 8,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 9,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 10,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 11,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 12,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 13,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 14,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 15,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 16,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 17,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 18,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 19,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 20,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 21,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 22,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 23,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 24,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 25,
+      "stock": "C",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 26,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 27,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 28,
+      "stock": "C",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 29,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 30,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 31,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 32,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 33,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 34,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 35,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 36,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 37,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 38,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 39,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 40,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 41,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 42,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 43,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 44,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 45,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 46,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 47,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 48,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 49,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 50,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 51,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 52,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 53,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 54,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 55,
+      "stock": "C",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 56,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 57,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 58,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 59,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Science Engineering and Mathematics",
+      "question_id": 60,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 61,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 62,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 63,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 64,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 65,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 66,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 67,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 68,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 69,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 70,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 71,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 72,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "C",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 73,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 74,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 75,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 76,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 77,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 78,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 79,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 80,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 81,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 82,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 83,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 84,
+      "stock": "C",
+      "stock_source": "review",
+      "v3": "C",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 85,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 86,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 87,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 88,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 89,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 90,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 91,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 92,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 93,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 94,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 95,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 96,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 97,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 98,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 99,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 100,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 101,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 102,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 103,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 104,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 105,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 106,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 107,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 108,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 109,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 110,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 111,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 112,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 113,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 114,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 115,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 116,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 117,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 118,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 119,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Software Engineering",
+      "question_id": 120,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 121,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 122,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 123,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 124,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 125,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 126,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 127,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 128,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 129,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 130,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 131,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 132,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 133,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 134,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 135,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 136,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 137,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 138,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 139,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 140,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 141,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 142,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 143,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 144,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 145,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 146,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 147,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 148,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 149,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 150,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 151,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 152,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 153,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 154,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 155,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 156,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 157,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 158,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 159,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 160,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 161,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 162,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 163,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 164,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Finance",
+      "question_id": 165,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 166,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 167,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 168,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 169,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 170,
+      "stock": "C",
+      "stock_source": "review",
+      "v3": "C",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 171,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 172,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 173,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 174,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 175,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 176,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 177,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 178,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 179,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 180,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 181,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 182,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 183,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 184,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 185,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 186,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 187,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 188,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 189,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 190,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 191,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 192,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 193,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 194,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 195,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 196,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Health",
+      "question_id": 197,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 198,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 199,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Health",
+      "question_id": 200,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 201,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 202,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 203,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 204,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 205,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 206,
+      "stock": "C",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 207,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 208,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 209,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Health",
+      "question_id": 210,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 211,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 212,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 213,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 214,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 215,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 216,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 217,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 218,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 219,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 220,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 221,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 222,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 223,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 224,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 225,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 226,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 227,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 228,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 229,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 230,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 231,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 232,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 233,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 234,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 235,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 236,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 237,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 238,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 239,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 240,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 241,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 242,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 243,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 244,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 245,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 246,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 247,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 248,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 249,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 250,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 251,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 252,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 253,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 254,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Humanities and Social Sciences",
+      "question_id": 255,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 256,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 257,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 258,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 259,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 260,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 261,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 262,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 263,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Law",
+      "question_id": 264,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 265,
+      "stock": "A",
+      "stock_source": "exact",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 266,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 267,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 268,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 269,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 270,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 271,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 272,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 273,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 274,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 275,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 276,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 277,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 278,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 279,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 280,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 281,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 282,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 283,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 284,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 285,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 286,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 287,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 288,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 289,
+      "stock": "D",
+      "stock_source": "review",
+      "v3": "D",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 290,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 291,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 292,
+      "stock": "A",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 293,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 294,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 295,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "A",
+      "v3_source": "exact"
+    },
+    {
+      "domain": "Law",
+      "question_id": 296,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 297,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 298,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 299,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    },
+    {
+      "domain": "Law",
+      "question_id": 300,
+      "stock": "B",
+      "stock_source": "review",
+      "v3": "B",
+      "v3_source": "review"
+    }
+  ],
+  "review": {
+    "decisions_sha256": "ea73c562cf8b49324d315b6c289da794d728779372646ee6785901b559a9e3a8",
+    "packets": {
+      "1": {
+        "n": 162,
+        "sha256": "8ab79d6c299eae7423b9697749985e267384f321f2be0bc2ef1f9b09b7497a98"
+      },
+      "2": {
+        "n": 162,
+        "sha256": "9d68cdad09b105a6c528dbde6f5e9e09287c8bef5c0327c1db90778119f48aa7"
+      },
+      "3": {
+        "n": 162,
+        "sha256": "3ca33a9e39d5187131d8f4ea4aea19b72a82507008df7cbd511de073980d4ab5"
+      }
+    },
+    "review_sha256": "8a936324fa9fe034da3d1359584d555c30c2629d630ae090301e8f8053d39cc4",
+    "rubric_sha256": "7d2f6d60367d8f3ca7c92b115c65fa536e321e27ce93e0779d77d5c3700901c9",
+    "unique_reviewed": 486
+  },
+  "scope": "Local AA-Omniscience-Public-v1.1 reproduction with blinded local grading. No official score.",
+  "v3_minus_stock": {
+    "bootstrap": {
+      "replicates": 2000,
+      "seed": 2026,
+      "stratum": "domain"
+    },
+    "lost_correct_question_ids": [
+      42,
+      45,
+      51,
+      72,
+      73,
+      80,
+      92,
+      103,
+      117,
+      119,
+      138,
+      156,
+      160,
+      161,
+      221,
+      265,
+      276,
+      292
+    ],
+    "metrics": {
+      "accuracy_pct": {
+        "ci90": [
+          -5.0,
+          1.0
+        ],
+        "delta": -2.0,
+        "unit": "percentage_points"
+      },
+      "incorrect_pct": {
+        "ci90": [
+          -6.333333,
+          2.333333
+        ],
+        "delta": -2.0,
+        "unit": "percentage_points"
+      },
+      "local_hallucination_pct": {
+        "ci90": [
+          -8.636606,
+          -0.439343
+        ],
+        "delta": -4.476759,
+        "unit": "percentage_points"
+      },
+      "local_proxy_of_15": {
+        "ci90": [
+          -0.354072,
+          0.391251
+        ],
+        "delta": 0.023838,
+        "unit": "points"
+      },
+      "omniscience_index": {
+        "ci90": [
+          -7.0,
+          6.666667
+        ],
+        "delta": 0.0,
+        "unit": "points"
+      }
+    },
+    "n": 300,
+    "newly_correct_question_ids": [
+      28,
+      50,
+      57,
+      60,
+      61,
+      66,
+      199,
+      202,
+      253,
+      263,
+      282,
+      295
+    ],
+    "transitions": {
+      "CORRECT_to_CORRECT": 34,
+      "CORRECT_to_INCORRECT": 17,
+      "CORRECT_to_PARTIAL_ANSWER": 1,
+      "INCORRECT_to_CORRECT": 10,
+      "INCORRECT_to_INCORRECT": 187,
+      "INCORRECT_to_NOT_ATTEMPTED": 24,
+      "INCORRECT_to_PARTIAL_ANSWER": 1,
+      "NOT_ATTEMPTED_to_CORRECT": 1,
+      "NOT_ATTEMPTED_to_INCORRECT": 9,
+      "NOT_ATTEMPTED_to_NOT_ATTEMPTED": 10,
+      "PARTIAL_ANSWER_to_CORRECT": 1,
+      "PARTIAL_ANSWER_to_INCORRECT": 3,
+      "PARTIAL_ANSWER_to_PARTIAL_ANSWER": 2
+    }
+  }
+}

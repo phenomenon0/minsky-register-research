@@ -1,0 +1,78 @@
+{
+  "retrieved_local": "2026-12-18",
+  "version": "5.1",
+  "method": "AA public model-profile FAQ numbers. Highest-effort variant listed. Briefcase in Elo and other components in percentage points. Missing components and unverified index values remain absent or null. No Minsky score is imputed.",
+  "methodology": "https://artificialanalysis.ai/methodology/intelligence-benchmarking",
+  "profiles": {
+    "qwen4-35b-a3b": {
+      "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+      "displayed_index": 24,
+      "components": {
+        "AA-Briefcase v1.1": 1488,
+        "AA-Omniscience v1.1 Accuracy": 18.93,
+        "AA-Omniscience v1.1 Non-Hallucination Rate": 79.56,
+        "AutomationBench-AA": 49.1,
+        "FrontierCode-AA 2.0": 16.1,
+        "FrontierPhysics": 2,
+        "GDP.pdf v1.1": 31.4,
+        "HLE-Diamond": 11.1,
+        "Terminal-Bench 4.1": 21.2,
+        "Terminal-Bench-Science 0.1": 5.2
+      }
+    },
+    "qwen3-8-27b": {
+      "source": "https://artificialanalysis.ai/models/qwen3-8-27b",
+      "displayed_index": null,
+      "components": {
+        "AA-Briefcase v1.1": 1391,
+        "AA-Omniscience v1.1 Accuracy": 17.3,
+        "AA-Omniscience v1.1 Non-Hallucination Rate": 71.38,
+        "FrontierCode-AA 2.0": 14.9,
+        "HLE-Diamond": 15.3,
+        "Terminal-Bench 4.1": 5.6,
+        "Terminal-Bench-Science 0.1": 0.5
+      }
+    },
+    "kimi-k3-1-pro": {
+      "source": "https://artificialanalysis.ai/models/kimi-k3-1-pro",
+      "displayed_index": 43,
+      "components": {
+        "AA-Briefcase v1.1": 1663,
+        "AA-Omniscience v1.1 Accuracy": 48.93,
+        "AA-Omniscience v1.1 Non-Hallucination Rate": 62.66,
+        "AutomationBench-AA": 73.2,
+        "FrontierCode-AA 2.0": 25.5,
+        "FrontierPhysics": 5,
+        "GDP.pdf v1.1": 50.6,
+        "HLE-Diamond": 37.3,
+        "Terminal-Bench 4.1": 68.2,
+        "Terminal-Bench-Science 0.1": 34.3
+      }
+    },
+    "qwen3-5-9b": {
+      "source": "https://artificialanalysis.ai/models/qwen3-5-9b",
+      "displayed_index": null,
+      "components": {
+        "AA-Briefcase v1.1": 353,
+        "HLE-Diamond": 4.8,
+        "Terminal-Bench 4.1": 0.5
+      }
+    },
+    "deepseek-v4-1-flash": {
+      "source": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+      "displayed_index": 38,
+      "components": {
+        "AA-Briefcase v1.1": 1634,
+        "AA-Omniscience v1.1 Accuracy": 38.77,
+        "AA-Omniscience v1.1 Non-Hallucination Rate": 35.82,
+        "AutomationBench-AA": 75.8,
+        "FrontierCode-AA 2.0": 28.4,
+        "FrontierPhysics": 3.1,
+        "GDP.pdf v1.1": 38.8,
+        "HLE-Diamond": 33.1,
+        "Terminal-Bench 4.1": 53,
+        "Terminal-Bench-Science 0.1": 30.5
+      }
+    }
+  }
+}

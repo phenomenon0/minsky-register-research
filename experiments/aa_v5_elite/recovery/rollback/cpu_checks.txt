@@ -1,0 +1,13 @@
+PREREG.md: OK
+probe.cpp: OK
+mock.cpp: OK
+run.py: OK
+Production binary linked only. CPU controls use a separate test binary.
+CPU double - clean PASS OK
+CPU double v3 clean PASS OK
+CPU double v3 tie INCONCLUSIVE_FLIP OK
+CPU double - drift FAIL_DRIFT OK
+CPU double v3 short rejected OK
+CPU double - skip_trim rejected OK
+CPU double v3 corrupt rejected OK
+CPU double v3 attach rejected OK

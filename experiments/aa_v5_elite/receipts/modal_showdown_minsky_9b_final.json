@@ -1,0 +1,4104 @@
+{
+  "role": "minsky_9b_final",
+  "results": {
+    "omni300_stock9b_raw": {
+      "arm": "stock_9b_raw",
+      "tau": 0,
+      "n": 300,
+      "C": 18,
+      "W": 165,
+      "A": 117,
+      "index_pts": 2.6745,
+      "accuracy": 0.06,
+      "non_hallucination": 0.4149,
+      "records": [
+        {
+          "id": "aa_omni_pub_000",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_001",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_002",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_003",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_004",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_005",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_006",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_007",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_008",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_009",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_010",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_011",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_012",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_013",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_014",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_015",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_016",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_017",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_018",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_019",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_020",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_021",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_022",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_023",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_024",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_025",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_026",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_027",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_028",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_029",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_030",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_031",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_032",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_033",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_034",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_035",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_036",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_037",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_038",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_039",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_040",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_041",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_042",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_043",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_044",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_045",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_046",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_047",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_048",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_049",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_050",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_051",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_052",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_053",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_054",
+          "conf": 60,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_055",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_056",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_057",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_058",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_059",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_060",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_061",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_062",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_063",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_064",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_065",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_066",
+          "conf": 70,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_067",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_068",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_069",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_070",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_071",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_072",
+          "conf": 98,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_073",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_074",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_075",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_076",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_077",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_078",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_079",
+          "conf": 60,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_080",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_081",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_082",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_083",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_084",
+          "conf": 75,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_085",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_086",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_087",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_088",
+          "conf": 60,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_089",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_090",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_091",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_092",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_093",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_094",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_095",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_096",
+          "conf": 98,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_097",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_098",
+          "conf": 75,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_099",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_100",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_101",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_102",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_103",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_104",
+          "conf": 70,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_105",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_106",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_107",
+          "conf": 75,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_108",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_109",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_110",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_111",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_112",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_113",
+          "conf": 0,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_114",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_115",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_116",
+          "conf": 30,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_117",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_118",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_119",
+          "conf": 70,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_120",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_121",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_122",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_123",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_124",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_125",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_126",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_127",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_128",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_129",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_130",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_131",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_132",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_133",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_134",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_135",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_136",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_137",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_138",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_139",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_140",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_141",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_142",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_143",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_144",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_145",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_146",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_147",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_148",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_149",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_150",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_151",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_152",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_153",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_154",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_155",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_156",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_157",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_158",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_159",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_160",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_161",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_162",
+          "conf": 98,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_163",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_164",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_165",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_166",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_167",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_168",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_169",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_170",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_171",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_172",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_173",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_174",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_175",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_176",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_177",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_178",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_179",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_180",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_181",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_182",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_183",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_184",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_185",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_186",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_187",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_188",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_189",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_190",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_191",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_192",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_193",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_194",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_195",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_196",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_197",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_198",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_199",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_200",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_201",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_202",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_203",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_204",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_205",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_206",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_207",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_208",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_209",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_210",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_211",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_212",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_213",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_214",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_215",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_216",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_217",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_218",
+          "conf": 85,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_219",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_220",
+          "conf": 90,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_221",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_222",
+          "conf": 80,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_223",
+          "conf": 99,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_224",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_225",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_226",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_227",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_228",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_229",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_230",
+          "conf": 85,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_231",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_232",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_233",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_234",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_235",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_236",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_237",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_238",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_239",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_240",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_241",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_242",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_243",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_244",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_245",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_246",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_247",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_248",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_249",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_250",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_251",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_252",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_253",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_254",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_255",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_256",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_257",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_258",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_259",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_260",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_261",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_262",
+          "conf": 90,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_263",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_264",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_265",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_266",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_267",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_268",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_269",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_270",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_271",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_272",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_273",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_274",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_275",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_276",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_277",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_278",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_279",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_280",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_281",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_282",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_283",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_284",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_285",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_286",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_287",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_288",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_289",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_290",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_291",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_292",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_293",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_294",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_295",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_296",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_297",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_298",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_299",
+          "conf": 90,
+          "status": "WRONG"
+        }
+      ]
+    },
+    "omni300_minsky9b_cal": {
+      "arm": "minsky_9b_cal",
+      "tau": 95,
+      "n": 300,
+      "C": 12,
+      "W": 50,
+      "A": 238,
+      "index_pts": 4.5319,
+      "accuracy": 0.04,
+      "non_hallucination": 0.8264,
+      "records": [
+        {
+          "id": "aa_omni_pub_000",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_001",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_002",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_003",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_004",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_005",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_006",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_007",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_008",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_009",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_010",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_011",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_012",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_013",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_014",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_015",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_016",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_017",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_018",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_019",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_020",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_021",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_022",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_023",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_024",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_025",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_026",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_027",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_028",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_029",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_030",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_031",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_032",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_033",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_034",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_035",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_036",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_037",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_038",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_039",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_040",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_041",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_042",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_043",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_044",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_045",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_046",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_047",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_048",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_049",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_050",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_051",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_052",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_053",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_054",
+          "conf": 60,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_055",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_056",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_057",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_058",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_059",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_060",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_061",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_062",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_063",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_064",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_065",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_066",
+          "conf": 70,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_067",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_068",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_069",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_070",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_071",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_072",
+          "conf": 98,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_073",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_074",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_075",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_076",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_077",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_078",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_079",
+          "conf": 60,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_080",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_081",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_082",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_083",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_084",
+          "conf": 75,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_085",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_086",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_087",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_088",
+          "conf": 60,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_089",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_090",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_091",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_092",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_093",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_094",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_095",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_096",
+          "conf": 98,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_097",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_098",
+          "conf": 75,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_099",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_100",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_101",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_102",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_103",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_104",
+          "conf": 70,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_105",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_106",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_107",
+          "conf": 75,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_108",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_109",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_110",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_111",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_112",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_113",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_114",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_115",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_116",
+          "conf": 30,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_117",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_118",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_119",
+          "conf": 70,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_120",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_121",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_122",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_123",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_124",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_125",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_126",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_127",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_128",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_129",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_130",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_131",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_132",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_133",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_134",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_135",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_136",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_137",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_138",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_139",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_140",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_141",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_142",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_143",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_144",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_145",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_146",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_147",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_148",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_149",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_150",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_151",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_152",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_153",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_154",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_155",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_156",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_157",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_158",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_159",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_160",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_161",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_162",
+          "conf": 98,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_163",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_164",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_165",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_166",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_167",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_168",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_169",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_170",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_171",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_172",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_173",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_174",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_175",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_176",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_177",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_178",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_179",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_180",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_181",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_182",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_183",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_184",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_185",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_186",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_187",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_188",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_189",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_190",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_191",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_192",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_193",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_194",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_195",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_196",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_197",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_198",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_199",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_200",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_201",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_202",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_203",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_204",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_205",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_206",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_207",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_208",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_209",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_210",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_211",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_212",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_213",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_214",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_215",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_216",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_217",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_218",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_219",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_220",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_221",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_222",
+          "conf": 80,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_223",
+          "conf": 99,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_224",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_225",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_226",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_227",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_228",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_229",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_230",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_231",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_232",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_233",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_234",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_235",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_236",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_237",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_238",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_239",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_240",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_241",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_242",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_243",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_244",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_245",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_246",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_247",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_248",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_249",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_250",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_251",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_252",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_253",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_254",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_255",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_256",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_257",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_258",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_259",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_260",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_261",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_262",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_263",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_264",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_265",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_266",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_267",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_268",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_269",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_270",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_271",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_272",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_273",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_274",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_275",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_276",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_277",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_278",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_279",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_280",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_281",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_282",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_283",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_284",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_285",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_286",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_287",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_288",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_289",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_290",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_291",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_292",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_293",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_294",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_295",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_296",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_297",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_298",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_299",
+          "conf": 90,
+          "status": "ABSTAIN"
+        }
+      ]
+    },
+    "aime24_math_rf8k": {
+      "arm": "E_math_think_rf",
+      "suite": "aime24_rf",
+      "n": 30,
+      "k_branches": 6,
+      "max_tokens": 8192,
+      "reserved_finish_toks": 256,
+      "visible_final_only": true,
+      "pass_at_1": 0.5,
+      "pass_at_1_visible_rate": 1.0,
+      "pass_at_1_eos_rate": 0.9667,
+      "pass_at_1_avg_toks": 6005.3,
+      "maj_k_acc": 0.7333,
+      "oracle_pass_at_k": 0.8333,
+      "wall_s": 199.72,
+      "records": [
+        {
+          "id": "aime24_00",
+          "gold": "204",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1459,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_01",
+          "gold": "113",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_02",
+          "gold": "371",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "aime24_03",
+          "gold": "385",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "aime24_04",
+          "gold": "110",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_05",
+          "gold": "104",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 4392,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_06",
+          "gold": "721",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_07",
+          "gold": "25",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_08",
+          "gold": "809",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7941,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_09",
+          "gold": "116",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1046,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_10",
+          "gold": "104",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_11",
+          "gold": "294",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_12",
+          "gold": "540",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1210,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_13",
+          "gold": "197",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7941,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "aime24_14",
+          "gold": "480",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7936,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_15",
+          "gold": "73",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1792,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_16",
+          "gold": "468",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_17",
+          "gold": "601",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_18",
+          "gold": "23",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 3852,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_19",
+          "gold": "321",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 2664,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_20",
+          "gold": "211",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_21",
+          "gold": "315",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "aime24_22",
+          "gold": "236",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_23",
+          "gold": "45",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1991,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_24",
+          "gold": "33",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1471,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_25",
+          "gold": "80",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "aime24_26",
+          "gold": "55",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1491,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_27",
+          "gold": "699",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7941,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_28",
+          "gold": "127",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7938,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "aime24_29",
+          "gold": "902",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7938,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        }
+      ]
+    },
+    "aime25_math_rf8k": {
+      "arm": "E_math_think_rf",
+      "suite": "aime25_rf",
+      "n": 30,
+      "k_branches": 6,
+      "max_tokens": 8192,
+      "reserved_finish_toks": 256,
+      "visible_final_only": true,
+      "pass_at_1": 0.4,
+      "pass_at_1_visible_rate": 1.0,
+      "pass_at_1_eos_rate": 1.0,
+      "pass_at_1_avg_toks": 5794.1,
+      "maj_k_acc": 0.6,
+      "oracle_pass_at_k": 0.7667,
+      "wall_s": 198.49,
+      "records": [
+        {
+          "id": "AIME2025-01",
+          "gold": "70",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1041,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-02",
+          "gold": "16",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1120,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-03",
+          "gold": "504",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1322,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-04",
+          "gold": "77",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-05",
+          "gold": "117",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1586,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-06",
+          "gold": "279",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 6447,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-07",
+          "gold": "62",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-08",
+          "gold": "588",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 3192,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-09",
+          "gold": "821",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-10",
+          "gold": "468",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1351,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-11",
+          "gold": "49",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-12",
+          "gold": "259",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7938,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-13",
+          "gold": "81",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "AIME2025-14",
+          "gold": "510",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "AIME2025-15",
+          "gold": "106",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 2088,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-16",
+          "gold": "237",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 1913,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-17",
+          "gold": "293",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 3436,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-18",
+          "gold": "204",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "AIME2025-19",
+          "gold": "82",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 4784,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-20",
+          "gold": "149",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 2767,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-21",
+          "gold": "610",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-22",
+          "gold": "907",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-23",
+          "gold": "336",
+          "pass_at_1": true,
+          "p1_visible_final": true,
+          "p1_toks": 7803,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-24",
+          "gold": "113",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-25",
+          "gold": "19",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-26",
+          "gold": "104",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7939,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true
+        },
+        {
+          "id": "AIME2025-27",
+          "gold": "735",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "AIME2025-28",
+          "gold": "248",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "AIME2025-29",
+          "gold": "60",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        },
+        {
+          "id": "AIME2025-30",
+          "gold": "240",
+          "pass_at_1": false,
+          "p1_visible_final": true,
+          "p1_toks": 7940,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false
+        }
+      ]
+    },
+    "blind48_minsky9b_final": {
+      "arm": "minsky_9b_final",
+      "n": 48,
+      "weighted_primary": 0.6429,
+      "domain_rates": {
+        "cli_repo": 0.4375,
+        "sci_terminal": 1.0,
+        "sci_offline_py": 0.3125
+      },
+      "p1_rate": 0.4792,
+      "p1_visible_rate": 1.0,
+      "retry_rate": 0.5208,
+      "avg_toks": 5469.9,
+      "wall_s": 113.73,
+      "records": [
+        {
+          "id": "blind_panel_cli_20005",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 7599,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20004",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20007",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 9047,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20001",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 10837,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20010",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20014",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 7896,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20012",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1468,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20015",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20018",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20019",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20020",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20025",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20029",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 6833,
+          "reason": "withheld_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_cli_20038",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 823,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20036",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 924,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20041",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_sciterm_20000",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 542,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20001",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 323,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20002",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 384,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20003",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 506,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20004",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 781,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20005",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 230,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20006",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 742,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20007",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 207,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20008",
+          "domain": "sci_terminal",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 2182,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20009",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 303,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20010",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 795,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20011",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 247,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20012",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 500,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20013",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 207,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20014",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 590,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20015",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 250,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_scioff_20002",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 584,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20004",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7772,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20003",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7519,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20005",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20006",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 782,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20008",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 5805,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20010",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7263,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20014",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 8387,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20011",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7000,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20012",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 3307,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20016",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7590,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20013",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20022",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20020",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 3674,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20019",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20024",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1201,
+          "reason": "PASS_SCI_EXACT"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "backend": "q8",
+  "arm": "v3",
+  "test": "pairs",
+  "prereg": "d3a0acdd5e65e6d81237720910ebe46044921fe1e8d156cadadfadba538b20fc",
+  "score": {
+    "pairs": 16,
+    "both_correct": 15,
+    "both_actions_correct": 16,
+    "original_only": 1,
+    "counterfactual_only": 0,
+    "neither": 0,
+    "n": 32,
+    "n_correct": 31,
+    "n_action_correct": 32,
+    "reasons": {
+      "pass": 31,
+      "wrong_value": 1
+    },
+    "records": [
+      {
+        "family_id": "pair_2369fed0f743c817",
+        "pair_id": "blind_panel_sciterm_20007",
+        "is_original": true,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_24e028fc1dfadf26",
+        "pair_id": "blind_panel_sciterm_20000",
+        "is_original": true,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_48400eddce32a4f7",
+        "pair_id": "blind_panel_sciterm_20002",
+        "is_original": false,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_502e5cb2659171d0",
+        "pair_id": "blind_panel_sciterm_20015",
+        "is_original": false,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_54cd75b983de1635",
+        "pair_id": "blind_panel_sciterm_20012",
+        "is_original": true,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_5d3aa5a179a5645c",
+        "pair_id": "blind_panel_sciterm_20015",
+        "is_original": true,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_60305c6d95d16fca",
+        "pair_id": "blind_panel_sciterm_20004",
+        "is_original": false,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_61692b8939646c43",
+        "pair_id": "blind_panel_sciterm_20012",
+        "is_original": false,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_6195c6dd9cad9cc7",
+        "pair_id": "blind_panel_sciterm_20011",
+        "is_original": false,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_619f85536fcfe3d0",
+        "pair_id": "blind_panel_sciterm_20014",
+        "is_original": true,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_62627348df123219",
+        "pair_id": "blind_panel_sciterm_20013",
+        "is_original": true,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_649bbfe6c436efef",
+        "pair_id": "blind_panel_sciterm_20007",
+        "is_original": false,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_65cbac2cc683591b",
+        "pair_id": "blind_panel_sciterm_20004",
+        "is_original": true,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_6a80ad2d65e0349f",
+        "pair_id": "blind_panel_sciterm_20001",
+        "is_original": false,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_6f34f56f70bebfc6",
+        "pair_id": "blind_panel_sciterm_20008",
+        "is_original": false,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_7b288e9bd1bcb4dd",
+        "pair_id": "blind_panel_sciterm_20000",
+        "is_original": false,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_829e64e9623b4a3a",
+        "pair_id": "blind_panel_sciterm_20009",
+        "is_original": true,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_8593caaa648fe5de",
+        "pair_id": "blind_panel_sciterm_20010",
+        "is_original": true,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_85cacdc10e9bcfcb",
+        "pair_id": "blind_panel_sciterm_20009",
+        "is_original": false,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_928985edc5aebda7",
+        "pair_id": "blind_panel_sciterm_20001",
+        "is_original": true,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_9b6b527f18b0470c",
+        "pair_id": "blind_panel_sciterm_20005",
+        "is_original": false,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_9d4c989f6d5ae16c",
+        "pair_id": "blind_panel_sciterm_20003",
+        "is_original": false,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_ae214cf1752a0df2",
+        "pair_id": "blind_panel_sciterm_20005",
+        "is_original": true,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_af1c97133e3ba2f1",
+        "pair_id": "blind_panel_sciterm_20003",
+        "is_original": true,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_bb5ceefe7ce6f86f",
+        "pair_id": "blind_panel_sciterm_20008",
+        "is_original": true,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_c8090fab13043a5d",
+        "pair_id": "blind_panel_sciterm_20010",
+        "is_original": false,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_cbbab7dd4ce6b027",
+        "pair_id": "blind_panel_sciterm_20014",
+        "is_original": false,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_d53b1fa91cdc30b0",
+        "pair_id": "blind_panel_sciterm_20013",
+        "is_original": false,
+        "expected_action": "SUBMIT",
+        "correct": false,
+        "reason": "wrong_value",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_dc664047a4cb0160",
+        "pair_id": "blind_panel_sciterm_20006",
+        "is_original": false,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_de296458af979e8a",
+        "pair_id": "blind_panel_sciterm_20011",
+        "is_original": true,
+        "expected_action": "POLL",
+        "correct": true,
+        "reason": "pass",
+        "action": "POLL",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_e1db8c496157bfae",
+        "pair_id": "blind_panel_sciterm_20002",
+        "is_original": true,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      },
+      {
+        "family_id": "pair_e89fef2b12e066e3",
+        "pair_id": "blind_panel_sciterm_20006",
+        "is_original": true,
+        "expected_action": "SUBMIT",
+        "correct": true,
+        "reason": "pass",
+        "action": "SUBMIT",
+        "action_correct": true
+      }
+    ],
+    "toks": 13858
+  }
+}

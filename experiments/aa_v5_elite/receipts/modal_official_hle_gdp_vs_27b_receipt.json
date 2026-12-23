@@ -1,0 +1,106 @@
+{
+  "wall_s": 2664.03,
+  "arms": {
+    "stock_9b": {
+      "hle_diamond_overall": 0.06,
+      "hle_diamond_text": 0.0455,
+      "hle_diamond_vision": 0.1,
+      "hle_n": {
+        "all": 150,
+        "text": 110,
+        "vision": 40
+      },
+      "gdp_pdf_all_pass": 0.0,
+      "gdp_pdf_mean_rubric": 0.1078,
+      "gdp_n": 30,
+      "omni300": null,
+      "blind48_live_repl": null
+    },
+    "minsky_9b": {
+      "hle_diamond_overall": 0.0333,
+      "hle_diamond_text": 0.0364,
+      "hle_diamond_vision": 0.025,
+      "hle_n": {
+        "all": 150,
+        "text": 110,
+        "vision": 40
+      },
+      "gdp_pdf_all_pass": 0.0,
+      "gdp_pdf_mean_rubric": 0.1765,
+      "gdp_n": 30,
+      "omni300": null,
+      "blind48_live_repl": null
+    },
+    "qwen35_27b": {
+      "hle_diamond_overall": 0.0533,
+      "hle_diamond_text": 0.0545,
+      "hle_diamond_vision": 0.05,
+      "hle_n": {
+        "all": 150,
+        "text": 110,
+        "vision": 40
+      },
+      "gdp_pdf_all_pass": 0.0,
+      "gdp_pdf_mean_rubric": 0.15,
+      "gdp_n": 30,
+      "omni300": null,
+      "blind48_live_repl": {
+        "arm": "qwen35_27b_repl",
+        "weighted_primary": 0.7946,
+        "domain_rates": {
+          "cli_repo": 0.875,
+          "sci_terminal": 0.9375,
+          "sci_offline_py": 0.5
+        },
+        "avg_toks": 4686.1,
+        "wall_s": 563.91
+      }
+    },
+    "qwen38_27b": {
+      "hle_diamond_overall": 0.0533,
+      "hle_diamond_text": 0.0545,
+      "hle_diamond_vision": 0.05,
+      "hle_n": {
+        "all": 150,
+        "text": 110,
+        "vision": 40
+      },
+      "gdp_pdf_all_pass": 0.0,
+      "gdp_pdf_mean_rubric": 0.1881,
+      "gdp_n": 30,
+      "omni300": {
+        "raw_tau0": {
+          "tau": 0,
+          "n": 300,
+          "C": 27,
+          "W": 222,
+          "A": 51,
+          "index_pts": 1.8341,
+          "accuracy": 0.09,
+          "non_hallucination": 0.1868
+        },
+        "cal_tau95": {
+          "tau": 95,
+          "n": 300,
+          "C": 19,
+          "W": 64,
+          "A": 217,
+          "index_pts": 4.4945,
+          "accuracy": 0.0633,
+          "non_hallucination": 0.7722
+        }
+      },
+      "blind48_live_repl": {
+        "arm": "qwen38_27b_repl",
+        "weighted_primary": 0.875,
+        "domain_rates": {
+          "cli_repo": 0.8125,
+          "sci_terminal": 1.0,
+          "sci_offline_py": 0.75
+        },
+        "avg_toks": 7428.5,
+        "wall_s": 473.73
+      }
+    }
+  }
+}

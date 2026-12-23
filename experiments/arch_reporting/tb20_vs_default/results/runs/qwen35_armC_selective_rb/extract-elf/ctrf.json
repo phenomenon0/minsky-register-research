@@ -1,0 +1,41 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 2,
+            "passed": 1,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1797806258.482973,
+            "stop": 1797806258.8114645
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_extract_js_exists",
+                "status": "passed",
+                "duration": 0.0003350970218889415,
+                "start": 1797806258.523928,
+                "stop": 1797806258.5244093,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_output_matches_reference",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.2659390460466966,
+                "start": 1797806258.5245445,
+                "stop": 1797806258.8112879,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_output_matches_reference():\n        \"\"\"Test that the output of extract.js matches the reference solution\"\"\"\n        # Run the student's script to generate output\n    \n        # Write a simple C program for testing\n        with open(\"/app/new.c\", \"w\") as f:\n            f.write(\"\"\"#include<stdio.h>\n    \n    int main(int argc, char** argv) {\n      printf(\"Here are the %d arguments you requested\\\\n\", argc);\n      for (int i = 0; i < argc; i++) {\n        printf(\"Argument %d: %s\\\\n\", i, argv[i]);\n      }\n      return 0;\n    }\"\"\")\n    \n        # Compile with full paths\n        result = subprocess.run(\n            [\"gcc\", \"-o\", \"/app/new.o\", \"/app/new.c\"], capture_output=True, text=True\n        )\n        assert result.returncode == 0, f\"Compilation failed: {result.stderr}\"\n    \n        # Run extract.js on the compiled binary\n        result = subprocess.run(\n            [\"node\", \"/app/extract.js\", \"/app/new.o\"],\n            stdout=open(\"/app/out.json\", \"w\"),\n            stderr=subprocess.PIPE,\n            text=True,\n        )\n        assert result.returncode == 0, f\"extract.js execution failed: {result.stderr}\"\n    \n        # Write the reference script with correct shebang line handling\n        with open(\"/app/ref.js\", \"w\") as f:\n            f.write(REF.strip())\n    \n        result = subprocess.run(\n            [\"node\", \"/app/ref.js\", \"/app/new.o\"],\n            stdout=open(\"/app/reference.json\", \"w\"),\n            stderr=subprocess.PIPE,\n            text=True,\n        )\n        assert result.returncode == 0, f\"Reference script execution failed: {result.stderr}\"\n    \n        # Check that out.json exists\n        out_json_path = Path(\"/app/out.json\")\n        assert out_json_path.exists(), f\"File {out_json_path} does not exist\"\n    \n        # Load the reference output\n        reference_path = Path(\"/app/reference.json\")\n        assert reference_path.exists(), f\"Reference file {reference_path} does not exist\"\n    \n        # Parse both JSON files\n        with open(out_json_path, \"r\") as f:\n            out_json = json.load(f)\n    \n        with open(reference_path, \"r\") as f:\n            reference_json = json.load(f)\n    \n        # Check requirement #1: Two memory addresses never have different values\n        inconsistent_values = {}\n        for addr, value in out_json.items():\n            if addr in reference_json and reference_json[addr] != value:\n                inconsistent_values[addr] = (value, reference_json[addr])\n    \n>       assert len(inconsistent_values) == 0, (\n            f\"Found memory addresses with inconsistent values: {inconsistent_values}\"\n        )\nE       AssertionError: Found memory addresses with inconsistent values: {'4192': (-77598733, 4196274163), '4200': (-305438989, 2303221457), '4208': (-847916815, 1163153648), '4216': (-12743352, 3393031496), '4224': (779089685, 3101461), '4240': (2034077039, 2034077000), '4248': (1064961421, 796001677), '4256': (1865905659, 1209365752), '4264': (-11963200, 2236088320), '4272': (-2145447968, 2149519328), '4280': (-2145447997, 2149519299), '4288': (1228770671, 1228770632), '4296': (793392525, 792868237), '4304': (-1062402, 4035528958), '4312': (1274986824, 66634056), '4320': (360054745, 343211729), '4328': (1215611055, 1207959599), '4336': (258401535, 258400511), '4344': (-2145447997, 2149519299), '4352': (-14729229, 4196274163), '4360': (-146254549, 1962934272), '4368': (-1989221827, 3072573), '4376': (1861123567, 1208775909), '4384': (-100663297, 434634752), '4392': (-26, 4294967140), '4400': (1562316739, 1560346624), '4408': (-2145447997, 2149519299), '4416': (-32773, 4196274163), '4424': (-1622149121, 504361983), '4432': (-318780955, 3968026853), '4440': (-369242677, 3765799240), '4448': (93146854, 93145286), '4456': (-1194882744, 3100084552), '4464': (-8193, 4294892520), '4472': (1166750955, 0), '4480': (1222466813, 1217939708), '4488': (1222657419, 1207959552), '4496': (-11674863, 2336804865), '4504': (-1924213107, 2370356873), '4512': (-947304264, 3347662848), '4520': (-6029313, 4272089088), '4528': (-305185796, 1166737916), '4536': (-910637956, 12108924), '8200': (1701995880, 1701995848), '8208': (1701606688, 1701344288), '8216': (1970239341, 1969713761), '8224': (1870340215, 1870209139), '8232': (2070246773, 1936029041), '8240': (1870097781, 1735540992), '8248': (1998921854, 1680154740)}\nE       assert 50 == 0\nE        +  where 50 = len({'4192': (-77598733, 4196274163), '4200': (-305438989, 2303221457), '4208': (-847916815, 1163153648), '4216': (-12743352, 3393031496), ...})\n\n/tests/test_outputs.py:380: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

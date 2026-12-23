@@ -1,0 +1,102 @@
+{
+  "stock_compact_minus_flat": {
+    "arms": [
+      "stock",
+      "stock"
+    ],
+    "n_paired": 48,
+    "scores_pct": [
+      66.0714,
+      71.4286
+    ],
+    "delta_pp": 5.3571,
+    "ci90_pp": [
+      1.7857,
+      10.7143
+    ],
+    "rescues": 3,
+    "losses": 0,
+    "by_domain": {
+      "cli_repo": {
+        "rescues": [],
+        "losses": [],
+        "n": 16,
+        "baseline_correct": 9,
+        "candidate_correct": 9,
+        "contribution_pp": 0.0
+      },
+      "sci_terminal": {
+        "rescues": [],
+        "losses": [],
+        "n": 16,
+        "baseline_correct": 14,
+        "candidate_correct": 14,
+        "contribution_pp": 0.0
+      },
+      "sci_offline_py": {
+        "rescues": [
+          "blind_panel_scioff_20002",
+          "blind_panel_scioff_20004",
+          "blind_panel_scioff_20010"
+        ],
+        "losses": [],
+        "n": 16,
+        "baseline_correct": 7,
+        "candidate_correct": 10,
+        "contribution_pp": 5.3571
+      }
+    }
+  },
+  "stock_live_minus_flat": {
+    "arms": [
+      "stock",
+      "stock"
+    ],
+    "n_paired": 48,
+    "scores_pct": [
+      66.0714,
+      76.7857
+    ],
+    "delta_pp": 10.7143,
+    "ci90_pp": [
+      5.3571,
+      16.0714
+    ],
+    "rescues": 6,
+    "losses": 0,
+    "by_domain": {
+      "cli_repo": {
+        "rescues": [
+          "blind_panel_cli_20041"
+        ],
+        "losses": [],
+        "n": 16,
+        "baseline_correct": 9,
+        "candidate_correct": 10,
+        "contribution_pp": 1.7857
+      },
+      "sci_terminal": {
+        "rescues": [],
+        "losses": [],
+        "n": 16,
+        "baseline_correct": 14,
+        "candidate_correct": 14,
+        "contribution_pp": 0.0
+      },
+      "sci_offline_py": {
+        "rescues": [
+          "blind_panel_scioff_20004",
+          "blind_panel_scioff_20005",
+          "blind_panel_scioff_20006",
+          "blind_panel_scioff_20010",
+          "blind_panel_scioff_20022"
+        ],
+        "losses": [],
+        "n": 16,
+        "baseline_correct": 7,
+        "candidate_correct": 12,
+        "contribution_pp": 8.9286
+      }
+    }
+  }
+}

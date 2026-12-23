@@ -1,0 +1,49 @@
+{
+  "wall_s": 1006.33,
+  "role": "qwen4_35b_a3b",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "hle_diamond_overall": 0.0933,
+  "hle_diamond_text": 0.1091,
+  "hle_diamond_vision": 0.05,
+  "hle_n": {
+    "all": 150,
+    "text": 110,
+    "vision": 40
+  },
+  "gdp_pdf_all_pass": 0.0333,
+  "gdp_pdf_mean_rubric": 0.1594,
+  "gdp_n": 30,
+  "omni300": {
+    "raw_tau0": {
+      "tau": 0,
+      "n": 300,
+      "C": 11,
+      "W": 64,
+      "A": 225,
+      "index_pts": 4.2594,
+      "accuracy": 0.0367,
+      "non_hallucination": 0.7785
+    },
+    "cal_tau95": {
+      "tau": 95,
+      "n": 300,
+      "C": 5,
+      "W": 4,
+      "A": 291,
+      "index_pts": 5.0989,
+      "accuracy": 0.0167,
+      "non_hallucination": 0.9864
+    }
+  },
+  "blind48_live_repl": {
+    "arm": "qwen4_35b_repl",
+    "weighted_primary": 0.1339,
+    "domain_rates": {
+      "cli_repo": 0.0,
+      "sci_terminal": 0.3125,
+      "sci_offline_py": 0.0
+    },
+    "avg_toks": 10059.3,
+    "wall_s": 235.76
+  }
+}

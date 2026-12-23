@@ -1,0 +1,387 @@
+{
+  "status": "TIMED_OUT_AT_5400S_MID_EPOCH_2_NO_ADAPTER_COMMITTED",
+  "modal_app_id": "ap-zb1K8V4wV7A5YuHlBiu1a6",
+  "model_id": "google/gemma-4-26B-A4B-it",
+  "gpu": "B200_192GiB",
+  "timeout_s": 5400,
+  "load_s": 25.17,
+  "vram_gb": 51.61,
+  "frozen_invariants_before": {
+    "global_knorm_layers": [
+      5,
+      11,
+      17,
+      23,
+      29
+    ],
+    "global_knorm_sha256_prefix": "67fdd03f79ab2693",
+    "routed_experts_tensor_count": 60,
+    "routed_experts_full_sha256_prefix": "4280c30d6129e16d"
+  },
+  "experts_impl_selection": {
+    "selected": "grouped_mm",
+    "eager": {
+      "layer0_expert_max_diff": 0.0,
+      "real_prompt_top1_match": true,
+      "ms_b1": 118.08,
+      "ms_b16": 272.74,
+      "bwd_ok": true
+    },
+    "grouped_mm": {
+      "layer0_expert_max_diff": 0.000977,
+      "real_prompt_top1_match": true,
+      "real_prompt_logit_max_diff": 1.0,
+      "ms_b1": 59.94,
+      "ms_b16": 59.36,
+      "bwd_ok": true
+    }
+  },
+  "arm_a_stock_blind48_single_stage_rf": {
+    "weighted_primary": 0.661,
+    "domain_rates": {
+      "cli_repo": 0.875,
+      "sci_terminal": 0.75,
+      "sci_offline_py": 0.312
+    },
+    "p1_rate": 0.271,
+    "p1_visible_rate": 1.0,
+    "retry_count": 35,
+    "n": 48,
+    "avg_gen_toks": 3638,
+    "avg_prefill_toks": 1112,
+    "att1_batched_wall_s": 797.6,
+    "total_wall_s": 2264.97,
+    "retry_breakdown_by_domain": {
+      "cli_repo": {
+        "retried": 16,
+        "rescued": 14
+      },
+      "sci_terminal": {
+        "retried": 5,
+        "rescued": 1
+      },
+      "sci_offline_py": {
+        "retried": 14,
+        "rescued": 3
+      }
+    },
+    "retry_records": [
+      {
+        "retry_num": 1,
+        "family_id": "blind_panel_cli_20005",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 448,
+        "elapsed_s": 827.9
+      },
+      {
+        "retry_num": 2,
+        "family_id": "blind_panel_cli_20004",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 540,
+        "elapsed_s": 863.3
+      },
+      {
+        "retry_num": 3,
+        "family_id": "blind_panel_cli_20007",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 385,
+        "elapsed_s": 888.4
+      },
+      {
+        "retry_num": 4,
+        "family_id": "blind_panel_cli_20001",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 753,
+        "elapsed_s": 937.0
+      },
+      {
+        "retry_num": 5,
+        "family_id": "blind_panel_cli_20010",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 688,
+        "elapsed_s": 983.5
+      },
+      {
+        "retry_num": 6,
+        "family_id": "blind_panel_cli_20014",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 331,
+        "elapsed_s": 1005.2
+      },
+      {
+        "retry_num": 7,
+        "family_id": "blind_panel_cli_20012",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 708,
+        "elapsed_s": 1051.3
+      },
+      {
+        "retry_num": 8,
+        "family_id": "blind_panel_cli_20015",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 534,
+        "elapsed_s": 1086.0
+      },
+      {
+        "retry_num": 9,
+        "family_id": "blind_panel_cli_20018",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 454,
+        "elapsed_s": 1115.6
+      },
+      {
+        "retry_num": 10,
+        "family_id": "blind_panel_cli_20019",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 643,
+        "elapsed_s": 1157.3
+      },
+      {
+        "retry_num": 11,
+        "family_id": "blind_panel_cli_20020",
+        "domain": "cli_repo",
+        "correct_after_retry": false,
+        "retry_gen_toks": 705,
+        "elapsed_s": 1202.8
+      },
+      {
+        "retry_num": 12,
+        "family_id": "blind_panel_cli_20025",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 597,
+        "elapsed_s": 1242.1
+      },
+      {
+        "retry_num": 13,
+        "family_id": "blind_panel_cli_20029",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 448,
+        "elapsed_s": 1272.1
+      },
+      {
+        "retry_num": 14,
+        "family_id": "blind_panel_cli_20038",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 470,
+        "elapsed_s": 1303.6
+      },
+      {
+        "retry_num": 15,
+        "family_id": "blind_panel_cli_20036",
+        "domain": "cli_repo",
+        "correct_after_retry": true,
+        "retry_gen_toks": 680,
+        "elapsed_s": 1347.9
+      },
+      {
+        "retry_num": 16,
+        "family_id": "blind_panel_cli_20041",
+        "domain": "cli_repo",
+        "correct_after_retry": false,
+        "retry_gen_toks": 584,
+        "elapsed_s": 1385.6
+      },
+      {
+        "retry_num": 17,
+        "family_id": "blind_panel_sciterm_20000",
+        "domain": "sci_terminal",
+        "correct_after_retry": false,
+        "retry_gen_toks": 50,
+        "elapsed_s": 1389.0
+      },
+      {
+        "retry_num": 18,
+        "family_id": "blind_panel_sciterm_20002",
+        "domain": "sci_terminal",
+        "correct_after_retry": false,
+        "retry_gen_toks": 50,
+        "elapsed_s": 1392.4
+      },
+      {
+        "retry_num": 19,
+        "family_id": "blind_panel_sciterm_20004",
+        "domain": "sci_terminal",
+        "correct_after_retry": true,
+        "retry_gen_toks": 48,
+        "elapsed_s": 1395.7
+      },
+      {
+        "retry_num": 20,
+        "family_id": "blind_panel_sciterm_20008",
+        "domain": "sci_terminal",
+        "correct_after_retry": false,
+        "retry_gen_toks": 53,
+        "elapsed_s": 1399.3
+      },
+      {
+        "retry_num": 21,
+        "family_id": "blind_panel_sciterm_20012",
+        "domain": "sci_terminal",
+        "correct_after_retry": false,
+        "retry_gen_toks": 50,
+        "elapsed_s": 1402.7
+      },
+      {
+        "retry_num": 22,
+        "family_id": "blind_panel_scioff_20002",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 77,
+        "elapsed_s": 1407.7
+      },
+      {
+        "retry_num": 23,
+        "family_id": "blind_panel_scioff_20003",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 683,
+        "elapsed_s": 1452.0
+      },
+      {
+        "retry_num": 24,
+        "family_id": "blind_panel_scioff_20005",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 1187,
+        "elapsed_s": 1528.8
+      },
+      {
+        "retry_num": 25,
+        "family_id": "blind_panel_scioff_20006",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 879,
+        "elapsed_s": 1586.1
+      },
+      {
+        "retry_num": 26,
+        "family_id": "blind_panel_scioff_20010",
+        "domain": "sci_offline_py",
+        "correct_after_retry": true,
+        "retry_gen_toks": 831,
+        "elapsed_s": 1640.3
+      },
+      {
+        "retry_num": 27,
+        "family_id": "blind_panel_scioff_20014",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 708,
+        "elapsed_s": 1687.5
+      },
+      {
+        "retry_num": 28,
+        "family_id": "blind_panel_scioff_20011",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 890,
+        "elapsed_s": 1747.6
+      },
+      {
+        "retry_num": 29,
+        "family_id": "blind_panel_scioff_20012",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 419,
+        "elapsed_s": 1774.5
+      },
+      {
+        "retry_num": 30,
+        "family_id": "blind_panel_scioff_20016",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 4096,
+        "elapsed_s": 2041.1
+      },
+      {
+        "retry_num": 31,
+        "family_id": "blind_panel_scioff_20013",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 474,
+        "elapsed_s": 2071.9
+      },
+      {
+        "retry_num": 32,
+        "family_id": "blind_panel_scioff_20022",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 241,
+        "elapsed_s": 2087.3
+      },
+      {
+        "retry_num": 33,
+        "family_id": "blind_panel_scioff_20020",
+        "domain": "sci_offline_py",
+        "correct_after_retry": true,
+        "retry_gen_toks": 831,
+        "elapsed_s": 2140.8
+      },
+      {
+        "retry_num": 34,
+        "family_id": "blind_panel_scioff_20019",
+        "domain": "sci_offline_py",
+        "correct_after_retry": false,
+        "retry_gen_toks": 881,
+        "elapsed_s": 2197.7
+      },
+      {
+        "retry_num": 35,
+        "family_id": "blind_panel_scioff_20024",
+        "domain": "sci_offline_py",
+        "correct_after_retry": true,
+        "retry_gen_toks": 1030,
+        "elapsed_s": 2265.0
+      }
+    ]
+  },
+  "retention_stock_single_stage_rf_4096": {
+    "mmlu_pro_stem60_acc": 0.117,
+    "mmlu_pro_stem60_n_ok": 7,
+    "mmlu_pro_stem60_n": 60,
+    "mmlu_pro_stem60_wall_s": 839.04,
+    "lcb40_hidden_acc": 0.35,
+    "lcb40_hidden_n_ok": 14,
+    "lcb40_p1_hidden_acc": 0.05,
+    "lcb40_n": 40,
+    "lcb40_wall_s": 1645.55
+  },
+  "sft_curve_before_timeout": {
+    "train_n": 679,
+    "train_families": 668,
+    "val_n": 75,
+    "val_families": 74,
+    "trainable_lora_params": 74342400,
+    "router_bias_bf16_bytes": 7680,
+    "history": [
+      {
+        "checkpoint": "ep0.0",
+        "val_ce": 1.0771,
+        "val_kl": 0.0
+      },
+      {
+        "checkpoint": "ep1.0",
+        "train_ce": 0.3861,
+        "val_ce": 0.2386,
+        "val_kl": 0.0,
+        "max_abs_bf": 0.0031,
+        "cert_viol": 0
+      }
+    ]
+  },
+  "root_cause_of_timeout": "Stock evals consumed 4749.6s (79.2 min) of 5400s timeout (single-stage RF caused massive truncation on STEM-60/LCB40), leaving only ~650s for training. Ep1.0 completed cleanly (val_ce 1.0771 -> 0.2386, 4.5x drop, cert_viol=0) and ep2.0 timed out before /vol commit.",
+  "next_action": "Run self-contained zero-Modal Colab Pro+ G4 Blackwell script colab_26b_killgate.py with Two-Stage Reserved-Finish + --train-first adapter commit."
+}
