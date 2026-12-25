@@ -6,6 +6,8 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 &nbsp;·&nbsp;
+**[Live Web Paper](https://phenomenon0.github.io/minsky-register-paper/)**
+&nbsp;·&nbsp;
 **[CUDA Engine Branch](https://github.com/phenomenon0/eureka-engine/tree/feat/gemma4-26b-minsky)**
 &nbsp;·&nbsp;
 **[20p Paper (PDF)](paper_arch/omen_minsky_architecture.pdf)**
@@ -87,9 +89,10 @@ make verify-dataset  # HuggingFace JSONL schemas, scores & SHA-256 checksums
 
 ## Go Deeper (Papers & CUDA Code)
 
+- **Interactive Web Paper:** [`phenomenon0.github.io/minsky-register-paper`](https://phenomenon0.github.io/minsky-register-paper/) — plain-English call-stack walkthrough with interactive schematics.
 - **20-Page Paper:** [`omen_minsky_architecture.pdf`](paper_arch/omen_minsky_architecture.pdf) ([TeX](paper_arch/omen_minsky_architecture.tex)) — full ISA, proofs, Gemma-4 vs. Qwen3.5 physics, 7-arm TB-2.1, Dual-Socratic audit.
 - **9-Page ELI15 Guide:** [`omen_minsky_digest_eli15.pdf`](paper_arch/omen_minsky_digest_eli15.pdf) ([Markdown](paper_arch/ARCHITECTURE_DIGEST_ELI15.md)) — ground-up mental models and Architect vs. Skeptic Q&A.
-- **Native CUDA Kernels:** [`phenomenon0/eureka-engine` (`feat/gemma4-26b-minsky`)](https://github.com/phenomenon0/eureka-engine/tree/feat/gemma4-26b-minsky) — `llb_gemma4_paged.h`, `llb_gemma4_mtp.{cuh,h}`, `llb_gemma4.{cuh,h}`.
+- **Native CUDA Kernels:** [`phenomenon0/eureka-engine`](https://github.com/phenomenon0/eureka-engine) ([`feat/gemma4-26b-minsky`](https://github.com/phenomenon0/eureka-engine/tree/feat/gemma4-26b-minsky) · [omenworks.dev/eureka-engine](https://omenworks.dev/eureka-engine/)) — `llb_gemma4_paged.h`, `llb_gemma4_mtp.{cuh,h}`, `llb_gemma4.{cuh,h}`.
 - **More:** [Executive Report](paper_arch/ARCHITECTURE_REPORT.md) · [Phase 2 Future Tests](paper_arch/FUTURE_TESTS.md) · [v1 Paper (18 pp)](paper/minsky_register_runtime.pdf)
 
 ---
@@ -247,4 +250,4 @@ Frozen pre-registration SHA-256: `1e62ad0c890acb9f...` ([`receipts/PREREG.md`](r
 
 ---
 
-*Femi Adeniran · OmenWorks · [Apache License 2.0](LICENSE)*
+*Femi Adeniran · [OmenWorks](https://omenworks.dev/) · [Apache License 2.0](LICENSE)*
