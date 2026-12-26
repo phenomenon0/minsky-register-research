@@ -3,6 +3,14 @@
 // and LlbProofDag / 232 B OECP-2 Proof Witness verifiers (llb_proof_dag.h).
 // Compiled into /tmp/minsky-omega-build/w3-proof-witnesses/libllb_evidence.so so Python cognition
 // delegates 100% of Belnap/CvRDT/DDB state & witness verification to the single C11 authority.
+//
+// Astra Round 3A §5.3 C-side authority invariants:
+//   1. Raw unverified ingestion (`llb_c11_ev_ingest_fields`) enforces an explicit C-side allowlist
+//      {CANDIDATE_SUPPORT, MATH_REFUTATION, EXEC_ERROR}, rejecting LLB_EV_VERIFIED_SUPPORT (2) and
+//      any out-of-range kind directly in C11.
+//   2. Checked witness ingestion (`llb_c11_verify_and_ingest_recurrence_232b`) enforces
+//      `memcmp(spec->problem_cid.bytes, store_problem_cid32, 32) == 0` directly in C11 BEFORE
+//      computing `goal_cid` and running `llb_check_recurrence_cert`, blocking cross-problem replay.
 
 #ifndef _POSIX_C_SOURCE
 #define _POSIX_C_SOURCE 200809L
@@ -26,6 +34,7 @@ void llb_c11_ev_init(LlbEvidenceStore* st) {
   llb_ev_store_init(st);
 }
 
+// Strictly unverified raw event ingestion: C11 allowlist rejects LLB_EV_VERIFIED_SUPPORT (2)!
 int llb_c11_ev_ingest_fields(LlbEvidenceStore* st,
                              uint64_t claim_id,
                              uint64_t witness_id,
@@ -34,6 +43,11 @@ int llb_c11_ev_ingest_fields(LlbEvidenceStore* st,
                              uint32_t kind,
                              uint32_t weight_q16) {
   if (!st) return LLB_CONT_ERR_ARG;
+  if (kind != (uint32_t)LLB_EV_CANDIDATE_SUPPORT &&
+      kind != (uint32_t)LLB_EV_MATH_REFUTATION &&
+      kind != (uint32_t)LLB_EV_EXEC_ERROR) {
+    return LLB_CONT_ERR_ARG;
+  }
   LlbEvidenceEvent ev;
   memset(&ev, 0, sizeof(ev));
   ev.claim_id     = claim_id;
@@ -100,15 +114,14 @@ uint32_t llb_c11_ev_n_nogoods(const LlbEvidenceStore* st) {
   return st ? st->n_nogoods : 0u;
 }
 
-// Canonical domain-separated SHA-256 CID of normal-form LlbEvidenceStore (matches llb_oecp2.h:926)
-void llb_c11_ev_compute_cid(const LlbEvidenceStore* st, uint8_t out_cid32[32]) {
-  if (!out_cid32) return;
+// Canonical domain-separated SHA-256 CID of normal-form LlbEvidenceStore (fail-closed return code)
+int llb_c11_ev_compute_cid(const LlbEvidenceStore* st, uint8_t out_cid32[32]) {
+  if (!st || !out_cid32) return LLB_CONT_ERR_ARG;
   memset(out_cid32, 0, 32u);
-  if (!st) return;
 
   size_t len = 8u + (size_t)st->n_nogoods * 8u + (size_t)st->n_atoms * 48u;
   uint8_t* buf = (uint8_t*)malloc(len);
-  if (!buf) return;
+  if (!buf) return LLB_CONT_ERR_OOM;
 
   oecp2_put_u32_le(buf + 0u, st->n_nogoods);
   oecp2_put_u32_le(buf + 4u, st->n_atoms);
@@ -133,6 +146,7 @@ void llb_c11_ev_compute_cid(const LlbEvidenceStore* st, uint8_t out_cid32[32]) {
   llb_cid_from_domain("oecp2.evidence_store.v1", buf, len, &cid);
   memcpy(out_cid32, cid.bytes, 32u);
   free(buf);
+  return LLB_CONT_OK;
 }
 
 void llb_c11_cid_from_domain(const char* domain,
@@ -166,15 +180,24 @@ int llb_c11_build_recurrence_witness_232b(const LlbRecurrenceGoalSpec* spec,
                                    (uint32_t)LLB_EV_VERIFIED_SUPPORT, 65536u, body, out_wire232);
 }
 
-// Verifies a 232 B recurrence witness envelope against (spec, expected_world_cid, world_epoch)
-// using C11 Check(...) == 1 BEFORE atomically ingesting VERIFIED_SUPPORT into `dst_store`.
+// Verifies a 232 B recurrence witness envelope against (store_problem_cid32, spec,
+// expected_world_cid32, expected_world_epoch) using C11 Check(...) == LLB_CHK_OK BEFORE
+// atomically ingesting VERIFIED_SUPPORT into `dst_store`.
 int llb_c11_verify_and_ingest_recurrence_232b(LlbEvidenceStore* dst_store,
+                                              const uint8_t store_problem_cid32[32],
                                               const LlbRecurrenceGoalSpec* spec,
                                               const uint8_t expected_world_cid32[32],
                                               uint64_t expected_world_epoch,
                                               const uint8_t* wire,
                                               size_t wire_len) {
-  if (!dst_store || !spec || !expected_world_cid32 || !wire) return LLB_PDAG_ERR_ARG;
+  if (!dst_store || !store_problem_cid32 || !spec || !expected_world_cid32 || !wire) {
+    return LLB_PDAG_ERR_ARG;
+  }
+  // C-side problem partition check: goal specification MUST belong to dst_store's problem_cid!
+  if (memcmp(spec->problem_cid.bytes, store_problem_cid32, 32u) != 0) {
+    return LLB_PDAG_ERR_PROBLEM_CID;
+  }
+
   LlbProofWitnessEnvelope env;
   int rc = llb_pwit_decode(wire, wire_len, &env);
   if (rc != LLB_PDAG_OK) return rc;
@@ -192,9 +215,11 @@ int llb_c11_verify_and_ingest_recurrence_232b(LlbEvidenceStore* dst_store,
   }
   if (!llb_cid_eq(&exp_ccid, &env.checker_cid)) return LLB_PDAG_ERR_CHECKER_CID;
 
-  if (llb_check_recurrence_cert(spec, env.ev.claim_id, env.ev.kind,
-                                env.witness_payload, env.payload_len) != 1) {
-    return LLB_PDAG_ERR_CHECK_FAILED;
+  int chk_rc = llb_check_recurrence_cert(spec, env.ev.claim_id, env.ev.kind,
+                                         env.witness_payload, env.payload_len);
+  if (chk_rc != (int)LLB_CHK_OK) {
+    return (chk_rc == (int)LLB_CHK_ERR_OVERFLOW) ? LLB_PDAG_ERR_OVERFLOW
+                                                 : LLB_PDAG_ERR_CHECK_FAILED;
   }
   int ev_rc = llb_ev_ingest(dst_store, &env.ev);
   if (ev_rc != LLB_CONT_OK) {

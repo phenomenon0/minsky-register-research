@@ -368,8 +368,22 @@ typedef enum {
   LLB_PDAG_ERR_BAD_EVENT      =  -9,
   LLB_PDAG_ERR_INTEGRITY      = -10,
   LLB_PDAG_ERR_CHECK_FAILED   = -11,
-  LLB_PDAG_ERR_IO             = -12
+  LLB_PDAG_ERR_IO             = -12,
+  LLB_PDAG_ERR_OVERFLOW       = -13,
+  LLB_PDAG_ERR_PROBLEM_CID    = -14
 } LlbPdagStatus;
+
+typedef enum {
+  LLB_CHK_ERR_OVERFLOW = -1,
+  LLB_CHK_REJECT       =  0,
+  LLB_CHK_OK           =  1
+} LlbChkResult;
+
+typedef enum {
+  LLB_PDAG_COST_OPTIMAL         = 0,
+  LLB_PDAG_COST_INFEASIBLE      = 1,
+  LLB_PDAG_COST_BOUND_EXHAUSTED = 2
+} LlbPdagCostStatus;
 
 typedef enum {
   LLB_CHK_NONE                   = 0u,
@@ -622,6 +636,97 @@ static inline int llb_pwit_recv_fd(int fd, uint8_t* out_wire, size_t out_cap, si
 // 4. Three Independent Deterministic Obligation Checkers (Check(...) == 1)
 // ============================================================================
 
+// ---- UB-Free Checked 128-Bit Signed Arithmetic Helpers (Astra Round 3A §5.2) ----
+#ifdef __SIZEOF_INT128__
+#define LLB_I128_POS_MAX_U (((llb_u128_t)1u << 127) - (llb_u128_t)1u)
+#define LLB_I128_NEG_MIN_U ((llb_u128_t)1u << 127)
+
+static inline llb_u128_t llb_i128_abs_u(llb_i128_t x, int* out_neg) {
+  llb_u128_t ux = (llb_u128_t)x;
+  if (x < 0) {
+    *out_neg = 1;
+    return (~ux) + (llb_u128_t)1u;
+  }
+  *out_neg = 0;
+  return ux;
+}
+
+static inline int llb_u128_to_i128_checked(llb_u128_t mag, int neg, llb_i128_t* out) {
+  if (mag == 0u) {
+    *out = 0;
+    return 1;
+  }
+  if (!neg) {
+    if (mag > LLB_I128_POS_MAX_U) return 0;
+    *out = (llb_i128_t)mag;
+    return 1;
+  }
+  if (mag > LLB_I128_NEG_MIN_U) return 0;
+  if (mag == LLB_I128_NEG_MIN_U) {
+    *out = -(llb_i128_t)LLB_I128_POS_MAX_U - (llb_i128_t)1;
+    return 1;
+  }
+  *out = -(llb_i128_t)mag;
+  return 1;
+}
+
+static inline int llb_i128_checked_add(llb_i128_t a, llb_i128_t b, llb_i128_t* out) {
+  int na = 0, nb = 0;
+  llb_u128_t ma = llb_i128_abs_u(a, &na);
+  llb_u128_t mb = llb_i128_abs_u(b, &nb);
+  if (na == nb) {
+    if (ma > (~(llb_u128_t)0u) - mb) return 0;
+    return llb_u128_to_i128_checked(ma + mb, na, out);
+  }
+  if (ma >= mb) return llb_u128_to_i128_checked(ma - mb, na, out);
+  return llb_u128_to_i128_checked(mb - ma, nb, out);
+}
+
+static inline int llb_i128_checked_mul(llb_i128_t a, llb_i128_t b, llb_i128_t* out) {
+  int na = 0, nb = 0;
+  llb_u128_t ma = llb_i128_abs_u(a, &na);
+  llb_u128_t mb = llb_i128_abs_u(b, &nb);
+  if (ma == 0u || mb == 0u) {
+    *out = 0;
+    return 1;
+  }
+  uint64_t a_lo = (uint64_t)ma, a_hi = (uint64_t)(ma >> 64);
+  uint64_t b_lo = (uint64_t)mb, b_hi = (uint64_t)(mb >> 64);
+  if (a_hi != 0ULL && b_hi != 0ULL) return 0;
+
+  llb_u128_t p_lo   = (llb_u128_t)a_lo * (llb_u128_t)b_lo;
+  llb_u128_t cross1 = (llb_u128_t)a_hi * (llb_u128_t)b_lo;
+  llb_u128_t cross2 = (llb_u128_t)a_lo * (llb_u128_t)b_hi;
+  if ((cross1 >> 64) != 0u || (cross2 >> 64) != 0u) return 0;
+  llb_u128_t cross = cross1 + cross2;
+  if ((cross >> 64) != 0u) return 0;
+
+  llb_u128_t hi_shifted = cross << 64;
+  if (p_lo > (~(llb_u128_t)0u) - hi_shifted) return 0;
+  return llb_u128_to_i128_checked(p_lo + hi_shifted, na ^ nb, out);
+}
+#else
+static inline int llb_i128_checked_add(llb_i128_t a, llb_i128_t b, llb_i128_t* out) {
+  if ((b > 0 && a > INT64_MAX - b) || (b < 0 && a < INT64_MIN - b)) return 0;
+  *out = a + b;
+  return 1;
+}
+static inline int llb_i128_checked_mul(llb_i128_t a, llb_i128_t b, llb_i128_t* out) {
+  if (a == 0 || b == 0) { *out = 0; return 1; }
+  if (a == -1 && b == INT64_MIN) return 0;
+  if (b == -1 && a == INT64_MIN) return 0;
+  if (a > 0) {
+    if (b > 0 && a > INT64_MAX / b) return 0;
+    if (b < 0 && b < INT64_MIN / a) return 0;
+  } else {
+    if (b > 0 && a < INT64_MIN / b) return 0;
+    if (b < 0 && a < INT64_MAX / b) return 0;
+  }
+  *out = a * b;
+  return 1;
+}
+#endif
+
 // ---- Checker 1: Coupled Nonlinear Modular Recurrence & Symmetric Invariant Checker ----
 // Formal specification: find strictly ordered 6-tuple (x_0 < x_1 < x_2 < x_3 < x_4 < x_5)
 // in [1, modulus) satisfying:
@@ -632,6 +737,7 @@ static inline int llb_pwit_recv_fd(int fd, uint8_t* out_wire, size_t out_cap, si
 //       for t = 0..n_steps-1, with ev.claim_id == (uint64_t)(r_{n_steps} % 1000).
 // Self-assertion ("print(840)" / guessed claim_id without the constructive 6-tuple) ALWAYS fails!
 typedef struct {
+  LlbCid   problem_cid;
   int64_t  modulus;
   int64_t  seed_a;
   int64_t  mul_b;
@@ -644,31 +750,48 @@ typedef struct {
 
 static inline void llb_recurrence_goal_compute_cid(const LlbRecurrenceGoalSpec* s,
                                                    LlbCid* out_goal_cid) {
-  uint8_t buf[60];
-  llb_put_i64_le(buf + 0u,  s->modulus);
-  llb_put_i64_le(buf + 8u,  s->seed_a);
-  llb_put_i64_le(buf + 16u, s->mul_b);
-  llb_put_i64_le(buf + 24u, s->mul_c);
-  llb_put_i64_le(buf + 32u, s->target_sum);
-  llb_put_i64_le(buf + 40u, s->target_sum_sq);
-  llb_put_i64_le(buf + 48u, s->target_prod);
-  oecp2_put_u32_le(buf + 56u, s->n_steps);
-  llb_cid_from_domain("oecp2.proof_goal.recurrence.v1", buf, sizeof(buf), out_goal_cid);
+  uint8_t buf[92];
+  memcpy(buf + 0u, s->problem_cid.bytes, 32u);
+  llb_put_i64_le(buf + 32u, s->modulus);
+  llb_put_i64_le(buf + 40u, s->seed_a);
+  llb_put_i64_le(buf + 48u, s->mul_b);
+  llb_put_i64_le(buf + 56u, s->mul_c);
+  llb_put_i64_le(buf + 64u, s->target_sum);
+  llb_put_i64_le(buf + 72u, s->target_sum_sq);
+  llb_put_i64_le(buf + 80u, s->target_prod);
+  oecp2_put_u32_le(buf + 88u, s->n_steps);
+  llb_cid_from_domain("oecp2.proof_goal.recurrence.v2", buf, sizeof(buf), out_goal_cid);
+}
+
+static inline int llb_recurrence_eval_terminal_claim_checked(const LlbRecurrenceGoalSpec* s,
+                                                             const int64_t x[6],
+                                                             uint64_t* out_claim) {
+  if (!s || !x || !out_claim || s->modulus <= 1000) return LLB_CHK_REJECT;
+  llb_i128_t mod = (llb_i128_t)s->modulus;
+  llb_i128_t r   = ((llb_i128_t)s->seed_a % mod + mod) % mod;
+  for (uint32_t t = 0u; t < s->n_steps; t++) {
+    llb_i128_t r_sq = 0, b_term = 0, c_term = 0, acc = 0;
+    if (!llb_i128_checked_mul(r, r, &r_sq)) return LLB_CHK_ERR_OVERFLOW;
+    llb_i128_t r2 = r_sq % mod;
+    if (!llb_i128_checked_mul((llb_i128_t)s->mul_b, r2, &b_term)) return LLB_CHK_ERR_OVERFLOW;
+    if (!llb_i128_checked_mul((llb_i128_t)s->mul_c, (llb_i128_t)x[t % 6u], &c_term)) {
+      return LLB_CHK_ERR_OVERFLOW;
+    }
+    if (!llb_i128_checked_add(b_term, c_term, &acc)) return LLB_CHK_ERR_OVERFLOW;
+    if (!llb_i128_checked_add(acc, (llb_i128_t)(t + 1u), &acc)) return LLB_CHK_ERR_OVERFLOW;
+    llb_i128_t term = acc % mod;
+    if (term < 0) term += mod;
+    r = term;
+  }
+  *out_claim = (uint64_t)((int64_t)r % 1000);
+  return LLB_CHK_OK;
 }
 
 static inline uint64_t llb_recurrence_eval_terminal_claim(const LlbRecurrenceGoalSpec* s,
                                                           const int64_t x[6]) {
-  llb_i128_t mod = (llb_i128_t)s->modulus;
-  llb_i128_t r   = ((llb_i128_t)s->seed_a % mod + mod) % mod;
-  for (uint32_t t = 0u; t < s->n_steps; t++) {
-    llb_i128_t r2   = (r * r) % mod;
-    llb_i128_t term = ((llb_i128_t)s->mul_b * r2 +
-                       (llb_i128_t)s->mul_c * (llb_i128_t)x[t % 6u] +
-                       (llb_i128_t)(t + 1u)) % mod;
-    if (term < 0) term += mod;
-    r = term;
-  }
-  return (uint64_t)((int64_t)r % 1000);
+  uint64_t out = 0ULL;
+  if (llb_recurrence_eval_terminal_claim_checked(s, x, &out) != (int)LLB_CHK_OK) return UINT64_MAX;
+  return out;
 }
 
 static inline void llb_recurrence_pack_witness_body(const int64_t x[6],
@@ -683,9 +806,9 @@ static inline int llb_check_recurrence_cert(const LlbRecurrenceGoalSpec* s,
                                             uint32_t ev_kind,
                                             const uint8_t* witness_payload,
                                             uint32_t payload_len) {
-  if (!s || !witness_payload || payload_len != LLB_PWIT_CERT_WIRE_BYTES) return 0;
-  if (ev_kind != (uint32_t)LLB_EV_VERIFIED_SUPPORT) return 0;
-  if (s->modulus <= 1000 || s->n_steps == 0u || s->n_steps > 100000u) return 0;
+  if (!s || !witness_payload || payload_len != LLB_PWIT_CERT_WIRE_BYTES) return LLB_CHK_REJECT;
+  if (ev_kind != (uint32_t)LLB_EV_VERIFIED_SUPPORT) return LLB_CHK_REJECT;
+  if (s->modulus <= 1000 || s->n_steps == 0u || s->n_steps > 100000u) return LLB_CHK_REJECT;
 
   int64_t x[6];
   llb_i128_t sum    = 0;
@@ -693,18 +816,22 @@ static inline int llb_check_recurrence_cert(const LlbRecurrenceGoalSpec* s,
   llb_i128_t prod   = 1;
   for (unsigned i = 0u; i < 6u; i++) {
     x[i] = llb_get_i64_le(witness_payload + i * 8u);
-    if (x[i] <= 0 || x[i] >= s->modulus) return 0;
-    if (i > 0u && x[i] <= x[i - 1u]) return 0;
-    sum    += (llb_i128_t)x[i];
-    sum_sq += (llb_i128_t)x[i] * (llb_i128_t)x[i];
-    prod   *= (llb_i128_t)x[i];
+    if (x[i] <= 0 || x[i] >= s->modulus) return LLB_CHK_REJECT;
+    if (i > 0u && x[i] <= x[i - 1u]) return LLB_CHK_REJECT;
+    llb_i128_t xi_sq = 0;
+    if (!llb_i128_checked_add(sum, (llb_i128_t)x[i], &sum)) return LLB_CHK_ERR_OVERFLOW;
+    if (!llb_i128_checked_mul((llb_i128_t)x[i], (llb_i128_t)x[i], &xi_sq)) return LLB_CHK_ERR_OVERFLOW;
+    if (!llb_i128_checked_add(sum_sq, xi_sq, &sum_sq)) return LLB_CHK_ERR_OVERFLOW;
+    if (!llb_i128_checked_mul(prod, (llb_i128_t)x[i], &prod)) return LLB_CHK_ERR_OVERFLOW;
   }
-  if (sum != (llb_i128_t)s->target_sum) return 0;
-  if (sum_sq != (llb_i128_t)s->target_sum_sq) return 0;
-  if (prod != (llb_i128_t)s->target_prod) return 0;
+  if (sum != (llb_i128_t)s->target_sum) return LLB_CHK_REJECT;
+  if (sum_sq != (llb_i128_t)s->target_sum_sq) return LLB_CHK_REJECT;
+  if (prod != (llb_i128_t)s->target_prod) return LLB_CHK_REJECT;
 
-  uint64_t terminal = llb_recurrence_eval_terminal_claim(s, x);
-  return (terminal == claimed_answer) ? 1 : 0;
+  uint64_t terminal = 0ULL;
+  int ev_rc = llb_recurrence_eval_terminal_claim_checked(s, x, &terminal);
+  if (ev_rc != (int)LLB_CHK_OK) return ev_rc;
+  return (terminal == claimed_answer) ? (int)LLB_CHK_OK : (int)LLB_CHK_REJECT;
 }
 
 // ---- Checker 2: Pinned-World AST/Delimiter + Native C11 Build-Test Checker ----
@@ -724,6 +851,7 @@ typedef struct {
   size_t         world_src_len;
   uint32_t       editable_prefix_len;
   uint32_t       test_suite_id;
+  uint64_t       expected_oracle_claim; // Independent external expected value (Astra Round 3A §5.2)!
 } LlbPatchBuildGoalSpec;
 
 static inline uint16_t llb_crc16_ccitt(const uint8_t* data, size_t len) {
@@ -742,11 +870,12 @@ static inline void llb_patch_goal_compute_cid(const LlbPatchBuildGoalSpec* s,
                                               LlbCid* out_goal_cid) {
   LlbCid wcid;
   llb_world_compute_cid(s->world_src, s->world_src_len, &wcid);
-  uint8_t buf[40];
+  uint8_t buf[48];
   memcpy(buf, wcid.bytes, 32u);
   oecp2_put_u32_le(buf + 32u, s->editable_prefix_len);
   oecp2_put_u32_le(buf + 36u, s->test_suite_id);
-  llb_cid_from_domain("oecp2.proof_goal.patch_build_test.v1", buf, sizeof(buf), out_goal_cid);
+  oecp2_put_u64_le(buf + 40u, s->expected_oracle_claim);
+  llb_cid_from_domain("oecp2.proof_goal.patch_build_test.v2", buf, sizeof(buf), out_goal_cid);
 }
 
 static inline int llb_patch_pack_witness_body(const LlbPatchBuildGoalSpec* s,
@@ -836,6 +965,7 @@ static inline int llb_check_patch_build_test(const LlbPatchBuildGoalSpec* s,
   if (!s || !s->world_src || !env_world_cid || !witness_payload) return 0;
   if (payload_len != LLB_PWIT_CERT_WIRE_BYTES) return 0;
   if (ev_kind != (uint32_t)LLB_EV_VERIFIED_SUPPORT) return 0;
+  if (claimed_answer != s->expected_oracle_claim) return 0;
   if ((size_t)s->editable_prefix_len > s->world_src_len) return 0;
 
   // Verify pinned world CID directly against immutable base source bytes
@@ -989,7 +1119,9 @@ static inline int llb_check_patch_build_test(const LlbPatchBuildGoalSpec* s,
     if (strncmp(out_buf, pfx, pfx_len) == 0) {
       char* endp = NULL;
       unsigned long long parsed = strtoull(out_buf + pfx_len, &endp, 10);
-      if (endp && (*endp == '\n' || *endp == '\0') && (uint64_t)parsed == claimed_answer) {
+      if (endp && (*endp == '\n' || *endp == '\0') &&
+          (uint64_t)parsed == s->expected_oracle_claim &&
+          claimed_answer == s->expected_oracle_claim) {
         ok = 1;
       }
     }
@@ -1050,36 +1182,58 @@ static inline void llb_counterexample_goal_compute_cid(const LlbCounterexampleGo
   llb_cid_from_domain("oecp2.proof_goal.counterexample.v1", buf, sizeof(buf), out_goal_cid);
 }
 
+static inline int llb_i128_checked_cube_term(int64_t coeff, int64_t base, llb_i128_t* out_term) {
+  llb_i128_t b2 = 0, b3 = 0;
+  if (!llb_i128_checked_mul((llb_i128_t)base, (llb_i128_t)base, &b2)) return 0;
+  if (!llb_i128_checked_mul(b2, (llb_i128_t)base, &b3)) return 0;
+  return llb_i128_checked_mul((llb_i128_t)coeff, b3, out_term);
+}
+
 static inline int llb_counterexample_eval_pq(const LlbCounterexampleGoalSpec* s,
                                              int64_t u, int64_t v, int64_t w,
                                              int64_t* out_p, int64_t* out_q) {
-  llb_i128_t uu = (llb_i128_t)u;
-  llb_i128_t vv = (llb_i128_t)v;
-  llb_i128_t ww = (llb_i128_t)w;
+  llb_i128_t tu3 = 0, tv3 = 0, tw3 = 0, uv = 0, uvw = 0, tuvw = 0, p = 0;
+  if (!llb_i128_checked_cube_term(s->c_u3, u, &tu3)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_cube_term(s->c_v3, v, &tv3)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_cube_term(s->c_w3, w, &tw3)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_mul((llb_i128_t)u, (llb_i128_t)v, &uv)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_mul(uv, (llb_i128_t)w, &uvw)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_mul((llb_i128_t)s->c_uvw, uvw, &tuvw)) return (int)LLB_CHK_ERR_OVERFLOW;
 
-  llb_i128_t p = (llb_i128_t)s->c_u3 * uu * uu * uu +
-                 (llb_i128_t)s->c_v3 * vv * vv * vv +
-                 (llb_i128_t)s->c_w3 * ww * ww * ww +
-                 (llb_i128_t)s->c_uvw * uu * vv * ww +
-                 (llb_i128_t)s->c_const_p;
+  if (!llb_i128_checked_add(tu3, tv3, &p)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_add(p, tw3, &p)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_add(p, tuvw, &p)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_add(p, (llb_i128_t)s->c_const_p, &p)) return (int)LLB_CHK_ERR_OVERFLOW;
 
-  llb_i128_t q = (llb_i128_t)s->d_u2v * uu * uu * vv +
-                 (llb_i128_t)s->d_vw2 * vv * ww * ww +
-                 (llb_i128_t)s->d_lin * (uu + vv + ww) +
-                 (llb_i128_t)s->d_const_q;
+  llb_i128_t u2 = 0, u2v = 0, tu2v = 0, w2 = 0, vw2 = 0, tvw2 = 0, lin_s = 0, tlin = 0, q = 0;
+  if (!llb_i128_checked_mul((llb_i128_t)u, (llb_i128_t)u, &u2)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_mul(u2, (llb_i128_t)v, &u2v)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_mul((llb_i128_t)s->d_u2v, u2v, &tu2v)) return (int)LLB_CHK_ERR_OVERFLOW;
 
-  if (p < (llb_i128_t)INT64_MIN || p > (llb_i128_t)INT64_MAX) return 0;
-  if (q < (llb_i128_t)INT64_MIN || q > (llb_i128_t)INT64_MAX) return 0;
+  if (!llb_i128_checked_mul((llb_i128_t)w, (llb_i128_t)w, &w2)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_mul((llb_i128_t)v, w2, &vw2)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_mul((llb_i128_t)s->d_vw2, vw2, &tvw2)) return (int)LLB_CHK_ERR_OVERFLOW;
+
+  if (!llb_i128_checked_add((llb_i128_t)u, (llb_i128_t)v, &lin_s)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_add(lin_s, (llb_i128_t)w, &lin_s)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_mul((llb_i128_t)s->d_lin, lin_s, &tlin)) return (int)LLB_CHK_ERR_OVERFLOW;
+
+  if (!llb_i128_checked_add(tu2v, tvw2, &q)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_add(q, tlin, &q)) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (!llb_i128_checked_add(q, (llb_i128_t)s->d_const_q, &q)) return (int)LLB_CHK_ERR_OVERFLOW;
+
+  if (p < (llb_i128_t)INT64_MIN || p > (llb_i128_t)INT64_MAX) return (int)LLB_CHK_ERR_OVERFLOW;
+  if (q < (llb_i128_t)INT64_MIN || q > (llb_i128_t)INT64_MAX) return (int)LLB_CHK_ERR_OVERFLOW;
   *out_p = (int64_t)p;
   *out_q = (int64_t)q;
-  return 1;
+  return (int)LLB_CHK_OK;
 }
 
 static inline int llb_counterexample_pack_witness_body(const LlbCounterexampleGoalSpec* s,
                                                        int64_t u, int64_t v, int64_t w,
                                                        uint8_t out_body[LLB_PWIT_BODY_WIRE_BYTES]) {
   int64_t p = 0, q = 0;
-  if (!s || !out_body || !llb_counterexample_eval_pq(s, u, v, w, &p, &q)) {
+  if (!s || !out_body || llb_counterexample_eval_pq(s, u, v, w, &p, &q) != (int)LLB_CHK_OK) {
     return LLB_PDAG_ERR_ARG;
   }
   llb_put_i64_le(out_body + 0u,  u);
@@ -1096,9 +1250,9 @@ static inline int llb_check_counterexample_refute(const LlbCounterexampleGoalSpe
                                                   uint32_t ev_kind,
                                                   const uint8_t* witness_payload,
                                                   uint32_t payload_len) {
-  if (!s || !witness_payload || payload_len != LLB_PWIT_CERT_WIRE_BYTES) return 0;
-  if (ev_kind != (uint32_t)LLB_EV_MATH_REFUTATION) return 0;
-  if (claimed_id != s->target_claim_id) return 0;
+  if (!s || !witness_payload || payload_len != LLB_PWIT_CERT_WIRE_BYTES) return (int)LLB_CHK_REJECT;
+  if (ev_kind != (uint32_t)LLB_EV_MATH_REFUTATION) return (int)LLB_CHK_REJECT;
+  if (claimed_id != s->target_claim_id) return (int)LLB_CHK_REJECT;
 
   int64_t  u       = llb_get_i64_le(witness_payload + 0u);
   int64_t  v       = llb_get_i64_le(witness_payload + 8u);
@@ -1107,15 +1261,16 @@ static inline int llb_check_counterexample_refute(const LlbCounterexampleGoalSpe
   int64_t  rhs_got = llb_get_i64_le(witness_payload + 32u);
   uint64_t cid_got = oecp2_get_u64_le(witness_payload + 40u);
 
-  if (cid_got != s->target_claim_id) return 0;
-  if (u < s->dom_min || u > s->dom_max) return 0;
-  if (v < s->dom_min || v > s->dom_max) return 0;
-  if (w < s->dom_min || w > s->dom_max) return 0;
+  if (cid_got != s->target_claim_id) return (int)LLB_CHK_REJECT;
+  if (u < s->dom_min || u > s->dom_max) return (int)LLB_CHK_REJECT;
+  if (v < s->dom_min || v > s->dom_max) return (int)LLB_CHK_REJECT;
+  if (w < s->dom_min || w > s->dom_max) return (int)LLB_CHK_REJECT;
 
   int64_t p = 0, q = 0;
-  if (!llb_counterexample_eval_pq(s, u, v, w, &p, &q)) return 0;
-  if (lhs_got != p || rhs_got != q) return 0;
-  return (p != q) ? 1 : 0;
+  int eval_rc = llb_counterexample_eval_pq(s, u, v, w, &p, &q);
+  if (eval_rc != (int)LLB_CHK_OK) return eval_rc;
+  if (lhs_got != p || rhs_got != q) return (int)LLB_CHK_REJECT;
+  return (p != q) ? (int)LLB_CHK_OK : (int)LLB_CHK_REJECT;
 }
 
 // ============================================================================
@@ -1317,8 +1472,10 @@ static inline uint64_t llb_pdag_tree_cost(const LlbProofDag* dag, uint32_t goal_
 }
 
 // Recursive branch-and-bound helper for exact minimum deduplicated And-Or derivation DAG work:
-// Resolves pending open goals in reverse topological order so shared diamond lemmas are unioned
-// into `pending_mask` via bit-OR and charged STRICTLY ONCE across all sibling branches!
+// Resolves pending open goals so shared diamond lemmas are unioned into `pending_mask` via bit-OR
+// and charged STRICTLY ONCE across all sibling branches!
+// When `use_budget != 0` and `*budget_steps == 0` cuts off an unpruned feasible branch, sets
+// `*out_exhausted = 1` so callers receive explicit `LLB_PDAG_COST_BOUND_EXHAUSTED` (Astra §5.1).
 static inline void llb_pdag_bnb_shared_work(const LlbProofDag* dag,
                                             const uint32_t* head_first_rule,
                                             const uint32_t* rule_next_same_head,
@@ -1326,14 +1483,21 @@ static inline void llb_pdag_bnb_shared_work(const LlbProofDag* dag,
                                             uint64_t resolved_mask,
                                             uint64_t cur_cost,
                                             uint64_t* best_cost,
-                                            uint32_t* budget_steps) {
+                                            int use_budget,
+                                            uint32_t* budget_steps,
+                                            int* out_exhausted) {
   if (cur_cost >= *best_cost) return;
   if (pending_mask == 0ULL) {
     *best_cost = cur_cost;
     return;
   }
-  if (*budget_steps == 0u) return;
-  (*budget_steps)--;
+  if (use_budget) {
+    if (*budget_steps == 0u) {
+      *out_exhausted = 1;
+      return;
+    }
+    (*budget_steps)--;
+  }
 
   // Pick highest-index pending goal (since goals/rules are DAG-ordered, picking an unresolved
   // open goal and marking it resolved guarantees termination in <= n_goals depth).
@@ -1350,7 +1514,7 @@ static inline void llb_pdag_bnb_shared_work(const LlbProofDag* dag,
   if (dag->goals[g].status == (uint32_t)LLB_GOAL_DISCHARGED) {
     llb_pdag_bnb_shared_work(dag, head_first_rule, rule_next_same_head,
                              rem_pending, resolved_mask | (1ULL << g),
-                             cur_cost, best_cost, budget_steps);
+                             cur_cost, best_cost, use_budget, budget_steps, out_exhausted);
     return;
   }
   if (dag->goals[g].status == (uint32_t)LLB_GOAL_REFUTED) {
@@ -1385,18 +1549,34 @@ static inline void llb_pdag_bnb_shared_work(const LlbProofDag* dag,
 
       llb_pdag_bnb_shared_work(dag, head_first_rule, rule_next_same_head,
                                next_pending, resolved_mask | (1ULL << g),
-                               next_cost, best_cost, budget_steps);
+                               next_cost, best_cost, use_budget, budget_steps, out_exhausted);
     }
   }
 }
 
-// Memoized shared-subgoal deduplicated DAG work budget (Astra Round 2 §14):
-// Computes the exact minimum deduplicated And-Or derivation subgraph cost, charging shared
-// diamond subgoals ONCE even when an unshared monolith alternative had lower naive tree cost!
-static inline uint64_t llb_pdag_min_shared_work(const LlbProofDag* dag, uint32_t root_goal_id) {
-  if (!dag || root_goal_id >= dag->n_goals) return LLB_PDAG_COST_INF;
-  if (dag->cached_tree_cost[root_goal_id] == LLB_PDAG_COST_INF) return LLB_PDAG_COST_INF;
-  if (dag->goals[root_goal_id].status == (uint32_t)LLB_GOAL_DISCHARGED) return 0ULL;
+// Explicit-status shared-subgoal deduplicated DAG work solver (Astra Round 3A §5.1):
+//   - If `max_bnb_steps > 0`: runs at most `max_bnb_steps` expansions; returns
+//     `LLB_PDAG_COST_BOUND_EXHAUSTED` (writing the best found upper bound into `*out_cost`)
+//     whenever an unpruned branch is cut off by the step budget, or `LLB_PDAG_COST_OPTIMAL`
+//     when search completes within budget!
+//   - If `max_bnb_steps == 0`: solves the bounded (<= 64-goal) DAG to completion and returns
+//     `LLB_PDAG_COST_OPTIMAL` (or `LLB_PDAG_COST_INFEASIBLE` if root is unreachable/refuted).
+static inline LlbPdagCostStatus llb_pdag_min_shared_work_bounded(const LlbProofDag* dag,
+                                                                 uint32_t root_goal_id,
+                                                                 uint32_t max_bnb_steps,
+                                                                 uint64_t* out_cost) {
+  if (!dag || !out_cost || root_goal_id >= dag->n_goals) {
+    if (out_cost) *out_cost = LLB_PDAG_COST_INF;
+    return LLB_PDAG_COST_INFEASIBLE;
+  }
+  if (dag->cached_tree_cost[root_goal_id] == LLB_PDAG_COST_INF) {
+    *out_cost = LLB_PDAG_COST_INF;
+    return LLB_PDAG_COST_INFEASIBLE;
+  }
+  if (dag->goals[root_goal_id].status == (uint32_t)LLB_GOAL_DISCHARGED) {
+    *out_cost = 0ULL;
+    return LLB_PDAG_COST_OPTIMAL;
+  }
 
   // Greedy upper bound from tree-optimal policy (with visited bitset deduplication)
   uint64_t visited_mask = (1ULL << root_goal_id);
@@ -1424,7 +1604,6 @@ static inline uint64_t llb_pdag_min_shared_work(const LlbProofDag* dag, uint32_t
     }
   }
 
-  // Exact branch-and-bound over alternative OR-rules to capture shared-diamond savings
   uint32_t head_first_rule[LLB_PDAG_MAX_GOALS];
   uint32_t rule_next_same_head[LLB_PDAG_MAX_RULES];
   for (uint32_t g = 0u; g < LLB_PDAG_MAX_GOALS; g++) head_first_rule[g] = UINT32_MAX;
@@ -1435,10 +1614,29 @@ static inline uint64_t llb_pdag_min_shared_work(const LlbProofDag* dag, uint32_t
     head_first_rule[h]     = r;
   }
 
-  uint32_t budget = 4096u;
+  int use_budget = (max_bnb_steps > 0u) ? 1 : 0;
+  uint32_t budget = max_bnb_steps;
+  int exhausted = 0;
   llb_pdag_bnb_shared_work(dag, head_first_rule, rule_next_same_head,
-                           (1ULL << root_goal_id), 0ULL, 0ULL, &best, &budget);
-  return best;
+                           (1ULL << root_goal_id), 0ULL, 0ULL,
+                           &best, use_budget, &budget, &exhausted);
+  *out_cost = best;
+  if (best == LLB_PDAG_COST_INF) return LLB_PDAG_COST_INFEASIBLE;
+  return exhausted ? LLB_PDAG_COST_BOUND_EXHAUSTED : LLB_PDAG_COST_OPTIMAL;
+}
+
+// Default 4,096-step status-returning evaluator + exact-completion wrapper
+static inline LlbPdagCostStatus llb_pdag_min_shared_work_status(const LlbProofDag* dag,
+                                                                uint32_t root_goal_id,
+                                                                uint64_t* out_cost) {
+  return llb_pdag_min_shared_work_bounded(dag, root_goal_id, 4096u, out_cost);
+}
+
+static inline uint64_t llb_pdag_min_shared_work(const LlbProofDag* dag, uint32_t root_goal_id) {
+  uint64_t exact_cost = LLB_PDAG_COST_INF;
+  (void)llb_pdag_min_shared_work_bounded(dag, root_goal_id, 0u /* solve to completion */,
+                                         &exact_cost);
+  return exact_cost;
 }
 
 static inline int llb_pdag_register_goal_common(LlbProofDag* dag,
@@ -1730,9 +1928,11 @@ static inline int llb_pwit_verify_and_ingest(LlbProofDag* dag,
   }
 
   // Deterministic independent obligation check: Check(g, world_cid, checker_cid, witness) == 1
-  if (llb_pdag_check_goal_witness(g, &env) != 1) {
+  int chk_rc = llb_pdag_check_goal_witness(g, &env);
+  if (chk_rc != (int)LLB_CHK_OK) {
     dag->total_checked_rejects++;
-    return LLB_PDAG_ERR_CHECK_FAILED;
+    return (chk_rc == (int)LLB_CHK_ERR_OVERFLOW) ? LLB_PDAG_ERR_OVERFLOW
+                                                 : LLB_PDAG_ERR_CHECK_FAILED;
   }
 
   // Atomic ingest into (goal_cid, world_cid)-partitioned C11 LlbEvidenceStore

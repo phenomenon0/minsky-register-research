@@ -97,13 +97,14 @@ static void init_standard_Fixtures(LlbRecurrenceGoalSpec* out_rec,
   memcpy(out_rec_true_x, TRUE_X, sizeof(TRUE_X));
 
   memset(out_rec, 0, sizeof(*out_rec));
+  llb_cid_from_domain("oecp2.problem.v1", "aime_std_problem", 16u, &out_rec->problem_cid);
   out_rec->modulus       = 1000003;
   out_rec->seed_a        = 314159;
   out_rec->mul_b         = 73;
   out_rec->mul_c         = 997;
   out_rec->target_sum    = 17 + 43 + 89 + 131 + 257 + 509; // 1046
   out_rec->target_sum_sq = 17*17 + 43*43 + 89*89 + 131*131 + 257*257 + 509*509; // 352350
-  out_rec->target_prod   = 17LL * 43LL * 89LL * 131LL * 257LL * 509LL; // 1113863274419
+  out_rec->target_prod   = 17LL * 43LL * 89LL * 131LL * 257LL * 509LL; // 1114883748677
   out_rec->n_steps       = 64u;
   *out_rec_claim         = llb_recurrence_eval_terminal_claim(out_rec, TRUE_X);
 
@@ -111,12 +112,13 @@ static void init_standard_Fixtures(LlbRecurrenceGoalSpec* out_rec,
   const char* marker = "/* === END_EDITABLE_REGION === */";
   const char* mpos   = strstr(PINNED_WORLD_C11_SRC, marker);
   const char* bug    = strstr(PINNED_WORLD_C11_SRC, "(n - 1)");
-  out_patch->world_src           = (const uint8_t*)PINNED_WORLD_C11_SRC;
-  out_patch->world_src_len       = strlen(PINNED_WORLD_C11_SRC);
-  out_patch->editable_prefix_len = (uint32_t)(mpos - PINNED_WORLD_C11_SRC);
-  out_patch->test_suite_id       = 1u;
-  *out_patch_off                 = (uint16_t)(bug - PINNED_WORLD_C11_SRC);
-  *out_patch_del                 = (uint16_t)strlen("(n - 1)");
+  out_patch->world_src             = (const uint8_t*)PINNED_WORLD_C11_SRC;
+  out_patch->world_src_len         = strlen(PINNED_WORLD_C11_SRC);
+  out_patch->editable_prefix_len   = (uint32_t)(mpos - PINNED_WORLD_C11_SRC);
+  out_patch->test_suite_id         = 1u;
+  out_patch->expected_oracle_claim = 1337ULL;
+  *out_patch_off                   = (uint16_t)(bug - PINNED_WORLD_C11_SRC);
+  *out_patch_del                   = (uint16_t)strlen("(n - 1)");
 
   // Universal conjecture P(u,v,w) == Q(u,v,w) on [1, 50]^3 that holds on ALL diagonal
   // samples u = v = w (P(t,t,t) = Q(t,t,t) = 10), fooling naive print() spot-checks,
@@ -899,6 +901,126 @@ static void run_multiprocess_society_benchmark(SocietyMetrics* m) {
              "Worker C (Refuter/Adversary) exited cleanly with status 0");
 }
 
+// ============================================================================
+// Suite 5: Astra Round 3A §5 Regression Suite (17-Goal BnB Status, i128 Overflow,
+//          Independent Patch Oracle Binding)
+// ============================================================================
+static void run_astra_round3a_regression_suite(void) {
+  // 1) Astra §5.1 Exact 17-Goal Counterexample:
+  //    Shared diamond (5,200) vs 12-node binary-choice chain (tree cost 7,200 < 9,200, 2^12 leaves).
+  LlbProofDag* dag17 = (LlbProofDag*)calloc(1u, sizeof(LlbProofDag));
+  CHECK_TRUE(dag17 != NULL, "alloc 17-goal Astra §5.1 DAG");
+  if (!dag17) return;
+  llb_pdag_init(dag17);
+
+  LlbCid wcid;
+  llb_world_compute_cid("astra_r3a_world", 15u, &wcid);
+
+  uint32_t g_sh = 0u, g_l = 0u, g_r = 0u;
+  llb_pdag_add_composite_goal(dag17, "r3a.shared", &wcid, 1ULL, &g_sh);
+  llb_pdag_add_composite_goal(dag17, "r3a.left",   &wcid, 1ULL, &g_l);
+  llb_pdag_add_composite_goal(dag17, "r3a.right",  &wcid, 1ULL, &g_r);
+  llb_pdag_add_rule(dag17, g_sh, NULL, 0u, 4000ULL, 0u, NULL);
+  llb_pdag_add_rule(dag17, g_l,  &g_sh, 1u, 500ULL, 0u, NULL);
+  llb_pdag_add_rule(dag17, g_r,  &g_sh, 1u, 500ULL, 0u, NULL);
+
+  uint32_t chain[13];
+  for (uint32_t k = 0u; k < 13u; k++) {
+    char cname[32];
+    (void)snprintf(cname, sizeof(cname), "r3a.chain.%u", k);
+    llb_pdag_add_composite_goal(dag17, cname, &wcid, 1ULL, &chain[k]);
+  }
+  llb_pdag_add_rule(dag17, chain[0], NULL, 0u, 6988ULL, 0u, NULL);
+  for (uint32_t k = 1u; k < 13u; k++) {
+    // Two binary derivation choices per chain link -> 2^12 = 4,096 chain combinations
+    llb_pdag_add_rule(dag17, chain[k], &chain[k - 1u], 1u, 1ULL, 0u, NULL);
+    llb_pdag_add_rule(dag17, chain[k], &chain[k - 1u], 1u, 2ULL, 0u, NULL);
+  }
+
+  uint32_t g_root17 = 0u;
+  llb_pdag_add_composite_goal(dag17, "r3a.root17", &wcid, 1ULL, &g_root17);
+  CHECK_TRUE(dag17->n_goals == 17u, "Astra §5.1 counterexample has exact 17 goals");
+
+  uint32_t dia_prems[2] = { g_l, g_r };
+  llb_pdag_add_rule(dag17, g_root17, dia_prems,   2u, 200ULL, 0u, NULL); // tree=9200, shared=5200
+  llb_pdag_add_rule(dag17, g_root17, &chain[12], 1u, 200ULL, 0u, NULL); // tree=7200, shared=7200
+
+  uint64_t capped_cost = 0ULL, exact_cost = 0ULL;
+  LlbPdagCostStatus capped_st = llb_pdag_min_shared_work_status(dag17, g_root17, &capped_cost);
+  LlbPdagCostStatus exact_st  = llb_pdag_min_shared_work_bounded(dag17, g_root17, 0u, &exact_cost);
+  CHECK_TRUE(capped_st == LLB_PDAG_COST_BOUND_EXHAUSTED && capped_cost == 7200ULL,
+             "4096-step BnB cap explicitly reports LLB_PDAG_COST_BOUND_EXHAUSTED on 17-goal DAG");
+  CHECK_TRUE(exact_st == LLB_PDAG_COST_OPTIMAL && exact_cost == 5200ULL &&
+             llb_pdag_min_shared_work(dag17, g_root17) == 5200ULL,
+             "complete solve reports LLB_PDAG_COST_OPTIMAL and finds exact 5200 < 7200");
+  free(dag17);
+
+  // 2) Astra §5.2a Signed __int128 Overflow Rejection Without UB:
+  {
+    LlbRecurrenceGoalSpec ov_rec;
+    memset(&ov_rec, 0, sizeof(ov_rec));
+    ov_rec.modulus       = INT64_MAX;
+    ov_rec.seed_a        = 1;
+    ov_rec.mul_b         = 1;
+    ov_rec.mul_c         = 1;
+    ov_rec.target_sum    = 100;
+    ov_rec.target_sum_sq = 100;
+    ov_rec.target_prod   = 100;
+    ov_rec.n_steps       = 4u;
+
+    // Six strictly increasing values around 2^30 -> product ~ 2^180 >> 2^127 (INT128_MAX)!
+    int64_t big_x[6] = {
+      (1LL << 30) + 1LL, (1LL << 30) + 2LL, (1LL << 30) + 3LL,
+      (1LL << 30) + 4LL, (1LL << 30) + 5LL, (1LL << 30) + 6LL
+    };
+    uint8_t ov_payload[LLB_PWIT_CERT_WIRE_BYTES];
+    memset(ov_payload, 0, sizeof(ov_payload));
+    llb_recurrence_pack_witness_body(big_x, ov_payload);
+    CHECK_TRUE(llb_check_recurrence_cert(&ov_rec, 0ULL, (uint32_t)LLB_EV_VERIFIED_SUPPORT,
+                                         ov_payload, LLB_PWIT_CERT_WIRE_BYTES)
+                   == (int)LLB_CHK_ERR_OVERFLOW,
+               "6-tuple product > INT128_MAX fails closed with LLB_CHK_ERR_OVERFLOW (0 UB)");
+
+    // Polynomial cubic term (2^45)^3 = 2^135 >> 2^127 (INT128_MAX)!
+    LlbCounterexampleGoalSpec ov_cex;
+    memset(&ov_cex, 0, sizeof(ov_cex));
+    ov_cex.dom_min         = 1;
+    ov_cex.dom_max         = (1LL << 50);
+    ov_cex.c_u3            = 1;
+    ov_cex.target_claim_id = 777ULL;
+    int64_t p_out = 0, q_out = 0;
+    CHECK_TRUE(llb_counterexample_eval_pq(&ov_cex, (1LL << 45), 1, 1, &p_out, &q_out)
+                   == (int)LLB_CHK_ERR_OVERFLOW,
+               "polynomial cube > INT128_MAX fails closed with LLB_CHK_ERR_OVERFLOW (0 UB)");
+  }
+
+  // 3) Astra §5.2b Independent Expected Oracle Binding in LLB_CHK_PATCH_BUILD_TEST:
+  //    Piecewise patch `(n<20?(n*(n+1))/2+1127:9999)` passes n=1,10,15 and prints CAND_ORACLE=9999
+  //    with sender claiming claim_id=9999, yet MUST fail closed against expected_oracle_claim=1337!
+  {
+    LlbRecurrenceGoalSpec rec_s;
+    int64_t tx[6];
+    uint64_t rclaim = 0ULL;
+    LlbPatchBuildGoalSpec patch_s;
+    uint16_t poff = 0u, pdel = 0u;
+    LlbCounterexampleGoalSpec cex_s;
+    init_standard_Fixtures(&rec_s, tx, &rclaim, &patch_s, &poff, &pdel, &cex_s);
+
+    LlbCid pwcid;
+    llb_world_compute_cid(patch_s.world_src, patch_s.world_src_len, &pwcid);
+    uint8_t spoof_payload[LLB_PWIT_CERT_WIRE_BYTES];
+    memset(spoof_payload, 0, sizeof(spoof_payload));
+    CHECK_TRUE(llb_patch_pack_witness_body(&patch_s, poff, pdel,
+                                           "(n<20?(n*(n+1))/2+1127:9999)",
+                                           spoof_payload) == LLB_PDAG_OK,
+               "pack piecewise oracle-spoofing patch");
+    CHECK_TRUE(llb_check_patch_build_test(&patch_s, &pwcid, 9999ULL,
+                                          (uint32_t)LLB_EV_VERIFIED_SUPPORT,
+                                          spoof_payload, LLB_PWIT_CERT_WIRE_BYTES) == 0,
+               "self-consistent wrong oracle 9999 != expected_oracle_claim 1337 rejected");
+  }
+}
+
 int main(int argc, char** argv) {
   const char* json_out_path = (argc > 1) ? argv[1] : NULL;
 
@@ -912,6 +1034,7 @@ int main(int argc, char** argv) {
   run_adversarial_tamper_and_fake_print_suite(&bits_tested, &bits_rejected,
                                               &fakes_tested, &fakes_rejected);
   run_multiprocess_society_benchmark(&sm);
+  run_astra_round3a_regression_suite();
 
   printf("=== W3 Backward Proof Obligations & 232 B OECP-2 Proof Witnesses ===\n");
   printf("  Wire size:             %u B (32 hdr + 32 goal + 32 world + 32 checker + 40 ev + 64 cert)\n",

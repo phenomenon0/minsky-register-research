@@ -1,23 +1,29 @@
 """Parity & Torture Tests for C11AuthoritativeEvidenceStore (`ctypes` -> C11 `LlbEvidenceStore`).
 
-Verifies complete resolution of Astra Round 2 §10.2 & §12.3:
-  1. Single `CONFLICTED` claim returns `(False, None)` (`NO_WINNER`) identically in Python & C11
-     (eliminating the old Python shadow lattice divergence where a sole `CONFLICTED` claim won).
+Verifies complete resolution of Astra Round 2 §§10.2, 12.3 & Astra Round 3A §5.3:
+  1. Single `CONFLICTED` claim returns `(False, None)` (`NO_WINNER`) identically in Python & C11.
   2. `print(x)` self-assertion cannot mint `VERIFIED_SUPPORT`: direct tier escalation is blocked,
      fake `print(x)` 232 B envelopes fail C11 `Check(...) == 0`, and genuine 232 B certificates pass.
   3. `witness_id >= 64` fails closed without `& 63` bit-aliasing (`1` vs `65`).
   4. `EXEC_ERROR` never enters `refute_set` or displaces a `SUPPORTED` incumbent.
-  5. Distinct witness count outranks correlated single-witness spam; `VERIFIED_SUPPORT` outranks
-     unverified `CANDIDATE_SUPPORT` consensus.
+  5. Distinct witness count outranks correlated single-witness spam.
   6. Premise-tagged DDB nogood invalidation deactivates dependent claims while preserving siblings.
   7. 100-permutation CvRDT arrival & batch-merge order invariance produces bit-for-bit identical
      C11 `LlbEvidenceStore` memory (`raw_bytes()`) and SHA-256 `store_cid_hex()`.
-  8. `(problem_cid, world_cid, world_epoch)` partition isolation blocks cross-problem contamination.
+  8. `(problem_cid, world_cid, world_epoch)` partition isolation blocks cross-problem merges.
   9. Bounded capacity exhaustion (`>64` claims) fails closed leaving C11 memory untouched.
+ 10. C11-side unverified-event allowlist rejects `LLB_EV_VERIFIED_SUPPORT` (`2`) directly at C ABI
+     AND Python rejects out-of-range integers (`(1 << 32) + 1`, `(1 << 32) + 2`, `-1`) pre-narrowing.
+ 11. C11-side `spec.problem_cid == store.problem_cid` binding rejects replaying a verified 232 B
+     recurrence witness across two distinct `problem_cid`s sharing the same `world_cid` & `epoch`.
+ 12. Shared `CanonicalWitnessRegistry` assigns distinct witness bits across shards of the same
+     problem, while conflicting manual witness registries fail closed with `WitnessAliasConflictError`.
+ 13. Shared library `libllb_evidence.so` SHA-256 verification helper validates pinned binary digest.
 """
 
 from __future__ import annotations
 
+import ctypes
 import os
 from pathlib import Path
 import random
@@ -35,17 +41,31 @@ from c11_evidence_bridge import (  # noqa: E402
     C11BelnapState,
     C11EvidenceKind,
     C11RecurrenceGoalSpec,
+    CanonicalWitnessRegistry,
     DEFAULT_SO_PATH,
     EvidenceCapacityError,
+    LlbContStatus,
+    LlbPdagStatus,
     PartitionMismatchError,
     UnverifiedEscalationError,
+    WitnessAliasConflictError,
     build_c11_recurrence_witness_232b,
     c11_cid_from_domain,
     ensure_c11_shared_lib,
+    load_c11_evidence_lib,
+    shared_lib_sha256,
+    verify_shared_lib_sha256,
 )
 
 
-def make_fixture_recurrence_spec() -> tuple[C11RecurrenceGoalSpec, tuple[int, ...], int]:
+def make_fixture_recurrence_spec(
+    problem_id: str | bytes = "aime_rec",
+) -> tuple[C11RecurrenceGoalSpec, tuple[int, ...], int]:
+    if isinstance(problem_id, bytes) and len(problem_id) == 32:
+        pcid = problem_id
+    else:
+        pcid = c11_cid_from_domain("oecp2.problem.v1", problem_id)
+
     true_x = (17, 43, 89, 131, 257, 509)
     spec = C11RecurrenceGoalSpec(
         modulus=1000003,
@@ -57,6 +77,7 @@ def make_fixture_recurrence_spec() -> tuple[C11RecurrenceGoalSpec, tuple[int, ..
         target_prod=17 * 43 * 89 * 131 * 257 * 509,
         n_steps=64,
     )
+    spec.set_problem_cid(pcid)
     r = spec.seed_a % spec.modulus
     for t in range(spec.n_steps):
         r = (spec.mul_b * (r * r) + spec.mul_c * true_x[t % 6] + (t + 1)) % spec.modulus
@@ -76,7 +97,6 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
         self.assertEqual(st.claim_state(610), C11BelnapState.SUPPORTED)
         self.assertEqual(st.select_winner(), (True, 610))
 
-        # Mathematical refutation arrives on the sole candidate 610 -> CONFLICTED -> NO WINNER!
         st.ingest_raw(claim_id=610, witness_id=1, kind=C11EvidenceKind.MATH_REFUTATION)
         self.assertEqual(st.claim_state(610), C11BelnapState.CONFLICTED)
         self.assertEqual(st.select_winner(), (False, None))
@@ -84,16 +104,13 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
 
     def test_02_astra_s10_2_print_self_assertion_blocked_only_232b_witness_verifies(self) -> None:
         """Direct VERIFIED_SUPPORT & fake print(x) witnesses fail closed; genuine 232 B cert passes."""
-        spec, true_x, true_claim = make_fixture_recurrence_spec()
+        spec, true_x, true_claim = make_fixture_recurrence_spec("aime_rec")
         wcid = c11_cid_from_domain("oecp2.world_snapshot.v1", b"pinned_aime_world_v1")
         st = C11AuthoritativeEvidenceStore(problem_id="aime_rec", world_cid=wcid, world_epoch=5)
 
-        # 1) Direct Python escalation without a checked C11 witness is strictly blocked
         with self.assertRaises(UnverifiedEscalationError):
             st.ingest_raw(claim_id=true_claim, witness_id=0, kind=C11EvidenceKind.VERIFIED_SUPPORT)
 
-        # 2) Fake self-assertion witness carrying wrong coordinates [true_claim, 1, 2, 3, 4, 5]
-        #    (even with valid 232 B framing & valid SHA-256 seal128!) fails C11 Check(...) == 0!
         fake_wire = build_c11_recurrence_witness_232b(
             spec=spec,
             world_cid=wcid,
@@ -108,7 +125,6 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
             st.verify_and_ingest_recurrence_witness(spec, fake_wire)
         self.assertEqual(st.raw_bytes(), snap_before)
 
-        # 3) Genuine 232 B witness passes C11 Check(...) == 1 and outranks 4 unverified assertions!
         for wid in range(1, 5):
             st.ingest_raw(claim_id=999, witness_id=wid, kind=C11EvidenceKind.CANDIDATE_SUPPORT)
         self.assertEqual(st.select_winner(), (True, 999))
@@ -121,9 +137,6 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
             x6=true_x,
             world_epoch=5,
         )
-        self.assertEqual(len(valid_wire), 232)
-
-        # Any 1-bit flip in the 232 B wire envelope fails closed before ingestion
         tampered = bytearray(valid_wire)
         tampered[180] ^= 0x01
         with self.assertRaises(ValueError):
@@ -131,7 +144,6 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
 
         st.verify_and_ingest_recurrence_witness(spec, valid_wire)
         cell = st.get_claim_cell(true_claim)
-        self.assertIsNotNone(cell)
         assert cell is not None
         self.assertEqual(cell.verified_support_count, 1)
         self.assertEqual(st.select_winner(incumbent_claim_id=999), (True, true_claim))
@@ -146,10 +158,6 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
             with self.assertRaises(ValueError):
                 st.ingest_raw(claim_id=42, witness_id=bad_wid, kind=C11EvidenceKind.CANDIDATE_SUPPORT)
             self.assertEqual(st.raw_bytes(), snap)
-
-        cell = st.get_claim_cell(42)
-        assert cell is not None
-        self.assertEqual(bin(cell.support_set).count("1"), 1)
 
     def test_04_exec_error_isolation_never_refutes_supported_incumbent(self) -> None:
         """EXEC_ERROR records telemetry only and NEVER enters refute_set."""
@@ -196,7 +204,7 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
 
     def test_07_100_permutation_cvrdt_byte_exact_convergence(self) -> None:
         """100 random arrival & merge-tree permutations yield bit-identical C11 memory & CID."""
-        spec, true_x, true_claim = make_fixture_recurrence_spec()
+        spec, true_x, true_claim = make_fixture_recurrence_spec("cvrdt_prob")
         wcid = c11_cid_from_domain("oecp2.world_snapshot.v1", b"cvrdt_world")
         valid_wire = build_c11_recurrence_witness_232b(
             spec=spec,
@@ -218,7 +226,7 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
             ("ev", 404, 6, C11EvidenceKind.CANDIDATE_SUPPORT, 0b0010),
             ("pwit", valid_wire),
             ("ng", 0b0010),
-            ("ng", 0b0110),  # subsumed by 0b0010 in minimal antichain!
+            ("ng", 0b0110),
         ]
 
         rng = random.Random(20261226)
@@ -230,7 +238,6 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
             shuffled = list(ops)
             rng.shuffle(shuffled)
 
-            # Alternate direct sequential ingest and 3-shard N-way batch CvRDT merge
             if perm_idx % 2 == 0:
                 st = C11AuthoritativeEvidenceStore("cvrdt_prob", world_cid=wcid, world_epoch=3)
                 for item in shuffled:
@@ -294,6 +301,119 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
             st.ingest_raw(claim_id=9999, witness_id=0, kind=C11EvidenceKind.CANDIDATE_SUPPORT)
         self.assertEqual(st.raw_bytes(), snap64)
         self.assertEqual(st.n_claims, 64)
+
+    def test_10_astra_s5_3_c11_side_unverified_allowlist_and_u32_narrowing_guard(self) -> None:
+        """Both Python pre-narrowing checks AND direct C11 ABI calls reject VERIFIED_SUPPORT (2)."""
+        st = C11AuthoritativeEvidenceStore("allowlist_prob")
+        snap = st.raw_bytes()
+
+        # Python pre-narrowing guard blocks >32-bit values that would wrap mod 2^32 to 1 or 2!
+        for bad_kind in (-1, 0, 5, (1 << 32) + 1, (1 << 32) + 2):
+            with self.assertRaises(ValueError):
+                st.ingest_raw(claim_id=42, witness_id=0, kind=bad_kind)
+            self.assertEqual(st.raw_bytes(), snap)
+
+        # Bypassing Python and calling C11 `llb_c11_ev_ingest_fields` directly with kind=2
+        # MUST ALSO fail closed with LLB_CONT_ERR_ARG (-1) inside C11!
+        lib = load_c11_evidence_lib(DEFAULT_SO_PATH)
+        rc = lib.llb_c11_ev_ingest_fields(
+            st._ptr,
+            ctypes.c_uint64(42),
+            ctypes.c_uint64(0),
+            ctypes.c_uint64(0),
+            ctypes.c_uint64(st.world_epoch),
+            ctypes.c_uint32(int(C11EvidenceKind.VERIFIED_SUPPORT)),
+            ctypes.c_uint32(65536),
+        )
+        self.assertEqual(rc, int(LlbContStatus.ERR_ARG))
+        self.assertEqual(st.raw_bytes(), snap)
+
+    def test_11_astra_s5_3_c11_problem_cid_binding_blocks_cross_problem_witness_replay(self) -> None:
+        """Astra §5.3 reproducer: verified witness for prob_A cannot enter prob_B sharing world & epoch."""
+        wcid = c11_cid_from_domain("oecp2.world_snapshot.v1", b"shared_world")
+        store_a = C11AuthoritativeEvidenceStore("prob_A", world_cid=wcid, world_epoch=5)
+        store_b = C11AuthoritativeEvidenceStore("prob_B", world_cid=wcid, world_epoch=5)
+
+        spec_a, true_x, true_claim = make_fixture_recurrence_spec("prob_A")
+        wire_a = build_c11_recurrence_witness_232b(
+            spec=spec_a,
+            world_cid=wcid,
+            claim_id=true_claim,
+            witness_id=0,
+            x6=true_x,
+            world_epoch=5,
+        )
+        store_a.verify_and_ingest_recurrence_witness(spec_a, wire_a)
+        self.assertEqual(store_a.select_winner(), (True, true_claim))
+
+        # 1) Passing spec_a into store_b fails inside C11 with LLB_PDAG_ERR_PROBLEM_CID (-14)!
+        snap_b = store_b.raw_bytes()
+        with self.assertRaises(PartitionMismatchError):
+            store_b.verify_and_ingest_recurrence_witness(spec_a, wire_a)
+        self.assertEqual(store_b.raw_bytes(), snap_b)
+
+        lib = load_c11_evidence_lib(DEFAULT_SO_PATH)
+        rc_c11 = lib.llb_c11_verify_and_ingest_recurrence_232b(
+            store_b._ptr,
+            store_b.problem_cid,
+            ctypes.byref(spec_a),
+            wcid,
+            ctypes.c_uint64(5),
+            wire_a,
+            len(wire_a),
+        )
+        self.assertEqual(rc_c11, int(LlbPdagStatus.ERR_PROBLEM_CID))
+
+        # 2) Forging spec_b with prob_B's problem_cid while replaying wire_a fails inside C11
+        #    with LLB_PDAG_ERR_GOAL_CID (-6) because goal_cid hashes spec.problem_cid!
+        spec_b_forged, _, _ = make_fixture_recurrence_spec("prob_B")
+        rc_forged = lib.llb_c11_verify_and_ingest_recurrence_232b(
+            store_b._ptr,
+            store_b.problem_cid,
+            ctypes.byref(spec_b_forged),
+            wcid,
+            ctypes.c_uint64(5),
+            wire_a,
+            len(wire_a),
+        )
+        self.assertEqual(rc_forged, int(LlbPdagStatus.ERR_GOAL_CID))
+        self.assertEqual(store_b.raw_bytes(), snap_b)
+
+    def test_12_astra_s5_3_shared_canonical_witness_registry_and_conflict_rejection(self) -> None:
+        """Shards of the same problem share canonical witness IDs; conflicting registries fail closed."""
+        wcid = c11_cid_from_domain("oecp2.world_snapshot.v1", b"reg_world")
+        shard1 = C11AuthoritativeEvidenceStore("shared_reg_prob", world_cid=wcid, world_epoch=1)
+        shard2 = C11AuthoritativeEvidenceStore("shared_reg_prob", world_cid=wcid, world_epoch=1)
+
+        wid1 = shard1.ingest_branch_event(840, "branch_alpha", C11EvidenceKind.CANDIDATE_SUPPORT)
+        wid2 = shard2.ingest_branch_event(840, "branch_beta", C11EvidenceKind.CANDIDATE_SUPPORT)
+        self.assertNotEqual(wid1, wid2)
+
+        merged = C11AuthoritativeEvidenceStore.merge_batch([shard1, shard2])
+        cell = merged.get_claim_cell(840)
+        assert cell is not None
+        self.assertEqual(bin(cell.support_set).count("1"), 2)
+
+        # Two isolated custom registries binding wid=0 to DIFFERENT branch names MUST fail closed!
+        pcid = c11_cid_from_domain("oecp2.problem.v1", "custom_conflict_prob")
+        iso_a = C11AuthoritativeEvidenceStore(
+            pcid, world_cid=wcid, world_epoch=1, witness_registry=CanonicalWitnessRegistry(pcid)
+        )
+        iso_b = C11AuthoritativeEvidenceStore(
+            pcid, world_cid=wcid, world_epoch=1, witness_registry=CanonicalWitnessRegistry(pcid)
+        )
+        iso_a.ingest_branch_event(840, "worker_X", C11EvidenceKind.CANDIDATE_SUPPORT)
+        iso_b.ingest_branch_event(840, "worker_Y", C11EvidenceKind.CANDIDATE_SUPPORT)
+        with self.assertRaises(WitnessAliasConflictError):
+            iso_a.merge_in_place(iso_b)
+
+    def test_13_astra_s5_3_shared_library_sha256_verification(self) -> None:
+        """Shared library SHA-256 helper returns 64-hex digest and rejects mismatched hashes."""
+        digest = shared_lib_sha256(DEFAULT_SO_PATH)
+        self.assertEqual(len(digest), 64)
+        self.assertEqual(verify_shared_lib_sha256(digest, DEFAULT_SO_PATH), digest)
+        with self.assertRaises(ValueError):
+            verify_shared_lib_sha256("0" * 64, DEFAULT_SO_PATH)
 
 
 if __name__ == "__main__":

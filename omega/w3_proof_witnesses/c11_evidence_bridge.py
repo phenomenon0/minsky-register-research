@@ -1,15 +1,17 @@
 """Single-Authority C11 LlbEvidenceStore ctypes Bridge & 232 B Proof Witness Verifier.
 
-Resolves Astra Round 2 §10.2 & §12.3:
-  1. Eliminates the divergent Python Belnap lattice (`minsky_cognition.py:BelnapEvidenceLattice`,
-     which previously admitted a single `CONFLICTED` claim as a winner). Python now allocates and
-     mutates the exact C11 `LlbEvidenceStore` (`llb_continuation.h` @ `539f93f`) via `ctypes`.
-  2. Eliminates `print(x)` self-assertion tier escalation: `VERIFIED_SUPPORT` CANNOT be minted via
-     raw `ingest_unverified(...)` / `add_event(...)` — it can ONLY enter the C11 store by passing a
-     `232 B` `OECP-2` Transferable Proof Witness Envelope through C11 `Check(g, world, checker, w) == 1`.
-  3. Enforces `(problem_cid, world_cid, world_id)` partition binding, bijective witness-bit
-     allocation (`0 <= witness_id < 64`, zero `& 63` aliasing), and atomic fail-closed capacity
-     handling (`LLB_CONT_ERR_CAPACITY = -15` leaves store bytes untouched).
+Resolves Astra Round 2 §§10.2, 12.3 & Astra Round 3A §5.3:
+  1. Single C11 Belnap/CvRDT Authority: Python allocates and mutates the exact C11
+     `LlbEvidenceStore` (`llb_continuation.h` @ `539f93f`) via `ctypes` (`CONFLICTED -> NO_WINNER`).
+  2. Dual Python + C11 Unverified-Ingestion Allowlist: raw event ingestion validates 32/64-bit ABI
+     integer ranges BEFORE narrowing and enforces `{CANDIDATE_SUPPORT, MATH_REFUTATION, EXEC_ERROR}`
+     at BOTH Python and C11 (`llb_c11_ev_ingest_fields`) boundaries.
+  3. C11 Problem-Bound Proof Verification: `C11RecurrenceGoalSpec` embeds `problem_cid[32]`, and
+     `llb_c11_verify_and_ingest_recurrence_232b` enforces `spec.problem_cid == store.problem_cid`
+     directly inside C11 before computing `goal_cid` and running `Check(...) == LLB_CHK_OK`.
+  4. Shared Canonical Witness Registry: stores sharing a `problem_cid` share a canonical bijective
+     `branch_id <-> witness_id` (`0..63`) registry by default, and merges fail closed if any two
+     stores ever carry conflicting `witness_id -> branch_id` bindings.
 """
 
 from __future__ import annotations
@@ -17,7 +19,7 @@ from __future__ import annotations
 import ctypes
 from dataclasses import dataclass
 from enum import IntEnum
-import os
+import hashlib
 from pathlib import Path
 import subprocess
 from typing import Sequence
@@ -26,6 +28,9 @@ from typing import Sequence
 DEFAULT_BUILD_DIR = Path("/tmp/minsky-omega-build/w3-proof-witnesses")
 DEFAULT_SO_PATH = DEFAULT_BUILD_DIR / "libllb_evidence.so"
 THIS_DIR = Path(__file__).resolve().parent
+
+_U32_MAX = 0xFFFFFFFF
+_U64_MAX = 0xFFFFFFFFFFFFFFFF
 
 
 class LlbContStatus(IntEnum):
@@ -49,6 +54,8 @@ class LlbPdagStatus(IntEnum):
     ERR_INTEGRITY = -10
     ERR_CHECK_FAILED = -11
     ERR_IO = -12
+    ERR_OVERFLOW = -13
+    ERR_PROBLEM_CID = -14
 
 
 class C11BelnapState(IntEnum):
@@ -65,6 +72,15 @@ class C11EvidenceKind(IntEnum):
     EXEC_ERROR = 4
 
 
+_UNVERIFIED_KIND_ALLOWLIST = frozenset(
+    {
+        int(C11EvidenceKind.CANDIDATE_SUPPORT),
+        int(C11EvidenceKind.MATH_REFUTATION),
+        int(C11EvidenceKind.EXEC_ERROR),
+    }
+)
+
+
 class PartitionMismatchError(ValueError):
     """Raised when merging or ingesting across distinct (problem_cid, world_cid) partitions."""
 
@@ -75,6 +91,10 @@ class UnverifiedEscalationError(PermissionError):
 
 class EvidenceCapacityError(RuntimeError):
     """Raised when C11 LlbEvidenceStore hits bounded capacity (256 atoms / 64 claims / 64 nogoods)."""
+
+
+class WitnessAliasConflictError(ValueError):
+    """Raised when merging stores whose witness registries map the same witness_id to distinct branches."""
 
 
 class _C11ClaimCellStruct(ctypes.Structure):
@@ -98,6 +118,7 @@ class _C11ClaimCellStruct(ctypes.Structure):
 
 class C11RecurrenceGoalSpec(ctypes.Structure):
     _fields_ = [
+        ("problem_cid", ctypes.c_uint8 * 32),
         ("modulus", ctypes.c_int64),
         ("seed_a", ctypes.c_int64),
         ("mul_b", ctypes.c_int64),
@@ -107,6 +128,15 @@ class C11RecurrenceGoalSpec(ctypes.Structure):
         ("target_prod", ctypes.c_int64),
         ("n_steps", ctypes.c_uint32),
     ]
+
+    def set_problem_cid(self, problem_cid: bytes) -> None:
+        if len(problem_cid) != 32:
+            raise ValueError("problem_cid must be exact 32-byte SHA-256 CID")
+        for idx, b in enumerate(problem_cid):
+            self.problem_cid[idx] = b
+
+    def get_problem_cid(self) -> bytes:
+        return bytes(self.problem_cid)
 
 
 @dataclass(frozen=True)
@@ -127,7 +157,82 @@ class ClaimCellView:
     invalidated_count: int
 
 
+class CanonicalWitnessRegistry:
+    """Bijective problem-scoped witness allocator (`0 <= witness_id < 64`), zero bit-aliasing."""
+
+    MAX_WITNESSES = 64
+
+    def __init__(self, problem_cid: bytes) -> None:
+        if len(problem_cid) != 32:
+            raise ValueError("problem_cid must be exact 32-byte SHA-256 CID")
+        self.problem_cid = bytes(problem_cid)
+        self._branch_to_wid: dict[str, int] = {}
+        self._wid_to_branch: dict[int, str] = {}
+
+    def register(self, branch_id: str) -> int:
+        if not isinstance(branch_id, str) or not branch_id:
+            raise ValueError("branch_id must be a non-empty string")
+        existing = self._branch_to_wid.get(branch_id)
+        if existing is not None:
+            return existing
+        wid = len(self._branch_to_wid)
+        if wid >= self.MAX_WITNESSES:
+            raise EvidenceCapacityError(
+                f"Witness registry full ({self.MAX_WITNESSES}); refusing modulo aliasing for {branch_id!r}"
+            )
+        self._branch_to_wid[branch_id] = wid
+        self._wid_to_branch[wid] = branch_id
+        return wid
+
+    def bind_explicit(self, witness_id: int, branch_id: str) -> None:
+        existing_branch = self._wid_to_branch.get(witness_id)
+        if existing_branch is not None and existing_branch != branch_id:
+            raise WitnessAliasConflictError(
+                f"witness_id={witness_id} already bound to {existing_branch!r}, cannot rebind to {branch_id!r}"
+            )
+        existing_wid = self._branch_to_wid.get(branch_id)
+        if existing_wid is not None and existing_wid != witness_id:
+            raise WitnessAliasConflictError(
+                f"branch_id={branch_id!r} already bound to witness_id={existing_wid} != {witness_id}"
+            )
+        self._wid_to_branch[witness_id] = branch_id
+        self._branch_to_wid[branch_id] = witness_id
+
+    def snapshot_wid_map(self) -> dict[int, str]:
+        return dict(self._wid_to_branch)
+
+
 _LIB_CACHE: dict[Path, ctypes.CDLL] = {}
+_SHARED_WITNESS_REGISTRIES: dict[bytes, CanonicalWitnessRegistry] = {}
+
+
+def get_shared_witness_registry(problem_cid: bytes) -> CanonicalWitnessRegistry:
+    reg = _SHARED_WITNESS_REGISTRIES.get(problem_cid)
+    if reg is None:
+        reg = CanonicalWitnessRegistry(problem_cid)
+        _SHARED_WITNESS_REGISTRIES[problem_cid] = reg
+    return reg
+
+
+def shared_lib_sha256(so_path: Path | str = DEFAULT_SO_PATH) -> str:
+    resolved = ensure_c11_shared_lib(so_path).resolve()
+    return hashlib.sha256(resolved.read_bytes()).hexdigest()
+
+
+def verify_shared_lib_sha256(expected_hex: str, so_path: Path | str = DEFAULT_SO_PATH) -> str:
+    actual = shared_lib_sha256(so_path)
+    if actual != expected_hex.lower():
+        raise ValueError(f"Shared library SHA-256 mismatch: actual={actual} != expected={expected_hex}")
+    return actual
+
+
+def _require_int_in_range(name: str, val: int, lo: int, hi: int) -> int:
+    if isinstance(val, bool) or not isinstance(val, int):
+        raise TypeError(f"{name} must be an int, got {type(val).__name__}")
+    iv = int(val)
+    if iv < lo or iv > hi:
+        raise ValueError(f"{name}={iv} outside representable C ABI range [{lo}, {hi}]")
+    return iv
 
 
 def ensure_c11_shared_lib(so_path: Path | str = DEFAULT_SO_PATH) -> Path:
@@ -228,7 +333,7 @@ def load_c11_evidence_lib(so_path: Path | str = DEFAULT_SO_PATH) -> ctypes.CDLL:
     lib.llb_c11_ev_n_nogoods.restype = ctypes.c_uint32
 
     lib.llb_c11_ev_compute_cid.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
-    lib.llb_c11_ev_compute_cid.restype = None
+    lib.llb_c11_ev_compute_cid.restype = ctypes.c_int
 
     lib.llb_c11_cid_from_domain.argtypes = [
         ctypes.c_char_p,
@@ -253,6 +358,7 @@ def load_c11_evidence_lib(so_path: Path | str = DEFAULT_SO_PATH) -> ctypes.CDLL:
 
     lib.llb_c11_verify_and_ingest_recurrence_232b.argtypes = [
         ctypes.c_void_p,
+        ctypes.c_char_p,
         ctypes.POINTER(C11RecurrenceGoalSpec),
         ctypes.c_char_p,
         ctypes.c_uint64,
@@ -298,6 +404,12 @@ def build_c11_recurrence_witness_232b(
         raise ValueError("world_cid must be 32 bytes")
     if len(x6) != 6:
         raise ValueError("x6 must have 6 integer elements")
+    _require_int_in_range("claim_id", claim_id, 0, _U64_MAX)
+    _require_int_in_range("witness_id", witness_id, 0, _U64_MAX)
+    _require_int_in_range("request_id", request_id, 0, _U64_MAX)
+    _require_int_in_range("world_epoch", world_epoch, 0, _U64_MAX)
+    _require_int_in_range("premise_mask", premise_mask, 0, _U64_MAX)
+
     lib = load_c11_evidence_lib(so_path)
     arr = (ctypes.c_int64 * 6)(*(int(v) for v in x6))
     out = ctypes.create_string_buffer(232)
@@ -327,6 +439,7 @@ class C11AuthoritativeEvidenceStore:
         problem_id: str | bytes = "default_problem",
         world_cid: bytes | None = None,
         world_epoch: int = 1,
+        witness_registry: CanonicalWitnessRegistry | None = None,
         so_path: Path | str = DEFAULT_SO_PATH,
     ) -> None:
         self._so_path = Path(so_path)
@@ -337,7 +450,7 @@ class C11AuthoritativeEvidenceStore:
         self._lib.llb_c11_ev_init(self._ptr)
 
         if isinstance(problem_id, bytes) and len(problem_id) == 32:
-            self.problem_cid = problem_id
+            self.problem_cid = bytes(problem_id)
         else:
             self.problem_cid = c11_cid_from_domain("oecp2.problem.v1", problem_id, self._so_path)
 
@@ -348,8 +461,14 @@ class C11AuthoritativeEvidenceStore:
                 raise ValueError("world_cid must be exact 32-byte SHA-256 CID")
             self.world_cid = bytes(world_cid)
 
-        self.world_epoch = int(world_epoch)
-        self._branch_to_witness: dict[str, int] = {}
+        self.world_epoch = _require_int_in_range("world_epoch", world_epoch, 0, _U64_MAX)
+        if witness_registry is None:
+            self.witness_registry = get_shared_witness_registry(self.problem_cid)
+        else:
+            if witness_registry.problem_cid != self.problem_cid:
+                raise PartitionMismatchError("witness_registry.problem_cid mismatches store.problem_cid")
+            self.witness_registry = witness_registry
+        self._local_wid_to_branch: dict[int, str] = {}
 
     @property
     def n_atoms(self) -> int:
@@ -368,23 +487,17 @@ class C11AuthoritativeEvidenceStore:
 
     def store_cid(self) -> bytes:
         out = ctypes.create_string_buffer(32)
-        self._lib.llb_c11_ev_compute_cid(self._ptr, out)
+        rc = self._lib.llb_c11_ev_compute_cid(self._ptr, out)
+        if rc != int(LlbContStatus.OK):
+            raise RuntimeError(f"llb_c11_ev_compute_cid failed with rc={rc}")
         return out.raw
 
     def store_cid_hex(self) -> str:
         return self.store_cid().hex()
 
     def register_branch_witness(self, branch_id: str) -> int:
-        """Bijective witness allocator (`0 <= witness_id < 64`), zero bit-aliasing."""
-        existing = self._branch_to_witness.get(branch_id)
-        if existing is not None:
-            return existing
-        wid = len(self._branch_to_witness)
-        if wid >= self.MAX_WITNESSES:
-            raise EvidenceCapacityError(
-                f"Witness registry full ({self.MAX_WITNESSES}); refusing modulo aliasing for {branch_id!r}"
-            )
-        self._branch_to_witness[branch_id] = wid
+        wid = self.witness_registry.register(branch_id)
+        self._local_wid_to_branch[wid] = branch_id
         return wid
 
     def _check_status(self, rc: int) -> None:
@@ -405,30 +518,36 @@ class C11AuthoritativeEvidenceStore:
     ) -> None:
         """Ingests a non-VERIFIED_SUPPORT event into C11 LlbEvidenceStore.
 
-        `VERIFIED_SUPPORT` is strictly blocked here — callers MUST supply a checked 232 B
-        proof witness envelope via `verify_and_ingest_recurrence_witness(...)` so `print(x)`
-        self-assertions can never escalate to `VERIFIED_SUPPORT` (Astra Round 2 §10.2).
+        Validates integer ranges BEFORE C ABI narrowing and enforces the unverified-event
+        allowlist `{CANDIDATE_SUPPORT, MATH_REFUTATION, EXEC_ERROR}` at both Python and C11!
         """
-        if int(kind) == int(C11EvidenceKind.VERIFIED_SUPPORT):
+        ikind = _require_int_in_range("kind", int(kind) if isinstance(kind, C11EvidenceKind) else kind, 0, _U32_MAX)
+        if ikind == int(C11EvidenceKind.VERIFIED_SUPPORT):
             raise UnverifiedEscalationError(
                 "Direct VERIFIED_SUPPORT ingestion is forbidden; pass a 232 B OECP-2 proof witness "
                 "through C11 Check(g, world_cid, checker_cid, witness) == 1."
             )
-        if claim_id < 0 or witness_id < 0:
-            raise ValueError("claim_id and witness_id must be non-negative")
-        wid_world = self.world_epoch if world_id is None else int(world_id)
+        if ikind not in _UNVERIFIED_KIND_ALLOWLIST:
+            raise ValueError(f"Unsupported unverified evidence kind={ikind}")
+
+        iclaim = _require_int_in_range("claim_id", claim_id, 0, _U64_MAX)
+        iwid = _require_int_in_range("witness_id", witness_id, 0, _U64_MAX)
+        iprem = _require_int_in_range("premise_mask", premise_mask, 0, _U64_MAX)
+        iweight = _require_int_in_range("weight_q16", weight_q16, 1, _U32_MAX)
+
+        wid_world = self.world_epoch if world_id is None else _require_int_in_range("world_id", world_id, 0, _U64_MAX)
         if wid_world != self.world_epoch:
             raise PartitionMismatchError(
                 f"Event world_id={wid_world} mismatches store world_epoch={self.world_epoch}"
             )
         rc = self._lib.llb_c11_ev_ingest_fields(
             self._ptr,
-            ctypes.c_uint64(claim_id),
-            ctypes.c_uint64(witness_id),
-            ctypes.c_uint64(premise_mask),
+            ctypes.c_uint64(iclaim),
+            ctypes.c_uint64(iwid),
+            ctypes.c_uint64(iprem),
             ctypes.c_uint64(wid_world),
-            ctypes.c_uint32(int(kind)),
-            ctypes.c_uint32(int(weight_q16)),
+            ctypes.c_uint32(ikind),
+            ctypes.c_uint32(iweight),
         )
         self._check_status(rc)
 
@@ -441,7 +560,7 @@ class C11AuthoritativeEvidenceStore:
         confidence: float = 1.0,
     ) -> int:
         wid = self.register_branch_witness(branch_id)
-        w_q16 = max(1, int(round(float(confidence) * 65536.0)))
+        w_q16 = max(1, min(_U32_MAX, int(round(float(confidence) * 65536.0))))
         self.ingest_raw(
             claim_id=claim_id,
             witness_id=wid,
@@ -456,10 +575,11 @@ class C11AuthoritativeEvidenceStore:
         spec: C11RecurrenceGoalSpec,
         wire_envelope_232b: bytes,
     ) -> None:
-        """Verifies a 232 B OECP-2 witness in C11 (`Check == 1`) and ingests `VERIFIED_SUPPORT`."""
+        """Verifies `spec.problem_cid == self.problem_cid` + 232 B witness in C11 and ingests."""
         raw = bytes(wire_envelope_232b)
         rc = self._lib.llb_c11_verify_and_ingest_recurrence_232b(
             self._ptr,
+            self.problem_cid,
             ctypes.byref(spec),
             self.world_cid,
             ctypes.c_uint64(self.world_epoch),
@@ -468,20 +588,24 @@ class C11AuthoritativeEvidenceStore:
         )
         if rc == int(LlbPdagStatus.OK):
             return
+        if rc == int(LlbPdagStatus.ERR_PROBLEM_CID):
+            raise PartitionMismatchError(
+                "C11 verifier rejected witness: spec.problem_cid mismatches store.problem_cid"
+            )
         if rc == int(LlbPdagStatus.ERR_CAPACITY):
             raise EvidenceCapacityError("C11 LlbEvidenceStore capacity exceeded during witness ingest")
         raise ValueError(f"232 B proof witness rejected fail-closed by C11 verifier (rc={rc})")
 
     def record_nogood(self, premise_mask: int) -> None:
-        if premise_mask <= 0:
-            raise ValueError("DDB nogood premise_mask must be non-zero")
-        rc = self._lib.llb_c11_ev_record_nogood(self._ptr, ctypes.c_uint64(premise_mask))
+        iprem = _require_int_in_range("premise_mask", premise_mask, 1, _U64_MAX)
+        rc = self._lib.llb_c11_ev_record_nogood(self._ptr, ctypes.c_uint64(iprem))
         self._check_status(rc)
 
     def is_premise_valid(self, premise_mask: int) -> bool:
-        return bool(self._lib.llb_c11_ev_premises_valid(self._ptr, ctypes.c_uint64(premise_mask)))
+        iprem = _require_int_in_range("premise_mask", premise_mask, 0, _U64_MAX)
+        return bool(self._lib.llb_c11_ev_premises_valid(self._ptr, ctypes.c_uint64(iprem)))
 
-    def _assert_same_partition(self, other: C11AuthoritativeEvidenceStore) -> None:
+    def _assert_merge_compatible(self, other: C11AuthoritativeEvidenceStore) -> None:
         if (
             self.problem_cid != other.problem_cid
             or self.world_cid != other.world_cid
@@ -490,11 +614,25 @@ class C11AuthoritativeEvidenceStore:
             raise PartitionMismatchError(
                 "Refusing CvRDT merge across distinct (problem_cid, world_cid, world_epoch) partitions"
             )
+        # Verify zero witness-ID collisions across branch registries!
+        self_map = self.witness_registry.snapshot_wid_map()
+        self_map.update(self._local_wid_to_branch)
+        other_map = other.witness_registry.snapshot_wid_map()
+        other_map.update(other._local_wid_to_branch)
+        for wid, bname in other_map.items():
+            cur = self_map.get(wid)
+            if cur is not None and cur != bname:
+                raise WitnessAliasConflictError(
+                    f"Conflicting witness_id={wid} across merged stores ({cur!r} vs {bname!r})"
+                )
 
     def merge_in_place(self, other: C11AuthoritativeEvidenceStore) -> None:
-        self._assert_same_partition(other)
+        self._assert_merge_compatible(other)
         rc = self._lib.llb_c11_ev_merge(self._ptr, other._ptr)
         self._check_status(rc)
+        for wid, bname in other._local_wid_to_branch.items():
+            self.witness_registry.bind_explicit(wid, bname)
+            self._local_wid_to_branch[wid] = bname
 
     @classmethod
     def merge_batch(
@@ -504,28 +642,45 @@ class C11AuthoritativeEvidenceStore:
         if not stores:
             raise ValueError("merge_batch requires at least one store")
         first = stores[0]
+        merged_wid_map: dict[int, str] = first.witness_registry.snapshot_wid_map()
+        merged_wid_map.update(first._local_wid_to_branch)
         for s in stores[1:]:
-            first._assert_same_partition(s)
+            first._assert_merge_compatible(s)
+            s_map = s.witness_registry.snapshot_wid_map()
+            s_map.update(s._local_wid_to_branch)
+            for wid, bname in s_map.items():
+                cur = merged_wid_map.get(wid)
+                if cur is not None and cur != bname:
+                    raise WitnessAliasConflictError(
+                        f"Conflicting witness_id={wid} across batch stores ({cur!r} vs {bname!r})"
+                    )
+                merged_wid_map[wid] = bname
 
         out = cls(
             problem_id=first.problem_cid,
             world_cid=first.world_cid,
             world_epoch=first.world_epoch,
+            witness_registry=first.witness_registry,
             so_path=first._so_path,
         )
         arr = (ctypes.c_void_p * len(stores))(*(s._ptr for s in stores))
         rc = out._lib.llb_c11_ev_merge_batch(out._ptr, arr, ctypes.c_uint32(len(stores)))
         out._check_status(rc)
+        for wid, bname in merged_wid_map.items():
+            out.witness_registry.bind_explicit(wid, bname)
+            out._local_wid_to_branch[wid] = bname
         return out
 
     def claim_state(self, claim_id: int) -> C11BelnapState:
-        st = self._lib.llb_c11_ev_claim_state(self._ptr, ctypes.c_uint64(claim_id))
+        iclaim = _require_int_in_range("claim_id", claim_id, 0, _U64_MAX)
+        st = self._lib.llb_c11_ev_claim_state(self._ptr, ctypes.c_uint64(iclaim))
         return C11BelnapState(st)
 
     def get_claim_cell(self, claim_id: int) -> ClaimCellView | None:
+        iclaim = _require_int_in_range("claim_id", claim_id, 0, _U64_MAX)
         cell = _C11ClaimCellStruct()
         found = self._lib.llb_c11_ev_get_claim_cell(
-            self._ptr, ctypes.c_uint64(claim_id), ctypes.byref(cell)
+            self._ptr, ctypes.c_uint64(iclaim), ctypes.byref(cell)
         )
         if not found:
             return None
@@ -549,7 +704,7 @@ class C11AuthoritativeEvidenceStore:
     def select_winner(self, incumbent_claim_id: int | None = None) -> tuple[bool, int | None]:
         out_cid = ctypes.c_uint64(0)
         has_inc = 1 if incumbent_claim_id is not None else 0
-        inc_val = int(incumbent_claim_id) if incumbent_claim_id is not None else 0
+        inc_val = _require_int_in_range("incumbent_claim_id", incumbent_claim_id, 0, _U64_MAX) if has_inc else 0
         ok = self._lib.llb_c11_ev_select_winner(
             self._ptr,
             ctypes.c_uint64(inc_val),
