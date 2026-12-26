@@ -1,0 +1,12 @@
+{
+  "upgrade": "w2_3_gemma4_retree_dualgate_c6",
+  "mode": "exact_only",
+  "target_model": "/mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "assistant_model": "/var/tmp/gemma4-assistant/model.safetensors",
+  "exact_parity_matched": 512,
+  "exact_parity_total": 512,
+  "sibling_corruption_max_diff": 0.000000000e+00,
+  "dualgate_8lane_continuation16_exact": true,
+  "dualgate_10point_pass": true,
+  "dualgate_10point": {"suffix_2tok_count": 8, "pairwise_token_ne": 28, "pairwise_h0_ne": 28, "ctrl_treat_h0_match": 8, "post_probe_h0_match": 8, "continuation_id_match": 128, "continuation_id_total": 128, "terminal_h16_match": 8, "reported_probe_kv_bytes_written": 0, "injected_hash_fail_rejected": true, "single_lane_control_pass": true, "sibling_isolation_pass": true, "observed_30layer_state_preserved": true, "exact_median_probe_ms": 4.4100}
+}

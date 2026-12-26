@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="t-t d-t">
+  <title id="t-t">Two ticket reels exceeding a single physical budget pin</title>
+  <desc id="d-t">Combining the 14/30 flat run and 4 Python rescues feeds two token reels into one track: 241,002 generated tokens spill 56,682 tokens past the 184,320 single-policy stop pin.</desc>
+  <defs>
+    <style>
+      :root { --bg:#FAF9F6; --ink:#202224; --muted:#666966; --slab:#DEDEDA; --accent:#B8420C; --err:#955858; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; }
+      }
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <pattern id="hatch-t" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--err)" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="480" height="320" fill="var(--bg)"/>
+
+  <text x="20" y="28" font-size="18" font-weight="600" fill="var(--ink)">Oracle union (18/30) vs single-policy budget</text>
+
+  <!-- Two ticket reels on left -->
+  <circle cx="54" cy="88" r="28" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <circle cx="54" cy="88" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="94" y="94" font-size="17" fill="var(--ink)">Flat (14/30)</text>
+
+  <circle cx="54" cy="158" r="28" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <circle cx="54" cy="158" r="8" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="94" y="164" font-size="17" fill="var(--ink)">Tool (+4)</text>
+
+  <!-- Combined ticket bar -->
+  <!-- Allowed 184,320 span: x=24..332 (width 308) -->
+  <rect x="24" y="210" width="308" height="44" rx="2" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="178" y="238" font-size="18" font-weight="600" text-anchor="middle" fill="var(--ink)">184,320 allowed</text>
+
+  <!-- Excess 56,682 span spilling past stop pin: x=332..452 (width 120) -->
+  <rect x="332" y="210" width="120" height="44" rx="2" fill="url(#hatch-t)" stroke="var(--err)" stroke-width="2"/>
+  <rect x="342" y="220" width="100" height="24" rx="2" fill="var(--bg)"/>
+  <text x="392" y="238" font-size="17" font-weight="600" text-anchor="middle" fill="var(--err)">+56,682</text>
+
+  <!-- Physical stop pin at x=332 -->
+  <rect x="328" y="190" width="8" height="74" rx="2" fill="var(--accent)"/>
+  <text x="332" y="180" font-size="17" font-weight="600" text-anchor="middle" fill="var(--accent)">Stop pin</text>
+
+  <text x="20" y="294" font-size="17" fill="var(--ink)">Total union work: 241,002 tokens (+30.75% overrun)</text>
+</svg>

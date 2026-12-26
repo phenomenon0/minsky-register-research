@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 350" role="img" aria-label="Paper punch moved one notch right to preserve both the leading space token and the trailing digit token across eight probed lanes paired against eight unprobed controls">
+  <title>Moving the suffix punch one notch right and matching eight probed drafts against controls</title>
+  <desc>An earlier one-token punch severed each suffix after its shared leading space, leaving eight identical copies. Moving the punch one notch right preserves all eight two-token pairs, and all eight probed lanes match their unprobed single-lane controls across sixteen continuation steps (128 of 128).</desc>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --ink: #202224;
+      --muted: #666966;
+      --slab: #DEDEDA;
+      --accent: #B8420C;
+      --err: #955858;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141516;
+        --ink: #F0EDE7;
+        --muted: #BBBDB8;
+        --slab: #36383A;
+        --accent: #F27622;
+        --err: #CE9090;
+      }
+    }
+    :root[data-theme="dark"], .theme-dark, body.dark {
+      --bg: #141516;
+      --ink: #F0EDE7;
+      --muted: #BBBDB8;
+      --slab: #36383A;
+      --accent: #F27622;
+      --err: #CE9090;
+    }
+    svg {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .halo {
+      paint-order: stroke fill;
+      stroke: var(--bg);
+      stroke-width: 4.5px;
+      stroke-linejoin: round;
+    }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+
+  <!-- Row 1: Old punch cutting right after the shared space slip (x=88) -->
+  <rect x="24" y="66" width="56" height="24" rx="2" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="88" y1="58" x2="88" y2="98" stroke="var(--err)" stroke-width="2.4"/>
+  <polygon points="83,58 93,58 88,65" fill="var(--err)"/>
+  <rect x="98" y="66" width="62" height="24" rx="2" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Row 2: Repaired punch moved one notch right (x=170) preserving [space | digit] -->
+  <rect x="24" y="114" width="136" height="26" rx="2" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="82" y1="114" x2="82" y2="140" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <line x1="170" y1="106" x2="170" y2="148" stroke="var(--accent)" stroke-width="2.6"/>
+  <polygon points="164,106 176,106 170,114" fill="var(--accent)"/>
+  <path d="M 94 102 Q 130 92 162 102" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+
+  <!-- Divider -->
+  <line x1="20" y1="164" x2="460" y2="164" stroke="var(--slab)" stroke-width="1.4"/>
+
+  <!-- Lower zone: 8 paired probed vs control 16-token continuation ribbons (2 columns x 4 pairs) -->
+  <!-- Column 1: Lanes 1..4 -->
+  <rect x="24" y="210" width="98" height="6" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="24" y="219" width="98" height="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/>
+  <rect x="24" y="219" width="7" height="6" fill="var(--accent)"/>
+
+  <rect x="24" y="236" width="98" height="6" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="24" y="245" width="98" height="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/>
+  <rect x="24" y="245" width="7" height="6" fill="var(--accent)"/>
+
+  <rect x="24" y="262" width="98" height="6" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="24" y="271" width="98" height="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/>
+  <rect x="24" y="271" width="7" height="6" fill="var(--accent)"/>
+
+  <rect x="24" y="288" width="98" height="6" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="24" y="297" width="98" height="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/>
+  <rect x="24" y="297" width="7" height="6" fill="var(--accent)"/>
+
+  <!-- Column 2: Lanes 5..8 -->
+  <rect x="142" y="210" width="98" height="6" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="142" y="219" width="98" height="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/>
+  <rect x="142" y="219" width="7" height="6" fill="var(--accent)"/>
+
+  <rect x="142" y="236" width="98" height="6" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="142" y="245" width="98" height="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/>
+  <rect x="142" y="245" width="7" height="6" fill="var(--accent)"/>
+
+  <rect x="142" y="262" width="98" height="6" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="142" y="271" width="98" height="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/>
+  <rect x="142" y="271" width="7" height="6" fill="var(--accent)"/>
+
+  <rect x="142" y="288" width="98" height="6" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="142" y="297" width="98" height="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.3"/>
+  <rect x="142" y="297" width="7" height="6" fill="var(--accent)"/>
+
+  <!-- All text labels placed last in open margins -->
+  <text x="20" y="34" font-size="20" font-weight="600" fill="var(--ink)" class="halo">Two-token branch probe</text>
+  <text x="460" y="34" font-size="19" font-weight="600" text-anchor="end" fill="var(--accent)" class="halo">128/128 match</text>
+
+  <text x="460" y="84" font-size="18.5" text-anchor="end" fill="var(--err)" class="halo">Old cut: 1 space × 8</text>
+  <text x="460" y="134" font-size="19" font-weight="600" text-anchor="end" fill="var(--accent)" class="halo">New cut: 28 pairs</text>
+
+  <text x="20" y="192" font-size="19" font-weight="600" fill="var(--ink)" class="halo">8 lanes × 16 steps</text>
+
+  <text x="460" y="226" font-size="19" font-weight="600" text-anchor="end" fill="var(--ink)" class="halo">0 B probe KV</text>
+  <text x="460" y="254" font-size="18.5" text-anchor="end" fill="var(--muted)" class="halo">4.81 ms probe</text>
+  <text x="460" y="282" font-size="18.5" text-anchor="end" fill="var(--ink)" class="halo">240.9 vs 239.3</text>
+
+  <text x="24" y="330" font-size="18.5" fill="var(--ink)" class="halo">Probed = control</text>
+  <text x="460" y="330" font-size="18.5" text-anchor="end" fill="var(--muted)" class="halo">tok/s (1.0015× tie)</text>
+</svg>

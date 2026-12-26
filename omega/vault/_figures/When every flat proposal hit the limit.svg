@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="t-x d-x">
+  <title id="t-x">Live mini-canary ticket rolls hitting the 128-token ceiling</title>
+  <desc id="d-x">Left: three rolls of 32 serial tickets (sort_n8, median_n9, extrema_n10) tear off at 128 tokens before END, leaving the checker tray at 0/96 parsed. Right: parallel 8-lane Best-of-N produces 1/96 parsed proposal (round 2, lane 6), which fails 0-1 verification.</desc>
+  <defs>
+    <style>
+      :root { --bg:#FAF9F6; --ink:#202224; --muted:#666966; --slab:#DEDEDA; --accent:#B8420C; --err:#955858; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; }
+      }
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <pattern id="hatch-x" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="480" height="320" fill="var(--bg)"/>
+
+  <text x="20" y="28" font-size="18" font-weight="600" fill="var(--ink)">Live Gemma-4 26B mini-canary (4,096 rows/task)</text>
+
+  <!-- Three flat rolls of 32 torn tickets -->
+  <rect x="24" y="50" width="212" height="34" rx="2" fill="var(--slab)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="130" y="73" font-size="17" text-anchor="middle" fill="var(--ink)">sort_n8: 32/32 torn</text>
+
+  <rect x="24" y="92" width="212" height="34" rx="2" fill="var(--slab)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="130" y="115" font-size="17" text-anchor="middle" fill="var(--ink)">median_n9: 32/32 torn</text>
+
+  <rect x="24" y="134" width="212" height="34" rx="2" fill="var(--slab)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="130" y="157" font-size="17" text-anchor="middle" fill="var(--ink)">extrema_n10: 32/32 torn</text>
+
+  <!-- 128-tok cutoff blade & empty checker tray on right -->
+  <rect x="244" y="46" width="6" height="128" fill="var(--err)"/>
+  <rect x="270" y="56" width="186" height="108" rx="3" fill="url(#hatch-x)" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <rect x="284" y="80" width="158" height="60" rx="2" fill="var(--bg)"/>
+  <text x="363" y="106" font-size="18" font-weight="600" text-anchor="middle" fill="var(--err)">0 / 96 parsed</text>
+  <text x="363" y="130" font-size="17" text-anchor="middle" fill="var(--muted)">No END in 128 tok</text>
+
+  <!-- Bottom comparison: Parallel 8-lane BoN -->
+  <rect x="24" y="198" width="432" height="64" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="38" y="225" font-size="17" font-weight="600" fill="var(--ink)">Parallel 8-lane BoN: 1 / 96 reached END</text>
+  <text x="38" y="250" font-size="17" fill="var(--accent)">sort_n8 r2 lane 6 parsed (28 comps) -> refuted</text>
+
+  <text x="20" y="296" font-size="17" fill="var(--muted)">Diagnostic only · hidden C11 grades unset</text>
+</svg>

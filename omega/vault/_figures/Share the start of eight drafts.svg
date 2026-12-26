@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 315" role="img" aria-labelledby="b-title b-desc">
+  <title id="b-title">One shared prompt fanning into eight parallel draft ribbons through a single weight roller</title>
+  <desc id="b-desc">A bound prompt slab on the left feeds through one central model weight roller and splits into eight parallel draft ribbons spanned by one aggregate throughput caliper reading 490.2 tokens per second, or 3.54 times serial.</desc>
+  <style>
+    :root { --bg:#FAF9F6; --ink:#202224; --muted:#666966; --slab:#DEDEDA; --accent:#B8420C; --err:#955858; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; } }
+    text { font-family: "Inter", "IBM Plex Sans", system-ui, sans-serif; }
+  </style>
+  <rect x="0" y="0" width="480" height="315" rx="6" fill="var(--bg)"/>
+
+  <text x="20" y="30" font-size="18" font-weight="600" fill="var(--ink)">1 weight pass feeds 8 drafts</text>
+  <text x="20" y="56" font-size="17" fill="var(--muted)">Serial 1 draft: 138.5 tok/s</text>
+
+  <!-- Left bound shared prompt spine -->
+  <path d="M20,118 L30,110 L110,110 L110,186 L100,194 L20,194 Z" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="34" y1="110" x2="34" y2="194" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="46" y1="132" x2="98" y2="132" stroke="var(--ink)" stroke-width="1.4"/>
+  <line x1="46" y1="150" x2="92" y2="150" stroke="var(--ink)" stroke-width="1.4"/>
+  <line x1="46" y1="168" x2="84" y2="168" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="20" y="224" font-size="17" font-weight="600" fill="var(--ink)">1 prompt</text>
+  <text x="20" y="250" font-size="17" fill="var(--muted)">4,096 ctx</text>
+
+  <!-- Central feed stream into cylindrical weight roller (shifted right to cx=214 for wide clearance) -->
+  <line x1="110" y1="152" x2="184" y2="152" stroke="var(--ink)" stroke-width="3.2"/>
+  <circle cx="214" cy="152" r="28" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <circle cx="214" cy="152" r="10" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="214" y1="120" x2="214" y2="126" stroke="var(--ink)" stroke-width="2.2"/>
+  <line x1="214" y1="178" x2="214" y2="184" stroke="var(--ink)" stroke-width="2.2"/>
+  <line x1="182" y1="152" x2="188" y2="152" stroke="var(--ink)" stroke-width="2.2"/>
+  <line x1="240" y1="152" x2="246" y2="152" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="214" y="224" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">Roller</text>
+  <text x="214" y="250" text-anchor="middle" font-size="17" fill="var(--muted)">33.5 exp</text>
+
+  <!-- 8 fanning ribbons exiting right -->
+  <path d="M242,140 C276,104 302,76 356,76" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+  <path d="M242,143 C278,114 304,96 356,96" fill="none" stroke="var(--ink)" stroke-width="1.7"/>
+  <path d="M242,146 C280,126 306,116 356,116" fill="none" stroke="var(--ink)" stroke-width="1.7"/>
+  <path d="M242,149 C282,138 308,136 356,136" fill="none" stroke="var(--ink)" stroke-width="1.7"/>
+  <path d="M242,154 C282,156 308,156 356,156" fill="none" stroke="var(--ink)" stroke-width="1.7"/>
+  <path d="M242,157 C280,168 306,176 356,176" fill="none" stroke="var(--ink)" stroke-width="1.7"/>
+  <path d="M242,160 C278,182 304,196 356,196" fill="none" stroke="var(--ink)" stroke-width="1.7"/>
+  <path d="M242,164 C276,196 302,216 356,216" fill="none" stroke="var(--ink)" stroke-width="1.7"/>
+
+  <circle cx="356" cy="76" r="3.5" fill="var(--accent)"/>
+  <circle cx="356" cy="96" r="2.8" fill="var(--ink)"/>
+  <circle cx="356" cy="116" r="2.8" fill="var(--ink)"/>
+  <circle cx="356" cy="136" r="2.8" fill="var(--ink)"/>
+  <circle cx="356" cy="156" r="2.8" fill="var(--ink)"/>
+  <circle cx="356" cy="176" r="2.8" fill="var(--ink)"/>
+  <circle cx="356" cy="196" r="2.8" fill="var(--ink)"/>
+  <circle cx="356" cy="216" r="2.8" fill="var(--ink)"/>
+
+  <!-- Right vertical caliper spanning all 8 ribbons -->
+  <path d="M368,72 L378,72 L378,220 L368,220" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="378" y1="146" x2="386" y2="146" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="460" y="136" text-anchor="end" font-size="18" font-weight="700" fill="var(--accent)">3.54x</text>
+  <text x="460" y="162" text-anchor="end" font-size="17" font-weight="600" fill="var(--ink)">8 drafts</text>
+
+  <line x1="20" y1="270" x2="460" y2="270" stroke="var(--slab)" stroke-width="1.4"/>
+  <text x="20" y="296" font-size="17" fill="var(--ink)">Total: 490.2 tok/s (0 B extra KV)</text>
+</svg>

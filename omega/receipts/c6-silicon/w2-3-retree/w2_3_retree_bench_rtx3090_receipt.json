@@ -1,0 +1,26 @@
+{
+  "upgrade": "w2_3_gemma4_retree_dualgate_v2",
+  "target_model": "/mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+  "assistant_model": "/var/tmp/gemma4-assistant/model.safetensors",
+  "requested_tokens_per_domain": 128,
+  "useful_transitions_per_domain": 127,
+  "exact_parity_matched": 512,
+  "exact_parity_total": 512,
+  "sibling_corruption_max_diff": 0.000000000e+00,
+  "dualgate_8lane_continuation16_exact": true,
+  "dualgate_10point_pass": true,
+  "dualgate_10point": {"suffix_2tok_count": 8, "pairwise_token_ne": 28, "pairwise_h0_ne": 28, "ctrl_treat_h0_match": 8, "post_probe_h0_match": 8, "continuation_id_match": 128, "continuation_id_total": 128, "terminal_h16_match": 8, "reported_probe_kv_bytes_written": 0, "injected_hash_fail_rejected": true, "single_lane_control_pass": true, "sibling_isolation_pass": true, "observed_30layer_state_preserved": true},
+  "dualgate_median_probe_ms": 4.8117,
+  "dualgate_target_30layer_state_unchanged": true,
+  "extra_kv_bytes": 0,
+  "adaptive_vs_linear_k4_ci90": {"mean_ratio": 1.0015, "ci90_lo": 0.9965, "ci90_hi": 1.0068},
+  "modes": {
+    "plain_b1": {"median_useful_tok_s": 133.362, "useful_emit_per_round": 1.0000, "useful_tokens": 3556, "executed_tokens": 3556, "overshoot_tokens": 0, "draft_ms": 0.0000, "verify_ms": 0.0000, "compact_us": 0.000, "salvages": 0, "domain_median_tok_s": {"code": 135.329, "math": 135.555, "json": 132.946, "prose": 134.154}},
+    "linear_k4": {"median_useful_tok_s": 239.304, "useful_emit_per_round": 3.8195, "useful_tokens": 3556, "executed_tokens": 3612, "overshoot_tokens": 56, "draft_ms": 2.9932, "verify_ms": 12.6766, "compact_us": 0.000, "salvages": 0, "domain_median_tok_s": {"code": 231.226, "math": 285.218, "json": 295.137, "prose": 183.756}},
+    "linear_k6": {"median_useful_tok_s": 230.456, "useful_emit_per_round": 4.5766, "useful_tokens": 3556, "executed_tokens": 3612, "overshoot_tokens": 56, "draft_ms": 4.3334, "verify_ms": 15.4007, "compact_us": 0.000, "salvages": 0, "domain_median_tok_s": {"code": 220.803, "math": 304.255, "json": 281.545, "prose": 167.459}},
+    "retree_tree4_2_1": {"median_useful_tok_s": 206.937, "useful_emit_per_round": 4.0000, "useful_tokens": 3556, "executed_tokens": 3605, "overshoot_tokens": 49, "draft_ms": 3.3003, "verify_ms": 16.0264, "compact_us": 209.429, "salvages": 91, "domain_median_tok_s": {"code": 205.493, "math": 233.984, "json": 247.156, "prose": 164.449}},
+    "retree_tree5_2": {"median_useful_tok_s": 222.464, "useful_emit_per_round": 4.4956, "useful_tokens": 3556, "executed_tokens": 3633, "overshoot_tokens": 77, "draft_ms": 4.1118, "verify_ms": 15.8765, "compact_us": 197.052, "salvages": 56, "domain_median_tok_s": {"code": 227.772, "math": 260.197, "json": 272.500, "prose": 164.844}},
+    "retree_tree6_1": {"median_useful_tok_s": 224.892, "useful_emit_per_round": 4.7037, "useful_tokens": 3556, "executed_tokens": 3626, "overshoot_tokens": 70, "draft_ms": 4.7732, "verify_ms": 15.9244, "compact_us": 175.094, "salvages": 49, "domain_median_tok_s": {"code": 235.162, "math": 289.047, "json": 275.951, "prose": 155.291}},
+    "retree_adaptive": {"median_useful_tok_s": 240.889, "useful_emit_per_round": 3.8195, "useful_tokens": 3556, "executed_tokens": 3612, "overshoot_tokens": 56, "draft_ms": 2.9774, "verify_ms": 12.6220, "compact_us": 68.324, "salvages": 0, "domain_median_tok_s": {"code": 232.843, "math": 282.830, "json": 298.686, "prose": 183.427}}
+  }
+}

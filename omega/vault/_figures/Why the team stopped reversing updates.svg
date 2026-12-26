@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="t-v d-v">
+  <title id="t-v">Unstable reverse crank versus forward replay from a locked anchor</title>
+  <desc id="d-v">Left: dividing backward by decay gate 0.000328 amplifies rounding error 3,049 times; a certified gauge trips the clutch. Right: forward replay from untouched S0 uses 12.208 MiB total and runs 2.27 times faster.</desc>
+  <defs>
+    <style>
+      :root { --bg:#FAF9F6; --ink:#202224; --muted:#666966; --slab:#DEDEDA; --accent:#B8420C; --err:#955858; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; }
+      }
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="480" height="320" fill="var(--bg)"/>
+
+  <!-- Left: Reverse crank jamming on tiny divisor -->
+  <text x="20" y="28" font-size="18" font-weight="600" fill="var(--ink)">1. Backward divide (1 / 0.000328)</text>
+  <circle cx="76" cy="96" r="34" fill="var(--slab)" stroke="var(--err)" stroke-width="2.2"/>
+  <circle cx="76" cy="96" r="10" fill="var(--bg)" stroke="var(--err)" stroke-width="1.8"/>
+  <!-- Jammed crank arm & certified clutch gauge -->
+  <line x1="76" y1="96" x2="132" y2="68" stroke="var(--err)" stroke-width="3"/>
+  <rect x="142" y="58" width="84" height="58" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="184" y="83" font-size="17" font-weight="600" text-anchor="middle" fill="var(--ink)">Guard</text>
+  <text x="184" y="106" font-size="17" text-anchor="middle" fill="var(--err)">468/468</text>
+  <text x="20" y="158" font-size="17" fill="var(--err)">3,049x step gain · unguarded L=4 err 4.26e10</text>
+
+  <!-- Right / Bottom: Locked S0 anchor + 7-step forward replay strip -->
+  <text x="20" y="198" font-size="18" font-weight="600" fill="var(--ink)">2. Default: read-only S0 + forward replay</text>
+  <rect x="24" y="216" width="118" height="52" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="2"/>
+  <text x="83" y="248" font-size="18" font-weight="600" text-anchor="middle" fill="var(--ink)">Locked S0</text>
+
+  <!-- 7-step log strip with 4 accepted solid + 3 hatched/muted -->
+  <rect x="158" y="220" width="176" height="44" rx="3" fill="var(--slab)" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="246" y="248" font-size="17" font-weight="600" text-anchor="middle" fill="var(--accent)">Replay 1..r log</text>
+
+  <rect x="348" y="220" width="108" height="44" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="402" y="248" font-size="17" text-anchor="middle" fill="var(--ink)">Conv 8.25M</text>
+
+  <text x="20" y="298" font-size="17" fill="var(--ink)">12.208 MiB total · 0 byte diff · 2.27x faster</text>
+</svg>

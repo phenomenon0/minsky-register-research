@@ -1,0 +1,9 @@
+=== Burst C6-2B: C6-ARENA Live RTX 3090 --mini-canary (Campaign T & W) ===
+START_UTC=2026-12-26T19:02:44Z
+/tmp/minsky-omega-build/c6-silicon-approved/session_clang: OK
+/tmp/minsky-omega-build/w3-proof-witnesses/libllb_evidence_3f7fdeb3c377.so: OK
+--- [19:02:44Z] Queueing dual GPU locks for Campaign=T Arm=arm0_flat ---
+--- [19:47:17Z] Completed GPU Search Campaign=T Arm=arm0_flat -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_t_arm0_flat.json ---
+--- [19:47:17Z] Queueing dual GPU locks for Campaign=T Arm=arm1_bon ---
+--- [21:08:33Z] Completed GPU Search Campaign=T Arm=arm1_bon -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_t_arm1_bon.json ---
+--- [21:08:33Z] Queueing dual GPU locks for Campaign=T Arm=arm2_omega ---

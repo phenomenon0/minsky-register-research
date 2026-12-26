@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 315" role="img" aria-labelledby="d-title d-desc">
+  <title id="d-title">Ownership seal blocking aborted worker log from splicing into winning worker commit</title>
+  <desc id="d-desc">Upper folder for aborted Worker 1 has a triangular corner cut; its loose GDN log is blocked by a cross gate. Lower folder for winning Worker 2 has matching square notches on both files and seals, passing through a central six-seal press into one committed volume.</desc>
+  <style>
+    :root { --bg:#FAF9F6; --ink:#202224; --muted:#666966; --slab:#DEDEDA; --accent:#B8420C; --err:#955858; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; } }
+    text { font-family: "Inter", "IBM Plex Sans", system-ui, sans-serif; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1"/>
+    </pattern>
+    <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="480" height="315" rx="6" fill="var(--bg)"/>
+
+  <!-- Upper-left Aborted Worker 1 folder -->
+  <path d="M22,38 L66,38 L74,48 L142,48 L158,64 L158,112 L22,112 Z" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.7" stroke-dasharray="5 3"/>
+  <text x="34" y="74" font-size="17" font-weight="600" fill="var(--err)">Worker 1</text>
+  <text x="34" y="98" font-size="17" fill="var(--muted)">Aborted log</text>
+
+  <!-- Loose GDN slip trying to cross down into Worker 2's press -->
+  <path d="M162,82 C196,86 214,110 228,136" fill="none" stroke="var(--err)" stroke-width="2.0" stroke-dasharray="4 3"/>
+  <line x1="196" y1="94" x2="216" y2="114" stroke="var(--err)" stroke-width="2.6"/>
+  <line x1="216" y1="94" x2="196" y2="114" stroke="var(--err)" stroke-width="2.6"/>
+  <text x="228" y="104" font-size="17" font-weight="600" fill="var(--err)">Foreign log blocked</text>
+
+  <!-- Lower-left Winning Worker 2 folder -->
+  <path d="M22,162 L70,162 L78,172 L144,172 L144,184 L158,184 L158,244 L22,244 Z" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="34" y="200" font-size="17" font-weight="600" fill="var(--ink)">Worker 2</text>
+  <text x="34" y="226" font-size="17" fill="var(--muted)">Files + state</text>
+
+  <line x1="160" y1="206" x2="212" y2="206" stroke="var(--accent)" stroke-width="2.6" marker-end="url(#arr-acc)"/>
+
+  <!-- Central 6-seal binding press -->
+  <rect x="220" y="160" width="84" height="90" rx="5" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="262" y1="142" x2="262" y2="160" stroke="var(--accent)" stroke-width="3.0"/>
+  <line x1="244" y1="142" x2="280" y2="142" stroke="var(--accent)" stroke-width="3.0"/>
+  <circle cx="240" cy="184" r="4" fill="var(--ink)"/>
+  <circle cx="262" cy="184" r="4" fill="var(--ink)"/>
+  <circle cx="284" cy="184" r="4" fill="var(--ink)"/>
+  <circle cx="240" cy="204" r="4" fill="var(--ink)"/>
+  <circle cx="262" cy="204" r="4" fill="var(--ink)"/>
+  <circle cx="284" cy="204" r="4" fill="var(--accent)"/>
+  <text x="262" y="236" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">6 seals</text>
+
+  <line x1="306" y1="206" x2="348" y2="206" stroke="var(--accent)" stroke-width="2.6" marker-end="url(#arr-acc)"/>
+
+  <!-- Right bound committed volume -->
+  <path d="M356,160 L438,160 L438,172 L454,172 L454,244 L356,244 Z" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="370" y1="160" x2="370" y2="244" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M390,202 L402,214 L426,188" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+
+  <text x="456" y="274" text-anchor="end" font-size="17" font-weight="600" fill="var(--ink)">1 owner commit</text>
+  <text x="22" y="300" font-size="17" fill="var(--muted)">293 checks, 50.3 MiB state hash</text>
+</svg>

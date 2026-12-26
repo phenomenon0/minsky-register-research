@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-labelledby="t-u d-u">
+  <title id="t-u">Active-window routing flips and compacted-history divergence</title>
+  <desc id="d-u">Left: 3.5-bit quantization on the active 1,024-token window drops teeth from the expert routing comb (92/120 flips vs 0/120 hybrid). Right: 64 compacted anchors keep clues but leave 1.69048 mean KL divergence.</desc>
+  <defs>
+    <style>
+      :root { --bg:#FAF9F6; --ink:#202224; --muted:#666966; --slab:#DEDEDA; --accent:#B8420C; --err:#955858; }
+      @media (prefers-color-scheme: dark) {
+        :root { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; }
+      }
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <pattern id="hatch-u" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="480" height="320" fill="var(--bg)"/>
+
+  <!-- Left panel: Coarse sieve on active window breaks routing comb -->
+  <text x="20" y="28" font-size="18" font-weight="600" fill="var(--ink)">Active 1,024 window</text>
+  <rect x="24" y="50" width="188" height="38" rx="3" fill="var(--slab)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="118" y="75" font-size="17" font-weight="600" text-anchor="middle" fill="var(--err)">3.5-bit sieve</text>
+
+  <!-- Routing comb with broken teeth -->
+  <rect x="30" y="110" width="176" height="14" fill="var(--ink)"/>
+  <rect x="36" y="124" width="14" height="34" fill="var(--ink)"/>
+  <rect x="68" y="124" width="14" height="12" fill="var(--err)"/>
+  <rect x="100" y="124" width="14" height="34" fill="var(--ink)"/>
+  <rect x="132" y="124" width="14" height="10" fill="var(--err)"/>
+  <rect x="164" y="124" width="14" height="14" fill="var(--err)"/>
+
+  <text x="20" y="196" font-size="17" font-weight="600" fill="var(--err)">92/120 router flips</text>
+  <text x="20" y="224" font-size="17" fill="var(--ink)">8b + 1b sign: 0/120</text>
+
+  <!-- Right panel: 64-anchor compacted page with missing contour -->
+  <text x="256" y="28" font-size="18" font-weight="600" fill="var(--ink)">64-anchor compaction</text>
+  <!-- Ghost full 1024-token page behind -->
+  <rect x="260" y="50" width="192" height="114" rx="3" fill="url(#hatch-u)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <!-- Compact 64-slot slab inside -->
+  <rect x="276" y="74" width="160" height="70" rx="3" fill="var(--slab)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="356" y="104" font-size="17" font-weight="600" text-anchor="middle" fill="var(--ink)">64 anchors</text>
+  <text x="356" y="129" font-size="17" text-anchor="middle" fill="var(--accent)">16/16 clues</text>
+
+  <text x="256" y="196" font-size="17" font-weight="600" fill="var(--err)">Mean KL: 1.69048</text>
+  <text x="256" y="224" font-size="17" fill="var(--ink)">Top-1 match: 24/32</text>
+
+  <!-- Bottom verdict strip -->
+  <rect x="20" y="256" width="440" height="42" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="240" y="283" font-size="17" font-weight="600" text-anchor="middle" fill="var(--ink)">Retired as lossless defaults · kept as optional codecs</text>
+</svg>
