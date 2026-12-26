@@ -31,10 +31,19 @@ from export_c11 import PINNED_HIDDEN_SUITE_SHA256
 from tasks import (
     CANONICAL_MANIFEST_SHA256,
     MINI_CANARY_TASK_IDS,
+    PINNED_C11_SO_SHA256,
     PREREG_SHA256,
     batcher_reference_network,
     build_frozen_tasks,
 )
+
+
+def _is_strict_int(v: Any) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _is_finite_num(v: Any) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(float(v))
 
 BOOTSTRAP_N = 4000
 BOOTSTRAP_SEED = 20261016
@@ -170,6 +179,8 @@ def _validate_arm_receipt(
         errs.append(f"{label}: missing or mismatched prereg_sha256")
     if obj.get("hidden_suite_sha256") != PINNED_HIDDEN_SUITE_SHA256:
         errs.append(f"{label}: missing or mismatched hidden_suite_sha256")
+    if obj.get("c11_evidence_so_sha256") != PINNED_C11_SO_SHA256:
+        errs.append(f"{label}: missing or mismatched c11_evidence_so_sha256")
     if obj.get("DEV_SMOKE_ONLY"):
         errs.append(f"{label}: DEV_SMOKE_ONLY cannot enter scoring")
     if obj.get("mock_dry_run_only") and not allow_mock:
@@ -196,39 +207,90 @@ def _validate_arm_receipt(
             errs.append(f"{label}:{tid}: hidden_history_all_ok must be True")
         if r.get("public_hidden_disagreement"):
             errs.append(f"{label}:{tid}: public_vs_hidden disagreement")
-        phys = int(r.get("physical_decode_rows", 0))
-        if phys <= 0:
-            errs.append(f"{label}:{tid}: physical_decode_rows must be > 0")
+
+        phys_raw = r.get("physical_decode_rows")
+        if not _is_strict_int(phys_raw) or phys_raw <= 0:
+            errs.append(f"{label}:{tid}: physical_decode_rows must be a strict int > 0")
+            continue
+        phys = int(phys_raw)
         if expected_campaign == "T" and phys > int(CENSOR_T_ROWS):
             errs.append(f"{label}:{tid}: physical_decode_rows overrun")
+
+        wall_raw = r.get("wall_sec")
+        if not _is_finite_num(wall_raw) or float(wall_raw) <= 0.0:
+            errs.append(f"{label}:{tid}: wall_sec must be finite > 0.0")
+            continue
+        wall_val = float(wall_raw)
+
         ssr = r.get("session_stats_reconcile")
-        if not isinstance(ssr, dict) or ssr.get("physical_decode_rows") is None or ssr.get("meter_decode") is None:
+        if not isinstance(ssr, dict):
             errs.append(f"{label}:{tid}: missing session_stats_reconcile")
-        elif int(ssr["physical_decode_rows"]) != phys or int(ssr["meter_decode"]) != phys or int(ssr["meter_decode"]) < 0:
-            errs.append(f"{label}:{tid}: session_stats_reconcile mismatch ({ssr} vs {phys})")
-        # Independent outcome recomputation (Astra §4.5)
-        fc = int(r.get("final_cost", t.start_cost))
+        else:
+            sp_r, sm_r = ssr.get("physical_decode_rows"), ssr.get("meter_decode")
+            if not _is_strict_int(sp_r) or not _is_strict_int(sm_r) or sp_r != phys or sm_r != phys or sm_r < 0:
+                errs.append(f"{label}:{tid}: session_stats_reconcile mismatch ({ssr} vs {phys})")
+            su_r, spad_r = ssr.get("useful_tokens"), ssr.get("padding_rows")
+            if su_r is not None or spad_r is not None:
+                if not _is_strict_int(su_r) or not _is_strict_int(spad_r) or su_r < 0 or spad_r < 0 or (su_r + spad_r) != phys:
+                    errs.append(f"{label}:{tid}: invalid session_stats_reconcile useful/padding ({ssr})")
+
+        # Independent outcome & improvement-history recomputation (Astra R2/R2C §4.7)
+        fc_raw = r.get("final_cost")
+        if not _is_strict_int(fc_raw) or fc_raw < 0:
+            errs.append(f"{label}:{tid}: final_cost must be strict int >= 0")
+            continue
+        fc = int(fc_raw)
         recomp_solved = bool(r.get("public_ok") is True and r.get("hidden_ok") is True and r.get("hidden_history_all_ok") is True and fc <= t.target_cost)
         if bool(r.get("solved")) != recomp_solved:
             errs.append(f"{label}:{tid}: solved mismatch vs recomputed ({r.get('solved')} != {recomp_solved})")
+        gain_raw = r.get("gain")
         recomp_gain = (t.start_cost - fc) / float(t.start_cost)
-        if abs(float(r.get("gain", 0.0)) - recomp_gain) > 1e-4:
-            errs.append(f"{label}:{tid}: gain mismatch vs recomputed")
+        if not _is_finite_num(gain_raw) or abs(float(gain_raw) - recomp_gain) > 1e-4:
+            errs.append(f"{label}:{tid}: gain missing, non-finite, or mismatched vs recomputed")
+
+        vi_raw = r.get("verified_improvements")
+        if not _is_strict_int(vi_raw) or vi_raw < 0:
+            errs.append(f"{label}:{tid}: missing or invalid strict int verified_improvements")
+            vi_cnt = -1
+        else:
+            vi_cnt = int(vi_raw)
+            if fc < t.start_cost and vi_cnt < 1:
+                errs.append(f"{label}:{tid}: improved final_cost={fc} < start_cost={t.start_cost} requires verified_improvements >= 1")
+        hist = r.get("incumbent_history")
+        if not isinstance(hist, list) or len(hist) < 1:
+            errs.append(f"{label}:{tid}: missing non-empty incumbent_history")
+        elif vi_cnt >= 0 and len(hist) - 1 != vi_cnt:
+            errs.append(f"{label}:{tid}: verified_improvements={vi_cnt} != len(incumbent_history)-1 ({len(hist)-1})")
+
+        fsr = r.get("first_solve_rows")
+        fss = r.get("first_solve_sec")
+        if fsr is not None:
+            if not _is_strict_int(fsr) or fsr <= 0 or fsr > phys or (expected_campaign == "T" and fsr > int(CENSOR_T_ROWS)):
+                errs.append(f"{label}:{tid}: invalid first_solve_rows={fsr} (phys={phys})")
+        if fss is not None:
+            if not _is_finite_num(fss) or float(fss) <= 0.0 or float(fss) > wall_val:
+                errs.append(f"{label}:{tid}: invalid/non-finite first_solve_sec={fss} (wall={wall_val})")
+            elif expected_campaign == "W" and float(fss) > CENSOR_W_SEC:
+                errs.append(f"{label}:{tid}: first_solve_sec exceeded 24.000s deadline")
         if recomp_solved:
-            if expected_campaign == "T" and (r.get("first_solve_rows") is None or int(r["first_solve_rows"]) <= 0 or int(r["first_solve_rows"]) > int(CENSOR_T_ROWS)):
-                errs.append(f"{label}:{tid}: invalid/missing first_solve_rows for solved task")
-            if expected_campaign == "W" and (r.get("first_solve_sec") is None or float(r["first_solve_sec"]) < 0.0 or float(r["first_solve_sec"]) > CENSOR_W_SEC):
-                errs.append(f"{label}:{tid}: invalid/missing first_solve_sec for solved task")
-        if expected_campaign == "W" and r.get("first_solve_sec") is not None and float(r["first_solve_sec"]) > CENSOR_W_SEC:
-            errs.append(f"{label}:{tid}: first_solve_sec exceeded 24.000s deadline")
+            if fsr is None:
+                errs.append(f"{label}:{tid}: missing first_solve_rows for solved task")
+            if fss is None:
+                errs.append(f"{label}:{tid}: missing first_solve_sec for solved task")
+
         if label == "arm2_omega":
-            if int(r.get("witnesses_232b_accepted", 0)) <= 0:
+            w232 = r.get("witnesses_232b_accepted")
+            if not _is_strict_int(w232) or w232 <= 0:
                 errs.append(f"{label}:{tid}: arm2_omega missing checked 232B witnesses")
-            if int(r.get("verified_improvements", 0)) > 0:
-                if int(r.get("tx_commits", 0)) < int(r.get("verified_improvements", 0)):
-                    errs.append(f"{label}:{tid}: missing durable LlbOmegaTx commit receipt")
-                if not isinstance(r.get("tx_commit_files"), list) or len(r["tx_commit_files"]) < int(r["tx_commits"]):
-                    errs.append(f"{label}:{tid}: missing durable tx_commit_files evidence")
+            txc = r.get("tx_commits")
+            txf = r.get("tx_commit_files")
+            req_imps = max(vi_cnt, 1 if fc < t.start_cost else 0)
+            if not _is_strict_int(txc) or txc < 0 or txc < req_imps:
+                errs.append(f"{label}:{tid}: missing/insufficient durable LlbOmegaTx tx_commits ({txc} < {req_imps})")
+            elif not isinstance(txf, list) or len(txf) < txc:
+                errs.append(f"{label}:{tid}: missing durable tx_commit_files evidence")
+            elif not all(isinstance(p, str) and bool(p.strip()) for p in txf):
+                errs.append(f"{label}:{tid}: tx_commit_files contains null or non-string path")
     return errs
 
 

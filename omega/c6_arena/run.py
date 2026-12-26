@@ -18,6 +18,8 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import os
+import secrets
 import shutil
 import subprocess
 import sys
@@ -42,6 +44,7 @@ from export_c11 import (
 from network_oracle import OracleResult, parse_and_apply_proposal, verify_network
 from tasks import (
     CANONICAL_MANIFEST_SHA256,
+    PINNED_C11_SO_SHA256,
     PREREG_SHA256,
     ArenaTask,
     Comparator,
@@ -61,6 +64,12 @@ CAMPAIGN_W_SEC = 24.0
 CAPTURE_RLOG_STEP = 4
 VALID_FINISHES = frozenset({"stop", "stop_seq", "length", "budget_exhausted", "cancelled", "ctx_limit"})
 TX_SCRATCH_ROOT = Path("/tmp/minsky-omega-build/c6-arena/tx")
+
+
+def _require_strict_int(val: Any, name: str) -> int:
+    if isinstance(val, bool) or not isinstance(val, int):
+        raise RuntimeError(f"Wire field '{name}' must be a strict int (got {val!r})")
+    return val
 
 
 @dataclass(frozen=True)
@@ -126,16 +135,22 @@ class LiveSessionClient:
             stderr=subprocess.PIPE, text=True, bufsize=1,
         )
         # Warm / verify liveness and exact ctx/fold/transactional contract before any scored timer starts
-        st = self.stats()
-        if int(st.get("ctx_cap", 0)) < CTX_CAP:
-            raise RuntimeError(f"Session ctx_cap={st.get('ctx_cap')} < required {CTX_CAP}")
-        if "fold_global_kv" in st and not bool(st["fold_global_kv"]):
-            raise RuntimeError(f"Session must run with --fold enabled: {st}")
-        if expect_transactional is not None and "transactional_mode" in st:
-            if bool(st["transactional_mode"]) != bool(expect_transactional):
+        try:
+            st = self.stats()
+            if _require_strict_int(st.get("ctx_cap"), "ctx_cap") < CTX_CAP:
+                raise RuntimeError(f"Session ctx_cap={st.get('ctx_cap')} < required {CTX_CAP}")
+            if st.get("fold_global_kv") is not True:
+                raise RuntimeError(f"Session STATS must explicitly report fold_global_kv=True: {st}")
+            tmode = st.get("transactional_mode")
+            if not isinstance(tmode, bool):
+                raise RuntimeError(f"Session STATS must explicitly report bool transactional_mode: {st}")
+            if expect_transactional is not None and tmode is not bool(expect_transactional):
                 raise RuntimeError(
-                    f"Session transactional_mode={st['transactional_mode']} != expected {expect_transactional}"
+                    f"Session transactional_mode={tmode} != expected {bool(expect_transactional)}"
                 )
+        except Exception:
+            self.close()
+            raise
 
     def _rpc(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         assert self._proc.stdin is not None and self._proc.stdout is not None
@@ -216,33 +231,49 @@ class LiveSessionClient:
         r = self._rpc(req)
         if r.get("batch_id") != batch_id:
             raise RuntimeError(f"GENERATE_BATCH batch_id mismatch: {r.get('batch_id')} != {batch_id}")
+        steps = _require_strict_int(r.get("steps_executed"), "steps_executed")
+        if steps < 0 or steps > D:
+            raise RuntimeError(f"GENERATE_BATCH steps_executed={steps} exceeds requested D={D}: {r}")
+        phys = _require_strict_int(r.get("physical_decode_rows"), "physical_decode_rows")
+        use = _require_strict_int(r.get("useful_tokens"), "useful_tokens")
+        pad = _require_strict_int(r.get("padding_rows"), "padding_rows")
+        if phys < 0 or use < 0 or pad < 0 or phys != use + pad or phys != B * steps:
+            raise RuntimeError(f"GENERATE_BATCH inconsistent accounting: {r}")
+
         lanes = r.get("lanes")
         if not isinstance(lanes, list) or len(lanes) != B:
             raise RuntimeError(f"GENERATE_BATCH lane count mismatch: {r}")
         seen_lanes = set()
+        sum_acc = 0
         for lrec in lanes:
-            lidx = int(lrec.get("lane", -1))
+            if not isinstance(lrec, dict):
+                raise RuntimeError(f"GENERATE_BATCH invalid lane record: {lrec}")
+            lidx = _require_strict_int(lrec.get("lane"), "lane")
             if lidx < 0 or lidx >= B or lidx in seen_lanes:
                 raise RuntimeError(f"GENERATE_BATCH duplicate/invalid lane index {lidx}: {r}")
             seen_lanes.add(lidx)
             if str(lrec.get("finish", "")) not in VALID_FINISHES:
                 raise RuntimeError(f"GENERATE_BATCH invalid lane finish: {lrec}")
+            alen = _require_strict_int(lrec.get("accepted_length"), "accepted_length")
+            if alen < 0 or alen > steps:
+                raise RuntimeError(f"GENERATE_BATCH accepted_length={alen} out of [0,{steps}]: {lrec}")
+            sum_acc += alen
             ids_v = lrec.get("ids")
-            if not isinstance(ids_v, list) or len(ids_v) != int(lrec["accepted_length"]):
+            if not isinstance(ids_v, list) or len(ids_v) != alen:
                 raise RuntimeError(f"GENERATE_BATCH missing/mismatched ids array: {lrec}")
-            if "next_token" not in lrec or not isinstance(lrec["next_token"], int):
-                raise RuntimeError(f"GENERATE_BATCH missing integer next_token: {lrec}")
-        phys = int(r["physical_decode_rows"])
-        steps = int(r["steps_executed"])
-        if steps < 0 or steps > D:
-            raise RuntimeError(f"GENERATE_BATCH steps_executed={steps} exceeds requested D={D}: {r}")
-        if phys != int(r["useful_tokens"]) + int(r["padding_rows"]) or phys != B * steps:
-            raise RuntimeError(f"GENERATE_BATCH inconsistent accounting: {r}")
+            for tok in ids_v:
+                _require_strict_int(tok, "ids[]")
+            _require_strict_int(lrec.get("next_token"), "next_token")
+        if sum_acc != use:
+            raise RuntimeError(f"GENERATE_BATCH sum(accepted_length)={sum_acc} != useful_tokens={use}: {r}")
+        # Enforce canonical ascending lane order so downstream A1 lowest-lane selection is order-independent!
+        r["lanes"] = sorted(lanes, key=lambda x: int(x["lane"]))
         return r
 
     def promote_lane(
         self, batch_id: str, lane: int, accepted_prefix: int,
         tx_id: Optional[str] = None, tx_dir: Optional[str] = None, tx_epoch: Optional[int] = None,
+        expected_next_token: Optional[int] = None,
     ) -> Dict[str, Any]:
         req: Dict[str, Any] = {
             "cmd": "PROMOTE_LANE", "batch_id": batch_id,
@@ -255,9 +286,17 @@ class LiveSessionClient:
         if tx_epoch is not None:
             req["tx_epoch"] = int(tx_epoch)
         r = self._rpc(req)
-        if (r.get("batch_id") != batch_id or int(r.get("lane", -1)) != lane or
-                int(r.get("accepted_prefix", -1)) != accepted_prefix):
+        if (r.get("batch_id") != batch_id
+                or _require_strict_int(r.get("lane"), "lane") != lane
+                or _require_strict_int(r.get("accepted_prefix"), "accepted_prefix") != accepted_prefix
+                or _require_strict_int(r.get("pos"), "pos") < 0):
             raise RuntimeError(f"PROMOTE_LANE ack mismatch (exp prefix={accepted_prefix}): {r}")
+        if tx_id is not None and r.get("tx_verified") is not True:
+            raise RuntimeError(f"Transactional PROMOTE_LANE missing tx_verified=True: {r}")
+        if expected_next_token is not None:
+            ack_nxt = _require_strict_int(r.get("next_token"), "next_token")
+            if ack_nxt != expected_next_token:
+                raise RuntimeError(f"PROMOTE_LANE next_token={ack_nxt} != expected {expected_next_token}: {r}")
         return r
 
     def abort_batch(self, batch_id: str) -> Dict[str, Any]:
@@ -291,8 +330,9 @@ class MockSessionClient:
 
     is_mock = True
 
-    def __init__(self, arm_name: str) -> None:
+    def __init__(self, arm_name: str, *, transactional: bool = False) -> None:
         self._arm_name = arm_name
+        self._transactional = transactional
         self._cur_net: Tuple[Comparator, ...] = ()
         self._pos = 0
         self._alpha = 0.0
@@ -434,12 +474,15 @@ class MockSessionClient:
     def promote_lane(
         self, batch_id: str, lane: int, accepted_prefix: int,
         tx_id: Optional[str] = None, tx_dir: Optional[str] = None, tx_epoch: Optional[int] = None,
+        expected_next_token: Optional[int] = None,
     ) -> Dict[str, Any]:
         self._batch_open = False
         self._pos = self._saved_pos + accepted_prefix
         self._prom += accepted_prefix
+        ntok = 7 if expected_next_token is None else expected_next_token
         return {"ok": True, "cmd": "PROMOTE_LANE", "batch_id": batch_id, "lane": lane,
-                "accepted_prefix": accepted_prefix, "pos": self._pos, "next_token": 7, "copied_bytes": accepted_prefix * 64}
+                "accepted_prefix": accepted_prefix, "pos": self._pos, "next_token": ntok,
+                "tx_verified": bool(tx_id), "copied_bytes": accepted_prefix * 64}
 
     def abort_batch(self, batch_id: str) -> Dict[str, Any]:
         self._batch_open = False
@@ -450,6 +493,7 @@ class MockSessionClient:
     def stats(self) -> Dict[str, Any]:
         return {
             "ok": True, "cmd": "STATS", "pos": self._pos, "ctx_cap": CTX_CAP,
+            "fold_global_kv": True, "transactional_mode": self._transactional,
             "physical_decode_rows": self._phys, "useful_tokens": self._use, "padding_rows": self._pad,
             "eos_stop_rows": self._eos, "promoted_rows": self._prom, "rejected_rows": self._rej,
             "meter_prefill": self._pref, "meter_decode": self._phys, "meter_copied_bytes": 0,
@@ -479,13 +523,13 @@ def _eval_lane_proposal(
 
 def run_task_arm(
     client: Any, task: ArenaTask, arm: ArmConfig, campaign: str, base_seed: int,
-    pool: ThreadPoolExecutor,
+    pool: ThreadPoolExecutor, *, run_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Search phase ONLY (strictly zero hidden grading during search!)."""
     budget_rows = CAMPAIGN_T_ROWS if campaign == "T" else 10**9
     budget_sec = CAMPAIGN_W_SEC if campaign == "W" else 1e9
+    eff_run_id = run_id or f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}_{os.getpid()}_{secrets.token_hex(4)}"
 
-    # Reset warm persistent session & configure agency bank BEFORE task timer?
     # Include task reset/setup inside task wall clock per §3.2!
     t_start = time.monotonic()
     client.reset(max_decode_tokens=(CAMPAIGN_T_ROWS if campaign == "T" else 0))
@@ -499,16 +543,15 @@ def run_task_arm(
     assert inc_res.ok
     best_ever, best_ever_res = incumbent, inc_res
 
-    # Real durable LlbOmegaCoordinator for use_durable_tx arms (isolated cleanly by a2_t!)
+    # Real durable LlbOmegaCoordinator namespaced by unique run_id (NEVER wipes an existing run!)
     tx_coord: Optional[c11br.C11OmegaTxCoordinator] = None
     tx_dir: Optional[Path] = None
     cur_tx_dir: Optional[Path] = None
     tx_seg = 0
     last_tx_next_tok = 0
     if arm.use_durable_tx:
-        tx_dir = TX_SCRATCH_ROOT / f"{arm.name}_{campaign}_{task.task_id}_{base_seed}"
-        if tx_dir.exists():
-            shutil.rmtree(tx_dir)
+        tx_dir = TX_SCRATCH_ROOT / eff_run_id / f"{arm.name}_{campaign}_{task.task_id}_{base_seed}"
+        tx_dir.mkdir(parents=True, exist_ok=False)
         cur_tx_dir = tx_dir
         tx_coord = c11br.C11OmegaTxCoordinator(cur_tx_dir / "work", cur_tx_dir / "meta", initial_pos=0, initial_next_token=0)
         world_epoch = tx_coord.world_epoch
@@ -516,6 +559,59 @@ def run_task_arm(
     else:
         world_epoch = 1
         world_cid = c11br.c11_cid_from_domain("c6_arena.world", f"{task.task_id}|e1".encode())
+
+    # Persistent task-scoped C11 LlbEvidenceStore across rounds within each (world_epoch, world_cid)!
+    task_store: Optional[c11br.C11AuthoritativeEvidenceStore] = (
+        c11br.C11AuthoritativeEvidenceStore(
+            problem_id=task.canonical_row(), world_cid=world_cid, world_epoch=world_epoch
+        )
+        if arm.use_c11_witness else None
+    )
+    task_evidence_ledger: List[Dict[str, Any]] = []
+
+    def _rotate_task_store(reason: str, new_wcid: bytes, new_epoch: int) -> None:
+        nonlocal task_store
+        if task_store is None:
+            return
+        task_evidence_ledger.append({
+            "epoch": task_store.world_epoch,
+            "world_cid": task_store.world_cid.hex(),
+            "store_cid": task_store.store_cid_hex(),
+            "n_atoms": task_store.n_atoms,
+            "n_claims": task_store.n_claims,
+            "reason": reason,
+        })
+        task_store = c11br.C11AuthoritativeEvidenceStore(
+            problem_id=task.canonical_row(), world_cid=new_wcid, world_epoch=new_epoch
+        )
+
+    def _ingest_raw_task_store(lane_wid: int, kind: c11br.C11EvidenceKind) -> None:
+        if task_store is None:
+            return
+        try:
+            task_store.ingest_raw(claim_id=0, witness_id=lane_wid, kind=kind)
+        except c11br.EvidenceCapacityError:
+            _rotate_task_store("capacity_shard", world_cid, world_epoch)
+            task_store.ingest_raw(claim_id=0, witness_id=lane_wid, kind=kind)
+
+    def _ingest_net_witness_task_store(
+        sp: c11br.C11NetworkGoalSpec, ckind: c11br.C11CheckerKind, lane_wid: int,
+        req_id: int, input_mask: int = 0, expected_mask: int = 0, observed_mask: int = 0,
+    ) -> bytes:
+        assert task_store is not None
+        try:
+            return task_store.build_and_ingest_network_witness(
+                sp, ckind, witness_id=lane_wid,
+                input_mask=input_mask, expected_mask=expected_mask, observed_mask=observed_mask,
+                request_id=req_id,
+            )
+        except c11br.EvidenceCapacityError:
+            _rotate_task_store("capacity_shard", world_cid, world_epoch)
+            return task_store.build_and_ingest_network_witness(
+                sp, ckind, witness_id=lane_wid,
+                input_mask=input_mask, expected_mask=expected_mask, observed_mask=observed_mask,
+                request_id=req_id,
+            )
 
     # Persistent task-scoped checked counterexample & witness history + retained durable commit files
     task_cex_history: List[Dict[str, Any]] = []
@@ -575,6 +671,7 @@ def run_task_arm(
                     )
                     world_epoch = tx_coord.world_epoch
                     world_cid = tx_coord.world_cid
+                    _rotate_task_store("segment_rotate", world_cid, world_epoch)
 
             # Context planning via real COUNT_TOKENS + PREFILL(reset=True/False)
             if need_full_prefill:
@@ -635,17 +732,10 @@ def run_task_arm(
                     for lr in batch["lanes"]
                 ]
 
-            # 8-worker parallel Knuth 0-1 verification
+            # 8-worker parallel Knuth 0-1 verification (canonical lane order for A1 lowest-lane rule!)
             t_ver0 = time.monotonic()
             futs = [pool.submit(_eval_lane_proposal, task, base_net, *li) for li in lane_inputs]
-            evals = [f.result() for f in futs]
-
-            round_store = (
-                c11br.C11AuthoritativeEvidenceStore(
-                    problem_id=task.canonical_row(), world_cid=world_cid, world_epoch=world_epoch
-                )
-                if arm.use_c11_witness else None
-            )
+            evals = sorted((f.result() for f in futs), key=lambda x: int(x["lane"]))
 
             best_round: Optional[Tuple[int, int, str, int, int, List[int], int, Tuple[Comparator, ...], OracleResult, Optional[bytes], int]] = None
             round_cex_msgs: List[str] = []
@@ -658,8 +748,7 @@ def run_task_arm(
                 seen_trajs.add(ev["text"])
                 if not ev["parse_ok"]:
                     exec_errors += 1
-                    if round_store is not None:
-                        round_store.ingest_raw(claim_id=0, witness_id=lane, kind=c11br.C11EvidenceKind.EXEC_ERROR)
+                    _ingest_raw_task_store(lane, c11br.C11EvidenceKind.EXEC_ERROR)
                     attempts.append({"round": rounds, "req_id": req_id, "lane": lane, "finish": ev["finish"],
                                      "parse_ok": False, "error": ev["error"], "pos": cur_pos, "phys_rows": phys_rows})
                     continue
@@ -670,12 +759,12 @@ def run_task_arm(
                 if ores.ok:
                     seen_verified_cids.add(ores.cid_hex)
                     w232: Optional[bytes] = None
-                    if round_store is not None:
+                    if task_store is not None:
                         sp = c11br.C11NetworkGoalSpec.from_comps(
-                            round_store.problem_cid, task.width, task.rank_mask, task.target_cost, task.family_id, net
+                            task_store.problem_cid, task.width, task.rank_mask, task.target_cost, task.family_id, net
                         )
-                        w232 = round_store.build_and_ingest_network_witness(
-                            sp, c11br.C11CheckerKind.NETWORK_CORRECT, witness_id=lane, request_id=req_id
+                        w232 = _ingest_net_witness_task_store(
+                            sp, c11br.C11CheckerKind.NETWORK_CORRECT, lane, req_id
                         )
                         witnesses_232b += 1
                     key = (ores.n_comps, ores.depth, ores.cid_hex, lane, ev["acc_len"], ev["ids"], ev["next_token"], net, ores, w232, req_id)
@@ -691,14 +780,14 @@ def run_task_arm(
                     else:
                         seen_failed_cids.add(ores.cid_hex)
                     cex_recorded += 1
-                    if round_store is not None:
+                    if task_store is not None:
                         sp = c11br.C11NetworkGoalSpec.from_comps(
-                            round_store.problem_cid, task.width, task.rank_mask, task.target_cost, task.family_id, net
+                            task_store.problem_cid, task.width, task.rank_mask, task.target_cost, task.family_id, net
                         )
-                        round_store.build_and_ingest_network_witness(
-                            sp, c11br.C11CheckerKind.NETWORK_COUNTEREXAMPLE, witness_id=lane,
+                        _ingest_net_witness_task_store(
+                            sp, c11br.C11CheckerKind.NETWORK_COUNTEREXAMPLE, lane, req_id,
                             input_mask=ores.failing_input_mask, expected_mask=ores.expected_mask,
-                            observed_mask=ores.observed_mask, request_id=req_id,
+                            observed_mask=ores.observed_mask,
                         )
                         witnesses_232b += 1
                     cex_msg = (
@@ -717,30 +806,33 @@ def run_task_arm(
                                      "fail_mask": ores.failing_input_mask, "phys_rows": phys_rows})
             verify_wall_sec += time.monotonic() - t_ver0
 
-            # Publication / Abort / Repulsive Censor
+            # Publication / Abort / Repulsive Censor (ONE authoritative completion timestamp!)
             t_tx0 = time.monotonic()
             tx_commit_hex: Optional[str] = None
             if best_round is not None:
                 c_cost, c_depth, c_cid, w_lane, w_len, w_ids, w_next_tok, c_net, c_ores, c_w232, c_req_id = best_round
                 if not arm.use_ratchet:
-                    # Arm 1 (Best-of-N): always abort batch, record strictly improved incumbent in history!
+                    # Arm 1 (Best-of-N): always abort batch, ONE timestamp for both accept & first_solve!
                     ab = client.abort_batch(bid)
                     cur_pos = int(ab["pos"])
-                    now_b = time.monotonic() - t_start
-                    if c_cost < best_ever_res.n_comps and (campaign != "W" or now_b <= budget_sec):
+                    commit_elapsed = time.monotonic() - t_start
+                    if c_cost < best_ever_res.n_comps and (campaign != "W" or commit_elapsed <= budget_sec):
                         best_ever, best_ever_res = c_net, c_ores
                         verified_improvements += 1
                         incumbent_history.append({
                             "round": rounds, "cost": c_cost, "depth": c_depth,
                             "cid": c_cid, "hex": encode_network_hex(c_net),
                         })
+                        if first_solve_rows is None and c_cost <= task.target_cost:
+                            first_solve_rows = phys_rows
+                            first_solve_sec = max(1e-6, round(commit_elapsed, 6))
                 elif c_cost < len(incumbent):
-                    # Arm 0 / Arm 2 / Ablations: commit authoritative LlbOmegaTx FIRST, THEN promote_lane with tx_id!
+                    # Arm 0 / Arm 2 / Ablations: commit authoritative LlbOmegaTx FIRST, THEN promote_lane!
                     tx_ws_s: Optional[str] = None
                     ep_commit: Optional[int] = None
                     if tx_coord is not None and c_w232 is not None and len(w_ids) > 0:
                         sp_win = c11br.C11NetworkGoalSpec.from_comps(
-                            round_store.problem_cid if round_store else c11br.c11_cid_from_domain("oecp2.problem.v1", task.canonical_row().encode()),
+                            task_store.problem_cid if task_store else c11br.c11_cid_from_domain("oecp2.problem.v1", task.canonical_row().encode()),
                             task.width, task.rank_mask, task.target_cost, task.family_id, c_net,
                         )
                         ep_new, wcid_new, ccid_new, _ = tx_coord.commit_network(
@@ -768,11 +860,13 @@ def run_task_arm(
                         pr_ack = client.promote_lane(
                             bid, w_lane, w_len,
                             tx_id=tx_commit_hex, tx_dir=tx_ws_s, tx_epoch=ep_commit,
+                            expected_next_token=w_next_tok,
                         )
                         cur_pos = int(pr_ack["pos"])
 
-                    # Campaign W deadline MUST be checked AFTER full commit + promotion acknowledgement!
+                    # ONE authoritative post-commit timestamp for BOTH acceptance AND first_solve!
                     post_commit_elapsed = time.monotonic() - t_start
+                    _rotate_task_store("epoch_advance", world_cid, world_epoch)
                     if campaign == "W" and post_commit_elapsed > budget_sec:
                         tx_wall_sec += time.monotonic() - t_tx0
                         break
@@ -788,6 +882,9 @@ def run_task_arm(
                         "round": rounds, "cost": c_cost, "depth": c_depth,
                         "cid": c_cid, "hex": encode_network_hex(c_net), "tx_commit_cid": tx_commit_hex,
                     })
+                    if first_solve_rows is None and c_cost <= task.target_cost:
+                        first_solve_rows = phys_rows
+                        first_solve_sec = max(1e-6, round(post_commit_elapsed, 6))
                 else:
                     if c_cost == len(incumbent) and c_depth < inc_res.depth:
                         neutral_depth_improvements += 1
@@ -814,25 +911,33 @@ def run_task_arm(
                     if arm.use_ratchet and arm.use_cex_feedback:
                         pending_feedback_turn = format_gemma4_feedback_turn(incumbent, task.target_cost, msg)
             tx_wall_sec += time.monotonic() - t_tx0
-
-            cur_best = len(incumbent) if arm.use_ratchet else best_ever_res.n_comps
-            now_post = time.monotonic() - t_start
-            if first_solve_rows is None and cur_best <= task.target_cost and (campaign != "W" or now_post <= budget_sec):
-                first_solve_rows = phys_rows
-                first_solve_sec = round(now_post, 6)
     finally:
         # Retain durable tx_dir & meta/commits/* receipts for post-hoc audit/recovery!
         if tx_coord is not None:
             tx_coord.close()
 
-    wall_sec = time.monotonic() - t_start
+    if task_store is not None:
+        task_evidence_ledger.append({
+            "epoch": task_store.world_epoch,
+            "world_cid": task_store.world_cid.hex(),
+            "store_cid": task_store.store_cid_hex(),
+            "n_atoms": task_store.n_atoms,
+            "n_claims": task_store.n_claims,
+            "reason": "task_final",
+        })
+
+    wall_sec = round(max(time.monotonic() - t_start, first_solve_sec or 0.0), 6)
     st_snap = client.stats()
-    srv_phys = int(st_snap.get("physical_decode_rows", -1))
-    srv_mdec = int(st_snap.get("meter_decode", -1))
-    if srv_phys < 0 or srv_mdec < 0 or srv_phys != phys_rows or srv_mdec != phys_rows:
+    srv_phys = _require_strict_int(st_snap.get("physical_decode_rows"), "STATS.physical_decode_rows")
+    srv_mdec = _require_strict_int(st_snap.get("meter_decode"), "STATS.meter_decode")
+    srv_use = _require_strict_int(st_snap.get("useful_tokens"), "STATS.useful_tokens")
+    srv_pad = _require_strict_int(st_snap.get("padding_rows"), "STATS.padding_rows")
+    if (srv_phys < 0 or srv_mdec < 0 or srv_use < 0 or srv_pad < 0
+            or srv_phys != phys_rows or srv_mdec != phys_rows
+            or srv_use != useful_toks or srv_pad != pad_rows):
         raise RuntimeError(
             f"STATS meter reconciliation failed on {task.task_id}: "
-            f"local_phys={phys_rows} vs server physical_decode_rows={srv_phys}, meter_decode={srv_mdec}"
+            f"local=({phys_rows},{useful_toks},{pad_rows}) vs server=({srv_phys},{srv_mdec},{srv_use},{srv_pad})"
         )
     final_net = incumbent if arm.use_ratchet else best_ever
     final_res = verify_network(task, final_net)
@@ -848,7 +953,7 @@ def run_task_arm(
         "solved": False, "gain": round(gain, 6),
         "physical_decode_rows": phys_rows, "useful_tokens": useful_toks,
         "padding_rows": pad_rows, "prefill_tokens": prefill_toks,
-        "wall_sec": round(wall_sec, 6), "rounds": rounds,
+        "wall_sec": wall_sec, "rounds": rounds,
         "first_solve_rows": first_solve_rows, "first_solve_sec": first_solve_sec,
         "distinct_trajectories": len(seen_trajs), "distinct_networks": len(seen_cids),
         "distinct_verified": len(seen_verified_cids),
@@ -859,8 +964,11 @@ def run_task_arm(
         "counterexamples_recorded": cex_recorded, "counterexamples_reused": cex_reused,
         "task_cex_history_len": len(task_cex_history),
         "task_cex_history": task_cex_history,
+        "task_c11_evidence_ledger": task_evidence_ledger,
+        "task_c11_final_store_cid": task_store.store_cid_hex() if task_store is not None else None,
         "witnesses_232b_accepted": witnesses_232b, "tx_commits": tx_commits,
-        "tx_meta_dir": str(tx_dir / "meta") if tx_dir is not None else None,
+        "run_id": eff_run_id,
+        "tx_meta_dir": str(cur_tx_dir / "meta") if cur_tx_dir is not None else None,
         "tx_commit_files": tx_commit_files,
         "exec_errors": exec_errors, "repulsive_triggers": repulsive_triggers,
         "verify_wall_sec": round(verify_wall_sec, 6), "tx_wall_sec": round(tx_wall_sec, 6),
@@ -868,8 +976,8 @@ def run_task_arm(
         "tx_wall_frac": round(tx_wall_sec / max(1e-9, wall_sec), 6),
         "session_stats_reconcile": {
             "physical_decode_rows": srv_phys,
-            "useful_tokens": st_snap.get("useful_tokens"),
-            "padding_rows": st_snap.get("padding_rows"),
+            "useful_tokens": srv_use,
+            "padding_rows": srv_pad,
             "meter_decode": srv_mdec,
             "meter_prefill": st_snap.get("meter_prefill"),
             "meter_rollbacks": st_snap.get("meter_rollbacks"),
@@ -920,15 +1028,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     msha = manifest_sha256()
     if msha != CANONICAL_MANIFEST_SHA256:
         raise RuntimeError(f"Manifest SHA-256 mismatch: {msha} != {CANONICAL_MANIFEST_SHA256}")
-    # Authenticate pinned frozen hidden suite BEFORE search starts (inaccessible during search!)
+    # Authenticate pinned frozen hidden suite AND C11 evidence .so BEFORE search starts!
     hsha = hidden_suite_sha256()
     if hsha != PINNED_HIDDEN_SUITE_SHA256:
         raise RuntimeError(f"Hidden suite SHA-256 mismatch: {hsha} != {PINNED_HIDDEN_SUITE_SHA256}")
+    c11br.load_c11_evidence_lib(expected_sha256=PINNED_C11_SO_SHA256)
+    so_sha = PINNED_C11_SO_SHA256
 
     if args.grade_only:
         obj = json.loads(Path(args.grade_only).read_text(encoding="utf-8"))
         apply_post_search_hidden_grading(obj["tasks"], build_frozen_tasks())
         obj["hidden_suite_sha256"] = hsha
+        obj["c11_evidence_so_sha256"] = obj.get("c11_evidence_so_sha256", so_sha)
         obj["solves"] = sum(1 for r in obj["tasks"] if r["solved"])
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
@@ -944,17 +1055,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if not args.mock_session and not args.session_cmd:
         raise ValueError("Must specify either --session-cmd or --mock-session")
 
+    run_id = f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}_{os.getpid()}_{secrets.token_hex(4)}"
     # Phase 1: Warm ONE persistent session & complete ALL search tasks
     t_warm0 = time.monotonic()
+    exp_tx = arm_cfg.use_durable_tx if (not arm_cfg.serial_generate and arm_cfg.use_ratchet) else None
     client: Any = (
-        MockSessionClient(arm_cfg.name)
+        MockSessionClient(arm_cfg.name, transactional=bool(arm_cfg.use_durable_tx))
         if args.mock_session
-        else LiveSessionClient(args.session_cmd or "", expect_transactional=(arm_cfg.use_durable_tx if not arm_cfg.serial_generate and arm_cfg.use_ratchet else None))
+        else LiveSessionClient(args.session_cmd or "", expect_transactional=exp_tx)
     )
     cold_start_sec = round(time.monotonic() - t_warm0, 6)
     try:
         with ThreadPoolExecutor(max_workers=8) as pool:
-            rows = [run_task_arm(client, t, arm_cfg, args.campaign, args.seed, pool) for t in tasks]
+            rows = [run_task_arm(client, t, arm_cfg, args.campaign, args.seed, pool, run_id=run_id) for t in tasks]
     finally:
         client.close()
 
@@ -963,13 +1076,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         apply_post_search_hidden_grading(rows, tasks)
 
     out_obj = {
-        "schema": "c6_arena_run.v2",
+        "schema": "c6_arena_run.v3",
+        "run_id": run_id,
         "mock_dry_run_only": bool(args.mock_session),
         "MINI_CANARY_NOT_FINAL_GATE": bool(args.mini_canary),
         "DEV_SMOKE_ONLY": bool(args.dev_smoke),
         "prereg_sha256": PREREG_SHA256,
         "manifest_sha256": msha,
         "hidden_suite_sha256": hsha,
+        "c11_evidence_so_sha256": so_sha,
         "cold_start_sec": cold_start_sec,
         "arm": args.arm, "campaign": args.campaign, "seed": args.seed,
         "n_tasks": len(rows),
