@@ -334,9 +334,13 @@ class TestC6ArenaE2E(unittest.TestCase):
                 "        else:\n"
                 "            resp = {'ok': True, 'cmd': 'SET_AGENCY_BANK', 'mode': req.get('mode','hadamard'), 'graph_resets': 0}\n"
                 "    elif cmd == 'GENERATE':\n"
-                "        pos += 6; phys += 6; use += 6\n"
-                "        resp = {'ok': True, 'cmd': 'GENERATE', 'answer_text': 'DELETE 0 1\\nEND', 'tokens_generated': 6,\n"
-                "                'finish': 'stop_seq', 'stop_seq': '\\nEND', 'ids': [1,2,3,4,5,6], 'pos': pos, 'next_token': 9}\n"
+                "        gt = min(6, int(req['max_tokens']))\n"
+                "        pos += gt; phys += gt; use += gt\n"
+                "        fin = 'stop_seq' if gt == 6 else 'length'\n"
+                "        txt = 'DELETE 0 1\\nEND' if gt == 6 else 'DELETE 0'\n"
+                "        resp = {'ok': True, 'cmd': 'GENERATE', 'answer_text': txt, 'tokens_generated': gt,\n"
+                "                'finish': fin, 'stop_seq': ('\\nEND' if gt == 6 else None),\n"
+                "                'ids': list(range(1, 1 + gt)), 'pos': pos, 'next_token': 9}\n"
                 "    elif cmd == 'GENERATE_BATCH':\n"
                 "        b_round += 1; B = req['B']; bid = req['batch_id']; steps = min(6, req['D'])\n"
                 "        l0_len = min(5, steps)\n"
@@ -480,6 +484,17 @@ class TestC6ArenaE2E(unittest.TestCase):
                 "        calls += 1\n"
                 "        if mode == 'missing_flags':\n"
                 "            resp = {'ok': True, 'cmd': 'STATS', 'pos': 0, 'ctx_cap': 12288}\n"
+                "        elif mode == 'init_neg_use':\n"
+                "            resp = {'ok': True, 'cmd': 'STATS', 'pos': 0, 'ctx_cap': 12288, 'fold_global_kv': True,\n"
+                "                    'transactional_mode': False, 'physical_decode_rows': 0, 'meter_decode': 0,\n"
+                "                    'useful_tokens': -1, 'padding_rows': 1}\n"
+                "        elif mode == 'final_missing_flags' and calls > 1:\n"
+                "            resp = {'ok': True, 'cmd': 'STATS', 'pos': 0, 'ctx_cap': 12288,\n"
+                "                    'physical_decode_rows': 0, 'meter_decode': 0, 'useful_tokens': 0, 'padding_rows': 0}\n"
+                "        elif mode == 'final_bad_fold' and calls > 1:\n"
+                "            resp = {'ok': True, 'cmd': 'STATS', 'pos': 0, 'ctx_cap': 12288, 'fold_global_kv': False,\n"
+                "                    'transactional_mode': 1, 'physical_decode_rows': 0, 'meter_decode': 0,\n"
+                "                    'useful_tokens': 0, 'padding_rows': 0}\n"
                 "        else:\n"
                 "            bad_m = (mode == 'neg_meter' and calls > 1)\n"
                 "            bad_u = (mode == 'neg_use' and calls > 1)\n"
@@ -490,8 +505,12 @@ class TestC6ArenaE2E(unittest.TestCase):
                 "    elif cmd == 'PREFILL':\n"
                 "        resp = {'ok': True, 'cmd': 'PREFILL', 'tokens': 16, 'pos': 16, 'next_token': 5}\n"
                 "    elif cmd == 'GENERATE':\n"
-                "        resp = {'ok': True, 'cmd': 'GENERATE', 'answer_text': '', 'tokens_generated': 0,\n"
-                "                'finish': 'budget_exhausted', 'ids': [], 'pos': 16, 'next_token': 5}\n"
+                "        if mode == 'serial_bool_toks':\n"
+                "            resp = {'ok': True, 'cmd': 'GENERATE', 'answer_text': 'DELETE 0 0\\nEND', 'tokens_generated': True,\n"
+                "                    'finish': 'stop_seq', 'ids': [1], 'pos': 17, 'next_token': 5}\n"
+                "        else:\n"
+                "            resp = {'ok': True, 'cmd': 'GENERATE', 'answer_text': '', 'tokens_generated': 0,\n"
+                "                    'finish': 'budget_exhausted', 'ids': [], 'pos': 16, 'next_token': 5}\n"
                 "    elif cmd == 'GENERATE_BATCH':\n"
                 "        B = req['B']\n"
                 "        use_tot = 2 * B\n"
@@ -523,8 +542,9 @@ class TestC6ArenaE2E(unittest.TestCase):
                 "    print(json.dumps(resp), flush=True)\n",
                 encoding="utf-8",
             )
-            with self.assertRaises(RuntimeError):
-                arena_run.LiveSessionClient(f"python3 -u {bad_srv} missing_flags")
+            for init_bad in ("missing_flags", "init_neg_use"):
+                with self.assertRaises(RuntimeError):
+                    arena_run.LiveSessionClient(f"python3 -u {bad_srv} {init_bad}")
             for bad_mode in ("dup_lane", "missing_ids", "bool_nxt", "acc_gt_steps", "bad_use_sum"):
                 cli = arena_run.LiveSessionClient(f"python3 -u {bad_srv} {bad_mode}")
                 try:
@@ -539,12 +559,23 @@ class TestC6ArenaE2E(unittest.TestCase):
                         cli.promote_lane("b1", 0, 6, tx_id="abc", tx_dir="/tmp", tx_epoch=2, expected_next_token=77)
                 finally:
                     cli.close()
-            for bad_stat in ("neg_meter", "neg_use"):
+            for bad_stat in ("neg_meter", "neg_use", "final_missing_flags", "final_bad_fold", "serial_bool_toks"):
                 with self.assertRaises(RuntimeError):
                     arena_run.main([
                         "--arm", "arm0_flat", "--campaign", "T", "--session-cmd", f"python3 -u {bad_srv} {bad_stat}",
                         "--limit-tasks", "1", "--skip-hidden-grade", "--out", str(Path(td) / f"{bad_stat}.json"),
                     ])
+
+            # 4. Astra R2D P0.5 reproducer: --grade-only MUST reject missing/mismatched c11_evidence_so_sha256!
+            tampered = dict(obj2)
+            del tampered["c11_evidence_so_sha256"]
+            tampered_p = Path(td) / "missing_so_pin.json"
+            tampered_p.write_text(json.dumps(tampered), encoding="utf-8")
+            with self.assertRaises(RuntimeError):
+                arena_run.main([
+                    "--arm", "arm2_omega", "--grade-only", str(tampered_p),
+                    "--out", str(Path(td) / "graded_should_fail.json"),
+                ])
 
     def test_08_astra_r2c_single_timestamp_deadline_consistency(self) -> None:
         """Astra R2C P0.6 exact reproducer: 23.999s solve followed by 24.001s bookkeeping NEVER yields first_solve=None."""

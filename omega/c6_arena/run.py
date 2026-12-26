@@ -130,24 +130,16 @@ class LiveSessionClient:
     """Strict Astra §5 JSONL client matching tests/gemma4_minsky_session.c."""
 
     def __init__(self, cmd: str, *, expect_transactional: Optional[bool] = None) -> None:
+        self.expected_transactional_mode: Optional[bool] = (
+            None if expect_transactional is None else bool(expect_transactional)
+        )
         self._proc = subprocess.Popen(
             cmd, shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, text=True, bufsize=1,
         )
-        # Warm / verify liveness and exact ctx/fold/transactional contract before any scored timer starts
+        # Warm / verify liveness and exact ctx/fold/transactional/meter contract before any scored timer starts
         try:
-            st = self.stats()
-            if _require_strict_int(st.get("ctx_cap"), "ctx_cap") < CTX_CAP:
-                raise RuntimeError(f"Session ctx_cap={st.get('ctx_cap')} < required {CTX_CAP}")
-            if st.get("fold_global_kv") is not True:
-                raise RuntimeError(f"Session STATS must explicitly report fold_global_kv=True: {st}")
-            tmode = st.get("transactional_mode")
-            if not isinstance(tmode, bool):
-                raise RuntimeError(f"Session STATS must explicitly report bool transactional_mode: {st}")
-            if expect_transactional is not None and tmode is not bool(expect_transactional):
-                raise RuntimeError(
-                    f"Session transactional_mode={tmode} != expected {bool(expect_transactional)}"
-                )
+            self.stats()
         except Exception:
             self.close()
             raise
@@ -173,18 +165,22 @@ class LiveSessionClient:
         return self._rpc(req)
 
     def count_tokens(self, text: str, reset: bool = False) -> Dict[str, Any]:
-        return self._rpc({
+        r = self._rpc({
             "cmd": "COUNT_TOKENS", "text": text,
             "reset": bool(reset), "parse_special": True, "add_bos": False,
         })
+        if _require_strict_int(r.get("tokens"), "COUNT_TOKENS.tokens") < 0:
+            raise RuntimeError(f"COUNT_TOKENS negative tokens: {r}")
+        return r
 
     def prefill(self, text: str, reset: bool = False) -> Dict[str, Any]:
         r = self._rpc({
             "cmd": "PREFILL", "text": text,
             "reset": bool(reset), "parse_special": True, "add_bos": False,
         })
-        if "tokens" not in r or "pos" not in r:
-            raise RuntimeError(f"PREFILL missing tokens/pos: {r}")
+        if (_require_strict_int(r.get("tokens"), "PREFILL.tokens") < 0
+                or _require_strict_int(r.get("pos"), "PREFILL.pos") < 0):
+            raise RuntimeError(f"PREFILL invalid tokens/pos: {r}")
         return r
 
     def generate_serial(self, max_tokens: int, temperature: float, seed: int) -> Dict[str, Any]:
@@ -196,6 +192,19 @@ class LiveSessionClient:
         fin = str(r.get("finish", ""))
         if fin not in VALID_FINISHES:
             raise RuntimeError(f"GENERATE invalid finish={fin!r}: {r}")
+        gen_toks = _require_strict_int(r.get("tokens_generated"), "GENERATE.tokens_generated")
+        if gen_toks < 0 or gen_toks > max_tokens:
+            raise RuntimeError(f"GENERATE tokens_generated={gen_toks} out of [0,{max_tokens}]: {r}")
+        if "tokens" in r and _require_strict_int(r.get("tokens"), "GENERATE.tokens") != gen_toks:
+            raise RuntimeError(f"GENERATE tokens != tokens_generated: {r}")
+        if _require_strict_int(r.get("pos"), "GENERATE.pos") < 0:
+            raise RuntimeError(f"GENERATE negative pos: {r}")
+        _require_strict_int(r.get("next_token"), "GENERATE.next_token")
+        ids_v = r.get("ids")
+        if not isinstance(ids_v, list) or len(ids_v) != gen_toks:
+            raise RuntimeError(f"GENERATE missing/mismatched ids array: {r}")
+        for tok in ids_v:
+            _require_strict_int(tok, "GENERATE.ids[]")
         return r
 
     def set_agency_bank(
@@ -306,7 +315,25 @@ class LiveSessionClient:
         return r
 
     def stats(self) -> Dict[str, Any]:
-        return self._rpc({"cmd": "STATS"})
+        st = self._rpc({"cmd": "STATS"})
+        if _require_strict_int(st.get("ctx_cap"), "STATS.ctx_cap") < CTX_CAP:
+            raise RuntimeError(f"Session ctx_cap={st.get('ctx_cap')} < required {CTX_CAP}")
+        if st.get("fold_global_kv") is not True:
+            raise RuntimeError(f"Session STATS must explicitly report fold_global_kv=True: {st}")
+        tmode = st.get("transactional_mode")
+        if not isinstance(tmode, bool):
+            raise RuntimeError(f"Session STATS must explicitly report bool transactional_mode: {st}")
+        if self.expected_transactional_mode is not None and tmode is not self.expected_transactional_mode:
+            raise RuntimeError(
+                f"Session transactional_mode={tmode} != expected {self.expected_transactional_mode}"
+            )
+        s_phys = _require_strict_int(st.get("physical_decode_rows"), "STATS.physical_decode_rows")
+        s_mdec = _require_strict_int(st.get("meter_decode"), "STATS.meter_decode")
+        s_use = _require_strict_int(st.get("useful_tokens"), "STATS.useful_tokens")
+        s_pad = _require_strict_int(st.get("padding_rows"), "STATS.padding_rows")
+        if s_phys < 0 or s_mdec < 0 or s_use < 0 or s_pad < 0 or s_phys != s_use + s_pad:
+            raise RuntimeError(f"Session STATS negative/inconsistent decode meters: {st}")
+        return st
 
     def close(self) -> None:
         try:
@@ -710,13 +737,16 @@ def run_task_arm(
 
             if arm.serial_generate:
                 gres = client.generate_serial(cur_D, arm.temperature, r_seed)
-                gen_toks = int(gres["tokens_generated"])
+                gen_toks = _require_strict_int(gres.get("tokens_generated"), "GENERATE.tokens_generated")
+                if gen_toks < 0 or gen_toks > cur_D:
+                    raise RuntimeError(f"GENERATE tokens_generated={gen_toks} out of [0,{cur_D}]")
                 if gen_toks == 0:
                     break
                 phys_rows += gen_toks; useful_toks += gen_toks
-                cur_pos = int(gres["pos"])
+                cur_pos = _require_strict_int(gres.get("pos"), "GENERATE.pos")
+                g_nxt = _require_strict_int(gres.get("next_token"), "GENERATE.next_token")
                 lane_inputs = [(0, str(gres.get("answer_text", "")), str(gres["finish"]),
-                                gen_toks, list(gres.get("ids", [])), int(gres.get("next_token", 0)))]
+                                gen_toks, list(gres["ids"]), g_nxt)]
             else:
                 batch = client.generate_batch(bid, arm.B, cur_D, [arm.temperature] * arm.B, r_seed, cap_step)
                 step_phys = int(batch["physical_decode_rows"])
@@ -1037,9 +1067,18 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     if args.grade_only:
         obj = json.loads(Path(args.grade_only).read_text(encoding="utf-8"))
+        # NEVER manufacture or overwrite search provenance during deferred grading!
+        if obj.get("c11_evidence_so_sha256") != PINNED_C11_SO_SHA256:
+            raise RuntimeError(
+                f"--grade-only input missing or mismatched c11_evidence_so_sha256: "
+                f"{obj.get('c11_evidence_so_sha256')!r} != {PINNED_C11_SO_SHA256!r}"
+            )
+        if obj.get("manifest_sha256") != CANONICAL_MANIFEST_SHA256:
+            raise RuntimeError(f"--grade-only input manifest_sha256 mismatch: {obj.get('manifest_sha256')!r}")
+        if obj.get("prereg_sha256") != PREREG_SHA256:
+            raise RuntimeError(f"--grade-only input prereg_sha256 mismatch: {obj.get('prereg_sha256')!r}")
         apply_post_search_hidden_grading(obj["tasks"], build_frozen_tasks())
         obj["hidden_suite_sha256"] = hsha
-        obj["c11_evidence_so_sha256"] = obj.get("c11_evidence_so_sha256", so_sha)
         obj["solves"] = sum(1 for r in obj["tasks"] if r["solved"])
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         Path(args.out).write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
