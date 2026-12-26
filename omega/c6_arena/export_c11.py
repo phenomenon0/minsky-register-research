@@ -23,6 +23,9 @@ from tasks import ArenaTask, Comparator, build_frozen_tasks
 
 HIDDEN_BASE_SEED = 2026122600
 HIDDEN_RANDOM_COUNT = 4096
+PINNED_HIDDEN_SUITE_SHA256 = (
+    "020d58e3a4da6cb74349213ce2e655b3a2660f2bbbf9f34dfc4f7a0115b7293b"
+)
 BUILD_SCRATCH_DIR = "/tmp/minsky-omega-build/c6-arena/grader"
 
 

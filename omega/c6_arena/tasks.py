@@ -18,7 +18,7 @@ CANONICAL_MANIFEST_SHA256 = (
     "3c4eda73f741c69cba20547da5001129b8e6f9b8255f9a38c1c6973be128bb83"
 )
 PREREG_SHA256 = (
-    "99b99155b815321cd76ee97c5e3be5bd7ea147e91dd3c10ea50f07597a3a7edb"
+    "f61a493d54665ee43c40acc00bb5bcbabe723d48bcad9f9d6fb41d84a9ece392"
 )
 MINI_CANARY_TASK_IDS: Tuple[str, ...] = ("sort_n8", "median_n9", "extrema_n10")
 

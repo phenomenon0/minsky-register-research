@@ -33,7 +33,12 @@ for _p in (str(THIS_DIR), str(W3_DIR)):
         sys.path.insert(0, _p)
 
 import c11_evidence_bridge as c11br
-from export_c11 import emit_canonical_c11, grade_candidate_hidden_c11, hidden_suite_sha256
+from export_c11 import (
+    PINNED_HIDDEN_SUITE_SHA256,
+    emit_canonical_c11,
+    grade_candidate_hidden_c11,
+    hidden_suite_sha256,
+)
 from network_oracle import OracleResult, parse_and_apply_proposal, verify_network
 from tasks import (
     CANONICAL_MANIFEST_SHA256,
@@ -115,15 +120,22 @@ def format_gemma4_feedback_turn(cur_net: Tuple[Comparator, ...], target_cost: in
 class LiveSessionClient:
     """Strict Astra §5 JSONL client matching tests/gemma4_minsky_session.c."""
 
-    def __init__(self, cmd: str) -> None:
+    def __init__(self, cmd: str, *, expect_transactional: Optional[bool] = None) -> None:
         self._proc = subprocess.Popen(
             cmd, shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.PIPE, text=True, bufsize=1,
         )
-        # Warm / verify liveness before any scored timer starts
+        # Warm / verify liveness and exact ctx/fold/transactional contract before any scored timer starts
         st = self.stats()
-        if int(st.get("ctx_cap", CTX_CAP)) < CTX_CAP:
+        if int(st.get("ctx_cap", 0)) < CTX_CAP:
             raise RuntimeError(f"Session ctx_cap={st.get('ctx_cap')} < required {CTX_CAP}")
+        if "fold_global_kv" in st and not bool(st["fold_global_kv"]):
+            raise RuntimeError(f"Session must run with --fold enabled: {st}")
+        if expect_transactional is not None and "transactional_mode" in st:
+            if bool(st["transactional_mode"]) != bool(expect_transactional):
+                raise RuntimeError(
+                    f"Session transactional_mode={st['transactional_mode']} != expected {expect_transactional}"
+                )
 
     def _rpc(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         assert self._proc.stdin is not None and self._proc.stdout is not None
@@ -175,7 +187,7 @@ class LiveSessionClient:
         self, mode: str, B: int = 8, alpha: float = 0.35, seed: int = DEFAULT_BANK_SEED,
         fail_lane: int = 1, base_lane: int = 0, policy_id: int = 1,
         eta: float = 4.0, max_abs: float = 2.0, lane_policies: Optional[List[int]] = None,
-        batch_id: Optional[str] = None,
+        batch_id: Optional[str] = None, capture_rlog_step: Optional[int] = None,
     ) -> Dict[str, Any]:
         req: Dict[str, Any] = {"cmd": "SET_AGENCY_BANK", "mode": mode, "B": int(B), "alpha": float(alpha), "seed": int(seed)}
         if mode == "repulsive":
@@ -183,6 +195,8 @@ class LiveSessionClient:
                         "policy_id": int(policy_id), "eta": float(eta), "max_abs": float(max_abs)})
             if batch_id is not None:
                 req["batch_id"] = batch_id
+            if capture_rlog_step is not None:
+                req["capture_rlog_step"] = int(capture_rlog_step)
         if lane_policies is not None:
             req["lane_policies"] = lane_policies
         return self._rpc(req)
@@ -205,11 +219,19 @@ class LiveSessionClient:
         lanes = r.get("lanes")
         if not isinstance(lanes, list) or len(lanes) != B:
             raise RuntimeError(f"GENERATE_BATCH lane count mismatch: {r}")
+        seen_lanes = set()
         for lrec in lanes:
+            lidx = int(lrec.get("lane", -1))
+            if lidx < 0 or lidx >= B or lidx in seen_lanes:
+                raise RuntimeError(f"GENERATE_BATCH duplicate/invalid lane index {lidx}: {r}")
+            seen_lanes.add(lidx)
             if str(lrec.get("finish", "")) not in VALID_FINISHES:
                 raise RuntimeError(f"GENERATE_BATCH invalid lane finish: {lrec}")
-            if "ids" in lrec and len(lrec["ids"]) != int(lrec["accepted_length"]):
-                raise RuntimeError(f"GENERATE_BATCH ids len != accepted_length: {lrec}")
+            ids_v = lrec.get("ids")
+            if not isinstance(ids_v, list) or len(ids_v) != int(lrec["accepted_length"]):
+                raise RuntimeError(f"GENERATE_BATCH missing/mismatched ids array: {lrec}")
+            if "next_token" not in lrec or not isinstance(lrec["next_token"], int):
+                raise RuntimeError(f"GENERATE_BATCH missing integer next_token: {lrec}")
         phys = int(r["physical_decode_rows"])
         steps = int(r["steps_executed"])
         if steps < 0 or steps > D:
@@ -218,13 +240,24 @@ class LiveSessionClient:
             raise RuntimeError(f"GENERATE_BATCH inconsistent accounting: {r}")
         return r
 
-    def promote_lane(self, batch_id: str, lane: int, accepted_prefix: int) -> Dict[str, Any]:
-        r = self._rpc({
+    def promote_lane(
+        self, batch_id: str, lane: int, accepted_prefix: int,
+        tx_id: Optional[str] = None, tx_dir: Optional[str] = None, tx_epoch: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        req: Dict[str, Any] = {
             "cmd": "PROMOTE_LANE", "batch_id": batch_id,
             "lane": int(lane), "accepted_prefix": int(accepted_prefix),
-        })
-        if r.get("batch_id") != batch_id or int(r.get("lane", -1)) != lane:
-            raise RuntimeError(f"PROMOTE_LANE ack mismatch: {r}")
+        }
+        if tx_id is not None:
+            req["tx_id"] = tx_id
+        if tx_dir is not None:
+            req["tx_dir"] = tx_dir
+        if tx_epoch is not None:
+            req["tx_epoch"] = int(tx_epoch)
+        r = self._rpc(req)
+        if (r.get("batch_id") != batch_id or int(r.get("lane", -1)) != lane or
+                int(r.get("accepted_prefix", -1)) != accepted_prefix):
+            raise RuntimeError(f"PROMOTE_LANE ack mismatch (exp prefix={accepted_prefix}): {r}")
         return r
 
     def abort_batch(self, batch_id: str) -> Dict[str, Any]:
@@ -272,6 +305,8 @@ class MockSessionClient:
         self._batch_id = ""
         self._saved_pos = 0
         self._rlog_captured = False
+        self._last_rlog_batch_id = ""
+        self._last_rlog_step: Optional[int] = None
 
     def reset(self, max_decode_tokens: int = 0) -> Dict[str, Any]:
         self._pos = 0
@@ -280,6 +315,8 @@ class MockSessionClient:
         self._phys = self._use = self._pad = self._eos = self._prom = self._rej = self._pref = self._rollbacks = 0
         self._batch_open = False
         self._rlog_captured = False
+        self._last_rlog_batch_id = ""
+        self._last_rlog_step = None
         return {"ok": True, "cmd": "RESET", "pos": 0, "depth": 0}
 
     def count_tokens(self, text: str, reset: bool = False) -> Dict[str, Any]:
@@ -338,14 +375,18 @@ class MockSessionClient:
         self, mode: str, B: int = 8, alpha: float = 0.35, seed: int = DEFAULT_BANK_SEED,
         fail_lane: int = 1, base_lane: int = 0, policy_id: int = 1,
         eta: float = 4.0, max_abs: float = 2.0, lane_policies: Optional[List[int]] = None,
-        batch_id: Optional[str] = None,
+        batch_id: Optional[str] = None, capture_rlog_step: Optional[int] = None,
     ) -> Dict[str, Any]:
         if mode == "clear":
             self._alpha = 0.0
             self._lane_policies = [-1] * 8
         elif mode == "repulsive":
-            if not self._rlog_captured:
-                raise RuntimeError("SET_AGENCY_BANK repulsive without captured rlog")
+            if (not self._rlog_captured or not batch_id or batch_id != self._last_rlog_batch_id
+                    or capture_rlog_step is None or capture_rlog_step != self._last_rlog_step):
+                raise RuntimeError(
+                    f"SET_AGENCY_BANK repulsive batch/step mismatch: "
+                    f"got ({batch_id!r}, {capture_rlog_step}) vs ({self._last_rlog_batch_id!r}, {self._last_rlog_step})"
+                )
             if lane_policies is not None:
                 self._lane_policies = list(lane_policies) + [-1] * (8 - len(lane_policies))
         else:
@@ -379,6 +420,9 @@ class MockSessionClient:
                 "ids": ids[:al_c], "next_token": 7, "margin_ema": 2.5, "router_gap_ema": 0.4, "monitor_flags": 0,
             })
         self._rlog_captured = (capture_rlog_step is not None and steps_exec > capture_rlog_step)
+        if self._rlog_captured:
+            self._last_rlog_batch_id = batch_id
+            self._last_rlog_step = int(capture_rlog_step) if capture_rlog_step is not None else None
         self._phys += phys; self._use += use; self._pad += pad; self._eos += eos
         return {
             "ok": True, "cmd": "GENERATE_BATCH", "batch_id": batch_id, "B": B, "D": D,
@@ -387,7 +431,10 @@ class MockSessionClient:
             "padding_rows": pad, "eos_stop_rows": eos, "added_kv_bytes": 0, "host_anchor_bytes": 202752,
         }
 
-    def promote_lane(self, batch_id: str, lane: int, accepted_prefix: int) -> Dict[str, Any]:
+    def promote_lane(
+        self, batch_id: str, lane: int, accepted_prefix: int,
+        tx_id: Optional[str] = None, tx_dir: Optional[str] = None, tx_epoch: Optional[int] = None,
+    ) -> Dict[str, Any]:
         self._batch_open = False
         self._pos = self._saved_pos + accepted_prefix
         self._prom += accepted_prefix
@@ -415,19 +462,19 @@ class MockSessionClient:
 
 def _eval_lane_proposal(
     task: ArenaTask, base_net: Tuple[Comparator, ...], lane: int, text: str, finish: str,
-    acc_len: int, tok_ids: List[int],
+    acc_len: int, tok_ids: List[int], next_token: int,
 ) -> Dict[str, Any]:
     # NEVER fabricate END on EOG ("stop") or truncation ("length" / "budget_exhausted")!
     if finish != "stop_seq" and not text.rstrip().endswith("END"):
         return {"lane": lane, "text": text, "finish": finish, "acc_len": acc_len, "ids": tok_ids,
-                "parse_ok": False, "error": f"unterminated proposal (finish={finish})"}
+                "next_token": next_token, "parse_ok": False, "error": f"unterminated proposal (finish={finish})"}
     pr = parse_and_apply_proposal(text, base_net, task.width)
     if not pr.ok:
         return {"lane": lane, "text": text, "finish": finish, "acc_len": acc_len, "ids": tok_ids,
-                "parse_ok": False, "error": pr.error}
+                "next_token": next_token, "parse_ok": False, "error": pr.error}
     ores = verify_network(task, pr.network)
     return {"lane": lane, "text": text, "finish": finish, "acc_len": acc_len, "ids": tok_ids,
-            "parse_ok": True, "network": pr.network, "oracle": ores}
+            "next_token": next_token, "parse_ok": True, "network": pr.network, "oracle": ores}
 
 
 def run_task_arm(
@@ -455,19 +502,24 @@ def run_task_arm(
     # Real durable LlbOmegaCoordinator for use_durable_tx arms (isolated cleanly by a2_t!)
     tx_coord: Optional[c11br.C11OmegaTxCoordinator] = None
     tx_dir: Optional[Path] = None
+    cur_tx_dir: Optional[Path] = None
+    tx_seg = 0
+    last_tx_next_tok = 0
     if arm.use_durable_tx:
         tx_dir = TX_SCRATCH_ROOT / f"{arm.name}_{campaign}_{task.task_id}_{base_seed}"
         if tx_dir.exists():
             shutil.rmtree(tx_dir)
-        tx_coord = c11br.C11OmegaTxCoordinator(tx_dir / "work", tx_dir / "meta", initial_pos=0, initial_next_token=0)
+        cur_tx_dir = tx_dir
+        tx_coord = c11br.C11OmegaTxCoordinator(cur_tx_dir / "work", cur_tx_dir / "meta", initial_pos=0, initial_next_token=0)
         world_epoch = tx_coord.world_epoch
         world_cid = tx_coord.world_cid
     else:
         world_epoch = 1
         world_cid = c11br.c11_cid_from_domain("c6_arena.world", f"{task.task_id}|e1".encode())
 
-    # Persistent task-scoped checked counterexample & witness history
+    # Persistent task-scoped checked counterexample & witness history + retained durable commit files
     task_cex_history: List[Dict[str, Any]] = []
+    tx_commit_files: List[str] = []
     feedback: List[str] = []
     seen_trajs, seen_cids, seen_verified_cids, seen_failed_cids = set(), set(), set(), set()
     incumbent_history: List[Dict[str, Any]] = [{
@@ -500,6 +552,29 @@ def run_task_arm(
 
             rounds += 1
             base_net = incumbent if arm.use_ratchet else task.start_network
+
+            # If durable LlbOmegaTx KV ledger approaches LLB_OMEGA_TX_MAX_TOKENS (512),
+            # chain a fresh segment workspace BEFORE creating round_store so wire232 binds
+            # to the exact new (world_epoch, world_cid) and genesis hashes the prior commit!
+            if tx_coord is not None and tx_dir is not None and cur_tx_dir is not None:
+                if tx_coord.kv_len + cur_D > tx_coord.max_tokens:
+                    prev_commit_hex = tx_coord.commit_cid.hex()
+                    prev_work = cur_tx_dir / "work"
+                    tx_coord.close()
+                    tx_seg += 1
+                    cur_tx_dir = tx_dir / f"seg_{tx_seg}"
+                    new_work = cur_tx_dir / "work"
+                    new_work.mkdir(parents=True, exist_ok=True)
+                    for fname in ("incumbent.hex", "incumbent.c", "manifest.json"):
+                        src_f = prev_work / fname
+                        if src_f.is_file():
+                            shutil.copy2(src_f, new_work / fname)
+                    (new_work / "prev_segment_commit.txt").write_text(prev_commit_hex + "\n", encoding="utf-8")
+                    tx_coord = c11br.C11OmegaTxCoordinator(
+                        new_work, cur_tx_dir / "meta", initial_pos=0, initial_next_token=last_tx_next_tok
+                    )
+                    world_epoch = tx_coord.world_epoch
+                    world_cid = tx_coord.world_cid
 
             # Context planning via real COUNT_TOKENS + PREFILL(reset=True/False)
             if need_full_prefill:
@@ -544,7 +619,7 @@ def run_task_arm(
                 phys_rows += gen_toks; useful_toks += gen_toks
                 cur_pos = int(gres["pos"])
                 lane_inputs = [(0, str(gres.get("answer_text", "")), str(gres["finish"]),
-                                gen_toks, list(gres.get("ids", [])))]
+                                gen_toks, list(gres.get("ids", [])), int(gres.get("next_token", 0)))]
             else:
                 batch = client.generate_batch(bid, arm.B, cur_D, [arm.temperature] * arm.B, r_seed, cap_step)
                 step_phys = int(batch["physical_decode_rows"])
@@ -556,7 +631,7 @@ def run_task_arm(
                 pad_rows += int(batch["padding_rows"])
                 lane_inputs = [
                     (int(lr["lane"]), str(lr.get("text", "")), str(lr["finish"]),
-                     int(lr["accepted_length"]), list(lr.get("ids", [])))
+                     int(lr["accepted_length"]), list(lr["ids"]), int(lr["next_token"]))
                     for lr in batch["lanes"]
                 ]
 
@@ -572,7 +647,7 @@ def run_task_arm(
                 if arm.use_c11_witness else None
             )
 
-            best_round: Optional[Tuple[int, int, str, int, int, List[int], Tuple[Comparator, ...], OracleResult, Optional[bytes], int]] = None
+            best_round: Optional[Tuple[int, int, str, int, int, List[int], int, Tuple[Comparator, ...], OracleResult, Optional[bytes], int]] = None
             round_cex_msgs: List[str] = []
             first_repulsive_lane: Optional[int] = None
             base_lane_active = (cap_step is not None and any(ev["lane"] == 0 and ev["acc_len"] > cap_step for ev in evals))
@@ -603,7 +678,7 @@ def run_task_arm(
                             sp, c11br.C11CheckerKind.NETWORK_CORRECT, witness_id=lane, request_id=req_id
                         )
                         witnesses_232b += 1
-                    key = (ores.n_comps, ores.depth, ores.cid_hex, lane, ev["acc_len"], ev["ids"], net, ores, w232, req_id)
+                    key = (ores.n_comps, ores.depth, ores.cid_hex, lane, ev["acc_len"], ev["ids"], ev["next_token"], net, ores, w232, req_id)
                     if best_round is None or key[:3] < best_round[:3]:
                         best_round = key
                     attempts.append({"round": rounds, "req_id": req_id, "lane": lane, "finish": ev["finish"],
@@ -644,44 +719,68 @@ def run_task_arm(
 
             # Publication / Abort / Repulsive Censor
             t_tx0 = time.monotonic()
-            promoted = False
             tx_commit_hex: Optional[str] = None
             if best_round is not None:
-                c_cost, c_depth, c_cid, w_lane, w_len, w_ids, c_net, c_ores, c_w232, c_req_id = best_round
-                if c_cost < best_ever_res.n_comps:
-                    if campaign != "W" or (time.monotonic() - t_start) <= budget_sec:
+                c_cost, c_depth, c_cid, w_lane, w_len, w_ids, w_next_tok, c_net, c_ores, c_w232, c_req_id = best_round
+                if not arm.use_ratchet:
+                    # Arm 1 (Best-of-N): always abort batch, record strictly improved incumbent in history!
+                    ab = client.abort_batch(bid)
+                    cur_pos = int(ab["pos"])
+                    now_b = time.monotonic() - t_start
+                    if c_cost < best_ever_res.n_comps and (campaign != "W" or now_b <= budget_sec):
                         best_ever, best_ever_res = c_net, c_ores
-                if arm.use_ratchet and c_cost < len(incumbent):
-                    if not arm.serial_generate:
-                        pr_ack = client.promote_lane(bid, w_lane, w_len)
-                        cur_pos = int(pr_ack["pos"])
-                    if tx_coord is not None and c_w232 is not None:
+                        verified_improvements += 1
+                        incumbent_history.append({
+                            "round": rounds, "cost": c_cost, "depth": c_depth,
+                            "cid": c_cid, "hex": encode_network_hex(c_net),
+                        })
+                elif c_cost < len(incumbent):
+                    # Arm 0 / Arm 2 / Ablations: commit authoritative LlbOmegaTx FIRST, THEN promote_lane with tx_id!
+                    tx_ws_s: Optional[str] = None
+                    ep_commit: Optional[int] = None
+                    if tx_coord is not None and c_w232 is not None and len(w_ids) > 0:
                         sp_win = c11br.C11NetworkGoalSpec.from_comps(
                             round_store.problem_cid if round_store else c11br.c11_cid_from_domain("oecp2.problem.v1", task.canonical_row().encode()),
                             task.width, task.rank_mask, task.target_cost, task.family_id, c_net,
                         )
                         ep_new, wcid_new, ccid_new, _ = tx_coord.commit_network(
-                            sp_win, worker=1, lane=w_lane, tok_ids=w_ids, rng_counter=r_seed,
+                            sp_win, worker=1, lane=w_lane, tok_ids=w_ids,
+                            terminal_next_token=w_next_tok, rng_counter=r_seed,
                             net_hex=encode_network_hex(c_net), c11_src=emit_canonical_c11(task.width, c_net),
                             manifest_json=json.dumps({"task": task.task_id, "round": rounds, "cost": c_cost}),
-                            wire232=c_w232, expected_request_id=c_req_id,
+                            wire232=c_w232, premise_mask=0, expected_request_id=c_req_id,
                         )
                         tx_commits += 1
                         tx_commit_hex = ccid_new.hex()
                         world_epoch, world_cid = ep_new, wcid_new
+                        last_tx_next_tok = w_next_tok
+                        ep_commit = ep_new
+                        if cur_tx_dir is not None:
+                            tx_ws_s = str(cur_tx_dir)
+                            cfile = cur_tx_dir / "meta" / "commits" / f"{ep_new:020d}.commit"
+                            if cfile.is_file():
+                                tx_commit_files.append(str(cfile))
                     else:
                         world_epoch += 1
                         world_cid = c11br.c11_cid_from_domain("c6_arena.world", f"{task.task_id}|e{world_epoch}|{c_cid}".encode())
 
-                    # Campaign W deadline MUST be checked AFTER full commit acknowledgement!
+                    if not arm.serial_generate:
+                        pr_ack = client.promote_lane(
+                            bid, w_lane, w_len,
+                            tx_id=tx_commit_hex, tx_dir=tx_ws_s, tx_epoch=ep_commit,
+                        )
+                        cur_pos = int(pr_ack["pos"])
+
+                    # Campaign W deadline MUST be checked AFTER full commit + promotion acknowledgement!
                     post_commit_elapsed = time.monotonic() - t_start
                     if campaign == "W" and post_commit_elapsed > budget_sec:
                         tx_wall_sec += time.monotonic() - t_tx0
                         break
 
                     incumbent, inc_res = c_net, c_ores
+                    if c_cost < best_ever_res.n_comps:
+                        best_ever, best_ever_res = c_net, c_ores
                     verified_improvements += 1
-                    promoted = True
                     msg = f"Round {rounds}: ACCEPTED {c_cost} comps (depth {c_depth})."
                     feedback.append(msg)
                     pending_feedback_turn = format_gemma4_feedback_turn(incumbent, task.target_cost, msg)
@@ -690,14 +789,13 @@ def run_task_arm(
                         "cid": c_cid, "hex": encode_network_hex(c_net), "tx_commit_cid": tx_commit_hex,
                     })
                 else:
-                    if arm.use_ratchet and c_cost == len(incumbent) and c_depth < inc_res.depth:
+                    if c_cost == len(incumbent) and c_depth < inc_res.depth:
                         neutral_depth_improvements += 1
                     if not arm.serial_generate:
                         ab = client.abort_batch(bid)
                         cur_pos = int(ab["pos"])
-                    if arm.use_ratchet:
-                        msg = f"Round {rounds}: no strictly smaller verified network (best={c_cost}, cur={len(incumbent)})."
-                        pending_feedback_turn = format_gemma4_feedback_turn(incumbent, task.target_cost, msg)
+                    msg = f"Round {rounds}: no strictly smaller verified network (best={c_cost}, cur={len(incumbent)})."
+                    pending_feedback_turn = format_gemma4_feedback_turn(incumbent, task.target_cost, msg)
             else:
                 if not arm.serial_generate:
                     ab = client.abort_batch(bid)
@@ -707,7 +805,7 @@ def run_task_arm(
                     client.set_agency_bank(
                         "repulsive", B=arm.B, fail_lane=first_repulsive_lane, base_lane=0,
                         policy_id=first_repulsive_lane, eta=4.0, max_abs=2.0,
-                        lane_policies=pols, batch_id=bid,
+                        lane_policies=pols, batch_id=bid, capture_rlog_step=cap_step,
                     )
                     repulsive_triggers += 1
                 if round_cex_msgs:
@@ -723,13 +821,19 @@ def run_task_arm(
                 first_solve_rows = phys_rows
                 first_solve_sec = round(now_post, 6)
     finally:
+        # Retain durable tx_dir & meta/commits/* receipts for post-hoc audit/recovery!
         if tx_coord is not None:
             tx_coord.close()
-        if tx_dir is not None and tx_dir.exists():
-            shutil.rmtree(tx_dir, ignore_errors=True)
 
     wall_sec = time.monotonic() - t_start
     st_snap = client.stats()
+    srv_phys = int(st_snap.get("physical_decode_rows", -1))
+    srv_mdec = int(st_snap.get("meter_decode", -1))
+    if srv_phys < 0 or srv_mdec < 0 or srv_phys != phys_rows or srv_mdec != phys_rows:
+        raise RuntimeError(
+            f"STATS meter reconciliation failed on {task.task_id}: "
+            f"local_phys={phys_rows} vs server physical_decode_rows={srv_phys}, meter_decode={srv_mdec}"
+        )
     final_net = incumbent if arm.use_ratchet else best_ever
     final_res = verify_network(task, final_net)
     gain = (task.start_cost - final_res.n_comps) / float(task.start_cost)
@@ -754,16 +858,19 @@ def run_task_arm(
         "repeated_failure_rate": round(repeated_failures / max(1, total_failures), 6),
         "counterexamples_recorded": cex_recorded, "counterexamples_reused": cex_reused,
         "task_cex_history_len": len(task_cex_history),
+        "task_cex_history": task_cex_history,
         "witnesses_232b_accepted": witnesses_232b, "tx_commits": tx_commits,
+        "tx_meta_dir": str(tx_dir / "meta") if tx_dir is not None else None,
+        "tx_commit_files": tx_commit_files,
         "exec_errors": exec_errors, "repulsive_triggers": repulsive_triggers,
         "verify_wall_sec": round(verify_wall_sec, 6), "tx_wall_sec": round(tx_wall_sec, 6),
         "verify_wall_frac": round(verify_wall_sec / max(1e-9, wall_sec), 6),
         "tx_wall_frac": round(tx_wall_sec / max(1e-9, wall_sec), 6),
         "session_stats_reconcile": {
-            "physical_decode_rows": st_snap.get("physical_decode_rows"),
+            "physical_decode_rows": srv_phys,
             "useful_tokens": st_snap.get("useful_tokens"),
             "padding_rows": st_snap.get("padding_rows"),
-            "meter_decode": st_snap.get("meter_decode"),
+            "meter_decode": srv_mdec,
             "meter_prefill": st_snap.get("meter_prefill"),
             "meter_rollbacks": st_snap.get("meter_rollbacks"),
         },
@@ -805,14 +912,27 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--limit-tasks", type=int, default=20)
     ap.add_argument("--skip-hidden-grade", action="store_true",
                     help="Skip post-search hidden C11 grading ONLY for fast dev smoke (marks solved=False)")
+    ap.add_argument("--grade-only", default=None,
+                    help="Phase-2 post-search hidden grading on an existing sealed search receipt JSON")
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
 
     msha = manifest_sha256()
     if msha != CANONICAL_MANIFEST_SHA256:
         raise RuntimeError(f"Manifest SHA-256 mismatch: {msha} != {CANONICAL_MANIFEST_SHA256}")
-    # Authenticate frozen hidden suite BEFORE search starts (inaccessible during search!)
+    # Authenticate pinned frozen hidden suite BEFORE search starts (inaccessible during search!)
     hsha = hidden_suite_sha256()
+    if hsha != PINNED_HIDDEN_SUITE_SHA256:
+        raise RuntimeError(f"Hidden suite SHA-256 mismatch: {hsha} != {PINNED_HIDDEN_SUITE_SHA256}")
+
+    if args.grade_only:
+        obj = json.loads(Path(args.grade_only).read_text(encoding="utf-8"))
+        apply_post_search_hidden_grading(obj["tasks"], build_frozen_tasks())
+        obj["hidden_suite_sha256"] = hsha
+        obj["solves"] = sum(1 for r in obj["tasks"] if r["solved"])
+        Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.out).write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
+        return 0
 
     if args.mini_canary:
         tasks = build_mini_canary_tasks()
@@ -826,7 +946,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     # Phase 1: Warm ONE persistent session & complete ALL search tasks
     t_warm0 = time.monotonic()
-    client: Any = MockSessionClient(arm_cfg.name) if args.mock_session else LiveSessionClient(args.session_cmd or "")
+    client: Any = (
+        MockSessionClient(arm_cfg.name)
+        if args.mock_session
+        else LiveSessionClient(args.session_cmd or "", expect_transactional=(arm_cfg.use_durable_tx if not arm_cfg.serial_generate and arm_cfg.use_ratchet else None))
+    )
     cold_start_sec = round(time.monotonic() - t_warm0, 6)
     try:
         with ThreadPoolExecutor(max_workers=8) as pool:

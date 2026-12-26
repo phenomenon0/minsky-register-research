@@ -334,18 +334,10 @@ def _c11_sources_digest() -> str:
         h.update(b"llb_evidence_exports.c")
         h.update(src.read_bytes())
     hdr_dir = MASTER_HOST_DIR if (MASTER_HOST_DIR / "llb_minsky_omega.h").is_file() else THIS_DIR
-    for name in (
-        "llb_minsky_omega.h",
-        "llb_omega_tx.h",
-        "llb_world_stm.h",
-        "llb_proof_dag.h",
-        "llb_oecp2.h",
-        "llb_continuation.h",
-    ):
-        p = hdr_dir / name
-        if p.is_file():
-            h.update(name.encode("ascii"))
-            h.update(p.read_bytes())
+    # Hash EVERY llb_*.h master header so any upstream header change invalidates .so cache!
+    for p in sorted(hdr_dir.glob("llb_*.h")):
+        h.update(p.name.encode("ascii"))
+        h.update(p.read_bytes())
     return h.hexdigest()[:12]
 
 
@@ -381,9 +373,15 @@ def ensure_c11_shared_lib(so_path: Path | str = DEFAULT_SO_PATH) -> Path:
     return target
 
 
-def load_c11_evidence_lib(so_path: Path | str = DEFAULT_SO_PATH) -> ctypes.CDLL:
+def load_c11_evidence_lib(
+    so_path: Path | str = DEFAULT_SO_PATH,
+    expected_sha256: str | None = None,
+) -> ctypes.CDLL:
     resolved = ensure_c11_shared_lib(so_path).resolve()
     digest_now = hashlib.sha256(resolved.read_bytes()).hexdigest()
+    pin = expected_sha256 or os.environ.get("LLB_EVIDENCE_SO_SHA256")
+    if pin and digest_now != pin.lower():
+        raise ValueError(f"Pinned shared library SHA-256 mismatch: actual={digest_now} != expected={pin}")
     cached = _LIB_CACHE.get(resolved)
     if cached is not None:
         if getattr(cached, "_verified_sha256", None) != digest_now:
@@ -392,6 +390,7 @@ def load_c11_evidence_lib(so_path: Path | str = DEFAULT_SO_PATH) -> ctypes.CDLL:
 
     lib = ctypes.CDLL(str(resolved))
     lib._verified_sha256 = digest_now  # type: ignore[attr-defined]
+    lib._resolved_path = str(resolved)  # type: ignore[attr-defined]
 
     lib.llb_c11_sizeof_evidence_store.argtypes = []
     lib.llb_c11_sizeof_evidence_store.restype = ctypes.c_size_t
@@ -533,13 +532,21 @@ def load_c11_evidence_lib(so_path: Path | str = DEFAULT_SO_PATH) -> ctypes.CDLL:
     lib.llb_c11_omega_coord_close.argtypes = [ctypes.c_void_p]
     lib.llb_c11_omega_coord_close.restype = None
 
+    lib.llb_c11_omega_coord_kv_len.argtypes = [ctypes.c_void_p]
+    lib.llb_c11_omega_coord_kv_len.restype = ctypes.c_uint32
+
+    lib.llb_c11_omega_tx_max_tokens.argtypes = []
+    lib.llb_c11_omega_tx_max_tokens.restype = ctypes.c_uint32
+
     lib.llb_c11_omega_tx_commit_network.argtypes = [
         ctypes.c_void_p,
         ctypes.POINTER(C11NetworkGoalSpec),
         ctypes.c_uint32,
         ctypes.c_uint32,
+        ctypes.c_uint64,
         ctypes.POINTER(ctypes.c_int32),
         ctypes.c_uint32,
+        ctypes.c_int32,
         ctypes.c_uint64,
         ctypes.c_char_p,
         ctypes.c_char_p,
@@ -1072,6 +1079,13 @@ class C11OmegaTxCoordinator:
         self.world_epoch = int(ep.value)
         self.world_cid = wcid.raw
         self.commit_cid = ccid.raw
+        self.max_tokens = int(self._lib.llb_c11_omega_tx_max_tokens())
+
+    @property
+    def kv_len(self) -> int:
+        if not self._ptr:
+            return 0
+        return int(self._lib.llb_c11_omega_coord_kv_len(self._ptr))
 
     def commit_network(
         self,
@@ -1079,17 +1093,21 @@ class C11OmegaTxCoordinator:
         worker: int,
         lane: int,
         tok_ids: Sequence[int],
+        terminal_next_token: int,
         rng_counter: int,
         net_hex: str,
         c11_src: str,
         manifest_json: str,
         wire232: bytes,
+        premise_mask: int = 0,
         expected_request_id: int = 0,
     ) -> tuple[int, bytes, bytes, int]:
         if not self._ptr:
             raise RuntimeError("C11OmegaTxCoordinator is closed")
         n_toks = len(tok_ids)
-        arr_t = (ctypes.c_int32 * max(1, n_toks))(*([int(x) for x in tok_ids] if n_toks else [0]))
+        if n_toks <= 0:
+            raise ValueError("tok_ids must be non-empty for durable LlbOmegaTx commit")
+        arr_t = (ctypes.c_int32 * n_toks)(*[int(x) for x in tok_ids])
         out_ep = ctypes.c_uint64(0)
         out_w = ctypes.create_string_buffer(32)
         out_c = ctypes.create_string_buffer(32)
@@ -1099,8 +1117,10 @@ class C11OmegaTxCoordinator:
             ctypes.byref(spec),
             ctypes.c_uint32(worker),
             ctypes.c_uint32(lane),
+            ctypes.c_uint64(premise_mask),
             arr_t,
             ctypes.c_uint32(n_toks),
+            ctypes.c_int32(terminal_next_token),
             ctypes.c_uint64(rng_counter),
             net_hex.encode("ascii"),
             c11_src.encode("utf-8"),

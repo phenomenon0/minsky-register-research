@@ -92,13 +92,23 @@ class TestC6ArenaE2E(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     st.verify_and_ingest_network_witness(sp_ok, c11br.C11CheckerKind.NETWORK_CORRECT, bytes(bad_w))
 
-                # Real durable LlbOmegaTx + WorldSTM commit!
+                # Empty tok_ids MUST fail closed!
+                with self.assertRaises(ValueError):
+                    coord.commit_network(
+                        sp_ok, worker=1, lane=0, tok_ids=[], terminal_next_token=99, rng_counter=7,
+                        net_hex=tasks.encode_network_hex(bnet),
+                        c11_src=export_c11.emit_canonical_c11(t0.width, bnet),
+                        manifest_json=json.dumps({"task": t0.task_id}),
+                        wire232=w232, premise_mask=0, expected_request_id=42,
+                    )
+
+                # Real durable LlbOmegaTx + WorldSTM commit with real next_token!
                 ep2, _, ccid2, dbytes = coord.commit_network(
-                    sp_ok, worker=1, lane=0, tok_ids=[11, 22, 33], rng_counter=7,
+                    sp_ok, worker=1, lane=0, tok_ids=[11, 22, 33], terminal_next_token=99, rng_counter=7,
                     net_hex=tasks.encode_network_hex(bnet),
                     c11_src=export_c11.emit_canonical_c11(t0.width, bnet),
                     manifest_json=json.dumps({"task": t0.task_id}),
-                    wire232=w232, expected_request_id=42,
+                    wire232=w232, premise_mask=0, expected_request_id=42,
                 )
                 self.assertEqual(ep2, 2)
                 self.assertGreater(dbytes, 0)
@@ -141,9 +151,16 @@ class TestC6ArenaE2E(unittest.TestCase):
                     hist = [h["cost"] for h in r["incumbent_history"]]
                     self.assertEqual(hist, sorted(hist, reverse=True))
                 outs[arm] = obj
-            # Verify arm2_omega actually ran durable LlbOmegaTx commits while a2_t did 0 durable commits!
+            # Verify arm2_omega retains durable commit files on disk while a2_t did 0 durable commits!
             self.assertEqual(sum(r["tx_commits"] for r in outs["a2_t"]["tasks"]), 0)
             self.assertEqual(sum(r["repulsive_triggers"] for r in outs["a2_h"]["tasks"]), 0)
+            for r in outs["arm2_omega"]["tasks"]:
+                self.assertIn("task_cex_history", r)
+                for cf in r["tx_commit_files"]:
+                    self.assertTrue(Path(cf).is_file(), f"Durable commit receipt deleted: {cf}")
+            for r in outs["arm1_bon"]["tasks"]:
+                if r["final_cost"] < r["start_cost"]:
+                    self.assertGreater(len(r["incumbent_history"]), 1)
 
             md_p = Path(td) / "canary_summary.md"
             rc_j = judge.main([
@@ -176,7 +193,8 @@ class TestC6ArenaE2E(unittest.TestCase):
 
         def _mk(name: str, camp: str, solved_cnt: int, rows_each: int, *,
                 subset_n: int = 20, mock: bool = False, missing_hidden: bool = False,
-                dup_id: bool = False, bad_hid: bool = False):
+                dup_id: bool = False, bad_hid: bool = False, hist_ok: bool = True,
+                first_sec: float = 4.0, wall_s: float = 8.0, drop_prov: bool = False):
             rows = []
             for i, t in enumerate(tlist[:subset_n]):
                 sol = i < solved_cnt
@@ -188,19 +206,27 @@ class TestC6ArenaE2E(unittest.TestCase):
                     "solved": sol, "gain": round(gain, 6),
                     "final_cost": fc, "public_ok": True,
                     "hidden_ok": None if missing_hidden else (not bad_hid),
+                    "hidden_history_all_ok": hist_ok,
                     "public_hidden_disagreement": bad_hid and (i == 0),
-                    "physical_decode_rows": rows_each, "wall_sec": 8.0,
+                    "physical_decode_rows": rows_each, "wall_sec": wall_s,
                     "first_solve_rows": (rows_each // 2) if sol else None,
-                    "first_solve_sec": 4.0 if sol else None,
+                    "first_solve_sec": first_sec if sol else None,
                     "verified_improvements": 1 if sol else 0,
+                    "witnesses_232b_accepted": 8,
                     "tx_commits": 1 if sol else 0,
+                    "tx_commit_files": ["/tmp/c.commit"] if sol else [],
+                    "session_stats_reconcile": {"physical_decode_rows": rows_each, "meter_decode": rows_each},
                 })
-            return {
+            obj = {
                 "arm": name, "campaign": camp,
                 "prereg_sha256": tasks.PREREG_SHA256,
                 "manifest_sha256": tasks.CANONICAL_MANIFEST_SHA256,
+                "hidden_suite_sha256": export_c11.PINNED_HIDDEN_SUITE_SHA256,
                 "mock_dry_run_only": mock, "tasks": rows,
             }
+            if drop_prov:
+                del obj["hidden_suite_sha256"]
+            return obj
 
         # 1. Astra §4.5 exact reproducer: 7-task mock w/ missing hidden MUST be INVALID!
         v_repro = judge.evaluate_campaign(
@@ -210,48 +236,59 @@ class TestC6ArenaE2E(unittest.TestCase):
         )
         self.assertEqual(v_repro["verdict"], "INVALID")
 
-        # 2. Duplicate task_id MUST be INVALID!
-        v_dup = judge.evaluate_campaign(
-            _mk("arm0_flat", "T", 4, 4096, dup_id=True),
-            _mk("arm1_bon", "T", 4, 4096),
-            _mk("arm2_omega", "T", 14, 2048),
-        )
-        self.assertEqual(v_dup["verdict"], "INVALID")
-
-        # 3. Single-campaign strong win CANNOT return PASS_POWER (must be SINGLE_CAMPAIGN_POWER_PASS)!
+        # 2. Duplicate task_id, missing provenance, zero rows, hidden_history_all_ok=False -> ALL INVALID!
         t0, t1, t2 = _mk("arm0_flat", "T", 6, 4096), _mk("arm1_bon", "T", 6, 4096), _mk("arm2_omega", "T", 16, 2048)
-        v_single = judge.evaluate_campaign(t0, t1, t2)
-        self.assertEqual(v_single["verdict"], "SINGLE_CAMPAIGN_POWER_PASS")
-
-        # 4. Dual-campaign T + W earns PASS_POWER!
         w0, w1, w2 = _mk("arm0_flat", "W", 6, 4096), _mk("arm1_bon", "W", 6, 4096), _mk("arm2_omega", "W", 16, 2048)
-        v_dual = judge.evaluate_dual_campaign(t0, t1, t2, w0, w1, w2)
-        self.assertEqual(v_dual["verdict"], "PASS_POWER")
+        self.assertEqual(judge.evaluate_campaign(_mk("arm0_flat", "T", 4, 4096, dup_id=True), t1, t2)["verdict"], "INVALID")
+        self.assertEqual(judge.evaluate_campaign(_mk("arm0_flat", "T", 6, 4096, drop_prov=True), t1, t2)["verdict"], "INVALID")
+        self.assertEqual(judge.evaluate_campaign(_mk("arm0_flat", "T", 6, 0), t1, t2)["verdict"], "INVALID")
+        self.assertEqual(judge.evaluate_campaign(t0, t1, _mk("arm2_omega", "T", 16, 2048, hist_ok=False))["verdict"], "INVALID")
 
-        # 5. V-G4 point regression kills policy!
-        v_kill = judge.evaluate_campaign(
-            _mk("arm0_flat", "T", 14, 4096), _mk("arm1_bon", "T", 14, 4096), _mk("arm2_omega", "T", 4, 4096)
+        # 3. Astra R2B §4.2: Campaign T passed twice as T and W MUST be INVALID!
+        self.assertEqual(judge.evaluate_dual_campaign(t0, t1, t2, t0, t1, t2)["verdict"], "INVALID")
+
+        # 4. Astra R2B §4.2: T passes efficiency + W passes power with slow time (CI90_hi > 0.90)
+        #    MUST NOT earn PASS_SEARCH_EFFICIENCY!
+        te0, te1, te2 = _mk("arm0_flat", "T", 12, 4096), _mk("arm1_bon", "T", 12, 4096), _mk("arm2_omega", "T", 12, 1024)
+        ws0 = _mk("arm0_flat", "W", 6, 4096, first_sec=2.0, wall_s=4.0)
+        ws1 = _mk("arm1_bon", "W", 6, 4096, first_sec=2.0, wall_s=4.0)
+        ws2 = _mk("arm2_omega", "W", 16, 2048, first_sec=20.0, wall_s=22.0)
+        v_mix = judge.evaluate_dual_campaign(te0, te1, te2, ws0, ws1, ws2)
+        self.assertNotEqual(v_mix["verdict"], "PASS_SEARCH_EFFICIENCY")
+        self.assertNotEqual(v_mix["verdict"], "PASS_POWER")
+
+        # 5. Single-campaign strong win -> SINGLE_CAMPAIGN_POWER_PASS; Dual T+W -> PASS_POWER!
+        self.assertEqual(judge.evaluate_campaign(t0, t1, t2)["verdict"], "SINGLE_CAMPAIGN_POWER_PASS")
+        self.assertEqual(judge.evaluate_dual_campaign(t0, t1, t2, w0, w1, w2)["verdict"], "PASS_POWER")
+
+        # 6. V-G4 point regression kills policy!
+        self.assertEqual(
+            judge.evaluate_campaign(_mk("arm0_flat", "T", 14, 4096), _mk("arm1_bon", "T", 14, 4096), _mk("arm2_omega", "T", 4, 4096))["verdict"],
+            "KILL_POLICY",
         )
-        self.assertEqual(v_kill["verdict"], "KILL_POLICY")
 
     def test_07_exact_c_jsonl_wire_protocol_and_early_stop_billing(self) -> None:
-        """Exercises LiveSessionClient against exact C gemma4_minsky_session.c JSONL schema."""
+        """Exercises LiveSessionClient against exact C gemma4_minsky_session.c Round 2C JSONL contract (#115)."""
+        t0 = tasks.build_frozen_tasks()[0]
+        bhex = tasks.encode_network_hex(tasks.batcher_reference_network(t0))
         with tempfile.TemporaryDirectory(dir="/tmp/minsky-omega-build/c6-arena") as td:
             srv = Path(td) / "exact_c_session.py"
             log_p = Path(td) / "cmds.jsonl"
             srv.write_text(
-                "import json, sys\n"
+                "import hashlib, json, os, struct, sys\n"
                 f"log = open({str(log_p)!r}, 'w')\n"
-                "pos = 0; phys = 0; use = 0; pad = 0; pref = 0; rlog = False; bid = ''\n"
+                f"BHEX = {bhex!r}\n"
+                "pos = 0; phys = 0; use = 0; pad = 0; pref = 0; rlog = False; rlog_bid = ''; rlog_step = -1\n"
+                "bid = ''; b_round = 0; terms = {}; used_tx = set()\n"
                 "for line in sys.stdin:\n"
                 "    req = json.loads(line); cmd = req['cmd']\n"
                 "    log.write(json.dumps(req) + '\\n'); log.flush()\n"
                 "    if cmd == 'STATS':\n"
-                "        resp = {'ok': True, 'cmd': 'STATS', 'pos': pos, 'ctx_cap': 12288,\n"
+                "        resp = {'ok': True, 'cmd': 'STATS', 'pos': pos, 'ctx_cap': 12288, 'fold_global_kv': True,\n"
                 "                'physical_decode_rows': phys, 'useful_tokens': use, 'padding_rows': pad,\n"
                 "                'meter_decode': phys, 'meter_prefill': pref, 'meter_rollbacks': 0}\n"
                 "    elif cmd == 'RESET':\n"
-                "        pos = 0; phys = use = pad = pref = 0; rlog = False\n"
+                "        pos = 0; phys = use = pad = pref = 0; rlog = False; rlog_bid = ''; rlog_step = -1; b_round = 0; used_tx.clear()\n"
                 "        resp = {'ok': True, 'cmd': 'RESET', 'pos': 0, 'depth': 0}\n"
                 "    elif cmd == 'COUNT_TOKENS':\n"
                 "        resp = {'ok': True, 'cmd': 'COUNT_TOKENS', 'tokens': 24, 'pos': pos, 'ctx_cap': 12288, 'fits': True}\n"
@@ -260,35 +297,78 @@ class TestC6ArenaE2E(unittest.TestCase):
                 "        pos += 24; pref += 24\n"
                 "        resp = {'ok': True, 'cmd': 'PREFILL', 'added_tokens': 24, 'tokens': 24, 'pos': pos, 'next_token': 5}\n"
                 "    elif cmd == 'SET_AGENCY_BANK':\n"
-                "        if req.get('mode') == 'repulsive' and not rlog:\n"
-                "            resp = {'ok': False, 'cmd': 'SET_AGENCY_BANK', 'error': 'no rlog'}\n"
+                "        if req.get('mode') == 'repulsive':\n"
+                "            cstep = req.get('capture_rlog_step', req.get('rlog_step'))\n"
+                "            if not rlog or req.get('batch_id') != rlog_bid or cstep != rlog_step:\n"
+                "                resp = {'ok': False, 'cmd': 'SET_AGENCY_BANK', 'error': 'rlog batch/step mismatch'}\n"
+                "            else:\n"
+                "                resp = {'ok': True, 'cmd': 'SET_AGENCY_BANK', 'mode': 'repulsive', 'graph_resets': 0}\n"
                 "        else:\n"
                 "            resp = {'ok': True, 'cmd': 'SET_AGENCY_BANK', 'mode': req.get('mode','hadamard'), 'graph_resets': 0}\n"
                 "    elif cmd == 'GENERATE':\n"
-                "        # Serial Arm 0 route: exact 6 tokens stopping on stop_seq '\\nEND'\n"
                 "        pos += 6; phys += 6; use += 6\n"
                 "        resp = {'ok': True, 'cmd': 'GENERATE', 'answer_text': 'DELETE 0 1\\nEND', 'tokens_generated': 6,\n"
                 "                'finish': 'stop_seq', 'stop_seq': '\\nEND', 'ids': [1,2,3,4,5,6], 'pos': pos, 'next_token': 9}\n"
                 "    elif cmd == 'GENERATE_BATCH':\n"
-                "        B = req['B']; bid = req['batch_id']; steps = min(6, req['D'])\n"
+                "        b_round += 1; B = req['B']; bid = req['batch_id']; steps = min(6, req['D'])\n"
                 "        # Lane 0 is EOG 'stop' WITHOUT END (MUST NOT be fabricated into END!)\n"
-                "        # Lanes 1..B-1 stop at step 6 on stop_seq with broken network (triggers repulsive!)\n"
+                "        # Round 1 Lane 1 proposes winning Batcher network -> tests commit-before-promote OMCM0002 check!\n"
+                "        # Rounds >= 2 Lanes 1..B-1 propose broken network -> triggers repulsive censor!\n"
                 "        l0_len = min(5, steps)\n"
                 "        lanes = [{'lane': 0, 'accepted_length': l0_len, 'finish': 'stop', 'stop_seq': None,\n"
                 "                  'text': 'DELETE 0 1', 'ids': list(range(1, 1 + l0_len)), 'next_token': 2}]\n"
                 "        for l in range(1, B):\n"
-                "            fin = 'stop_seq' if steps == 6 else 'length'\n"
-                "            sseq = '\\nEND' if steps == 6 else None\n"
-                "            txt = 'DELETE 0 20\\nEND' if steps == 6 else 'DELETE 0 20'\n"
+                "            if b_round == 1 and l == 1 and steps == 6:\n"
+                "                txt, fin, sseq, ntok = f'FULL {BHEX}\\nEND', 'stop_seq', '\\nEND', 77\n"
+                "            else:\n"
+                "                fin = 'stop_seq' if steps == 6 else 'length'\n"
+                "                sseq = '\\nEND' if steps == 6 else None\n"
+                "                txt = 'DELETE 0 15\\nEND' if steps == 6 else 'DELETE 0 15'\n"
+                "                ntok = 3\n"
                 "            lanes.append({'lane': l, 'accepted_length': steps, 'finish': fin, 'stop_seq': sseq,\n"
-                "                          'text': txt, 'ids': list(range(1, 1 + steps)), 'next_token': 3})\n"
+                "                          'text': txt, 'ids': list(range(10, 10 + steps)), 'next_token': ntok})\n"
+                "        terms = {x['lane']: x for x in lanes}\n"
                 "        b_phys = B * steps; b_use = l0_len + (B - 1) * steps; b_pad = b_phys - b_use\n"
                 "        phys += b_phys; use += b_use; pad += b_pad\n"
                 "        rlog = ('capture_rlog_step' in req and steps > req['capture_rlog_step'])\n"
+                "        if rlog:\n"
+                "            rlog_bid = bid; rlog_step = int(req['capture_rlog_step'])\n"
                 "        resp = {'ok': True, 'cmd': 'GENERATE_BATCH', 'batch_id': bid, 'B': B, 'D': req['D'],\n"
                 "                'steps_executed': steps, 'budget_exhausted': False, 'lanes': lanes,\n"
                 "                'physical_decode_rows': b_phys, 'useful_tokens': b_use, 'padding_rows': b_pad,\n"
                 "                'eos_stop_rows': B, 'added_kv_bytes': 0, 'host_anchor_bytes': 202752}\n"
+                "    elif cmd == 'PROMOTE_LANE':\n"
+                "        # Exact #115 cryptographic OMCM0002 commit-file verification!\n"
+                "        tx_id = req.get('tx_id', ''); tx_dir = req.get('tx_dir', '')\n"
+                "        cdir = os.path.join(tx_dir, 'meta', 'commits')\n"
+                "        if not os.path.isdir(cdir): cdir = os.path.join(tx_dir, 'commits')\n"
+                "        ep = int(req.get('tx_epoch', 0))\n"
+                "        cfile = os.path.join(cdir, f'{ep:020d}.commit')\n"
+                "        pfile = os.path.join(cdir, f'{ep-1:020d}.commit')\n"
+                "        if not tx_id or tx_id in used_tx or not os.path.isfile(cfile) or not os.path.isfile(pfile):\n"
+                "            resp = {'ok': False, 'cmd': 'PROMOTE_LANE', 'error': 'missing/replayed durable commit'}\n"
+                "        else:\n"
+                "            raw = open(cfile, 'rb').read()\n"
+                "            magic, ver = struct.unpack_from('<QI', raw, 0)\n"
+                "            prev_cid = raw[16:48]\n"
+                "            rec_lane = struct.unpack_from('<I', raw, 156)[0]\n"
+                "            next_ep = struct.unpack_from('<Q', raw, 168)[0]\n"
+                "            acc_pref = struct.unpack_from('<I', raw, 268)[0]\n"
+                "            win_ntok = struct.unpack_from('<i', raw, 288)[0]\n"
+                "            rec_cid = raw[-32:]\n"
+                "            calc_cid = hashlib.sha256(b'omega.commit.v2' + raw[:-32]).digest()\n"
+                "            pred_raw = open(pfile, 'rb').read()\n"
+                "            ok_c = (magic == 0x4f4d434d30303032 and ver == 2 and next_ep >= 2\n"
+                "                    and calc_cid == rec_cid and rec_cid.hex() == tx_id\n"
+                "                    and prev_cid == pred_raw[-32:]\n"
+                "                    and rec_lane == int(req['lane']) and acc_pref == int(req['accepted_prefix'])\n"
+                "                    and win_ntok == int(terms[int(req['lane'])]['next_token']))\n"
+                "            if not ok_c:\n"
+                "                resp = {'ok': False, 'cmd': 'PROMOTE_LANE', 'error': 'OMCM0002 verification mismatch'}\n"
+                "            else:\n"
+                "                used_tx.add(tx_id); pos += int(req['accepted_prefix'])\n"
+                "                resp = {'ok': True, 'cmd': 'PROMOTE_LANE', 'batch_id': req['batch_id'], 'lane': req['lane'],\n"
+                "                        'accepted_prefix': req['accepted_prefix'], 'pos': pos, 'next_token': win_ntok, 'copied_bytes': 64}\n"
                 "    elif cmd == 'ABORT_BATCH':\n"
                 "        resp = {'ok': True, 'cmd': 'ABORT_BATCH', 'batch_id': bid, 'pos': pos, 'next_token': 5, 'copied_bytes': 0}\n"
                 "    elif cmd == 'QUIT':\n"
@@ -310,8 +390,10 @@ class TestC6ArenaE2E(unittest.TestCase):
             self.assertNotIn("GENERATE_BATCH", cmds0)
             self.assertIn("RESET", cmds0)
 
-            # 2. Verify Arm 2 charges EXACT launched 48 rows/burst (NOT 1024!), rejects EOG 'stop'
-            #    without END as EXEC_ERROR, AND sends real SET_AGENCY_BANK(mode='repulsive')!
+            # 2. Verify Arm 2 commits durable OMCM0002 FIRST -> PROMOTE_LANE verifies real binary
+            #    .commit (magic/SHA256/prev_cid/lane/accepted_prefix/winning_next_token==77),
+            #    charges exact 48 rows/burst, rejects EOG 'stop' without END, AND sends
+            #    SET_AGENCY_BANK(mode='repulsive', batch_id=..., capture_rlog_step=...)!
             out2 = str(Path(td) / "live_arm2.json")
             self.assertEqual(arena_run.main([
                 "--arm", "arm2_omega", "--campaign", "T", "--session-cmd", f"python3 -u {srv}",
@@ -321,13 +403,77 @@ class TestC6ArenaE2E(unittest.TestCase):
             trow = obj2["tasks"][0]
             self.assertLessEqual(trow["physical_decode_rows"], 4096)
             self.assertGreater(trow["rounds"], 40)  # 4096 // 48 = 85 rounds (proving no 21x overcharge!)
+            self.assertEqual(trow["tx_commits"], 1)
+            self.assertEqual(len(trow["tx_commit_files"]), 1)
+            self.assertTrue(Path(trow["tx_commit_files"][0]).is_file())
             self.assertGreater(trow["repulsive_triggers"], 0)
             l0_attempts = [a for a in trow["attempts"] if a["lane"] == 0]
             self.assertEqual(len(l0_attempts), trow["rounds"])
             self.assertTrue(all(not a["parse_ok"] for a in l0_attempts))  # Lane 0 EOG 'stop' NEVER fabricated END!
             reqs2 = [json.loads(l) for l in log_p.read_text().splitlines()]
-            self.assertTrue(any(r["cmd"] == "SET_AGENCY_BANK" and r.get("mode") == "repulsive" and r.get("batch_id") for r in reqs2))
+            self.assertTrue(any(
+                r["cmd"] == "PROMOTE_LANE" and r.get("tx_id") and r.get("tx_dir") and r.get("lane") == 1
+                for r in reqs2
+            ))
+            self.assertTrue(any(
+                r["cmd"] == "SET_AGENCY_BANK" and r.get("mode") == "repulsive"
+                and r.get("batch_id") and r.get("capture_rlog_step") is not None
+                for r in reqs2
+            ))
             self.assertTrue(any(r["cmd"] == "GENERATE_BATCH" and "capture_rlog_step" in r for r in reqs2))
+
+            # 3. Verify Astra R2B §5 negative wire injections FAIL CLOSED in LiveSessionClient!
+            bad_srv = Path(td) / "bad_c_session.py"
+            bad_srv.write_text(
+                "import json, sys\n"
+                "mode = sys.argv[1]; calls = 0\n"
+                "for line in sys.stdin:\n"
+                "    req = json.loads(line); cmd = req['cmd']\n"
+                "    if cmd == 'STATS':\n"
+                "        calls += 1\n"
+                "        bad_m = (mode == 'neg_meter' and calls > 1)\n"
+                "        resp = {'ok': True, 'cmd': 'STATS', 'pos': 0, 'ctx_cap': 12288, 'fold_global_kv': True,\n"
+                "                'physical_decode_rows': -1 if bad_m else 0, 'meter_decode': -1 if bad_m else 0}\n"
+                "    elif cmd == 'PREFILL':\n"
+                "        resp = {'ok': True, 'cmd': 'PREFILL', 'tokens': 16, 'pos': 16, 'next_token': 5}\n"
+                "    elif cmd == 'GENERATE':\n"
+                "        resp = {'ok': True, 'cmd': 'GENERATE', 'answer_text': '', 'tokens_generated': 0,\n"
+                "                'finish': 'budget_exhausted', 'ids': [], 'pos': 16, 'next_token': 5}\n"
+                "    elif cmd == 'GENERATE_BATCH':\n"
+                "        B = req['B']\n"
+                "        if mode == 'dup_lane':\n"
+                "            lanes = [{'lane': 0, 'accepted_length': 2, 'finish': 'stop_seq', 'text': 'DELETE 0 0\\nEND', 'ids': [1,2], 'next_token': 3} for _ in range(B)]\n"
+                "        else:\n"
+                "            lanes = [{'lane': l, 'accepted_length': 2, 'finish': 'stop_seq', 'text': 'DELETE 0 0\\nEND', 'next_token': 3} for l in range(B)]\n"
+                "        resp = {'ok': True, 'cmd': 'GENERATE_BATCH', 'batch_id': req['batch_id'], 'B': B, 'D': req['D'],\n"
+                "                'steps_executed': 2, 'lanes': lanes, 'physical_decode_rows': 2*B, 'useful_tokens': 2*B, 'padding_rows': 0}\n"
+                "    elif cmd == 'PROMOTE_LANE':\n"
+                "        resp = {'ok': True, 'cmd': 'PROMOTE_LANE', 'batch_id': req['batch_id'], 'lane': req['lane'], 'accepted_prefix': 0, 'pos': 0}\n"
+                "    elif cmd == 'QUIT':\n"
+                "        print(json.dumps({'ok': True, 'cmd': 'QUIT'}), flush=True); break\n"
+                "    else:\n"
+                "        resp = {'ok': True, 'cmd': cmd, 'pos': 0}\n"
+                "    print(json.dumps(resp), flush=True)\n",
+                encoding="utf-8",
+            )
+            for bad_mode in ("dup_lane", "missing_ids"):
+                cli = arena_run.LiveSessionClient(f"python3 -u {bad_srv} {bad_mode}")
+                try:
+                    with self.assertRaises(RuntimeError):
+                        cli.generate_batch("b1", 4, 8, [0.7] * 4, 1)
+                finally:
+                    cli.close()
+            cli = arena_run.LiveSessionClient(f"python3 -u {bad_srv} bad_promote")
+            try:
+                with self.assertRaises(RuntimeError):
+                    cli.promote_lane("b1", 0, 6, tx_id="abc", tx_dir="/tmp", tx_epoch=2)
+            finally:
+                cli.close()
+            with self.assertRaises(RuntimeError):
+                arena_run.main([
+                    "--arm", "arm0_flat", "--campaign", "T", "--session-cmd", f"python3 -u {bad_srv} neg_meter",
+                    "--limit-tasks", "1", "--skip-hidden-grade", "--out", str(Path(td) / "neg_m.json"),
+                ])
 
 
 if __name__ == "__main__":

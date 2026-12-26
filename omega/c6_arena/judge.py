@@ -27,6 +27,7 @@ THIS_DIR = Path(__file__).resolve().parent
 if str(THIS_DIR) not in sys.path:
     sys.path.insert(0, str(THIS_DIR))
 
+from export_c11 import PINNED_HIDDEN_SUITE_SHA256
 from tasks import (
     CANONICAL_MANIFEST_SHA256,
     MINI_CANARY_TASK_IDS,
@@ -165,8 +166,10 @@ def _validate_arm_receipt(
         errs.append(f"{label}: campaign mismatch ({obj.get('campaign')} != {expected_campaign})")
     if obj.get("manifest_sha256") != CANONICAL_MANIFEST_SHA256:
         errs.append(f"{label}: manifest_sha256 mismatch")
-    if obj.get("prereg_sha256") not in (None, PREREG_SHA256):
-        errs.append(f"{label}: prereg_sha256 mismatch")
+    if obj.get("prereg_sha256") != PREREG_SHA256:
+        errs.append(f"{label}: missing or mismatched prereg_sha256")
+    if obj.get("hidden_suite_sha256") != PINNED_HIDDEN_SUITE_SHA256:
+        errs.append(f"{label}: missing or mismatched hidden_suite_sha256")
     if obj.get("DEV_SMOKE_ONLY"):
         errs.append(f"{label}: DEV_SMOKE_ONLY cannot enter scoring")
     if obj.get("mock_dry_run_only") and not allow_mock:
@@ -189,23 +192,43 @@ def _validate_arm_receipt(
             continue
         if r.get("hidden_ok") is not True and r.get("hidden_ok") is not False:
             errs.append(f"{label}:{tid}: missing hidden_ok result (None forbidden)")
+        if r.get("hidden_history_all_ok") is not True:
+            errs.append(f"{label}:{tid}: hidden_history_all_ok must be True")
         if r.get("public_hidden_disagreement"):
             errs.append(f"{label}:{tid}: public_vs_hidden disagreement")
-        if expected_campaign == "T" and int(r.get("physical_decode_rows", 0)) > int(CENSOR_T_ROWS):
+        phys = int(r.get("physical_decode_rows", 0))
+        if phys <= 0:
+            errs.append(f"{label}:{tid}: physical_decode_rows must be > 0")
+        if expected_campaign == "T" and phys > int(CENSOR_T_ROWS):
             errs.append(f"{label}:{tid}: physical_decode_rows overrun")
+        ssr = r.get("session_stats_reconcile")
+        if not isinstance(ssr, dict) or ssr.get("physical_decode_rows") is None or ssr.get("meter_decode") is None:
+            errs.append(f"{label}:{tid}: missing session_stats_reconcile")
+        elif int(ssr["physical_decode_rows"]) != phys or int(ssr["meter_decode"]) != phys or int(ssr["meter_decode"]) < 0:
+            errs.append(f"{label}:{tid}: session_stats_reconcile mismatch ({ssr} vs {phys})")
         # Independent outcome recomputation (Astra §4.5)
         fc = int(r.get("final_cost", t.start_cost))
-        recomp_solved = bool(r.get("public_ok") is True and r.get("hidden_ok") is True and fc <= t.target_cost)
+        recomp_solved = bool(r.get("public_ok") is True and r.get("hidden_ok") is True and r.get("hidden_history_all_ok") is True and fc <= t.target_cost)
         if bool(r.get("solved")) != recomp_solved:
             errs.append(f"{label}:{tid}: solved mismatch vs recomputed ({r.get('solved')} != {recomp_solved})")
         recomp_gain = (t.start_cost - fc) / float(t.start_cost)
         if abs(float(r.get("gain", 0.0)) - recomp_gain) > 1e-4:
             errs.append(f"{label}:{tid}: gain mismatch vs recomputed")
+        if recomp_solved:
+            if expected_campaign == "T" and (r.get("first_solve_rows") is None or int(r["first_solve_rows"]) <= 0 or int(r["first_solve_rows"]) > int(CENSOR_T_ROWS)):
+                errs.append(f"{label}:{tid}: invalid/missing first_solve_rows for solved task")
+            if expected_campaign == "W" and (r.get("first_solve_sec") is None or float(r["first_solve_sec"]) < 0.0 or float(r["first_solve_sec"]) > CENSOR_W_SEC):
+                errs.append(f"{label}:{tid}: invalid/missing first_solve_sec for solved task")
         if expected_campaign == "W" and r.get("first_solve_sec") is not None and float(r["first_solve_sec"]) > CENSOR_W_SEC:
             errs.append(f"{label}:{tid}: first_solve_sec exceeded 24.000s deadline")
-        if label == "arm2_omega" and not allow_mock:
-            if int(r.get("verified_improvements", 0)) > 0 and int(r.get("tx_commits", 0)) < int(r.get("verified_improvements", 0)):
-                errs.append(f"{label}:{tid}: missing durable LlbOmegaTx commit receipt")
+        if label == "arm2_omega":
+            if int(r.get("witnesses_232b_accepted", 0)) <= 0:
+                errs.append(f"{label}:{tid}: arm2_omega missing checked 232B witnesses")
+            if int(r.get("verified_improvements", 0)) > 0:
+                if int(r.get("tx_commits", 0)) < int(r.get("verified_improvements", 0)):
+                    errs.append(f"{label}:{tid}: missing durable LlbOmegaTx commit receipt")
+                if not isinstance(r.get("tx_commit_files"), list) or len(r["tx_commit_files"]) < int(r["tx_commits"]):
+                    errs.append(f"{label}:{tid}: missing durable tx_commit_files evidence")
     return errs
 
 
@@ -308,12 +331,14 @@ def compare_pair(a2: Dict[str, Any], base: Dict[str, Any]) -> Dict[str, Any]:
 
 def evaluate_campaign(
     arm0: Dict[str, Any], arm1: Dict[str, Any], arm2: Dict[str, Any],
-    *, allow_mock_diagnostic: bool = False,
+    *, expected_campaign: Optional[str] = None, allow_mock_diagnostic: bool = False,
 ) -> Dict[str, Any]:
     tasks = build_frozen_tasks()
     batcher_costs = {t.task_id: len(batcher_reference_network(t)) for t in tasks}
     is_canary = any(bool(o.get("MINI_CANARY_NOT_FINAL_GATE")) for o in (arm0, arm1, arm2))
-    camp = str(arm2.get("campaign", "T"))
+    camp = expected_campaign if expected_campaign is not None else str(arm2.get("campaign", ""))
+    if camp not in ("T", "W"):
+        return {"verdict": "INVALID", "invalid_reasons": [f"invalid campaign '{camp}'"]}
 
     invalid_reasons: List[str] = []
     for obj, exp_arm in ((arm0, "arm0_flat"), (arm1, "arm1_bon"), (arm2, "arm2_omega")):
@@ -331,14 +356,15 @@ def evaluate_campaign(
     c10 = compare_pair(arm1, arm0)
 
     is_mock = any(bool(o.get("mock_dry_run_only")) for o in (arm0, arm1, arm2))
+    eff_pass = bool(c20["quality_preserved"] and c21["quality_preserved"] and c20["strong_eff"] and c21["strong_eff"])
+    power_pass = bool(c20["strong_solve"] and c20["strong_gain"] and c21["strong_solve"] and c21["strong_gain"])
     if is_canary:
         verdict = "MINI_CANARY_DIAGNOSTIC"
     elif c20["kill_loss"] or c21["kill_loss"]:
         verdict = "KILL_POLICY"
-    elif (c20["strong_solve"] and c20["strong_gain"] and c21["strong_solve"] and c21["strong_gain"]):
-        # Single campaign cannot independently earn final dual-campaign PASS_POWER!
+    elif power_pass:
         verdict = "SINGLE_CAMPAIGN_POWER_PASS"
-    elif (c20["quality_preserved"] and c21["quality_preserved"] and c20["strong_eff"] and c21["strong_eff"]):
+    elif eff_pass:
         verdict = "PASS_SEARCH_EFFICIENCY"
     elif (c10["strong_solve"] or c10["strong_gain"] or c10["strong_eff"]) and not (c21["strong_solve"] or c21["strong_gain"]):
         verdict = "PASS_SILICON_ONLY"
@@ -350,6 +376,8 @@ def evaluate_campaign(
         "MINI_CANARY_NOT_FINAL_GATE": is_canary,
         "mock_dry_run_only": is_mock,
         "campaign": camp,
+        "power_pass": power_pass,
+        "efficiency_pass": eff_pass,
         "batcher_reference_solves": f"{len(tasks)}/{len(tasks)}",
         "summaries": {"arm0": s0, "arm1": s1, "arm2": s2},
         "comparisons": {"arm2_vs_arm0": c20, "arm2_vs_arm1": c21, "arm1_vs_arm0": c10},
@@ -360,18 +388,19 @@ def evaluate_dual_campaign(
     t_arm0: Dict[str, Any], t_arm1: Dict[str, Any], t_arm2: Dict[str, Any],
     w_arm0: Dict[str, Any], w_arm1: Dict[str, Any], w_arm2: Dict[str, Any],
 ) -> Dict[str, Any]:
-    """Authoritative Verdict Gates v2 classifier requiring BOTH Campaign T and Campaign W."""
-    rt = evaluate_campaign(t_arm0, t_arm1, t_arm2, allow_mock_diagnostic=False)
-    rw = evaluate_campaign(w_arm0, w_arm1, w_arm2, allow_mock_diagnostic=False)
+    """Authoritative Verdict Gates v2 classifier requiring distinct Campaign T AND Campaign W."""
+    rt = evaluate_campaign(t_arm0, t_arm1, t_arm2, expected_campaign="T", allow_mock_diagnostic=False)
+    rw = evaluate_campaign(w_arm0, w_arm1, w_arm2, expected_campaign="W", allow_mock_diagnostic=False)
     if rt["verdict"] == "INVALID" or rw["verdict"] == "INVALID":
         return {"verdict": "INVALID", "campaign_T": rt, "campaign_W": rw}
     if rt["verdict"] == "MINI_CANARY_DIAGNOSTIC" or rw["verdict"] == "MINI_CANARY_DIAGNOSTIC":
         return {"verdict": "MINI_CANARY_DIAGNOSTIC", "campaign_T": rt, "campaign_W": rw}
     if rt["verdict"] == "KILL_POLICY" or rw["verdict"] == "KILL_POLICY":
         verdict = "KILL_POLICY"
-    elif rt["verdict"] == "SINGLE_CAMPAIGN_POWER_PASS" and rw["verdict"] == "SINGLE_CAMPAIGN_POWER_PASS":
+    elif rt["power_pass"] and rw["power_pass"]:
         verdict = "PASS_POWER"
-    elif rt["verdict"] in ("SINGLE_CAMPAIGN_POWER_PASS", "PASS_SEARCH_EFFICIENCY") and rw["verdict"] in ("SINGLE_CAMPAIGN_POWER_PASS", "PASS_SEARCH_EFFICIENCY"):
+    elif rt["efficiency_pass"] and rw["efficiency_pass"]:
+        # Astra R2B §4.2: BOTH Campaign T AND Campaign W must independently pass strong_eff <= 0.90!
         verdict = "PASS_SEARCH_EFFICIENCY"
     elif rt["verdict"] == "PASS_SILICON_ONLY" or rw["verdict"] == "PASS_SILICON_ONLY":
         verdict = "PASS_SILICON_ONLY"

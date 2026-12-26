@@ -305,15 +305,25 @@ void llb_c11_omega_coord_close(LlbOmegaCoordinator* c) {
   free(c);
 }
 
+uint32_t llb_c11_omega_coord_kv_len(const LlbOmegaCoordinator* c) {
+  return c ? c->kv_len : 0u;
+}
+
+uint32_t llb_c11_omega_tx_max_tokens(void) {
+  return (uint32_t)LLB_OMEGA_TX_MAX_TOKENS;
+}
+
 // Executes a complete durable single-winner 2PC transaction (begin -> write WorldSTM files ->
-// record accepted tokens -> verify+stage 232 B network proof witness -> LlbProofDag discharge ->
-// freeze -> prepare -> zero-pointer publish -> durable meta/commits/<epoch>.commit)!
+// record real accepted tokens + boundary next_token via llb_omega_tx_record_step_ex ->
+// coordinator-derived checked witness admission -> freeze -> prepare -> zero-pointer publish)!
 int llb_c11_omega_tx_commit_network(LlbOmegaCoordinator* c,
                                     const LlbNetworkGoalSpec* spec,
                                     uint32_t worker,
                                     uint32_t lane,
+                                    uint64_t premise_mask,
                                     const int32_t* tok_ids,
                                     uint32_t n_toks,
+                                    int32_t terminal_next_token,
                                     uint64_t rng_counter,
                                     const char* net_hex,
                                     const char* c11_src,
@@ -324,7 +334,11 @@ int llb_c11_omega_tx_commit_network(LlbOmegaCoordinator* c,
                                     uint8_t out_world_cid32[32],
                                     uint8_t out_commit_cid32[32],
                                     uint64_t* out_durable_bytes) {
-  if (!c || !spec || !net_hex || !c11_src || !manifest_json || !wire232) return LLB_TX_ERR_ARG;
+  if (!c || !spec || !tok_ids || n_toks == 0u || !net_hex || !c11_src || !manifest_json || !wire232) {
+    return LLB_TX_ERR_ARG;
+  }
+  uint32_t rem_cap = (c->kv_len < LLB_OMEGA_TX_MAX_TOKENS) ? (LLB_OMEGA_TX_MAX_TOKENS - c->kv_len) : 0u;
+  if (n_toks > rem_cap) return LLB_TX_ERR_CAPACITY;
 
   // Validate expected_request_id on wire frame before entering coordinator-owned 2PC
   LlbProofWitnessEnvelope env;
@@ -336,18 +350,12 @@ int llb_c11_omega_tx_commit_network(LlbOmegaCoordinator* c,
   int rc = llb_omega_coord_register_network_goal(c, spec, LLB_CHK_NETWORK_CORRECT, &goal_cid);
   if (rc != LLB_TX_OK) return rc;
 
-  // Bound recorded KV step count cleanly within remaining coordinator ring capacity (at least 1 step)
-  uint32_t rem_cap = (c->kv_len < LLB_OMEGA_TX_MAX_TOKENS) ? (LLB_OMEGA_TX_MAX_TOKENS - c->kv_len) : 0u;
-  uint32_t rec_n = n_toks > 0u ? n_toks : 1u;
-  if (rec_n > rem_cap) rec_n = rem_cap;
-  if (rec_n == 0u) return LLB_TX_ERR_CAPACITY;
-
   LlbOmegaBranchSpec bspec;
   memset(&bspec, 0, sizeof(bspec));
   bspec.worker           = worker;
   bspec.lane             = lane;
-  bspec.reserved_tokens  = rec_n;
-  bspec.premise_mask     = env.ev.premise_mask;
+  bspec.reserved_tokens  = n_toks;
+  bspec.premise_mask     = premise_mask;
   bspec.problem_cid      = goal_cid;
   bspec.allocate_shm_gdn = 0u;
 
@@ -362,9 +370,10 @@ int llb_c11_omega_tx_commit_network(LlbOmegaCoordinator* c,
     return rc;
   }
 
-  for (uint32_t s = 0u; s < rec_n; s++) {
-    int32_t tid = (tok_ids && s < n_toks) ? tok_ids[s] : (int32_t)(1000u + s);
-    rc = llb_omega_tx_record_step(c, h, tid, NULL, 0u, rng_counter + s);
+  for (uint32_t s = 0u; s < n_toks; s++) {
+    int32_t tid = tok_ids[s];
+    int32_t pred_next = (s + 1u < n_toks) ? tok_ids[s + 1u] : terminal_next_token;
+    rc = llb_omega_tx_record_step_ex(c, h, tid, pred_next, NULL, 0u, rng_counter + s);
     if (rc != LLB_TX_OK) { (void)llb_omega_tx_abort(c, h); return rc; }
   }
 
@@ -372,7 +381,7 @@ int llb_c11_omega_tx_commit_network(LlbOmegaCoordinator* c,
   rc = llb_omega_tx_stage_witness(c, h, wire232);
   if (rc != LLB_TX_OK) { (void)llb_omega_tx_abort(c, h); return rc; }
 
-  if ((rc = llb_omega_tx_freeze(c, h, rec_n)) != LLB_TX_OK ||
+  if ((rc = llb_omega_tx_freeze(c, h, n_toks)) != LLB_TX_OK ||
       (rc = llb_omega_tx_prepare(c, h)) != LLB_TX_OK) {
     (void)llb_omega_tx_abort(c, h);
     return rc;

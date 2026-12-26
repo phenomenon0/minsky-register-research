@@ -4,8 +4,7 @@
 **Owner:** `scholar-classics` (aligned with Astra Round 1 §§13–19 & Verdict Gates v2)
 
 ## 1. Frozen Cryptographic Commitments
-- **Authoritative Pre-Registration (`omega/prereg/2026-12-26-c6-power-arena.md`):**  
-  `99b99155b815321cd76ee97c5e3be5bd7ea147e91dd3c10ea50f07597a3a7edb`
+- **Authoritative Pre-Registration Amendment A1 (`omega/prereg/2026-12-26-c6-power-arena.md`):** `f61a493d54665ee43c40acc00bb5bcbabe723d48bcad9f9d6fb41d84a9ece392` (supersedes base `99b99155...`)
 - **20-Task Canonical Manifest SHA-256 (`omega/c6_arena/tasks.py`):**  
   `3c4eda73f741c69cba20547da5001129b8e6f9b8255f9a38c1c6973be128bb83`
 - **Disjoint Hidden Non-Binary 16-Bit Grader Suite SHA-256 (`omega/c6_arena/export_c11.py`, seed `2026122600`, `4,108` vectors/task):**  
@@ -32,7 +31,7 @@ Batcher/direct constructions are strictly excluded from all model prompts and re
 
 ## 3. Grammar, Arms, Budgets & Anti-Gaming Rules
 - **Bounded Grammar:** `DELETE a b`, `REPLACE a b <hex>`, `INSERT pos <hex>`, `FULL <hex>`, terminated by `END`; `<= 8` commands/proposal, `<= 96` comparators, strictly `0 <= i < j < n`. Malformed -> `LLB_EV_EXEC_ERROR` (non-refuting). No raw C11 model text executed.
-- **Primary Arms:** `arm0_flat` (`B=1, D=128, T=0.7`, ratchet + feedback), `arm1_bon` (`B=8, D=128, T=0.7`, stock parallel BoN), `arm2_omega` (`B=8, D=128, T=0.7`, AIM-516 `alpha=0.35`, `seed=0x51600128`, repulsive censor + C11 `232 B` witnesses + strict comparator ratchet).
+- **Primary Arms:** `arm0_flat` (`B=1, D=128, T=0.7`, serial `GENERATE`, ratchet + feedback), `arm1_bon` (`B=8, D=128, T=0.7`, stock parallel BoN), `arm2_omega` (`B=8, D=128, T=0.7`, AIM-516 `alpha=0.35`, `seed=0x51600128`, repulsive censor at frozen `capture_rlog_step = min(4, cur_D - 1)` selecting first active failed lane `l in 1..B-1` when both `lane 0` and `lane l` ran past `capture_rlog_step` + C11 `232 B` witnesses + strict comparator ratchet via durable `LlbOmegaTx` committed prior to `PROMOTE_LANE(tx_id, tx_dir, tx_epoch)`).
 - **Ablations:** `a2_r`, `a2_h`, `a2_g` (`T=0.0`), `a2_e`, `a2_t`, `a2_b4` (`B=4, D=256`).
 - **Matched Budgets:** **Campaign T** = `4,096` launched physical decode rows/task (`B * steps_executed = useful_tokens + padding_rows`; active padding and aborted launches are never refunded, while unlaunched steps after all lanes stop are not charged); **Campaign W** = `24.000 s` monotonic wall/task (after warm session startup; commit acknowledgement must finish by `24.000 s`).
 - **Hidden Grading:** Strictly post-campaign after all search finishes: disjoint non-binary 16-bit vectors (`gcc -O3 -Werror` + `clang-21 -fsanitize=address,undefined -fno-sanitize-recover=all -Werror`) over every retained incumbent in history. Missing hidden results or any public-vs-hidden disagreement -> `INVALID`.
