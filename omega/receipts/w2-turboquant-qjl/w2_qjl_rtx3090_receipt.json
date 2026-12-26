@@ -1,0 +1,27 @@
+{
+  "experiment_id": "W2-2-QJL-TURBOQUANT-RTX3090",
+  "branch": "exp/omega-w2-turboquant-qjl",
+  "commit_sha": "27f44f7043c79e090f3c0bebffcbb4c027475260",
+  "timestamp": "2026-12-26T05:11:26-0600",
+  "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 22347 MiB, 8.6, 580.119.02",
+  "dual_locks": [
+    "/tmp/bend-bench.lock",
+    "/tmp/llb-gpu-bench.lock"
+  ],
+  "binary_sha256": "266c79539465db155973a7082cd6e390ef4ff75fd2a94e8ddcc7b92f4863625f",
+  "compute_sanitizer_memcheck": {
+    "exit_code": 0,
+    "pass": true,
+    "error_summary": "========= ERROR SUMMARY: 0 errors"
+  },
+  "bench_exit_code": 0,
+  "benchmark": {
+    "device": "NVIDIA GeForce RTX 3090",
+    "swa_hq8_qjl_w1024_cpu_gpu_max_diff": 1.257285e-08,
+    "glob_tq35_ctx4096_cpu_gpu_max_diff": 1.0252e-05,
+    "glob_tq35_ctx4096_layer_decode_us": 341.668,
+    "checks_passed": 2,
+    "checks_failed": 0
+  },
+  "stdout": "[GPU] NVIDIA GeForce RTX 3090: SWA diff=1.257e-08, Global TQ-3.5 ctx=4096 diff=1.025e-05, latency=341.67 us"
+}

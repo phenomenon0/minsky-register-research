@@ -1,0 +1,75 @@
+{
+  "experiment_id": "W1-B",
+  "branch": "exp/omega-w1-continuation-core-v2",
+  "verdict": "PASS",
+  "checks_total": 23977,
+  "checks_failed": 0,
+  "substrate_invariants": {
+    "nist_fips180_4_sha256_pass": true,
+    "sizeof_LlbContinuation_bytes": 128,
+    "sizeof_Oecp2Header_bytes": 32,
+    "aba_stale_ref_probes": 10000,
+    "aba_dangling_hits": 0,
+    "work_meter_monotonic_on_rollback": true
+  },
+  "belnap_propagator_cvrdt": {
+    "permutations_tested": 100,
+    "events_per_permutation": 64,
+    "bit_identical_converged_permutations": 100,
+    "convergence_rate_pct": 100.00,
+    "exec_error_never_refutes_incumbent": true,
+    "ddb_preserves_independent_sibling_branch": true
+  },
+  "oecp2_cold_4096_folded_vs_dual_kv": {
+    "context_tokens": 4096,
+    "global_pages_16tok": 256,
+    "swa_live_pages_16tok": 64,
+    "dual_kv_global_payload_bytes": 83886080,
+    "dual_kv_swa_payload_bytes": 209715200,
+    "dual_kv_total_payload_bytes": 293601280,
+    "dual_kv_af_unix_wire_bytes": 293692468,
+    "dual_kv_wall_ms": 911.742,
+    "folded_kv_global_payload_bytes": 41943040,
+    "folded_kv_swa_payload_bytes": 209715200,
+    "folded_kv_total_payload_bytes": 251658240,
+    "folded_kv_af_unix_wire_bytes": 251749428,
+    "folded_kv_wall_ms": 769.456,
+    "global_payload_cut_pct": 50.0000,
+    "full_live_payload_cut_pct": 14.2857,
+    "global_wire_cut_pct": 49.9713,
+    "full_live_wire_cut_pct": 14.2813,
+    "parent_logical_state_sha256": "40987b45d92501b7dc6cb15f237a4c64d1424a2eb3e142e8a387c8979e91cf01"
+  },
+  "oecp2_warm_shared_prefix_d64_migration": {
+    "shared_prefix_tokens": 4096,
+    "branch_suffix_tokens": 64,
+    "child_logical_pos": 4160,
+    "child_full_live_kv_bytes": 252313600,
+    "child_cold_equivalent_wire_bytes": 252403884,
+    "child_delta_kv_payload_bytes": 13762560,
+    "child_delta_af_unix_wire_bytes": 13822036,
+    "wanted_objects_count": 9,
+    "wire_bytes_reduction_pct": 94.5238,
+    "wall_latency_median_ms": 41.838,
+    "wall_latency_mean_ms": 42.392,
+    "wall_latency_trials_ms": [44.900, 41.344, 42.149, 41.838, 41.730],
+    "full_240mib_oracle_verify_prefix_ms": 694.462,
+    "sha256_bit_exact_reconstruction": true,
+    "child_logical_state_sha256": "9e81902a32bf6ab319c645c1221a0782f6d6f9cd8246d05ca306c92a0550ef65"
+  },
+  "oecp2_posix_shm_zerocopy_mode": {
+    "socket_control_wire_bytes": 42980,
+    "shm_mapped_payload_bytes": 13779200,
+    "wall_latency_ms": 43.077,
+    "sha256_bit_exact_reconstruction": true
+  },
+  "oecp2_tamper_and_concurrency_security": {
+    "single_bit_tamper_attempts": 30,
+    "single_bit_tamper_fail_closed_rejections": 30,
+    "tamper_rejection_rate_pct": 100.00,
+    "publish_if_current_race_rounds": 10,
+    "publish_if_current_exact_single_winner_rounds": 10,
+    "publish_if_current_clean_stale_world_aborts": 10,
+    "publish_if_current_ddb_nogoods_recorded": 10
+  }
+}

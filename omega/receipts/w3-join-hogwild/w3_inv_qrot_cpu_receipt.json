@@ -1,0 +1,146 @@
+{
+  "experiment_id": "W3-CEILING5-INV-QROT-CPU",
+  "branch": "exp/omega-w3-inv-q-rot",
+  "worktree": "/home/omen/worktrees/eureka-minsky-omega-join",
+  "commit_sha": "5e4b665b1c7c3c0559728d0ef93abfdfb13966f8",
+  "parent_sha": "6880044b6b23a466abe6352679a032fc83cce4e1",
+  "verdict": "PASS",
+  "gpu_executed": false,
+  "astra_round3a_fixes_closed": [
+    "ring_wrap_physical_slot_disjointness_guard",
+    "transactional_staged_multiworker_publish_batch",
+    "gpu_bench_inv_qrot_parity_0b_write_and_b2_multiview"
+  ],
+  "cpu_oracle": {
+    "suite": "w3_ceiling5_inv_qrot_execplan_cpu_oracle",
+    "passed_checks": 55,
+    "total_checks": 55,
+    "failed_checks": 0,
+    "pass": true,
+    "kv_view_sizeof_bytes": 320,
+    "frontier_sizeof_bytes": 88,
+    "exec_plan_sizeof_bytes": 408,
+    "join_random_trials": 10000,
+    "swa_so2_max_rel_err": 0.0003704182786,
+    "swa_so2_mean_rel_err": 0.0002910136881,
+    "swa_attn_max_abs_err": 2.815760672e-05,
+    "glob_folded_max_abs_err": 0.0,
+    "portal_tok_poison_max_err": 0.0,
+    "portal_page_poison_max_err": 0.0,
+    "portal_seg_poison_max_err": 0.0,
+    "ape_identity_max_err": 0.0,
+    "ape_alignment": {
+      "serial_sink_mass": 0.877725,
+      "naive_join_k4_sink_mass": 0.633761,
+      "ape_join_k4_sink_mass": 0.940732,
+      "serial_entropy_nats": 1.912296,
+      "naive_join_k4_entropy_nats": 2.978575,
+      "ape_join_k4_entropy_nats": 1.778537
+    },
+    "hogwild_4worker": {
+      "published_blocks": 12,
+      "partial_reads_seen": 0,
+      "double_rotations": 0,
+      "swa_attn_max_err": 1.597777009e-05,
+      "global_attn_max_err": 0.0
+    },
+    "inverse_query_rotation": {
+      "swa_key_bytes_written": 0,
+      "join_3branch_ape_max_abs_err": 3.35033983e-05,
+      "physical_rebase_3branch_ape_max_abs_err": 3.560259938e-05,
+      "multiview_agency_a_delta24_max_abs_err": 1.295655966e-05,
+      "multiview_agency_b_delta96_max_abs_err": 7.972121239e-06,
+      "immutable_hogwild_4worker_max_abs_err": 1.823506318e-05
+    }
+  },
+  "nvcc_sm86_zero_spill": {
+    "kernels_total": 9,
+    "kernels_zero_spill": 9,
+    "kernels": {
+      "g4j_flash_reduce_b": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 28,
+        "smem_bytes": 256
+      },
+      "g4j_qkv_norm_rope_kv_folded_splitpos": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 40,
+        "smem_bytes": 2112
+      },
+      "g4j_qkv_norm_rope_kv_splitpos": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 40,
+        "smem_bytes": 2112
+      },
+      "g4j_flash_decode_256_inv_qrot_b": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 64,
+        "smem_bytes": 5136
+      },
+      "g4j_flash_decode_512_kvview_b": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 48,
+        "smem_bytes": 16384
+      },
+      "g4j_flash_decode_512_folded_kvview_b": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 64,
+        "smem_bytes": 16384
+      },
+      "g4j_flash_decode_256_kvview_b": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 55,
+        "smem_bytes": 0
+      },
+      "g4j_swa_rope_rebase_k_batched": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 39,
+        "smem_bytes": 0
+      },
+      "g4j_swa_rope_rebase_k": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 40,
+        "smem_bytes": 0
+      }
+    }
+  },
+  "compilers_and_sanitizers": {
+    "clang_21_c11_wshorten_werror": "PASS (0 warnings, 55/55 checks)",
+    "gcc_15_c11_werror": "PASS (0 warnings, 55/55 checks)",
+    "clang_21_asan_ubsan_lsan": "PASS (0 errors, 0 leaks, 55/55 checks)",
+    "clang_21_c23_cuda_nvrtc_build": "PASS (0 warnings)",
+    "gcc_15_c23_cuda_nvrtc_build": "PASS (0 warnings)",
+    "valgrind_3_27_1_memcheck": "PASS (0 errors, 0 bytes leaked, 161 allocs / 161 frees)",
+    "clang_21_static_analyzer": "PASS (0 warnings)",
+    "cppcheck": "PASS (0 errors)",
+    "git_diff_check": "PASS"
+  },
+  "sha256": {
+    "host/llb_kv_view.h": "8aa45d05c9439f25ee20aff08d4ec4c353b62529e4f288a2945526a40d29975e",
+    "host/llb_gemma4_join_hogwild.cuh": "9978927e539f4d6bde9b3239285b67308a73562b34f8ba6e03036d44400f784d",
+    "host/llb_gemma4_join_hogwild.h": "a62009b53b1cfe72edef8d282ba3fc0d3afa4feb5fd5661b1f18c34d10fd606b",
+    "tests/test_gemma4_join_hogwild.c": "5bc93db9a6517bc2359cc1d75a9d5b60c52a242d163821b33a9ebfd9183135c1",
+    "join_hogwild.cubin": "60867582c3960d10b5bc57096e4b3607fab7d1b917b24381e3d0348d01f72dbb",
+    "test_clang_cpu": "0652de47a0f15d4154b90097508a3c5b557b9a001548bb5fa0e1c52bab47d80d",
+    "test_clang_cuda": "340d958edffed9b7497c2086c831a875e708331279a5b630d0cd2c16668f5c4c"
+  },
+  "armed_rtx3090_command": "flock -w 30 /tmp/bend-bench.lock flock -w 30 /tmp/llb-gpu-bench.lock /tmp/minsky-omega-build/w3-inv-q-rot/test_clang_cuda --gpu-bench --out-json /home/omen/worktrees/minsky-omega-lab/omega/receipts/w3-join-hogwild/w3_inv_qrot_gpu_receipt.json"
+}

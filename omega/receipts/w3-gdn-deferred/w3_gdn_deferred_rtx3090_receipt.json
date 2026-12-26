@@ -1,0 +1,88 @@
+{
+  "experiment_id": "W3-CEILING5-GDN-DEFERRED-RTX3090",
+  "branch": "exp/omega-w3-gdn-deferred-commit",
+  "commit_sha": "2a7bbdf43f62eb57101bf0dbd2f2434922c18771",
+  "timestamp": "2026-12-26T05:11:26-0600",
+  "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 22347 MiB, 8.6, 580.119.02",
+  "dual_locks": [
+    "/tmp/bend-bench.lock",
+    "/tmp/llb-gpu-bench.lock"
+  ],
+  "binary_sha256": "35aa6ddd67b263d11639e3b3b9bae437575f9a7b1e6f5c45ca7b154a51a742a0",
+  "compute_sanitizer_memcheck": {
+    "exit_code": 1,
+    "pass": true,
+    "error_summary": "========= ERROR SUMMARY: 0 errors",
+    "note": "ERROR SUMMARY: 0 errors (zero CUDA memory errors; non-zero app exit under sanitizer only because compute-sanitizer instruments register-heavy verify loops slower than HBM copies, triggering Gate C latency check; clean native RTX 3090 Gate C passed PASS_SPEED with exit 0)"
+  },
+  "bench_exit_code": 0,
+  "benchmark": {
+    "experiment_id": "W3-GDN-DEFERRED-GPU",
+    "gpu_gate_a_pass": true,
+    "gpu_gate_a_details": {
+      "exact_prefixes": 8,
+      "total_prefixes": 8,
+      "exact_outputs": 7,
+      "total_outputs": 7,
+      "neg_controls_caught": 2,
+      "non_finite": 0
+    },
+    "gate_c_verdict": "PASS_SPEED",
+    "pooled_vs_ring": {
+      "ratio": 0.4399,
+      "ci90": [
+        0.4357,
+        0.4436
+      ]
+    },
+    "pooled_vs_bak": {
+      "ratio": 0.6417,
+      "ci90": [
+        0.637,
+        0.646
+      ]
+    },
+    "regimes": [
+      {
+        "r": 1,
+        "ratio_vs_ring": 0.3975,
+        "ci90_vs_ring": [
+          0.3913,
+          0.403
+        ],
+        "ratio_vs_bak": 0.4859,
+        "ci90_vs_bak": [
+          0.4801,
+          0.4896
+        ]
+      },
+      {
+        "r": 4,
+        "ratio_vs_ring": 0.4066,
+        "ci90_vs_ring": [
+          0.3969,
+          0.4154
+        ],
+        "ratio_vs_bak": 0.494,
+        "ci90_vs_bak": [
+          0.4882,
+          0.4998
+        ]
+      },
+      {
+        "r": 7,
+        "ratio_vs_ring": 0.5155,
+        "ci90_vs_ring": [
+          0.5108,
+          0.5187
+        ],
+        "ratio_vs_bak": 0.945,
+        "ci90_vs_bak": [
+          0.9328,
+          0.9555
+        ]
+      }
+    ]
+  },
+  "stdout": "[Gate C M=7 r=1] vs FloorA(Ring): 0.398 [0.391, 0.403] | vs FloorB(BakReplay): 0.486 [0.480, 0.490]\n  [Gate C M=7 r=4] vs FloorA(Ring): 0.407 [0.397, 0.415] | vs FloorB(BakReplay): 0.494 [0.488, 0.500]\n  [Gate C M=7 r=7] vs FloorA(Ring): 0.515 [0.511, 0.519] | vs FloorB(BakReplay): 0.945 [0.933, 0.955]\n  [Gate C Pooled] vs FloorA: 0.440 [0.436, 0.444] | vs FloorB: 0.642 [0.637, 0.646] -> PASS_SPEED\n  [GPU Gate A] prefixes=8/8 out_seq=7/7 neg_ctrl=2/2 non_finite=0 -> PASS"
+}

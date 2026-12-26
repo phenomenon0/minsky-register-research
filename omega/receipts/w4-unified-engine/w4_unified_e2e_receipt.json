@@ -1,0 +1,144 @@
+{
+  "experiment_id": "W4-Unified-Minsky-Omega-v1.0-R3A-Synced",
+  "title": "Wave 4 Unified Minsky-Omega v1.0 4-Primitive Integration Engine (Synced to All 5 Final Astra Round 3A Hardened Commits)",
+  "branch": "exp/omega-w4-unified-engine",
+  "parent_commit": "6d299c43b2dfe85f397fb996649212f60198c2a8",
+  "verdict": "PASS",
+  "gpu_used": false,
+  "gpu_flops": 0,
+  "unified_upstream_commits": {
+    "W1_B_v3_continuation_and_oecp2": "f90969ed5fa818293a28c544e095cdda924a6416",
+    "W3_Primitive_I_v2_gdn_deferred_commit": "82d2f95f410bbb2a8cb8afb1d208f5d494d1a77d",
+    "W3_Primitive_II_v2_inv_qrot_exec_plan": "5e4b665b1c7c3c0559728d0ef93abfdfb13966f8",
+    "W3_2_v2_linux_cow_world_stm": "3f7eaa8ced1dde0bf13a7749483bd1f29cdfbef8",
+    "W3_Primitive_III_v2_proof_witnesses": "f32a63bd9706f8509f8116b1a8f678ce3894cfac"
+  },
+  "source_sha256": {
+    "llb_minsky_omega_v1.h": "964409fe5ad1caf328fe13d84533611a327bc6f73a341de5a8be9d117bcb1fa2",
+    "test_minsky_omega_v1_e2e.c": "8888a0a411085d0af7923a28374d057959be57e8c0d080e5c87842888c1e2bd3",
+    "include/llb_continuation.h": "5bc6a12dba0856ff5b08ed7021c1d43346f625deecf25b6c2dcec3297a8c5052",
+    "include/llb_oecp2.h": "f71dc296cd10f77cd8e0a82059e5383a9d04899a749cf27083ede27715bf8197",
+    "include/llb_proof_dag.h": "466a0a1e65cdadbb64fdbc3c4e6d6157e14cffd20bad78623f5d3d20b6585fa7",
+    "include/llb_kv_view.h": "8aa45d05c9439f25ee20aff08d4ec4c353b62529e4f288a2945526a40d29975e",
+    "include/llb_gemma4_join_hogwild.h": "a62009b53b1cfe72edef8d282ba3fc0d3afa4feb5fd5661b1f18c34d10fd606b",
+    "include/llb_qwen_gdn_deferred.h": "79de2c01f6ab4a4b32a793b4dc496680ca40ff043f83d11db1f78efa29b6e2b3",
+    "include/llb_world_stm.h": "080ebdd430587659b22e28f2c6143dbb413ad7827a253da3ecf564353acefbcc"
+  },
+  "binary_sha256": {
+    "/tmp/minsky-omega-build/w4-unified-engine/test_minsky_omega_v1_e2e_clang": "c11174e2c38edb19ae8eb139763a1f6f94371cdf0b15fbabd48614482735f0ca",
+    "/tmp/minsky-omega-build/w4-unified-engine/test_minsky_omega_v1_e2e_gcc": "de7376939d43d8bf19a5eda66f573072878ea2a4c203a1e692ae470b6f73233f"
+  },
+  "round3a_hardened_invariants_exercised_live": {
+    "w1_b_manifest_flag_premise_bound_and_spoof_0x0_rejection": true,
+    "w1_b_zero_malloc_streaming_evidence_store_cid": true,
+    "w3_pi_true_1bit_xor_hamming1_gdn_48mib_negative_control": true,
+    "w3_pii_hogwild_ring_wrap_prefix_alias_64_4_672_2047_rejected": true,
+    "w3_2_reserved_dot_wstm_namespace_rejected": true,
+    "w3_2_durable_preimage_undo_journal_step2_fail_rollback_bit_exact": true,
+    "w3_piii_explicit_llb_pdag_cost_optimal_status": true,
+    "w3_piii_independent_expected_oracle_claim_1337_rejects_9999": true
+  },
+  "toolchain_and_sanitizer_gates": {
+    "single_tu_co_compiled_headers": 7,
+    "symbol_or_macro_collisions": 0,
+    "clang_21_strict_wshorten_werror": "PASS (clang 21.1.8, 0 warnings)",
+    "gcc_15_strict_werror": "PASS (gcc 15.2.1, 0 warnings)",
+    "clang_21_asan_ubsan_lsan": "PASS (0 errors, 0 leaks across 5 processes)",
+    "valgrind_leak_check_full": "PASS (0 errors, 0 leaks)",
+    "cppcheck_c11": "PASS (0 warnings)",
+    "checks_total": 92,
+    "checks_failed": 0
+  },
+  "struct_geometry_bytes": {
+    "LlbContinuation": 128,
+    "LlbKvView": 320,
+    "LlbFrontier": 88,
+    "LlbExecPlan": 408,
+    "Oecp2Header": 32,
+    "ProofWitnessEnvelope": 232,
+    "Oecp2ContinuationManifest": 408,
+    "GdnDeferredLogPerToken": 592896,
+    "GdnDeferredLogM7": 4150272,
+    "GdnTotalRecoveryM7": 12801024,
+    "GdnLiveStateS0": 50331648
+  },
+  "astra_s12_4_seven_stage_cycle": {
+    "stage1_reserve": {
+      "continuations_forked": 3,
+      "exec_plan_bytes": 408,
+      "hogwild_ring_wrap_alias_rejected": true,
+      "cow_fork_w1_us": 223.36,
+      "cow_fork_w2_us": 141.11,
+      "cow_fork_w3_us": 117.16
+    },
+    "stage2_execute": {
+      "concurrent_forked_os_workers": 3,
+      "gdn_qwen35_layers": 24,
+      "gdn_qwen35_v_heads": 768,
+      "gdn_forced_eraser_heads_alpha_0_000328": 128,
+      "gdn_speculative_steps_m": 8,
+      "pre_commit_gdn_s0_mutated_bytes": 0,
+      "pre_commit_base_workspace_mutated_bytes": 0
+    },
+    "stage3_interrupt": {
+      "low_margin_trigger_step": 5,
+      "low_margin_value": 0.042,
+      "inv_qrot_swa_key_writes_bytes": 0,
+      "inv_qrot_view_a_delta16_max_abs_err": 4.291534e-06,
+      "inv_qrot_view_b_delta48_max_abs_err": 3.624707e-06,
+      "portal_1bit_muted_worker3_tokens": 16,
+      "accepted_gdn_prefix_r": 5
+    },
+    "stage4_propagate": {
+      "adversarial_fake_print_and_1bit_tampered_frames_tested": 10,
+      "adversarial_frames_rejected": 10,
+      "piecewise_9999_wrong_oracle_patch_rejected": true,
+      "false_verified_support_count": 0,
+      "conjecture_777_counterexample_refuted": true,
+      "ddb_nogood_recorded_on_falsified_premise": "0x1",
+      "ddb_valid_ancestor_resolved_to_root": true,
+      "ddb_sibling_0x2_preserved": true,
+      "dag_shared_cost_status": "LLB_PDAG_COST_OPTIMAL",
+      "dag_shared_cost_trajectory": [1700, 6500, 1500, 300],
+      "work_saved_from_sound_baseline_pct": 95.3846
+    },
+    "stage5_select": {
+      "winning_claim_id": 1337,
+      "conflicted_claim_777_excluded_no_winner": true,
+      "work_meter_total_gpu_tokens_charged": 840,
+      "work_meter_aborted_worker3_tokens_retained": 544,
+      "work_meter_rollbacks_recorded": 2
+    },
+    "stage6_publish": {
+      "gdn_48mib_r5_fp32_memcmp_zero_byte_diff": true,
+      "gdn_48mib_true_1bit_xor_hamming1_neg_control_detected": true,
+      "worker2_patch_commit_mode": "LLB_WSTM_COMMIT_FAST",
+      "disjoint_doc_sibling_commit_mode": "LLB_WSTM_COMMIT_MERGED",
+      "stale_worker3_conflict_abort_mode": "LLB_WSTM_ABORT_WW_CONFLICT",
+      "stale_worker3_conflict_path": "src/comb_step.c",
+      "stale_worker3_ddb_nogood_recorded": "0x4",
+      "dot_wstm_reserved_paths_rejected": true,
+      "undo_journal_step2_fail_rolled_back_file1_merkle_exact": true,
+      "post_commit_authoritative_c11_build_and_test_pass": true,
+      "final_world_epoch": 3,
+      "final_committed_logical_pos": 39,
+      "final_world_cid": "040516ffa94117e531ae5efb3e1ccb1336a894f5cd5e6e72dbe150ad2fb677d2",
+      "final_evidence_cid": "9bbf5ca53e22d7af006c6188cb04ebe9e06dc983044e3ea7d581a814d78de9c2"
+    },
+    "stage7_migrate_on_demand": {
+      "routine_cooperation_kv_migration_bytes": 0,
+      "routine_cooperation_witness_wire_bytes": 696,
+      "ondemand_remote_daemon_forked": true,
+      "ondemand_warm_prefix_pages_deduplicated": 4,
+      "ondemand_wanted_delta_objects": 3,
+      "ondemand_oecp2_total_wire_bytes": 3446214,
+      "ondemand_verify_prefix_sha256_bit_exact": true,
+      "ondemand_manifest_flag_premise_bound": true,
+      "ondemand_spoofed_0x0_premise_publish_rejected": true,
+      "ondemand_publish_if_current_bound_world_w3": true,
+      "ondemand_release_preserves_world_committed_pin": true,
+      "ondemand_resume_logical_pos": 48,
+      "ondemand_resume_next_token": 1337
+    }
+  }
+}
