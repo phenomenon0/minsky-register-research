@@ -57,10 +57,13 @@ import torch
 import torch.nn.functional as F
 from transformers import DynamicCache
 
-# Allow importing existing locked Pass 2 utilities cleanly from repo
-_REPO_ROOT = Path(__file__).resolve().parents[2]
+# Allow importing existing locked Pass 2 utilities cleanly from repo OR standalone Colab dir
+_THIS_DIR = Path(__file__).resolve().parent
+if str(_THIS_DIR) not in sys.path:
+    sys.path.insert(0, str(_THIS_DIR))
+_REPO_ROOT = _THIS_DIR.parents[1] if len(_THIS_DIR.parents) >= 2 else _THIS_DIR
 _G4_MINSKY_DIR = _REPO_ROOT / "experiments" / "gemma4_minsky"
-if str(_G4_MINSKY_DIR) not in sys.path:
+if _G4_MINSKY_DIR.exists() and str(_G4_MINSKY_DIR) not in sys.path:
     sys.path.insert(0, str(_G4_MINSKY_DIR))
 
 from gemma4_minsky_cache import (  # noqa: E402
@@ -1660,26 +1663,48 @@ def build_real_26b_suite_inputs(tokenizer: Any) -> dict[str, Any]:
             "expected_answer": "ALPHA-49-OMEGA-82",
         },
     ]
+    # Resolve exact chat-template prefix/suffix wrappers (with enable_thinking=False so Proof 2
+    # emits direct synthesis answers cleanly within ar_steps instead of burning tokens on <thought>!)
+    user_open, model_open = "", "\nAnswer: "
+    if hasattr(tokenizer, "apply_chat_template"):
+        try:
+            sentinel = "___SPLIT_SENTINEL___"
+            tmpl = tokenizer.apply_chat_template(
+                [{"role": "user", "content": sentinel}],
+                tokenize=False,
+                add_generation_prompt=True,
+                enable_thinking=False,
+            )
+            if sentinel in tmpl:
+                user_open, model_open = tmpl.split(sentinel, 1)
+        except Exception:
+            pass
+
     p2_cases = []
     for rc in raw_join_cases:
         p2_cases.append(
             {
                 "case_id": rc["case_id"],
-                "prefix_tokens": tokenizer.encode(rc["prefix"], add_special_tokens=True),
+                "prefix_tokens": tokenizer.encode(user_open + rc["prefix"], add_special_tokens=False)
+                if user_open
+                else tokenizer.encode(rc["prefix"], add_special_tokens=True),
                 "b1_tokens": tokenizer.encode(rc["b1"], add_special_tokens=False),
                 "b2_tokens": tokenizer.encode(rc["b2"], add_special_tokens=False),
-                "query_tokens": tokenizer.encode(rc["query"], add_special_tokens=False),
+                "query_tokens": tokenizer.encode(rc["query"] + model_open, add_special_tokens=False),
                 "expected_answer": rc["expected_answer"],
             }
         )
 
     # Proof 3: Hard math/reasoning prompt for AIM-516 level-banded diversity & greedy loop escape
-    p3_prompt = (
+    p3_body = (
         "Problem: Find the number of ordered pairs of positive integers (a, b) such that "
         "a + b <= 100 and (a^2 + b^2) is divisible by (a + b). "
-        "Let us explore a systematic proof strategy step by step:\n"
+        "Give a clear step-by-step derivation starting with an algebraic substitution."
     )
-    p3_prefix = tokenizer.encode(p3_prompt, add_special_tokens=True)
+    if user_open:
+        p3_prefix = tokenizer.encode(user_open + p3_body + model_open, add_special_tokens=False)
+    else:
+        p3_prefix = tokenizer.encode(p3_body + "\nSolution:\n", add_special_tokens=True)
 
     return {
         "p1_prefix": p1_prefix,
@@ -1745,7 +1770,7 @@ def main() -> int:
         inputs["p2_cases"],
         tokenizer=tokenizer,
         ape_temps=(0.90, 0.85),
-        ar_steps=24,
+        ar_steps=32,
         device=device,
     )
 
