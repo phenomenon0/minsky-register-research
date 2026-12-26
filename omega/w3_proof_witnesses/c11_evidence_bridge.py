@@ -266,8 +266,75 @@ def _require_int_in_range(name: str, val: int, lo: int, hi: int) -> int:
     return iv
 
 
+class C11CheckerKind(IntEnum):
+    NONE = 0
+    RECURRENCE_CERT = 1
+    PATCH_BUILD_TEST = 2
+    COUNTEREXAMPLE_REFUTE = 3
+    NETWORK_CORRECT = 4
+    NETWORK_COUNTEREXAMPLE = 5
+
+
+class C11NetworkGoalSpec(ctypes.Structure):
+    _fields_ = [
+        ("problem_cid", ctypes.c_uint8 * 32),
+        ("width", ctypes.c_uint16),
+        ("req_rank_mask", ctypes.c_uint16),
+        ("target_comps", ctypes.c_uint16),
+        ("max_comps", ctypes.c_uint16),
+        ("family_id", ctypes.c_uint32),
+        ("n_comps", ctypes.c_uint16),
+        ("reserved", ctypes.c_uint16),
+        ("comps_ij", ctypes.c_uint8 * 192),
+    ]
+
+    @classmethod
+    def from_comps(
+        cls,
+        problem_cid: bytes,
+        width: int,
+        req_rank_mask: int,
+        target_comps: int,
+        family_id: int,
+        comps: Sequence[tuple[int, int]],
+        max_comps: int = 96,
+    ) -> C11NetworkGoalSpec:
+        if len(problem_cid) != 32:
+            raise ValueError("problem_cid must be 32 bytes")
+        if len(comps) > 96:
+            raise ValueError("network exceeds max 96 comparators")
+        arr_p = (ctypes.c_uint8 * 32).from_buffer_copy(problem_cid)
+        arr_c = (ctypes.c_uint8 * 192)()
+        for idx, (i, j) in enumerate(comps):
+            arr_c[idx * 2] = int(i) & 0xFF
+            arr_c[idx * 2 + 1] = int(j) & 0xFF
+        return cls(
+            problem_cid=arr_p,
+            width=int(width),
+            req_rank_mask=int(req_rank_mask),
+            target_comps=int(target_comps),
+            max_comps=int(max_comps),
+            family_id=int(family_id),
+            n_comps=len(comps),
+            reserved=0,
+            comps_ij=arr_c,
+        )
+
+
+def _c11_sources_digest() -> str:
+    h = hashlib.sha256()
+    for name in ("llb_evidence_exports.c", "llb_proof_dag.h", "llb_continuation.h"):
+        p = THIS_DIR / name
+        if p.is_file():
+            h.update(name.encode("ascii"))
+            h.update(p.read_bytes())
+    return h.hexdigest()[:12]
+
+
 def ensure_c11_shared_lib(so_path: Path | str = DEFAULT_SO_PATH) -> Path:
     target = Path(so_path)
+    if target == DEFAULT_SO_PATH:
+        target = target.with_name(f"libllb_evidence_{_c11_sources_digest()}.so")
     if target.is_file():
         return target
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -397,6 +464,33 @@ def load_c11_evidence_lib(so_path: Path | str = DEFAULT_SO_PATH) -> ctypes.CDLL:
         ctypes.c_size_t,
     ]
     lib.llb_c11_verify_and_ingest_recurrence_232b.restype = ctypes.c_int
+
+    lib.llb_c11_build_network_witness_232b.argtypes = [
+        ctypes.POINTER(C11NetworkGoalSpec),
+        ctypes.c_uint32,
+        ctypes.c_char_p,
+        ctypes.c_uint64,
+        ctypes.c_uint64,
+        ctypes.c_uint64,
+        ctypes.c_uint64,
+        ctypes.c_uint16,
+        ctypes.c_uint16,
+        ctypes.c_uint16,
+        ctypes.c_char_p,
+    ]
+    lib.llb_c11_build_network_witness_232b.restype = ctypes.c_int
+
+    lib.llb_c11_verify_and_ingest_network_232b.argtypes = [
+        ctypes.c_void_p,
+        ctypes.c_char_p,
+        ctypes.POINTER(C11NetworkGoalSpec),
+        ctypes.c_uint32,
+        ctypes.c_char_p,
+        ctypes.c_uint64,
+        ctypes.c_char_p,
+        ctypes.c_size_t,
+    ]
+    lib.llb_c11_verify_and_ingest_network_232b.restype = ctypes.c_int
 
     if ctypes.sizeof(_C11ClaimCellStruct) != lib.llb_c11_sizeof_claim_cell():
         raise RuntimeError(
@@ -640,6 +734,66 @@ class C11AuthoritativeEvidenceStore:
         if rc == int(LlbPdagStatus.ERR_CAPACITY):
             raise EvidenceCapacityError("C11 LlbEvidenceStore capacity exceeded during witness ingest")
         raise ValueError(f"232 B proof witness rejected fail-closed by C11 verifier (rc={rc})")
+
+    def build_and_ingest_network_witness(
+        self,
+        spec: C11NetworkGoalSpec,
+        checker_kind: C11CheckerKind | int,
+        witness_id: int,
+        input_mask: int = 0,
+        expected_mask: int = 0,
+        observed_mask: int = 0,
+        premise_mask: int = 0,
+        request_id: int = 1,
+    ) -> bytes:
+        """Build a 232 B C11 network witness frame and verify+ingest it fail-closed in C11."""
+        iwid = _require_int_in_range("witness_id", witness_id, 0, 63)
+        out = ctypes.create_string_buffer(232)
+        rc_b = self._lib.llb_c11_build_network_witness_232b(
+            ctypes.byref(spec),
+            ctypes.c_uint32(int(checker_kind)),
+            self.world_cid,
+            ctypes.c_uint64(request_id),
+            ctypes.c_uint64(self.world_epoch),
+            ctypes.c_uint64(iwid),
+            ctypes.c_uint64(premise_mask),
+            ctypes.c_uint16(input_mask),
+            ctypes.c_uint16(expected_mask),
+            ctypes.c_uint16(observed_mask),
+            out,
+        )
+        if rc_b != int(LlbPdagStatus.OK):
+            raise ValueError(f"C11 network witness build failed (rc={rc_b})")
+        raw = out.raw
+        self.verify_and_ingest_network_witness(spec, checker_kind, raw)
+        return raw
+
+    def verify_and_ingest_network_witness(
+        self,
+        spec: C11NetworkGoalSpec,
+        checker_kind: C11CheckerKind | int,
+        wire_envelope_232b: bytes,
+    ) -> None:
+        raw = bytes(wire_envelope_232b)
+        rc = self._lib.llb_c11_verify_and_ingest_network_232b(
+            self._ptr,
+            self.problem_cid,
+            ctypes.byref(spec),
+            ctypes.c_uint32(int(checker_kind)),
+            self.world_cid,
+            ctypes.c_uint64(self.world_epoch),
+            raw,
+            len(raw),
+        )
+        if rc == int(LlbPdagStatus.OK):
+            env_wid = int.from_bytes(raw[136:144], "little")
+            self._observe_ingested_witness_id(env_wid)
+            return
+        if rc == int(LlbPdagStatus.ERR_PROBLEM_CID):
+            raise PartitionMismatchError("C11 network verifier rejected problem_cid mismatch")
+        if rc == int(LlbPdagStatus.ERR_CAPACITY):
+            raise EvidenceCapacityError("C11 LlbEvidenceStore capacity exceeded")
+        raise ValueError(f"232 B network witness rejected fail-closed by C11 verifier (rc={rc})")
 
     def record_nogood(self, premise_mask: int) -> None:
         iprem = _require_int_in_range("premise_mask", premise_mask, 1, _U64_MAX)

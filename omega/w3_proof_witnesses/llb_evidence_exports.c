@@ -227,3 +227,84 @@ int llb_c11_verify_and_ingest_recurrence_232b(LlbEvidenceStore* dst_store,
   }
   return LLB_PDAG_OK;
 }
+
+// Build 232 B comparator-network correctness (4u) or counterexample (5u) witness frame in C11!
+int llb_c11_build_network_witness_232b(const LlbNetworkGoalSpec* spec,
+                                       uint32_t checker_kind,
+                                       const uint8_t world_cid32[32],
+                                       uint64_t request_id,
+                                       uint64_t world_epoch,
+                                       uint64_t witness_id,
+                                       uint64_t premise_mask,
+                                       uint16_t input_mask,
+                                       uint16_t expected_mask,
+                                       uint16_t observed_mask,
+                                       uint8_t out_wire232[232]) {
+  if (!spec || !world_cid32 || !out_wire232) return LLB_PDAG_ERR_ARG;
+  if (checker_kind != (uint32_t)LLB_CHK_NETWORK_CORRECT &&
+      checker_kind != (uint32_t)LLB_CHK_NETWORK_COUNTEREXAMPLE) {
+    return LLB_PDAG_ERR_CHECKER_CID;
+  }
+  LlbCid gcid, wcid, cand_cid;
+  if (llb_network_candidate_compute_cid(spec->width, spec->comps_ij, spec->n_comps, &cand_cid) != LLB_PDAG_OK) {
+    return LLB_PDAG_ERR_ARG;
+  }
+  llb_network_goal_compute_cid(spec, &gcid);
+  memcpy(wcid.bytes, world_cid32, 32u);
+  uint16_t dep = llb_network_depth_c11(spec->width, spec->comps_ij, spec->n_comps);
+  uint32_t flags = (spec->family_id << 8) | (uint32_t)spec->width;
+  uint8_t body[LLB_PWIT_BODY_WIRE_BYTES];
+  llb_network_pack_witness_body(&cand_cid, input_mask, expected_mask, observed_mask,
+                                spec->req_rank_mask, spec->n_comps, dep, flags, body);
+  uint64_t claim_id = oecp2_get_u64_le(cand_cid.bytes);
+  uint32_t ev_kind = (checker_kind == (uint32_t)LLB_CHK_NETWORK_CORRECT)
+                       ? (uint32_t)LLB_EV_VERIFIED_SUPPORT
+                       : (uint32_t)LLB_EV_MATH_REFUTATION;
+  return llb_pwit_build_232b_frame(&gcid, &wcid, checker_kind,
+                                   request_id, world_epoch, claim_id, witness_id, premise_mask,
+                                   ev_kind, 65536u, body, out_wire232);
+}
+
+// Verify 232 B comparator-network witness directly in C11 (bit-parallel Knuth 0-1 for 4u,
+// single-input counterexample check for 5u) BEFORE atomically ingesting into `dst_store`.
+int llb_c11_verify_and_ingest_network_232b(LlbEvidenceStore* dst_store,
+                                           const uint8_t store_problem_cid32[32],
+                                           const LlbNetworkGoalSpec* spec,
+                                           uint32_t checker_kind,
+                                           const uint8_t expected_world_cid32[32],
+                                           uint64_t expected_world_epoch,
+                                           const uint8_t* wire,
+                                           size_t wire_len) {
+  if (!dst_store || !store_problem_cid32 || !spec || !expected_world_cid32 || !wire) {
+    return LLB_PDAG_ERR_ARG;
+  }
+  if (memcmp(spec->problem_cid.bytes, store_problem_cid32, 32u) != 0) {
+    return LLB_PDAG_ERR_PROBLEM_CID;
+  }
+  LlbProofWitnessEnvelope env;
+  int rc = llb_pwit_decode(wire, wire_len, &env);
+  if (rc != LLB_PDAG_OK) return rc;
+
+  LlbCid exp_gcid, exp_wcid, exp_ccid;
+  llb_network_goal_compute_cid(spec, &exp_gcid);
+  memcpy(exp_wcid.bytes, expected_world_cid32, 32u);
+  llb_checker_compute_cid(checker_kind, 1u, &exp_ccid);
+
+  if (!llb_cid_eq(&exp_gcid, &env.goal_cid)) return LLB_PDAG_ERR_GOAL_CID;
+  if (!llb_cid_eq(&exp_wcid, &env.world_cid) ||
+      env.hdr.epoch != expected_world_epoch ||
+      env.ev.world_id != expected_world_epoch) {
+    return LLB_PDAG_ERR_WORLD_CID;
+  }
+  if (!llb_cid_eq(&exp_ccid, &env.checker_cid)) return LLB_PDAG_ERR_CHECKER_CID;
+
+  int chk_rc = llb_check_network_witness(spec, checker_kind, env.ev.claim_id, env.ev.kind,
+                                         env.witness_payload, env.payload_len);
+  if (chk_rc != (int)LLB_CHK_OK) return LLB_PDAG_ERR_CHECK_FAILED;
+
+  int ev_rc = llb_ev_ingest(dst_store, &env.ev);
+  if (ev_rc != LLB_CONT_OK) {
+    return (ev_rc == LLB_CONT_ERR_CAPACITY) ? LLB_PDAG_ERR_CAPACITY : LLB_PDAG_ERR_BAD_EVENT;
+  }
+  return LLB_PDAG_OK;
+}
