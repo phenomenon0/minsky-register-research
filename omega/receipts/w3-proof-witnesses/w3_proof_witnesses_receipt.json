@@ -1,8 +1,8 @@
 {
-  "experiment_id": "W3-Primitive-III-v2",
-  "title": "Ceiling 5.0 Primitive III (v2 — Astra Round 3A §5 Remediated): Backward Proof Obligations, 232 B OECP-2 Proof Witnesses & Unified C11 LlbEvidenceStore Authority",
+  "experiment_id": "W3-Primitive-III-v3",
+  "title": "Ceiling 5.0 Primitive III (v3 — Astra Round 3B §7 Remediated): Backward Proof Obligations, 232 B OECP-2 Proof Witnesses & Unified C11 LlbEvidenceStore Authority",
   "branch": "exp/omega-w3-proof-witnesses",
-  "parent_commit": "dd7c66ed161a56d7478118a9a4f973fab74b7540",
+  "parent_commit": "f32a63bd9706f8509f8116b1a8f678ce3894cfac",
   "continuation_v2_source_commit": "539f93ff79337d31d4718d91893fb62190be70c1",
   "verdict": "PASS",
   "gpu_used": false,
@@ -12,8 +12,8 @@
     "llb_proof_dag.h": "466a0a1e65cdadbb64fdbc3c4e6d6157e14cffd20bad78623f5d3d20b6585fa7",
     "llb_evidence_exports.c": "ba3a10237b9df8bfba375c2ac944c821a57f8c286c97b98ae38cba7e1a2f05c1",
     "test_proof_dag_witness.c": "0b3662d3733a5abb6ac00c6e4752cb7a153f4ec57bbe2801aef8a8377229b4ff",
-    "c11_evidence_bridge.py": "ef59582db5d0c01d3ef76a4d140ef79e847b5b4144ebf784e093884badb27362",
-    "test_c11_bridge_parity.py": "c10d76001fe755c87283627c7887f9400a91926b893f1151f86adb64dee98857"
+    "c11_evidence_bridge.py": "b0a759b7f7c1ccac7f9aebe0be651c1abd2fd2be7f16f7417837dec2ee520b33",
+    "test_c11_bridge_parity.py": "874a826bfad3f1d800544e1c0a8e707570fefb99e38592f30c5aaa07c6306790"
   },
   "binary_sha256": {
     "/tmp/minsky-omega-build/w3-proof-witnesses/libllb_evidence.so": "9e2946b10f9f0491ae44f41f060efe30faf122489f79901caf9411f4b58ade28",
@@ -33,6 +33,11 @@
     "s5_3_shared_canonical_witness_registry_and_conflict_rejection": true,
     "s5_3_shared_library_sha256_recorded_and_verified": true
   },
+  "astra_round3b_s7_remediations": {
+    "s7_first_unused_witness_id_allocation_after_sparse_merge": true,
+    "s7_reserve_witness_ids_across_raw_and_232b_envelope_ingestion": true,
+    "s7_full_bidirectional_and_raw_vs_named_validation_before_c11_merge": true
+  },
   "toolchain_and_sanitizer_gates": {
     "clang_21_strict_wshorten_werror": "PASS (clang 21.1.8, 0 warnings)",
     "gcc_15_strict_werror": "PASS (gcc 15.2.1, 0 warnings)",
@@ -42,7 +47,7 @@
     "cppcheck_c11": "PASS (0 warnings)",
     "c11_checks_passed": 98,
     "c11_checks_failed": 0,
-    "python_ctypes_parity_tests_passed": 13,
+    "python_ctypes_parity_tests_passed": 16,
     "python_ctypes_parity_tests_failed": 0
   },
   "wire_envelope": {
@@ -98,10 +103,10 @@
     "refuter_model_cid": "167a609e14e90ab478a7503aaf4c8abff91267f873f899ebc2cce5feab32dd29",
     "cross_model_valid_transfers": 1003,
     "latency_trials": 1000,
-    "latency_min_us": 9.478,
-    "latency_p50_us": 11.592,
-    "latency_p95_us": 14.327,
-    "latency_p99_us": 16.922,
-    "latency_mean_us": 11.995
+    "latency_min_us": 9.16,
+    "latency_p50_us": 11.62,
+    "latency_p95_us": 14.62,
+    "latency_p99_us": 22.94,
+    "latency_mean_us": 12.33
   }
 }

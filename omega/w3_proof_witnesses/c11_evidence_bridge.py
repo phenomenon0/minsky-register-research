@@ -16,6 +16,7 @@ Resolves Astra Round 2 §§10.2, 12.3 & Astra Round 3A §5.3:
 
 from __future__ import annotations
 
+from collections.abc import Set as AbstractSet
 import ctypes
 from dataclasses import dataclass
 from enum import IntEnum
@@ -168,38 +169,68 @@ class CanonicalWitnessRegistry:
         self.problem_cid = bytes(problem_cid)
         self._branch_to_wid: dict[str, int] = {}
         self._wid_to_branch: dict[int, str] = {}
+        self._reserved_raw_wids: set[int] = set()
 
-    def register(self, branch_id: str) -> int:
+    def register(
+        self,
+        branch_id: str,
+        extra_reserved: AbstractSet[int] = frozenset(),
+    ) -> int:
         if not isinstance(branch_id, str) or not branch_id:
             raise ValueError("branch_id must be a non-empty string")
         existing = self._branch_to_wid.get(branch_id)
         if existing is not None:
             return existing
-        wid = len(self._branch_to_wid)
-        if wid >= self.MAX_WITNESSES:
-            raise EvidenceCapacityError(
-                f"Witness registry full ({self.MAX_WITNESSES}); refusing modulo aliasing for {branch_id!r}"
-            )
-        self._branch_to_wid[branch_id] = wid
-        self._wid_to_branch[wid] = branch_id
-        return wid
+        for wid in range(self.MAX_WITNESSES):
+            if (
+                wid not in self._wid_to_branch
+                and wid not in self._reserved_raw_wids
+                and wid not in extra_reserved
+            ):
+                self._branch_to_wid[branch_id] = wid
+                self._wid_to_branch[wid] = branch_id
+                return wid
+        raise EvidenceCapacityError(
+            f"Witness registry full ({self.MAX_WITNESSES}); refusing modulo aliasing for {branch_id!r}"
+        )
+
+    def reserve_raw_id(self, witness_id: int) -> None:
+        iwid = _require_int_in_range("witness_id", witness_id, 0, self.MAX_WITNESSES - 1)
+        if iwid not in self._wid_to_branch:
+            self._reserved_raw_wids.add(iwid)
+
+    def branch_for_wid(self, witness_id: int) -> str | None:
+        return self._wid_to_branch.get(witness_id)
 
     def bind_explicit(self, witness_id: int, branch_id: str) -> None:
-        existing_branch = self._wid_to_branch.get(witness_id)
+        if not isinstance(branch_id, str) or not branch_id:
+            raise ValueError("branch_id must be a non-empty string")
+        iwid = _require_int_in_range("witness_id", witness_id, 0, self.MAX_WITNESSES - 1)
+        if iwid in self._reserved_raw_wids:
+            raise WitnessAliasConflictError(
+                f"witness_id={iwid} already reserved by raw/envelope ingestion, cannot bind to {branch_id!r}"
+            )
+        existing_branch = self._wid_to_branch.get(iwid)
         if existing_branch is not None and existing_branch != branch_id:
             raise WitnessAliasConflictError(
-                f"witness_id={witness_id} already bound to {existing_branch!r}, cannot rebind to {branch_id!r}"
+                f"witness_id={iwid} already bound to {existing_branch!r}, cannot rebind to {branch_id!r}"
             )
         existing_wid = self._branch_to_wid.get(branch_id)
-        if existing_wid is not None and existing_wid != witness_id:
+        if existing_wid is not None and existing_wid != iwid:
             raise WitnessAliasConflictError(
-                f"branch_id={branch_id!r} already bound to witness_id={existing_wid} != {witness_id}"
+                f"branch_id={branch_id!r} already bound to witness_id={existing_wid} != {iwid}"
             )
-        self._wid_to_branch[witness_id] = branch_id
-        self._branch_to_wid[branch_id] = witness_id
+        self._wid_to_branch[iwid] = branch_id
+        self._branch_to_wid[branch_id] = iwid
 
     def snapshot_wid_map(self) -> dict[int, str]:
         return dict(self._wid_to_branch)
+
+    def snapshot_branch_map(self) -> dict[str, int]:
+        return dict(self._branch_to_wid)
+
+    def snapshot_reserved_raw_wids(self) -> set[int]:
+        return set(self._reserved_raw_wids)
 
 
 _LIB_CACHE: dict[Path, ctypes.CDLL] = {}
@@ -469,6 +500,7 @@ class C11AuthoritativeEvidenceStore:
                 raise PartitionMismatchError("witness_registry.problem_cid mismatches store.problem_cid")
             self.witness_registry = witness_registry
         self._local_wid_to_branch: dict[int, str] = {}
+        self._local_raw_wids: set[int] = set()
 
     @property
     def n_atoms(self) -> int:
@@ -496,9 +528,19 @@ class C11AuthoritativeEvidenceStore:
         return self.store_cid().hex()
 
     def register_branch_witness(self, branch_id: str) -> int:
-        wid = self.witness_registry.register(branch_id)
+        wid = self.witness_registry.register(branch_id, extra_reserved=self._local_raw_wids)
         self._local_wid_to_branch[wid] = branch_id
         return wid
+
+    def _observe_ingested_witness_id(self, witness_id: int) -> None:
+        bname = self._local_wid_to_branch.get(witness_id)
+        if bname is None:
+            bname = self.witness_registry.branch_for_wid(witness_id)
+        if bname is not None:
+            self._local_wid_to_branch[witness_id] = bname
+        else:
+            self._local_raw_wids.add(witness_id)
+            self.witness_registry.reserve_raw_id(witness_id)
 
     def _check_status(self, rc: int) -> None:
         if rc == int(LlbContStatus.OK):
@@ -550,6 +592,7 @@ class C11AuthoritativeEvidenceStore:
             ctypes.c_uint32(iweight),
         )
         self._check_status(rc)
+        self._observe_ingested_witness_id(iwid)
 
     def ingest_branch_event(
         self,
@@ -587,6 +630,8 @@ class C11AuthoritativeEvidenceStore:
             len(raw),
         )
         if rc == int(LlbPdagStatus.OK):
+            env_wid = int.from_bytes(raw[136:144], "little")
+            self._observe_ingested_witness_id(env_wid)
             return
         if rc == int(LlbPdagStatus.ERR_PROBLEM_CID):
             raise PartitionMismatchError(
@@ -605,32 +650,99 @@ class C11AuthoritativeEvidenceStore:
         iprem = _require_int_in_range("premise_mask", premise_mask, 0, _U64_MAX)
         return bool(self._lib.llb_c11_ev_premises_valid(self._ptr, ctypes.c_uint64(iprem)))
 
-    def _assert_merge_compatible(self, other: C11AuthoritativeEvidenceStore) -> None:
-        if (
-            self.problem_cid != other.problem_cid
-            or self.world_cid != other.world_cid
-            or self.world_epoch != other.world_epoch
-        ):
-            raise PartitionMismatchError(
-                "Refusing CvRDT merge across distinct (problem_cid, world_cid, world_epoch) partitions"
-            )
-        # Verify zero witness-ID collisions across branch registries!
-        self_map = self.witness_registry.snapshot_wid_map()
-        self_map.update(self._local_wid_to_branch)
-        other_map = other.witness_registry.snapshot_wid_map()
-        other_map.update(other._local_wid_to_branch)
-        for wid, bname in other_map.items():
-            cur = self_map.get(wid)
-            if cur is not None and cur != bname:
+    @staticmethod
+    def _extract_bidirectional_view(
+        store: C11AuthoritativeEvidenceStore,
+    ) -> tuple[dict[int, str], dict[str, int], set[int]]:
+        w2b = store.witness_registry.snapshot_wid_map()
+        b2w = store.witness_registry.snapshot_branch_map()
+        if len(w2b) != len(b2w):
+            raise WitnessAliasConflictError("Corrupted non-bijective witness registry detected")
+        for wid, bname in w2b.items():
+            if b2w.get(bname) != wid:
                 raise WitnessAliasConflictError(
-                    f"Conflicting witness_id={wid} across merged stores ({cur!r} vs {bname!r})"
+                    f"Inconsistent bidirectional mapping for witness_id={wid} / branch={bname!r}"
                 )
+        for wid, bname in store._local_wid_to_branch.items():
+            prev_b = w2b.get(wid)
+            if prev_b is not None and prev_b != bname:
+                raise WitnessAliasConflictError(
+                    f"Local witness_id={wid} ({bname!r}) conflicts with registry ({prev_b!r})"
+                )
+            prev_w = b2w.get(bname)
+            if prev_w is not None and prev_w != wid:
+                raise WitnessAliasConflictError(
+                    f"Local branch_id={bname!r} (wid={wid}) conflicts with registry (wid={prev_w})"
+                )
+            w2b[wid] = bname
+            b2w[bname] = wid
+        raw_wids = store.witness_registry.snapshot_reserved_raw_wids() | set(store._local_raw_wids)
+        overlap = raw_wids & w2b.keys()
+        if overlap:
+            bad = min(overlap)
+            raise WitnessAliasConflictError(
+                f"witness_id={bad} simultaneously reserved as raw ID and bound to {w2b[bad]!r}"
+            )
+        return w2b, b2w, raw_wids
+
+    @classmethod
+    def _validate_and_combine_registries(
+        cls,
+        stores: Sequence[C11AuthoritativeEvidenceStore],
+    ) -> tuple[dict[int, str], dict[str, int], set[int]]:
+        first = stores[0]
+        combined_w2b: dict[int, str] = {}
+        combined_b2w: dict[str, int] = {}
+        combined_raw: set[int] = set()
+
+        for s in stores:
+            if (
+                s.problem_cid != first.problem_cid
+                or s.world_cid != first.world_cid
+                or s.world_epoch != first.world_epoch
+            ):
+                raise PartitionMismatchError(
+                    "Refusing CvRDT merge across distinct (problem_cid, world_cid, world_epoch) partitions"
+                )
+            s_w2b, s_b2w, s_raw = cls._extract_bidirectional_view(s)
+            for wid, bname in s_w2b.items():
+                if wid in combined_raw:
+                    raise WitnessAliasConflictError(
+                        f"Conflicting witness_id={wid}: anonymous raw ID vs branch {bname!r}"
+                    )
+                cur_b = combined_w2b.get(wid)
+                if cur_b is not None and cur_b != bname:
+                    raise WitnessAliasConflictError(
+                        f"Conflicting witness_id={wid} across merged stores ({cur_b!r} vs {bname!r})"
+                    )
+            for bname, wid in s_b2w.items():
+                cur_w = combined_b2w.get(bname)
+                if cur_w is not None and cur_w != wid:
+                    raise WitnessAliasConflictError(
+                        f"Conflicting branch_id={bname!r} across merged stores (wid={cur_w} vs wid={wid})"
+                    )
+            for rwid in s_raw:
+                if rwid in combined_w2b:
+                    raise WitnessAliasConflictError(
+                        f"Conflicting witness_id={rwid}: branch {combined_w2b[rwid]!r} vs anonymous raw ID"
+                    )
+            combined_w2b.update(s_w2b)
+            combined_b2w.update(s_b2w)
+            combined_raw.update(s_raw)
+
+        return combined_w2b, combined_b2w, combined_raw
+
+    def _assert_merge_compatible(self, other: C11AuthoritativeEvidenceStore) -> None:
+        self._validate_and_combine_registries((self, other))
 
     def merge_in_place(self, other: C11AuthoritativeEvidenceStore) -> None:
-        self._assert_merge_compatible(other)
+        combined_w2b, _, combined_raw = self._validate_and_combine_registries((self, other))
         rc = self._lib.llb_c11_ev_merge(self._ptr, other._ptr)
         self._check_status(rc)
-        for wid, bname in other._local_wid_to_branch.items():
+        for rwid in sorted(combined_raw):
+            self.witness_registry.reserve_raw_id(rwid)
+            self._local_raw_wids.add(rwid)
+        for wid, bname in sorted(combined_w2b.items()):
             self.witness_registry.bind_explicit(wid, bname)
             self._local_wid_to_branch[wid] = bname
 
@@ -642,31 +754,24 @@ class C11AuthoritativeEvidenceStore:
         if not stores:
             raise ValueError("merge_batch requires at least one store")
         first = stores[0]
-        merged_wid_map: dict[int, str] = first.witness_registry.snapshot_wid_map()
-        merged_wid_map.update(first._local_wid_to_branch)
-        for s in stores[1:]:
-            first._assert_merge_compatible(s)
-            s_map = s.witness_registry.snapshot_wid_map()
-            s_map.update(s._local_wid_to_branch)
-            for wid, bname in s_map.items():
-                cur = merged_wid_map.get(wid)
-                if cur is not None and cur != bname:
-                    raise WitnessAliasConflictError(
-                        f"Conflicting witness_id={wid} across batch stores ({cur!r} vs {bname!r})"
-                    )
-                merged_wid_map[wid] = bname
+        combined_w2b, _, combined_raw = cls._validate_and_combine_registries(stores)
+        same_reg = all(s.witness_registry is first.witness_registry for s in stores)
+        target_reg = first.witness_registry if same_reg else CanonicalWitnessRegistry(first.problem_cid)
 
         out = cls(
             problem_id=first.problem_cid,
             world_cid=first.world_cid,
             world_epoch=first.world_epoch,
-            witness_registry=first.witness_registry,
+            witness_registry=target_reg,
             so_path=first._so_path,
         )
         arr = (ctypes.c_void_p * len(stores))(*(s._ptr for s in stores))
         rc = out._lib.llb_c11_ev_merge_batch(out._ptr, arr, ctypes.c_uint32(len(stores)))
         out._check_status(rc)
-        for wid, bname in merged_wid_map.items():
+        for rwid in sorted(combined_raw):
+            out.witness_registry.reserve_raw_id(rwid)
+            out._local_raw_wids.add(rwid)
+        for wid, bname in sorted(combined_w2b.items()):
             out.witness_registry.bind_explicit(wid, bname)
             out._local_wid_to_branch[wid] = bname
         return out

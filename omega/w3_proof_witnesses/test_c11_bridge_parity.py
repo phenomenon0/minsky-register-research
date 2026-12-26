@@ -415,6 +415,114 @@ class TestC11EvidenceBridgeParity(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_shared_lib_sha256("0" * 64, DEFAULT_SO_PATH)
 
+    def test_14_astra_r3b_s7_sparse_merge_allocates_first_unused_id_zero_collision(self) -> None:
+        """Astra Round 3B §7 reproducer 1: sparse in-place merge {1: 'B'} + register('C') never aliases ID 1."""
+        wcid = c11_cid_from_domain("oecp2.world_snapshot.v1", b"r3b_sparse_world")
+        pcid = c11_cid_from_domain("oecp2.problem.v1", "r3b_sparse_prob")
+
+        # Exact sparse {1: 'B'} source registry merged into empty destination
+        src_reg = CanonicalWitnessRegistry(pcid)
+        src_reg.bind_explicit(1, "B")
+        src = C11AuthoritativeEvidenceStore(pcid, world_cid=wcid, world_epoch=1, witness_registry=src_reg)
+        self.assertEqual(src.ingest_branch_event(840, "B", C11EvidenceKind.CANDIDATE_SUPPORT), 1)
+
+        dst = C11AuthoritativeEvidenceStore(
+            pcid, world_cid=wcid, world_epoch=1, witness_registry=CanonicalWitnessRegistry(pcid)
+        )
+        dst.merge_in_place(src)
+        self.assertEqual(dst.witness_registry.snapshot_wid_map(), {1: "B"})
+
+        wid_c = dst.ingest_branch_event(840, "C", C11EvidenceKind.CANDIDATE_SUPPORT)
+        self.assertEqual(wid_c, 0)
+        self.assertEqual(dst.register_branch_witness("B"), 1)
+        self.assertEqual(dst.witness_registry.snapshot_wid_map(), {0: "C", 1: "B"})
+        cell = dst.get_claim_cell(840)
+        assert cell is not None
+        self.assertEqual(cell.support_count, 2)
+
+        # Also verify when source registry registered 'A'->0, 'B'->1 and only ingested 'B'
+        src_reg2 = CanonicalWitnessRegistry(pcid)
+        self.assertEqual(src_reg2.register("A"), 0)
+        self.assertEqual(src_reg2.register("B"), 1)
+        src2 = C11AuthoritativeEvidenceStore(pcid, world_cid=wcid, world_epoch=1, witness_registry=src_reg2)
+        self.assertEqual(src2.ingest_branch_event(840, "B", C11EvidenceKind.CANDIDATE_SUPPORT), 1)
+
+        dst2 = C11AuthoritativeEvidenceStore(
+            pcid, world_cid=wcid, world_epoch=1, witness_registry=CanonicalWitnessRegistry(pcid)
+        )
+        dst2.merge_in_place(src2)
+        wid_c2 = dst2.ingest_branch_event(840, "C", C11EvidenceKind.CANDIDATE_SUPPORT)
+        self.assertEqual(wid_c2, 2)
+        self.assertEqual(dst2.register_branch_witness("B"), 1)
+        cell2 = dst2.get_claim_cell(840)
+        assert cell2 is not None
+        self.assertEqual(cell2.support_count, 2)
+
+    def test_15_astra_r3b_s7_raw_and_232b_envelope_ingestion_reserve_witness_ids(self) -> None:
+        """Astra Round 3B §7 reproducer 2: raw & 232 B envelope ingestion reserve witness IDs."""
+        st = C11AuthoritativeEvidenceStore("r3b_raw_reserve_prob")
+        st.ingest_raw(claim_id=840, witness_id=0, kind=C11EvidenceKind.CANDIDATE_SUPPORT)
+        wid_fresh = st.ingest_branch_event(840, "fresh_branch", C11EvidenceKind.CANDIDATE_SUPPORT)
+        self.assertEqual(wid_fresh, 1)
+        cell = st.get_claim_cell(840)
+        assert cell is not None
+        self.assertEqual(cell.support_count, 2)
+
+        # Same invariant for 232 B OECP-2 proof-witness envelope carrying witness_id=0
+        wcid = c11_cid_from_domain("oecp2.world_snapshot.v1", b"r3b_cert_reserve_world")
+        spec, true_x, true_claim = make_fixture_recurrence_spec("r3b_cert_reserve_prob")
+        wire0 = build_c11_recurrence_witness_232b(
+            spec=spec,
+            world_cid=wcid,
+            claim_id=true_claim,
+            witness_id=0,
+            x6=true_x,
+            world_epoch=2,
+        )
+        st2 = C11AuthoritativeEvidenceStore("r3b_cert_reserve_prob", world_cid=wcid, world_epoch=2)
+        st2.verify_and_ingest_recurrence_witness(spec, wire0)
+        wid_post = st2.ingest_branch_event(true_claim, "post_cert_branch", C11EvidenceKind.CANDIDATE_SUPPORT)
+        self.assertEqual(wid_post, 1)
+        cell2 = st2.get_claim_cell(true_claim)
+        assert cell2 is not None
+        self.assertEqual(cell2.support_count, 2)
+
+    def test_16_astra_r3b_s7_bidirectional_and_raw_vs_named_conflict_leaves_c11_unmutated(self) -> None:
+        """Bidirectional branch->wid and raw-vs-named conflicts fail closed BEFORE mutating C11 store."""
+        wcid = c11_cid_from_domain("oecp2.world_snapshot.v1", b"r3b_bidir_world")
+        pcid = c11_cid_from_domain("oecp2.problem.v1", "r3b_bidir_prob")
+
+        # 1) Reverse conflict: same branch name bound to wid=0 in store_1 and wid=1 in store_2
+        s1 = C11AuthoritativeEvidenceStore(
+            pcid, world_cid=wcid, world_epoch=1, witness_registry=CanonicalWitnessRegistry(pcid)
+        )
+        s2_reg = CanonicalWitnessRegistry(pcid)
+        s2_reg.bind_explicit(1, "same_branch")
+        s2 = C11AuthoritativeEvidenceStore(pcid, world_cid=wcid, world_epoch=1, witness_registry=s2_reg)
+        self.assertEqual(s1.ingest_branch_event(555, "same_branch", C11EvidenceKind.CANDIDATE_SUPPORT), 0)
+        self.assertEqual(s2.ingest_branch_event(555, "same_branch", C11EvidenceKind.CANDIDATE_SUPPORT), 1)
+
+        snap1 = s1.raw_bytes()
+        with self.assertRaises(WitnessAliasConflictError):
+            s1.merge_in_place(s2)
+        self.assertEqual(s1.raw_bytes(), snap1)
+        with self.assertRaises(WitnessAliasConflictError):
+            C11AuthoritativeEvidenceStore.merge_batch([s1, s2])
+
+        # 2) Raw-vs-named conflict across isolated registries
+        s_raw = C11AuthoritativeEvidenceStore(
+            pcid, world_cid=wcid, world_epoch=1, witness_registry=CanonicalWitnessRegistry(pcid)
+        )
+        s_named = C11AuthoritativeEvidenceStore(
+            pcid, world_cid=wcid, world_epoch=1, witness_registry=CanonicalWitnessRegistry(pcid)
+        )
+        s_raw.ingest_raw(claim_id=555, witness_id=0, kind=C11EvidenceKind.CANDIDATE_SUPPORT)
+        self.assertEqual(s_named.ingest_branch_event(555, "named_0", C11EvidenceKind.CANDIDATE_SUPPORT), 0)
+        snap_raw = s_raw.raw_bytes()
+        with self.assertRaises(WitnessAliasConflictError):
+            s_raw.merge_in_place(s_named)
+        self.assertEqual(s_raw.raw_bytes(), snap_raw)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
