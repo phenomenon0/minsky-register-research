@@ -50,13 +50,13 @@ Both pooled upper bounds cleared the frozen `Gate C` `PASS_SPEED` threshold (`<=
 ## Failure Boundaries & Scope Limits
 
 1. **Primitive Kernel Scope:** `Gate C` times the isolated 24-layer `GDN` verify-and-commit pair (`q_seq`/`out_seq` matched across arms) rather than end-to-end `Qwen3.5-9B` decoding where attention, SwiGLU, and LM-head kernels dilute wall-clock share.
-2. **Raw Sample Export (`135` Timings):** `w3_gdn_deferred_rtx3090_receipt.json` stored bootstrap intervals without the `3 x 15` (`135`) raw `cudaEventElapsedTime` arrays (`us_def/ring/bak[3][15]`); Ceiling 6.0 Unit 2B-2 (`gdn-paired-blocks-v1` + `replay_gdn.py`) closes offline `SplitMix64` replay parity (`<= 1e-12`).
+2. **Raw Sample Export Closed (`135` Timings):** While `w3_gdn_deferred_rtx3090_receipt.json` omitted raw block timings, Ceiling 6.0 Unit 2B-2 ([`w3_pi_gdn_raw135_rtx3090_receipt.json`](../../receipts/c6-silicon/w3-pi-gdn/w3_pi_gdn_raw135_rtx3090_receipt.json), `compute-sanitizer --tool memcheck`: `0 errors`) exported all `135` counterbalanced `cudaEventElapsedTime` microsecond timings (`pooled_vs_ring = 0.44404`, `2.252x`, CI90 `[0.43973, 0.44797]`; `pooled_vs_bak = 0.64794`, `1.543x`, CI90 `[0.64317, 0.65308]`), and `omega/c6_silicon/replay_gdn.py` reproduced every bootstrap CI bit-identically (`mismatches: []`, `ok: true`).
 3. **External Ownership Binding:** `LlbGdnDeferredLog` omits `branch_id`, requiring `LlbOmegaTx` (`282288d2`) `TxSeal` binding in multi-worker commits.
 
 ## Primary Sources & Evidence
 
 - `sm_86` register-resident verify and 580 B SMEM commit kernels: `2a7bbdf4:host/llb_qwen_gdn_deferred.cuh` (lines 24-146) and `host/llb_qwen_gdn_deferred.h` (lines 28-95)
-- CPU exactness/zero-spill and RTX 3090 `Gate C` receipts: [`w3_gdn_deferred_cpu_receipt.json`](../../receipts/w3-gdn-deferred/w3_gdn_deferred_cpu_receipt.json), [`w3_gdn_deferred_rtx3090_receipt.json`](../../receipts/w3-gdn-deferred/w3_gdn_deferred_rtx3090_receipt.json), [`2026-12-26-w3-gdn-deferred.md`](../../prereg/2026-12-26-w3-gdn-deferred.md)
+- CPU exactness/zero-spill and RTX 3090 `Gate C` receipts: [`w3_gdn_deferred_cpu_receipt.json`](../../receipts/w3-gdn-deferred/w3_gdn_deferred_cpu_receipt.json), [`w3_gdn_deferred_rtx3090_receipt.json`](../../receipts/w3-gdn-deferred/w3_gdn_deferred_rtx3090_receipt.json), [`w3_pi_gdn_raw135_rtx3090_receipt.json`](../../receipts/c6-silicon/w3-pi-gdn/w3_pi_gdn_raw135_rtx3090_receipt.json), [`2026-12-26-w3-gdn-deferred.md`](../../prereg/2026-12-26-w3-gdn-deferred.md)
 - Storage audit and raw-sample replay specification: [`round4_final_signoff.md`](../../astra_reviews/round4_final_signoff.md) (line 187), [`c6_round1_socratic_architecture.md`](../../astra_reviews/c6_round1_socratic_architecture.md) (Section 10)
 
 ## Zoom in
