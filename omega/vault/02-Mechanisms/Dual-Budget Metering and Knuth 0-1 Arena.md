@@ -39,13 +39,13 @@ Pre-GPU certification (`c6_arena_build_receipt.json` v6, `7535edf8`; `c6_round2e
 | Live Mini-Canary Arm (`4,096` rows/task) | Wall Time / Task | Parsed Proposals | C11 `232 B` Witnesses | Verify / 2PC Wall (`sort_n8`) | Cost Improvements |
 |---|---|---:|---:|---:|---:|
 | **`arm0_flat` (`B = 1`)** | `41.27–42.99 s` | `0 / 96` (`96` length-hit) | `0` | `11.05 ms` / `0.02 ms` | `0` |
-| **`arm1_bon` (`B = 8`, $\alpha = 0$)** | `17.92–22.52 s` (`2.0–2.4×` faster) | `1 / 96` (`input_mask = 1` refuted) | `0` | `3.75 ms` / `0.71 ms` | `0` |
+| **`arm1_bon` (`B = 8`, $\alpha = 0$)** | `17.92–22.52 s` (`1.83–2.40×` per task; `2.05×` agg.) | `1 / 96` (`input_mask = 1` refuted) | `0` | `3.75 ms` / `0.71 ms` | `0` |
 | **`arm2_omega` (`B = 8`, steered + 2PC)** | `22.42–25.95 s` | `14 / 104` (`14/40` on `sort_n8`) | `14` (`n_atoms = 16`, `b718df1e...`) | `4.11 ms` / `1.39 ms` (`0.024%`) | `0` |
 
 ## Failure Boundaries & Scope Limits
 
 1. **128-token formatting horizon bottleneck:** Under `<|channel>thought\n<channel|>` prompting at $D = 128$, Gemma-4 26B exhausts most 128-token budgets before emitting `END` (`0/96` parsed on `Arm 0`, `1/96` on `Arm 1`, `14/104` on `Arm 2`), and offline TB20 replay (`6/20 -> 7/20` in `offline_forensic_replay.json`) remains a retrospective selection replay rather than live generation.
-2. **Full 20-task Campaign T & W status:** The 3-task mini-canary intentionally leaves `hidden_ok = null` and carries `MINI_CANARY_NOT_FINAL_GATE`; decisive 20-task Campaign T, Campaign W, hidden C11 grading, and causal ablations (`A2-R`, `A2-H`, `A2-G`, `A2-E`, `A2-T`, `A2-B4`, notably $B = 4, D = 256$) remain open (`ARMED-GPU`).
+2. **Full 20-task Campaign T & W status:** The 3-task mini-canary intentionally leaves `hidden_ok = null` and carries `MINI_CANARY_NOT_FINAL_GATE`; decisive 20-task Campaign T, Campaign W, hidden C11 grading, and causal ablations (`A2-R`, `A2-H`, `A2-G`, `A2-E`, `A2-T`, `A2-B4`, notably $B = 4, D = 256$) remain pending live GPU execution.
 3. **Statistical power floor at $N = 20$:** Because exact one-sided McNemar $p < 0.0125$ requires $\ge 7$ zero-loss exclusive wins ($P[\operatorname{Bin}(20, 0.30) \ge 7] = 39.2\%$), moderate positive search gains will land in `UNRESOLVED` without a separately preregistered larger cohort.
 
 ## Primary Sources & Evidence

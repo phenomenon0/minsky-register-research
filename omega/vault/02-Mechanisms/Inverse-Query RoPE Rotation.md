@@ -37,7 +37,7 @@ typedef struct {
 } LlbKvSeg;             // 16 B exact
 ```
 
-Inside `g4j_flash_decode_256_inv_qrot_b` (`host/llb_gemma4_join_hogwild.cuh:468`, `Grid(8, split_k, B)`, `Block(64)`), `kv_k` is typed `const u16* __restrict__`. Threads precompute $(\cos(-\Delta_s\theta_r), \sin(-\Delta_s\theta_r))$ for up to 3 distinct non-zero deltas into `3,072 B` (`3 KiB`) of shared memory. Each split-K warp rotates its register-resident FP32 query vector once per segment ($4 d_h = 1{,}024$ FP32 FLOPs), replacing $O(N_{\text{tok}} L_{\text{swa}} n_{\text{kv}} d_h)$ HBM key writes with $O(n_{\text{segs}} n_h d_h)$ register ops while optionally applying `APE` (`arXiv:2502.05431`) logit scaling ($\ell_{q,j} + \ln\alpha_{\text{sink}}$ for $j < p$; $T_a \ell_{q,j}$ on parallel spans).
+Inside `g4j_flash_decode_256_inv_qrot_b` (`host/llb_gemma4_join_hogwild.cuh:468`, `Grid(8, split_k, B)`, `Block(64)`), `kv_k` is typed `const u16* __restrict__`. Threads precompute $(\cos(-\Delta_s\theta_r), \sin(-\Delta_s\theta_r))$ for up to 3 distinct non-zero deltas into `3,072 B` (`3 KiB`) of shared memory. Each split-K warp rotates its register-resident FP32 query vector once per segment ($128$ planar pairs $\times 6\text{ FLOPs/pair} = 3 d_h = 768$ FP32 FLOPs, or $2 d_h = 512$ SASS FMA/MUL instructions), replacing $O(N_{\text{tok}} L_{\text{swa}} n_{\text{kv}} d_h)$ HBM key writes with $O(n_{\text{segs}} n_h d_h)$ register ops while optionally applying `APE` (`arXiv:2502.05431`) logit scaling ($\ell_{q,j} + \ln\alpha_{\text{sink}}$ for $j < p$; $T_a \ell_{q,j}$ on parallel spans).
 
 ## Empirical Measurements & Receipts
 

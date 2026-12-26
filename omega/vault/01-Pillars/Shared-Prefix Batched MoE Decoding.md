@@ -21,7 +21,7 @@ Autoregressive decoding of a single reasoning trajectory (`B = 1`) operates deep
 
 ![[Shared-Prefix Batched MoE Decoding.svg]]
 
-*Byte-level roofline decomposition of Gemma-4 26B-A4B at ctx = 4,096: shared dense trunk (1.795 GB) and LM head (0.784 GB) amortize 1/8 per token across B = 8 lanes, while top-8/128 MoE expert unioning expands active expert traffic 3.44x (8.0 to 27.43 unique experts), yielding 490.223 vs 138.501 tok/s.*
+*Byte-level roofline decomposition of Gemma-4 26B-A4B at ctx = 4,096: shared dense trunk (1.795 GB) and LM head (0.784 GB) amortize 1/8 per token across B = 8 lanes, while top-8/128 MoE expert unioning expands active expert traffic 3.43x (8.0 to 27.43 unique experts), yielding 490.223 vs 138.501 tok/s.*
 
 ## Mechanism & Formal Model
 

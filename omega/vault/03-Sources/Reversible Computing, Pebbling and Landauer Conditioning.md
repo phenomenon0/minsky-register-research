@@ -40,7 +40,7 @@ For long-horizon arbitrary rollback across $N = T_{\text{tok}} / \Delta$ macro-b
 
 $$N_{\max}(s, r) = \binom{s + r}{s}, \qquad \tau_{\text{next}} = \tau_{\text{cur}} + \binom{s + r - 1}{s - 1}$$
 
-At $s = 17, r = 3$, $\binom{20}{17} = 1,140$ blocks (`1,167,360` tokens) require only `242.25 MiB` VRAM (`1.0%` of an RTX 3090, `60.2×` below `14.59 GiB` linear checkpointing).
+At $s = 17, r = 3$, $\binom{20}{17} = 1,140$ blocks (`1,167,360` tokens) require only `242.25 MiB` VRAM (`1.0%` of an RTX 3090, `67.1×` below `15.86 GiB` linear checkpointing across all `1,140` blocks).
 
 ## Empirical Measurements & Receipts
 

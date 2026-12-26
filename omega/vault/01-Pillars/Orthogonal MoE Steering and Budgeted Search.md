@@ -48,7 +48,7 @@ At $\alpha = 0.35$, deterministic greedy lanes stay aligned during initial frami
 
 Orthogonal routing diversity is a **substrate capability**, not a benchmark win. Two empirical gates enforce that distinction:
 
-1. **Over-steering grammar collapse:** Excessive bias ($\alpha \ge 0.70$) narrows rather than broadens trajectory diversity and degrades syntax, while tiny bias ($\alpha = 0.02$) left 32/32 diagnostic tokens unchanged.
+1. **Over-steering grammar collapse:** Excessive bias ($\alpha \ge 0.70$) narrows rather than broadens trajectory diversity and degrades syntax, while tiny stability-certificate repulsive bias (`eta = 1e-4`, `max_abs = 1e-4`, $2\|b\|_\infty \le 2\times 10^{-4}$) left 32/32 diagnostic tokens unchanged.
 2. **Live mini-canary reality check:** In the three-task Knuth 0-1 comparator-network mini-canary (`raw_t_arm0_flat.json`, `raw_t_arm1_bon.json`, `raw_t_arm2_omega.json`), all three arms hit a 128-token formatting horizon before producing valid shrinking edits (`arm0_flat`: 96/96 `finish=length`, 0 parses; `arm1_bon`: 95/96 parse failures, 1 refuted on mask 1; `arm2_omega`: 14 live 232 B witnesses verified on `sort_n8`, `verify 0.018%` / `tx 0.006%` wall, 0 improvements). Whether `G4AgencyBank` + transactional ratcheting beats matched-budget baselines on verified solves remains strictly undecided until prompt framing is tightened and the frozen 20-task dual-budget sweep completes ([[Dual-Budget Metering and Knuth 0-1 Arena]]).
 
 ## Primary Sources & Evidence

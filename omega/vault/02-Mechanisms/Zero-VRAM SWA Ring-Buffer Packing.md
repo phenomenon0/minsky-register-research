@@ -13,7 +13,7 @@ epistemic_tier: "LIVE RTX 3090"
 
 # Zero-VRAM SWA Ring-Buffer Packing
 
-Branching a shared prompt of length $p$ into $B = 8$ concurrent decode trajectories on `Gemma-4 26B-A4B` (`25` SWA layers: $W = 1{,}024$, $C = 2{,}048$, $n_{\text{kv}} = 8$, $d_h = 256$; `5` folded global $K = V$ layers: $n_{\text{kv}} = 2$, $d_h = 512$, `ctx_cap = 12,288`) normally forces a memory-vs-indirection trade-off. Cloning the `545,259,520 B` (`520.0 MiB`) flat KV cache across eight workers costs $3.63\text{ GiB}$ of extra VRAM, exhausting the $4.68\text{ GiB}$ free headroom on a $24\text{ GiB}$ RTX 3090 alongside $15.92\text{ GiB}$ `Q4_K_XL` weights, whereas PagedAttention block tables inject pointer indirection into every inner `sm_86` FlashDecode warp loop.
+Branching a shared prompt of length $p$ into $B = 8$ concurrent decode trajectories on `Gemma-4 26B-A4B` (`25` SWA layers: $W = 1{,}024$, $C = 2{,}048$, $n_{\text{kv}} = 8$, $d_h = 256$; `5` folded global $K = V$ layers: $n_{\text{kv}} = 2$, $d_h = 512$, `ctx_cap = 12,288`) normally forces a memory-vs-indirection trade-off. Cloning the `545,259,520 B` (`520.0 MiB`) flat KV cache across eight workers costs $7 \times 520.0\text{ MiB} = 3.555\text{ GiB}$ of extra VRAM (consuming 76% of the $4.685\text{ GiB}$ free headroom on a $24\text{ GiB}$ RTX 3090 alongside $15.92\text{ GiB}$ `Q4_K_XL` weights), whereas PagedAttention block tables inject pointer indirection into every inner `sm_86` FlashDecode warp loop.
 
 ![[Zero-VRAM SWA Ring-Buffer Packing.svg]]
 

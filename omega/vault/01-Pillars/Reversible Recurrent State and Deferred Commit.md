@@ -48,7 +48,7 @@ On live RTX 3090 (`w3_gdn_deferred_rtx3090_receipt.json`, `compute-sanitizer --t
 
 ## Failure Boundaries & Scope Limits
 
-Two boundaries bound this proof. First, the 2.27× speedup measures the isolated GDN verify-and-commit CUDA kernel pair across $r \in \{1, 4, 7\}$, not full 32-layer end-to-end `Qwen3.5-9B` decoding throughput (where attention, FFN, and MoE layers dilute the kernel share). Second, the original RTX 3090 receipt recorded pooled medians and bootstrap CIs without serializing the 135 raw `cudaEventElapsedTime` block samples (`3` regimes × `15` blocks × `3` arms); an offline replay harness (`omega/c6_silicon/replay_gdn.py`) is queued to close raw sample auditability. For million-token horizons ($M \gg 7$), flat per-step logs scale as $O(M)$ and must nest inside Griewank binomial pebble intervals.
+Two boundaries bound this proof. First, the 2.27× speedup measures the isolated GDN verify-and-commit CUDA kernel pair across $r \in \{1, 4, 7\}$, not full 32-layer end-to-end `Qwen3.5-9B` decoding throughput (where attention, dense SwiGLU FFN, and LM-head layers dilute the kernel share). Second, the original RTX 3090 receipt recorded pooled medians and bootstrap CIs without serializing the 135 raw `cudaEventElapsedTime` block samples (`3` regimes × `15` blocks × `3` arms); an offline replay harness (`omega/c6_silicon/replay_gdn.py`) is queued to close raw sample auditability. For million-token horizons ($M \gg 7$), flat per-step logs scale as $O(M)$ and must nest inside Griewank binomial pebble intervals.
 
 ## Primary Sources & Evidence
 
