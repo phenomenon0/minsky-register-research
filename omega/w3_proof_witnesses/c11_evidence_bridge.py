@@ -21,6 +21,7 @@ import ctypes
 from dataclasses import dataclass
 from enum import IntEnum
 import hashlib
+import os
 from pathlib import Path
 import subprocess
 from typing import Sequence
@@ -321,10 +322,27 @@ class C11NetworkGoalSpec(ctypes.Structure):
         )
 
 
+MASTER_HOST_DIR = Path(
+    os.environ.get("LLB_MASTER_HOST_DIR", "/home/omen/worktrees/eureka-minsky-omega-join/host")
+)
+
+
 def _c11_sources_digest() -> str:
     h = hashlib.sha256()
-    for name in ("llb_evidence_exports.c", "llb_proof_dag.h", "llb_continuation.h"):
-        p = THIS_DIR / name
+    src = THIS_DIR / "llb_evidence_exports.c"
+    if src.is_file():
+        h.update(b"llb_evidence_exports.c")
+        h.update(src.read_bytes())
+    hdr_dir = MASTER_HOST_DIR if (MASTER_HOST_DIR / "llb_minsky_omega.h").is_file() else THIS_DIR
+    for name in (
+        "llb_minsky_omega.h",
+        "llb_omega_tx.h",
+        "llb_world_stm.h",
+        "llb_proof_dag.h",
+        "llb_oecp2.h",
+        "llb_continuation.h",
+    ):
+        p = hdr_dir / name
         if p.is_file():
             h.update(name.encode("ascii"))
             h.update(p.read_bytes())
@@ -339,6 +357,7 @@ def ensure_c11_shared_lib(so_path: Path | str = DEFAULT_SO_PATH) -> Path:
         return target
     target.parent.mkdir(parents=True, exist_ok=True)
     src = THIS_DIR / "llb_evidence_exports.c"
+    inc_dir = MASTER_HOST_DIR if (MASTER_HOST_DIR / "llb_minsky_omega.h").is_file() else THIS_DIR
     cc = "/usr/bin/clang-21" if Path("/usr/bin/clang-21").is_file() else "cc"
     cmd = [
         cc,
@@ -350,8 +369,11 @@ def ensure_c11_shared_lib(so_path: Path | str = DEFAULT_SO_PATH) -> Path:
         "-Wall",
         "-Wextra",
         "-Werror",
-        f"-I{THIS_DIR}",
+        "-Wno-unused-function",
+        f"-I{inc_dir}",
         str(src),
+        "-lpthread",
+        "-lm",
         "-o",
         str(target),
     ]
@@ -361,11 +383,15 @@ def ensure_c11_shared_lib(so_path: Path | str = DEFAULT_SO_PATH) -> Path:
 
 def load_c11_evidence_lib(so_path: Path | str = DEFAULT_SO_PATH) -> ctypes.CDLL:
     resolved = ensure_c11_shared_lib(so_path).resolve()
+    digest_now = hashlib.sha256(resolved.read_bytes()).hexdigest()
     cached = _LIB_CACHE.get(resolved)
     if cached is not None:
+        if getattr(cached, "_verified_sha256", None) != digest_now:
+            raise RuntimeError(f"Loaded shared library digest changed on disk: {resolved}")
         return cached
 
     lib = ctypes.CDLL(str(resolved))
+    lib._verified_sha256 = digest_now  # type: ignore[attr-defined]
 
     lib.llb_c11_sizeof_evidence_store.argtypes = []
     lib.llb_c11_sizeof_evidence_store.restype = ctypes.c_size_t
@@ -487,10 +513,45 @@ def load_c11_evidence_lib(so_path: Path | str = DEFAULT_SO_PATH) -> ctypes.CDLL:
         ctypes.c_uint32,
         ctypes.c_char_p,
         ctypes.c_uint64,
+        ctypes.c_uint64,
         ctypes.c_char_p,
         ctypes.c_size_t,
     ]
     lib.llb_c11_verify_and_ingest_network_232b.restype = ctypes.c_int
+
+    lib.llb_c11_omega_coord_open.argtypes = [
+        ctypes.c_char_p,
+        ctypes.c_char_p,
+        ctypes.c_uint32,
+        ctypes.c_int32,
+        ctypes.POINTER(ctypes.c_uint64),
+        ctypes.c_char_p,
+        ctypes.c_char_p,
+    ]
+    lib.llb_c11_omega_coord_open.restype = ctypes.c_void_p
+
+    lib.llb_c11_omega_coord_close.argtypes = [ctypes.c_void_p]
+    lib.llb_c11_omega_coord_close.restype = None
+
+    lib.llb_c11_omega_tx_commit_network.argtypes = [
+        ctypes.c_void_p,
+        ctypes.POINTER(C11NetworkGoalSpec),
+        ctypes.c_uint32,
+        ctypes.c_uint32,
+        ctypes.POINTER(ctypes.c_int32),
+        ctypes.c_uint32,
+        ctypes.c_uint64,
+        ctypes.c_char_p,
+        ctypes.c_char_p,
+        ctypes.c_char_p,
+        ctypes.c_char_p,
+        ctypes.c_uint64,
+        ctypes.POINTER(ctypes.c_uint64),
+        ctypes.c_char_p,
+        ctypes.c_char_p,
+        ctypes.POINTER(ctypes.c_uint64),
+    ]
+    lib.llb_c11_omega_tx_commit_network.restype = ctypes.c_int
 
     if ctypes.sizeof(_C11ClaimCellStruct) != lib.llb_c11_sizeof_claim_cell():
         raise RuntimeError(
@@ -765,7 +826,9 @@ class C11AuthoritativeEvidenceStore:
         if rc_b != int(LlbPdagStatus.OK):
             raise ValueError(f"C11 network witness build failed (rc={rc_b})")
         raw = out.raw
-        self.verify_and_ingest_network_witness(spec, checker_kind, raw)
+        self.verify_and_ingest_network_witness(
+            spec, checker_kind, raw, expected_request_id=request_id
+        )
         return raw
 
     def verify_and_ingest_network_witness(
@@ -773,6 +836,7 @@ class C11AuthoritativeEvidenceStore:
         spec: C11NetworkGoalSpec,
         checker_kind: C11CheckerKind | int,
         wire_envelope_232b: bytes,
+        expected_request_id: int = 0,
     ) -> None:
         raw = bytes(wire_envelope_232b)
         rc = self._lib.llb_c11_verify_and_ingest_network_232b(
@@ -782,6 +846,7 @@ class C11AuthoritativeEvidenceStore:
             ctypes.c_uint32(int(checker_kind)),
             self.world_cid,
             ctypes.c_uint64(self.world_epoch),
+            ctypes.c_uint64(expected_request_id),
             raw,
             len(raw),
         )
@@ -973,3 +1038,91 @@ class C11AuthoritativeEvidenceStore:
         if ok == 1:
             return True, int(out_cid.value)
         return False, None
+
+
+class C11OmegaTxCoordinator:
+    """Durable C11 LlbOmegaCoordinator / LlbOmegaTx / WorldSTM wrapper for C6-ARENA."""
+
+    def __init__(
+        self,
+        base_dir: Path | str,
+        meta_dir: Path | str,
+        initial_pos: int = 0,
+        initial_next_token: int = 0,
+        so_path: Path | str = DEFAULT_SO_PATH,
+    ) -> None:
+        self._lib = load_c11_evidence_lib(so_path)
+        Path(base_dir).mkdir(parents=True, exist_ok=True)
+        Path(meta_dir).mkdir(parents=True, exist_ok=True)
+        ep = ctypes.c_uint64(0)
+        wcid = ctypes.create_string_buffer(32)
+        ccid = ctypes.create_string_buffer(32)
+        ptr = self._lib.llb_c11_omega_coord_open(
+            str(base_dir).encode("utf-8"),
+            str(meta_dir).encode("utf-8"),
+            ctypes.c_uint32(initial_pos),
+            ctypes.c_int32(initial_next_token),
+            ctypes.byref(ep),
+            wcid,
+            ccid,
+        )
+        if not ptr:
+            raise RuntimeError(f"llb_c11_omega_coord_open failed for {base_dir}")
+        self._ptr = ptr
+        self.world_epoch = int(ep.value)
+        self.world_cid = wcid.raw
+        self.commit_cid = ccid.raw
+
+    def commit_network(
+        self,
+        spec: C11NetworkGoalSpec,
+        worker: int,
+        lane: int,
+        tok_ids: Sequence[int],
+        rng_counter: int,
+        net_hex: str,
+        c11_src: str,
+        manifest_json: str,
+        wire232: bytes,
+        expected_request_id: int = 0,
+    ) -> tuple[int, bytes, bytes, int]:
+        if not self._ptr:
+            raise RuntimeError("C11OmegaTxCoordinator is closed")
+        n_toks = len(tok_ids)
+        arr_t = (ctypes.c_int32 * max(1, n_toks))(*([int(x) for x in tok_ids] if n_toks else [0]))
+        out_ep = ctypes.c_uint64(0)
+        out_w = ctypes.create_string_buffer(32)
+        out_c = ctypes.create_string_buffer(32)
+        out_db = ctypes.c_uint64(0)
+        rc = self._lib.llb_c11_omega_tx_commit_network(
+            self._ptr,
+            ctypes.byref(spec),
+            ctypes.c_uint32(worker),
+            ctypes.c_uint32(lane),
+            arr_t,
+            ctypes.c_uint32(n_toks),
+            ctypes.c_uint64(rng_counter),
+            net_hex.encode("ascii"),
+            c11_src.encode("utf-8"),
+            manifest_json.encode("utf-8"),
+            bytes(wire232),
+            ctypes.c_uint64(expected_request_id),
+            ctypes.byref(out_ep),
+            out_w,
+            out_c,
+            ctypes.byref(out_db),
+        )
+        if rc != 0:
+            raise RuntimeError(f"llb_c11_omega_tx_commit_network failed fail-closed (rc={rc})")
+        self.world_epoch = int(out_ep.value)
+        self.world_cid = out_w.raw
+        self.commit_cid = out_c.raw
+        return self.world_epoch, self.world_cid, self.commit_cid, int(out_db.value)
+
+    def close(self) -> None:
+        if getattr(self, "_ptr", None):
+            self._lib.llb_c11_omega_coord_close(self._ptr)
+            self._ptr = None
+
+    def __del__(self) -> None:
+        self.close()

@@ -187,8 +187,10 @@ def parse_and_apply_proposal(
 
     saw_end = False
     n_cmds = 0
-    for ln in lines:
+    for idx_ln, ln in enumerate(lines):
         if ln == "END":
+            if idx_ln != len(lines) - 1:
+                return ParseResult(ok=False, error="nonblank trailing content after END")
             saw_end = True
             break
         parts = ln.split()

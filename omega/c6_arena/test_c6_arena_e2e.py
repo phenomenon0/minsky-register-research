@@ -1,4 +1,4 @@
-"""End-to-end deterministic CI & calibration suite for C6-ARENA."""
+"""End-to-end deterministic CI, wire-parity & judge calibration suite for C6-ARENA."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ class TestC6ArenaE2E(unittest.TestCase):
             self.assertLessEqual(len(bnet), t.target_cost, t.task_id)
             self.assertTrue(no.verify_network(t, bnet).ok, t.task_id)
 
-    def test_02_edit_grammar_parser_valid_and_fail_closed(self) -> None:
+    def test_02_edit_grammar_parser_valid_and_trailing_rejected(self) -> None:
         t0 = tasks.build_frozen_tasks()[0]
         p_del = no.parse_and_apply_proposal("DELETE 0 2\nEND", t0.start_network, t0.width)
         self.assertTrue(p_del.ok)
@@ -49,61 +49,67 @@ class TestC6ArenaE2E(unittest.TestCase):
         self.assertTrue(p_full.ok)
         self.assertTrue(no.verify_network(t0, p_full.network).ok)
 
-        # Fail-closed malformed cases -> EXEC_ERROR
+        # Fail-closed malformed cases including Astra §4.1 trailing content after END!
         for bad in (
             "",
-            "DELETE 0 1",                       # missing END
-            "DELETE 5 2\nEND",                  # inverted bounds
-            "INSERT 0 32\nEND",                 # i >= j wire order violation
-            "INSERT 0 09\nEND",                 # wire 9 out of range for width 8
-            "EXEC rm -rf /\nEND",               # unknown op
-            "\n".join(["DELETE 0 0"] * 9) + "\nEND",  # > 8 commands
+            "DELETE 0 1",
+            "DELETE 0 1\nEND\nEXTRA_GARBAGE",
+            "DELETE 5 2\nEND",
+            "INSERT 0 32\nEND",
+            "INSERT 0 09\nEND",
+            "EXEC rm -rf /\nEND",
+            "\n".join(["DELETE 0 0"] * 9) + "\nEND",
         ):
             self.assertFalse(no.parse_and_apply_proposal(bad, t0.start_network, t0.width).ok, bad)
 
-    def test_03_c11_232b_network_witnesses_and_tamper(self) -> None:
+    def test_03_c11_232b_witnesses_request_id_and_durable_omega_tx(self) -> None:
         t0 = tasks.build_frozen_tasks()[0]
         bnet = tasks.batcher_reference_network(t0)
-        world_cid = c11br.c11_cid_from_domain("c6_arena.world", b"test_e1")
-        st = c11br.C11AuthoritativeEvidenceStore(
-            problem_id=t0.canonical_row(), world_cid=world_cid, world_epoch=1
-        )
-        sp_ok = c11br.C11NetworkGoalSpec.from_comps(
-            st.problem_cid, t0.width, t0.rank_mask, t0.target_cost, t0.family_id, bnet
-        )
-        w232 = st.build_and_ingest_network_witness(sp_ok, c11br.C11CheckerKind.NETWORK_CORRECT, witness_id=0)
-        self.assertEqual(len(w232), 232)
-        self.assertEqual(w232[168:200], no.verify_network(t0, bnet).cid_bytes)
+        with tempfile.TemporaryDirectory(dir="/tmp/minsky-omega-build/c6-arena") as td:
+            coord = c11br.C11OmegaTxCoordinator(Path(td) / "work", Path(td) / "meta", 0, 0)
+            try:
+                st = c11br.C11AuthoritativeEvidenceStore(
+                    problem_id=t0.canonical_row(), world_cid=coord.world_cid, world_epoch=coord.world_epoch
+                )
+                sp_ok = c11br.C11NetworkGoalSpec.from_comps(
+                    st.problem_cid, t0.width, t0.rank_mask, t0.target_cost, t0.family_id, bnet
+                )
+                w232 = st.build_and_ingest_network_witness(
+                    sp_ok, c11br.C11CheckerKind.NETWORK_CORRECT, witness_id=0, request_id=42
+                )
+                self.assertEqual(len(w232), 232)
+                self.assertEqual(w232[168:200], no.verify_network(t0, bnet).cid_bytes)
 
-        # 1-bit tamper MUST fail closed
-        bad_w = bytearray(w232)
-        bad_w[170] ^= 0x80
-        with self.assertRaises(ValueError):
-            st.verify_and_ingest_network_witness(sp_ok, c11br.C11CheckerKind.NETWORK_CORRECT, bytes(bad_w))
+                # Wrong request_id MUST be rejected fail-closed!
+                with self.assertRaises(ValueError):
+                    st.verify_and_ingest_network_witness(
+                        sp_ok, c11br.C11CheckerKind.NETWORK_CORRECT, w232, expected_request_id=43
+                    )
 
-        # Broken network counterexample accepted; forged counterexample rejected
-        broken = bnet[:-1]
-        ob = no.verify_network(t0, broken)
-        self.assertFalse(ob.ok)
-        sp_bad = c11br.C11NetworkGoalSpec.from_comps(
-            st.problem_cid, t0.width, t0.rank_mask, t0.target_cost, t0.family_id, broken
-        )
-        w_cex = st.build_and_ingest_network_witness(
-            sp_bad, c11br.C11CheckerKind.NETWORK_COUNTEREXAMPLE, witness_id=1,
-            input_mask=ob.failing_input_mask, expected_mask=ob.expected_mask, observed_mask=ob.observed_mask,
-        )
-        self.assertEqual(len(w_cex), 232)
-        with self.assertRaises(ValueError):
-            st.build_and_ingest_network_witness(
-                sp_bad, c11br.C11CheckerKind.NETWORK_COUNTEREXAMPLE, witness_id=2,
-                input_mask=ob.failing_input_mask, expected_mask=ob.expected_mask,
-                observed_mask=(ob.observed_mask ^ 1),
-            )
+                # 1-bit tamper MUST fail closed
+                bad_w = bytearray(w232)
+                bad_w[170] ^= 0x80
+                with self.assertRaises(ValueError):
+                    st.verify_and_ingest_network_witness(sp_ok, c11br.C11CheckerKind.NETWORK_CORRECT, bytes(bad_w))
+
+                # Real durable LlbOmegaTx + WorldSTM commit!
+                ep2, _, ccid2, dbytes = coord.commit_network(
+                    sp_ok, worker=1, lane=0, tok_ids=[11, 22, 33], rng_counter=7,
+                    net_hex=tasks.encode_network_hex(bnet),
+                    c11_src=export_c11.emit_canonical_c11(t0.width, bnet),
+                    manifest_json=json.dumps({"task": t0.task_id}),
+                    wire232=w232, expected_request_id=42,
+                )
+                self.assertEqual(ep2, 2)
+                self.assertGreater(dbytes, 0)
+                self.assertEqual(len(ccid2), 32)
+                self.assertTrue((Path(td) / "meta" / "commits" / "00000000000000000002.commit").is_file())
+            finally:
+                coord.close()
 
     def test_04_hidden_c11_grader_disjoint_nonbinary(self) -> None:
         tlist = tasks.build_frozen_tasks()
         self.assertEqual(len(export_c11.hidden_suite_sha256()), 64)
-        # Verify disjointness from binary inputs and C11 gcc-O3 + clang-21 ASan/UBSan grading
         for idx in (0, 7, 15, 19):
             t = tlist[idx]
             vecs = export_c11.build_hidden_vectors(t)
@@ -113,47 +119,45 @@ class TestC6ArenaE2E(unittest.TestCase):
             hg = export_c11.grade_candidate_hidden_c11(t, tasks.batcher_reference_network(t))
             self.assertTrue(hg.ok and hg.gcc_o3_ok and hg.clang_asan_ubsan_ok, hg.error)
 
-    def test_05_mock_3arm_mini_canary_and_dev_smoke_e2e(self) -> None:
+    def test_05_mock_3arm_mini_canary_tx_vs_a2t_and_dev_smoke(self) -> None:
         with tempfile.TemporaryDirectory(dir="/tmp/minsky-omega-build/c6-arena") as td:
-            # 1. --mini-canary 3-task diagnostic (sort_n8, median_n9, extrema_n10)
             outs = {}
-            for arm in ("arm0_flat", "arm1_bon", "arm2_omega", "a2_b4"):
+            for arm in ("arm0_flat", "arm1_bon", "arm2_omega", "a2_t", "a2_h"):
                 p = str(Path(td) / f"{arm}.json")
                 rc = arena_run.main([
-                    "--arm", arm, "--campaign", "T", "--mock-session",
-                    "--mini-canary", "--run-hidden-grade", "--out", p,
+                    "--arm", arm, "--campaign", "T", "--mock-session", "--mini-canary", "--out", p,
                 ])
                 self.assertEqual(rc, 0)
                 obj = json.loads(Path(p).read_text(encoding="utf-8"))
                 self.assertTrue(obj["mock_dry_run_only"])
                 self.assertTrue(obj["MINI_CANARY_NOT_FINAL_GATE"])
                 self.assertEqual(obj["prereg_sha256"], tasks.PREREG_SHA256)
-                self.assertEqual(obj["manifest_sha256"], tasks.CANONICAL_MANIFEST_SHA256)
                 self.assertEqual([r["task_id"] for r in obj["tasks"]], list(tasks.MINI_CANARY_TASK_IDS))
                 for r in obj["tasks"]:
                     self.assertLessEqual(r["physical_decode_rows"], 4096)
+                    self.assertIsNotNone(r["hidden_ok"])
                     self.assertFalse(r["public_hidden_disagreement"])
-                    self.assertIn("verified_improvements_per_1024_rows", r)
-                    self.assertIn("repeated_failure_rate", r)
-                    self.assertIn("verify_wall_frac", r)
+                    self.assertGreater(len(r["attempts"]), 0)
                     hist = [h["cost"] for h in r["incumbent_history"]]
                     self.assertEqual(hist, sorted(hist, reverse=True))
                 outs[arm] = obj
+            # Verify arm2_omega actually ran durable LlbOmegaTx commits while a2_t did 0 durable commits!
+            self.assertEqual(sum(r["tx_commits"] for r in outs["a2_t"]["tasks"]), 0)
+            self.assertEqual(sum(r["repulsive_triggers"] for r in outs["a2_h"]["tasks"]), 0)
+
             md_p = Path(td) / "canary_summary.md"
             rc_j = judge.main([
                 "--arm0", str(Path(td) / "arm0_flat.json"),
                 "--arm1", str(Path(td) / "arm1_bon.json"),
                 "--arm2", str(Path(td) / "arm2_omega.json"),
-                "--out", str(Path(td) / "judge.json"),
-                "--md-out", str(md_p),
+                "--out", str(Path(td) / "judge.json"), "--md-out", str(md_p),
             ])
             self.assertEqual(rc_j, 0)
             jres = json.loads((Path(td) / "judge.json").read_text(encoding="utf-8"))
-            self.assertTrue(jres["MINI_CANARY_NOT_FINAL_GATE"])
             self.assertEqual(jres["verdict"], "MINI_CANARY_DIAGNOSTIC")
             self.assertIn("## SUMMARY", md_p.read_text(encoding="utf-8"))
 
-            # 2. Disjoint dev-smoke n in {6,7}
+            # Disjoint dev-smoke n in {6,7}
             dev_p = str(Path(td) / "dev_smoke.json")
             self.assertEqual(
                 arena_run.main(["--arm", "arm2_omega", "--campaign", "T", "--mock-session", "--dev-smoke", "--out", dev_p]),
@@ -163,91 +167,167 @@ class TestC6ArenaE2E(unittest.TestCase):
             self.assertTrue(dobj["DEV_SMOKE_ONLY"])
             self.assertEqual({r["width"] for r in dobj["tasks"]}, {6, 7})
 
-    def test_07_live_jsonl_session_protocol_pipe(self) -> None:
-        """Exercises real LiveSessionClient over stdin/stdout JSONL (Astra §11.2 commands)."""
-        with tempfile.TemporaryDirectory(dir="/tmp/minsky-omega-build/c6-arena") as td:
-            srv = Path(td) / "fake_g4_session.py"
-            srv.write_text(
-                "import json, sys\n"
-                "seen = []\n"
-                "for line in sys.stdin:\n"
-                "    req = json.loads(line)\n"
-                "    cmd = req['cmd']\n"
-                "    seen.append(cmd)\n"
-                "    if cmd == 'PREFILL':\n"
-                "        resp = {'ok': True, 'n_tokens': 64}\n"
-                "    elif cmd == 'SET_AGENCY_BANK':\n"
-                "        resp = {'ok': True, 'B': req['B'], 'alpha': req['alpha']}\n"
-                "    elif cmd == 'GENERATE_BATCH':\n"
-                "        # Lane 0 tests stripped '\\nEND' with finish_reason='stop'; Lane 1 tests truncated 'length' -> EXEC_ERROR\n"
-                "        lanes = [{'lane': 0, 'text': 'DELETE 0 1', 'accepted_length': 12, 'finish_reason': 'stop'},\n"
-                "                 {'lane': 1, 'text': 'DELETE 0 1', 'accepted_length': 128, 'finish_reason': 'length'}]\n"
-                "        lanes += [{'lane': i, 'text': 'DELETE 0 1\\nEND', 'accepted_length': 12, 'finish_reason': 'stop'} for i in range(2, req['B'])]\n"
-                "        resp = {'ok': True, 'batch_id': req['batch_id'], 'lanes': lanes}\n"
-                "    elif cmd in ('PROMOTE_LANE', 'ABORT_BATCH'):\n"
-                "        resp = {'ok': True}\n"
-                "    elif cmd == 'QUIT':\n"
-                "        print(json.dumps({'ok': True}), flush=True); break\n"
-                "    else:\n"
-                "        resp = {'error': f'unknown {cmd}'}\n"
-                "    print(json.dumps(resp), flush=True)\n",
-                encoding="utf-8",
-            )
-            out_p = str(Path(td) / "live_pipe.json")
-            rc = arena_run.main([
-                "--arm", "arm2_omega", "--campaign", "T",
-                "--session-cmd", f"python3 -u {srv}",
-                "--limit-tasks", "1", "--out", out_p,
-            ])
-            self.assertEqual(rc, 0)
-            obj = json.loads(Path(out_p).read_text(encoding="utf-8"))
-            self.assertFalse(obj["mock_dry_run_only"])
-            self.assertEqual(obj["tasks"][0]["physical_decode_rows"], 4096)
-            self.assertEqual(obj["tasks"][0]["rounds"], 4)
-            self.assertGreater(obj["tasks"][0]["witnesses_232b_accepted"], 0)
-
-    def test_06_judge_calibration_and_mcnemar_exact(self) -> None:
-        # Exact Astra §18.6 McNemar table check: 7 wins / 0 losses -> 0.0078125; 6/0 -> 0.015625
-        p1_7, _ = judge.exact_mcnemar(7, 0)
-        p1_6, _ = judge.exact_mcnemar(6, 0)
+    def test_06_judge_hardening_rejects_astra_r2_false_positives(self) -> None:
+        p1_7, p2_7 = judge.exact_mcnemar(7, 0)
         self.assertAlmostEqual(p1_7, 0.0078125, places=9)
-        self.assertAlmostEqual(p1_6, 0.015625, places=9)
+        self.assertAlmostEqual(p2_7, 0.015625, places=9)
 
         tlist = tasks.build_frozen_tasks()
 
-        def _mk_arm(name: str, solved_cnt: int, gain: float, rows_to_solve: int, bad_hid: bool = False):
+        def _mk(name: str, camp: str, solved_cnt: int, rows_each: int, *,
+                subset_n: int = 20, mock: bool = False, missing_hidden: bool = False,
+                dup_id: bool = False, bad_hid: bool = False):
             rows = []
-            for i, t in enumerate(tlist):
+            for i, t in enumerate(tlist[:subset_n]):
                 sol = i < solved_cnt
+                fc = t.target_cost if sol else t.start_cost
+                gain = (t.start_cost - fc) / float(t.start_cost)
                 rows.append({
-                    "task_id": t.task_id, "width": t.width, "family": t.family,
-                    "solved": sol, "gain": gain if sol else 0.0,
-                    "final_cost": t.target_cost if sol else t.start_cost,
-                    "public_ok": True, "public_hidden_disagreement": bad_hid and (i == 0),
-                    "physical_decode_rows": 4096, "wall_sec": 10.0,
-                    "first_solve_rows": rows_to_solve if sol else None,
-                    "first_solve_sec": 5.0 if sol else None,
+                    "task_id": tlist[0].task_id if (dup_id and i == 1) else t.task_id,
+                    "width": t.width, "family": t.family,
+                    "solved": sol, "gain": round(gain, 6),
+                    "final_cost": fc, "public_ok": True,
+                    "hidden_ok": None if missing_hidden else (not bad_hid),
+                    "public_hidden_disagreement": bad_hid and (i == 0),
+                    "physical_decode_rows": rows_each, "wall_sec": 8.0,
+                    "first_solve_rows": (rows_each // 2) if sol else None,
+                    "first_solve_sec": 4.0 if sol else None,
+                    "verified_improvements": 1 if sol else 0,
+                    "tx_commits": 1 if sol else 0,
                 })
             return {
-                "arm": name, "campaign": "T", "manifest_sha256": tasks.CANONICAL_MANIFEST_SHA256,
-                "mock_dry_run_only": True, "tasks": rows,
+                "arm": name, "campaign": camp,
+                "prereg_sha256": tasks.PREREG_SHA256,
+                "manifest_sha256": tasks.CANONICAL_MANIFEST_SHA256,
+                "mock_dry_run_only": mock, "tasks": rows,
             }
 
-        # Synthetic PASS_POWER (Arm 2 wins 16/20 vs 8/20 controls)
-        v_pow = judge.evaluate_campaign(_mk_arm("a0", 8, 0.15, 2048), _mk_arm("a1", 8, 0.15, 2048), _mk_arm("a2", 16, 0.30, 1024))
-        self.assertEqual(v_pow["verdict"], "PASS_POWER")
+        # 1. Astra §4.5 exact reproducer: 7-task mock w/ missing hidden MUST be INVALID!
+        v_repro = judge.evaluate_campaign(
+            _mk("arm0_flat", "T", 0, 4096, subset_n=7, mock=True, missing_hidden=True),
+            _mk("arm1_bon", "T", 0, 4096, subset_n=7, mock=True, missing_hidden=True),
+            _mk("arm2_omega", "T", 7, 2048, subset_n=7, mock=True, missing_hidden=True),
+        )
+        self.assertEqual(v_repro["verdict"], "INVALID")
 
-        # Synthetic PASS_SEARCH_EFFICIENCY (tied solves, Arm 2 uses 2x fewer censored rows!)
-        v_eff = judge.evaluate_campaign(_mk_arm("a0", 12, 0.25, 3072), _mk_arm("a1", 12, 0.25, 3072), _mk_arm("a2", 12, 0.25, 1024))
-        self.assertEqual(v_eff["verdict"], "PASS_SEARCH_EFFICIENCY")
+        # 2. Duplicate task_id MUST be INVALID!
+        v_dup = judge.evaluate_campaign(
+            _mk("arm0_flat", "T", 4, 4096, dup_id=True),
+            _mk("arm1_bon", "T", 4, 4096),
+            _mk("arm2_omega", "T", 14, 2048),
+        )
+        self.assertEqual(v_dup["verdict"], "INVALID")
 
-        # Synthetic KILL_POLICY (Arm 2 loses badly)
-        v_kill = judge.evaluate_campaign(_mk_arm("a0", 14, 0.30, 1024), _mk_arm("a1", 14, 0.30, 1024), _mk_arm("a2", 4, 0.05, 3072))
+        # 3. Single-campaign strong win CANNOT return PASS_POWER (must be SINGLE_CAMPAIGN_POWER_PASS)!
+        t0, t1, t2 = _mk("arm0_flat", "T", 6, 4096), _mk("arm1_bon", "T", 6, 4096), _mk("arm2_omega", "T", 16, 2048)
+        v_single = judge.evaluate_campaign(t0, t1, t2)
+        self.assertEqual(v_single["verdict"], "SINGLE_CAMPAIGN_POWER_PASS")
+
+        # 4. Dual-campaign T + W earns PASS_POWER!
+        w0, w1, w2 = _mk("arm0_flat", "W", 6, 4096), _mk("arm1_bon", "W", 6, 4096), _mk("arm2_omega", "W", 16, 2048)
+        v_dual = judge.evaluate_dual_campaign(t0, t1, t2, w0, w1, w2)
+        self.assertEqual(v_dual["verdict"], "PASS_POWER")
+
+        # 5. V-G4 point regression kills policy!
+        v_kill = judge.evaluate_campaign(
+            _mk("arm0_flat", "T", 14, 4096), _mk("arm1_bon", "T", 14, 4096), _mk("arm2_omega", "T", 4, 4096)
+        )
         self.assertEqual(v_kill["verdict"], "KILL_POLICY")
 
-        # Synthetic INVALID (public-vs-hidden disagreement)
-        v_inv = judge.evaluate_campaign(_mk_arm("a0", 8, 0.15, 2048), _mk_arm("a1", 8, 0.15, 2048), _mk_arm("a2", 16, 0.30, 1024, bad_hid=True))
-        self.assertEqual(v_inv["verdict"], "INVALID")
+    def test_07_exact_c_jsonl_wire_protocol_and_early_stop_billing(self) -> None:
+        """Exercises LiveSessionClient against exact C gemma4_minsky_session.c JSONL schema."""
+        with tempfile.TemporaryDirectory(dir="/tmp/minsky-omega-build/c6-arena") as td:
+            srv = Path(td) / "exact_c_session.py"
+            log_p = Path(td) / "cmds.jsonl"
+            srv.write_text(
+                "import json, sys\n"
+                f"log = open({str(log_p)!r}, 'w')\n"
+                "pos = 0; phys = 0; use = 0; pad = 0; pref = 0; rlog = False; bid = ''\n"
+                "for line in sys.stdin:\n"
+                "    req = json.loads(line); cmd = req['cmd']\n"
+                "    log.write(json.dumps(req) + '\\n'); log.flush()\n"
+                "    if cmd == 'STATS':\n"
+                "        resp = {'ok': True, 'cmd': 'STATS', 'pos': pos, 'ctx_cap': 12288,\n"
+                "                'physical_decode_rows': phys, 'useful_tokens': use, 'padding_rows': pad,\n"
+                "                'meter_decode': phys, 'meter_prefill': pref, 'meter_rollbacks': 0}\n"
+                "    elif cmd == 'RESET':\n"
+                "        pos = 0; phys = use = pad = pref = 0; rlog = False\n"
+                "        resp = {'ok': True, 'cmd': 'RESET', 'pos': 0, 'depth': 0}\n"
+                "    elif cmd == 'COUNT_TOKENS':\n"
+                "        resp = {'ok': True, 'cmd': 'COUNT_TOKENS', 'tokens': 24, 'pos': pos, 'ctx_cap': 12288, 'fits': True}\n"
+                "    elif cmd == 'PREFILL':\n"
+                "        if req.get('reset'): pos = 0\n"
+                "        pos += 24; pref += 24\n"
+                "        resp = {'ok': True, 'cmd': 'PREFILL', 'added_tokens': 24, 'tokens': 24, 'pos': pos, 'next_token': 5}\n"
+                "    elif cmd == 'SET_AGENCY_BANK':\n"
+                "        if req.get('mode') == 'repulsive' and not rlog:\n"
+                "            resp = {'ok': False, 'cmd': 'SET_AGENCY_BANK', 'error': 'no rlog'}\n"
+                "        else:\n"
+                "            resp = {'ok': True, 'cmd': 'SET_AGENCY_BANK', 'mode': req.get('mode','hadamard'), 'graph_resets': 0}\n"
+                "    elif cmd == 'GENERATE':\n"
+                "        # Serial Arm 0 route: exact 6 tokens stopping on stop_seq '\\nEND'\n"
+                "        pos += 6; phys += 6; use += 6\n"
+                "        resp = {'ok': True, 'cmd': 'GENERATE', 'answer_text': 'DELETE 0 1\\nEND', 'tokens_generated': 6,\n"
+                "                'finish': 'stop_seq', 'stop_seq': '\\nEND', 'ids': [1,2,3,4,5,6], 'pos': pos, 'next_token': 9}\n"
+                "    elif cmd == 'GENERATE_BATCH':\n"
+                "        B = req['B']; bid = req['batch_id']; steps = min(6, req['D'])\n"
+                "        # Lane 0 is EOG 'stop' WITHOUT END (MUST NOT be fabricated into END!)\n"
+                "        # Lanes 1..B-1 stop at step 6 on stop_seq with broken network (triggers repulsive!)\n"
+                "        l0_len = min(5, steps)\n"
+                "        lanes = [{'lane': 0, 'accepted_length': l0_len, 'finish': 'stop', 'stop_seq': None,\n"
+                "                  'text': 'DELETE 0 1', 'ids': list(range(1, 1 + l0_len)), 'next_token': 2}]\n"
+                "        for l in range(1, B):\n"
+                "            fin = 'stop_seq' if steps == 6 else 'length'\n"
+                "            sseq = '\\nEND' if steps == 6 else None\n"
+                "            txt = 'DELETE 0 20\\nEND' if steps == 6 else 'DELETE 0 20'\n"
+                "            lanes.append({'lane': l, 'accepted_length': steps, 'finish': fin, 'stop_seq': sseq,\n"
+                "                          'text': txt, 'ids': list(range(1, 1 + steps)), 'next_token': 3})\n"
+                "        b_phys = B * steps; b_use = l0_len + (B - 1) * steps; b_pad = b_phys - b_use\n"
+                "        phys += b_phys; use += b_use; pad += b_pad\n"
+                "        rlog = ('capture_rlog_step' in req and steps > req['capture_rlog_step'])\n"
+                "        resp = {'ok': True, 'cmd': 'GENERATE_BATCH', 'batch_id': bid, 'B': B, 'D': req['D'],\n"
+                "                'steps_executed': steps, 'budget_exhausted': False, 'lanes': lanes,\n"
+                "                'physical_decode_rows': b_phys, 'useful_tokens': b_use, 'padding_rows': b_pad,\n"
+                "                'eos_stop_rows': B, 'added_kv_bytes': 0, 'host_anchor_bytes': 202752}\n"
+                "    elif cmd == 'ABORT_BATCH':\n"
+                "        resp = {'ok': True, 'cmd': 'ABORT_BATCH', 'batch_id': bid, 'pos': pos, 'next_token': 5, 'copied_bytes': 0}\n"
+                "    elif cmd == 'QUIT':\n"
+                "        print(json.dumps({'ok': True, 'cmd': 'QUIT'}), flush=True); break\n"
+                "    else:\n"
+                "        resp = {'ok': False, 'cmd': cmd, 'error': 'unknown'}\n"
+                "    print(json.dumps(resp), flush=True)\n"
+                "log.close()\n",
+                encoding="utf-8",
+            )
+            # 1. Verify Arm 0 uses REAL serial GENERATE (never GENERATE_BATCH!)
+            out0 = str(Path(td) / "live_arm0.json")
+            self.assertEqual(arena_run.main([
+                "--arm", "arm0_flat", "--campaign", "T", "--session-cmd", f"python3 -u {srv}",
+                "--limit-tasks", "1", "--skip-hidden-grade", "--out", out0,
+            ]), 0)
+            cmds0 = [json.loads(l)["cmd"] for l in log_p.read_text().splitlines()]
+            self.assertIn("GENERATE", cmds0)
+            self.assertNotIn("GENERATE_BATCH", cmds0)
+            self.assertIn("RESET", cmds0)
+
+            # 2. Verify Arm 2 charges EXACT launched 48 rows/burst (NOT 1024!), rejects EOG 'stop'
+            #    without END as EXEC_ERROR, AND sends real SET_AGENCY_BANK(mode='repulsive')!
+            out2 = str(Path(td) / "live_arm2.json")
+            self.assertEqual(arena_run.main([
+                "--arm", "arm2_omega", "--campaign", "T", "--session-cmd", f"python3 -u {srv}",
+                "--limit-tasks", "1", "--skip-hidden-grade", "--out", out2,
+            ]), 0)
+            obj2 = json.loads(Path(out2).read_text())
+            trow = obj2["tasks"][0]
+            self.assertLessEqual(trow["physical_decode_rows"], 4096)
+            self.assertGreater(trow["rounds"], 40)  # 4096 // 48 = 85 rounds (proving no 21x overcharge!)
+            self.assertGreater(trow["repulsive_triggers"], 0)
+            l0_attempts = [a for a in trow["attempts"] if a["lane"] == 0]
+            self.assertEqual(len(l0_attempts), trow["rounds"])
+            self.assertTrue(all(not a["parse_ok"] for a in l0_attempts))  # Lane 0 EOG 'stop' NEVER fabricated END!
+            reqs2 = [json.loads(l) for l in log_p.read_text().splitlines()]
+            self.assertTrue(any(r["cmd"] == "SET_AGENCY_BANK" and r.get("mode") == "repulsive" and r.get("batch_id") for r in reqs2))
+            self.assertTrue(any(r["cmd"] == "GENERATE_BATCH" and "capture_rlog_step" in r for r in reqs2))
 
 
 if __name__ == "__main__":

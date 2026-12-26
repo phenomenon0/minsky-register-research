@@ -1,38 +1,27 @@
 // omega/w3_proof_witnesses/llb_evidence_exports.c
-// Thin C11 shared-library ABI wrapper around v2 LlbEvidenceStore (llb_continuation.h @ 539f93f)
-// and LlbProofDag / 232 B OECP-2 Proof Witness verifiers (llb_proof_dag.h).
-// Compiled into /tmp/minsky-omega-build/w3-proof-witnesses/libllb_evidence.so so Python cognition
-// delegates 100% of Belnap/CvRDT/DDB state & witness verification to the single C11 authority.
+// Thin C11 shared-library ABI wrapper around the single master Minsky-Omega
+// umbrella header (<llb_minsky_omega.h>, 14 core headers):
+//   - LlbEvidenceStore + master llb_compute_evidence_store_cid()
+//   - LlbProofDag + 232 B OECP-2 Proof Witness verifiers (incl. LLB_CHK_NETWORK_{CORRECT,COUNTEREXAMPLE})
+//   - LlbOmegaCoordinator / LlbOmegaTx / WorldSTM zero-pointer durable 2PC publication
 //
-// Astra Round 3A §5.3 C-side authority invariants:
-//   1. Raw unverified ingestion (`llb_c11_ev_ingest_fields`) enforces an explicit C-side allowlist
-//      {CANDIDATE_SUPPORT, MATH_REFUTATION, EXEC_ERROR}, rejecting LLB_EV_VERIFIED_SUPPORT (2) and
-//      any out-of-range kind directly in C11.
-//   2. Checked witness ingestion (`llb_c11_verify_and_ingest_recurrence_232b`) enforces
-//      `memcmp(spec->problem_cid.bytes, store_problem_cid32, 32) == 0` directly in C11 BEFORE
-//      computing `goal_cid` and running `llb_check_recurrence_cert`, blocking cross-problem replay.
+// Astra Round 2 §4.1/§4.3 C-side authority invariants:
+//   1. Single header authority: #include <llb_minsky_omega.h> from master host/.
+//   2. Raw unverified ingestion rejects LLB_EV_VERIFIED_SUPPORT (2) in C11.
+//   3. Checked witness ingestion verifies problem_cid, goal_cid, world_cid,
+//      world_epoch, checker_cid, AND expected request_id (when nonzero) in C11.
+//   4. Winning C6-ARENA incumbents publish through real durable LlbOmegaTx 2PC!
 
-#ifndef _POSIX_C_SOURCE
-#define _POSIX_C_SOURCE 200809L
+#ifndef _GNU_SOURCE
+#define _GNU_SOURCE
 #endif
 
-#include "llb_proof_dag.h"
+#include <llb_minsky_omega.h>
 
-size_t llb_c11_sizeof_evidence_store(void) {
-  return sizeof(LlbEvidenceStore);
-}
-
-size_t llb_c11_sizeof_claim_cell(void) {
-  return sizeof(LlbClaimCell);
-}
-
-size_t llb_c11_sizeof_proof_dag(void) {
-  return sizeof(LlbProofDag);
-}
-
-void llb_c11_ev_init(LlbEvidenceStore* st) {
-  llb_ev_store_init(st);
-}
+size_t llb_c11_sizeof_evidence_store(void) { return sizeof(LlbEvidenceStore); }
+size_t llb_c11_sizeof_claim_cell(void)     { return sizeof(LlbClaimCell); }
+size_t llb_c11_sizeof_proof_dag(void)      { return sizeof(LlbProofDag); }
+void   llb_c11_ev_init(LlbEvidenceStore* st) { llb_ev_store_init(st); }
 
 // Strictly unverified raw event ingestion: C11 allowlist rejects LLB_EV_VERIFIED_SUPPORT (2)!
 int llb_c11_ev_ingest_fields(LlbEvidenceStore* st,
@@ -102,50 +91,17 @@ int llb_c11_ev_select_winner(const LlbEvidenceStore* st,
   return llb_ev_select_winner(st, incumbent_claim_id, has_incumbent, out_claim_id);
 }
 
-uint32_t llb_c11_ev_n_atoms(const LlbEvidenceStore* st) {
-  return st ? st->n_atoms : 0u;
-}
+uint32_t llb_c11_ev_n_atoms(const LlbEvidenceStore* st)   { return st ? st->n_atoms   : 0u; }
+uint32_t llb_c11_ev_n_claims(const LlbEvidenceStore* st)  { return st ? st->n_claims  : 0u; }
+uint32_t llb_c11_ev_n_nogoods(const LlbEvidenceStore* st) { return st ? st->n_nogoods : 0u; }
 
-uint32_t llb_c11_ev_n_claims(const LlbEvidenceStore* st) {
-  return st ? st->n_claims : 0u;
-}
-
-uint32_t llb_c11_ev_n_nogoods(const LlbEvidenceStore* st) {
-  return st ? st->n_nogoods : 0u;
-}
-
-// Canonical domain-separated SHA-256 CID of normal-form LlbEvidenceStore (fail-closed return code)
+// Delegates strictly to master host/llb_oecp2.h llb_compute_evidence_store_cid()!
 int llb_c11_ev_compute_cid(const LlbEvidenceStore* st, uint8_t out_cid32[32]) {
   if (!st || !out_cid32) return LLB_CONT_ERR_ARG;
-  memset(out_cid32, 0, 32u);
-
-  size_t len = 8u + (size_t)st->n_nogoods * 8u + (size_t)st->n_atoms * 48u;
-  uint8_t* buf = (uint8_t*)malloc(len);
-  if (!buf) return LLB_CONT_ERR_OOM;
-
-  oecp2_put_u32_le(buf + 0u, st->n_nogoods);
-  oecp2_put_u32_le(buf + 4u, st->n_atoms);
-  size_t off = 8u;
-  for (uint32_t i = 0u; i < st->n_nogoods; i++) {
-    oecp2_put_u64_le(buf + off, st->nogoods[i]);
-    off += 8u;
-  }
-  for (uint32_t i = 0u; i < st->n_atoms; i++) {
-    const LlbEvidenceEvent* a = &st->atoms[i];
-    oecp2_put_u64_le(buf + off + 0u,  a->claim_id);
-    oecp2_put_u64_le(buf + off + 8u,  a->witness_id);
-    oecp2_put_u64_le(buf + off + 16u, a->premise_mask);
-    oecp2_put_u64_le(buf + off + 24u, a->world_id);
-    oecp2_put_u32_le(buf + off + 32u, a->produced_at.slot);
-    oecp2_put_u32_le(buf + off + 36u, a->produced_at.generation);
-    oecp2_put_u32_le(buf + off + 40u, a->kind);
-    oecp2_put_u32_le(buf + off + 44u, a->weight_q16);
-    off += 48u;
-  }
   LlbCid cid;
-  llb_cid_from_domain("oecp2.evidence_store.v1", buf, len, &cid);
+  int rc = llb_compute_evidence_store_cid(st, &cid);
+  if (rc != OECP2_OK) return LLB_CONT_ERR_ARG;
   memcpy(out_cid32, cid.bytes, 32u);
-  free(buf);
   return LLB_CONT_OK;
 }
 
@@ -159,7 +115,6 @@ void llb_c11_cid_from_domain(const char* domain,
   memcpy(out_cid32, c.bytes, 32u);
 }
 
-// Build & verify 232 B recurrence certificate witness envelopes directly from Python via C11!
 int llb_c11_build_recurrence_witness_232b(const LlbRecurrenceGoalSpec* spec,
                                           const uint8_t world_cid32[32],
                                           uint64_t request_id,
@@ -180,9 +135,6 @@ int llb_c11_build_recurrence_witness_232b(const LlbRecurrenceGoalSpec* spec,
                                    (uint32_t)LLB_EV_VERIFIED_SUPPORT, 65536u, body, out_wire232);
 }
 
-// Verifies a 232 B recurrence witness envelope against (store_problem_cid32, spec,
-// expected_world_cid32, expected_world_epoch) using C11 Check(...) == LLB_CHK_OK BEFORE
-// atomically ingesting VERIFIED_SUPPORT into `dst_store`.
 int llb_c11_verify_and_ingest_recurrence_232b(LlbEvidenceStore* dst_store,
                                               const uint8_t store_problem_cid32[32],
                                               const LlbRecurrenceGoalSpec* spec,
@@ -193,11 +145,9 @@ int llb_c11_verify_and_ingest_recurrence_232b(LlbEvidenceStore* dst_store,
   if (!dst_store || !store_problem_cid32 || !spec || !expected_world_cid32 || !wire) {
     return LLB_PDAG_ERR_ARG;
   }
-  // C-side problem partition check: goal specification MUST belong to dst_store's problem_cid!
   if (memcmp(spec->problem_cid.bytes, store_problem_cid32, 32u) != 0) {
     return LLB_PDAG_ERR_PROBLEM_CID;
   }
-
   LlbProofWitnessEnvelope env;
   int rc = llb_pwit_decode(wire, wire_len, &env);
   if (rc != LLB_PDAG_OK) return rc;
@@ -228,7 +178,6 @@ int llb_c11_verify_and_ingest_recurrence_232b(LlbEvidenceStore* dst_store,
   return LLB_PDAG_OK;
 }
 
-// Build 232 B comparator-network correctness (4u) or counterexample (5u) witness frame in C11!
 int llb_c11_build_network_witness_232b(const LlbNetworkGoalSpec* spec,
                                        uint32_t checker_kind,
                                        const uint8_t world_cid32[32],
@@ -265,14 +214,15 @@ int llb_c11_build_network_witness_232b(const LlbNetworkGoalSpec* spec,
                                    ev_kind, 65536u, body, out_wire232);
 }
 
-// Verify 232 B comparator-network witness directly in C11 (bit-parallel Knuth 0-1 for 4u,
-// single-input counterexample check for 5u) BEFORE atomically ingesting into `dst_store`.
+// Verifies 232 B network witness against (problem_cid, spec, checker_kind, world_cid,
+// world_epoch, AND expected_request_id when nonzero) BEFORE atomic C11 store ingestion.
 int llb_c11_verify_and_ingest_network_232b(LlbEvidenceStore* dst_store,
                                            const uint8_t store_problem_cid32[32],
                                            const LlbNetworkGoalSpec* spec,
                                            uint32_t checker_kind,
                                            const uint8_t expected_world_cid32[32],
                                            uint64_t expected_world_epoch,
+                                           uint64_t expected_request_id,
                                            const uint8_t* wire,
                                            size_t wire_len) {
   if (!dst_store || !store_problem_cid32 || !spec || !expected_world_cid32 || !wire) {
@@ -284,6 +234,9 @@ int llb_c11_verify_and_ingest_network_232b(LlbEvidenceStore* dst_store,
   LlbProofWitnessEnvelope env;
   int rc = llb_pwit_decode(wire, wire_len, &env);
   if (rc != LLB_PDAG_OK) return rc;
+  if (expected_request_id != 0ULL && env.hdr.request_id != expected_request_id) {
+    return LLB_PDAG_ERR_CHECK_FAILED;
+  }
 
   LlbCid exp_gcid, exp_wcid, exp_ccid;
   llb_network_goal_compute_cid(spec, &exp_gcid);
@@ -307,4 +260,131 @@ int llb_c11_verify_and_ingest_network_232b(LlbEvidenceStore* dst_store,
     return (ev_rc == LLB_CONT_ERR_CAPACITY) ? LLB_PDAG_ERR_CAPACITY : LLB_PDAG_ERR_BAD_EVENT;
   }
   return LLB_PDAG_OK;
+}
+
+// ============================================================================
+// Durable LlbOmegaCoordinator / LlbOmegaTx / WorldSTM ABI for C6-ARENA Arm 2
+// ============================================================================
+
+LlbOmegaCoordinator* llb_c11_omega_coord_open(const char* base_dir,
+                                              const char* meta_dir,
+                                              uint32_t initial_pos,
+                                              int32_t initial_next_token,
+                                              uint64_t* out_epoch,
+                                              uint8_t out_world_cid32[32],
+                                              uint8_t out_commit_cid32[32]) {
+  if (!base_dir || !meta_dir) return NULL;
+  LlbOmegaCoordinator* c = (LlbOmegaCoordinator*)calloc(1u, sizeof(*c));
+  if (!c) return NULL;
+  LlbOmegaCoordConfig cfg;
+  memset(&cfg, 0, sizeof(cfg));
+  cfg.base_dir           = base_dir;
+  cfg.meta_dir           = meta_dir;
+  cfg.preferred_cow_mode = LLB_WSTM_COW_AUTO;
+  cfg.backend            = LLB_TX_BACKEND_GEMMA_KV;
+  cfg.initial_pos        = initial_pos;
+  cfg.initial_next_token = initial_next_token;
+  cfg.cont_capacity      = 64u;
+  cfg.hogwild_n_workers  = 8u;
+  cfg.kv_row_stride      = 16u;
+  cfg.gdn_enabled        = 0;
+  if (llb_omega_coord_open_or_init(c, &cfg) != LLB_TX_OK) {
+    llb_omega_coord_close(c);
+    free(c);
+    return NULL;
+  }
+  if (out_epoch)        *out_epoch = c->auth.world_epoch;
+  if (out_world_cid32)  memcpy(out_world_cid32,  c->auth.world_cid.bytes,  32u);
+  if (out_commit_cid32) memcpy(out_commit_cid32, c->auth.commit_cid.bytes, 32u);
+  return c;
+}
+
+void llb_c11_omega_coord_close(LlbOmegaCoordinator* c) {
+  if (!c) return;
+  llb_omega_coord_close(c);
+  free(c);
+}
+
+// Executes a complete durable single-winner 2PC transaction (begin -> write WorldSTM files ->
+// record accepted tokens -> verify+stage 232 B network proof witness -> LlbProofDag discharge ->
+// freeze -> prepare -> zero-pointer publish -> durable meta/commits/<epoch>.commit)!
+int llb_c11_omega_tx_commit_network(LlbOmegaCoordinator* c,
+                                    const LlbNetworkGoalSpec* spec,
+                                    uint32_t worker,
+                                    uint32_t lane,
+                                    const int32_t* tok_ids,
+                                    uint32_t n_toks,
+                                    uint64_t rng_counter,
+                                    const char* net_hex,
+                                    const char* c11_src,
+                                    const char* manifest_json,
+                                    const uint8_t wire232[232],
+                                    uint64_t expected_request_id,
+                                    uint64_t* out_next_epoch,
+                                    uint8_t out_world_cid32[32],
+                                    uint8_t out_commit_cid32[32],
+                                    uint64_t* out_durable_bytes) {
+  if (!c || !spec || !net_hex || !c11_src || !manifest_json || !wire232) return LLB_TX_ERR_ARG;
+
+  // Validate expected_request_id on wire frame before entering coordinator-owned 2PC
+  LlbProofWitnessEnvelope env;
+  if (llb_pwit_decode(wire232, LLB_PWIT_DEFAULT_WIRE_BYTES, &env) != LLB_PDAG_OK) return LLB_TX_ERR_EVIDENCE;
+  if (expected_request_id != 0ULL && env.hdr.request_id != expected_request_id) return LLB_TX_ERR_EVIDENCE;
+
+  // Register network goal inside coordinator-owned ProofDag (coordinator derives ALL witness bindings!)
+  LlbCid goal_cid;
+  int rc = llb_omega_coord_register_network_goal(c, spec, LLB_CHK_NETWORK_CORRECT, &goal_cid);
+  if (rc != LLB_TX_OK) return rc;
+
+  // Bound recorded KV step count cleanly within remaining coordinator ring capacity (at least 1 step)
+  uint32_t rem_cap = (c->kv_len < LLB_OMEGA_TX_MAX_TOKENS) ? (LLB_OMEGA_TX_MAX_TOKENS - c->kv_len) : 0u;
+  uint32_t rec_n = n_toks > 0u ? n_toks : 1u;
+  if (rec_n > rem_cap) rec_n = rem_cap;
+  if (rec_n == 0u) return LLB_TX_ERR_CAPACITY;
+
+  LlbOmegaBranchSpec bspec;
+  memset(&bspec, 0, sizeof(bspec));
+  bspec.worker           = worker;
+  bspec.lane             = lane;
+  bspec.reserved_tokens  = rec_n;
+  bspec.premise_mask     = env.ev.premise_mask;
+  bspec.problem_cid      = goal_cid;
+  bspec.allocate_shm_gdn = 0u;
+
+  TxHandle h;
+  rc = llb_omega_tx_begin(c, &bspec, &h);
+  if (rc != LLB_TX_OK) return rc;
+
+  if ((rc = llb_omega_tx_write_file(c, h, "incumbent.hex", net_hex, strlen(net_hex), 0644u)) != LLB_TX_OK ||
+      (rc = llb_omega_tx_write_file(c, h, "incumbent.c", c11_src, strlen(c11_src), 0644u)) != LLB_TX_OK ||
+      (rc = llb_omega_tx_write_file(c, h, "manifest.json", manifest_json, strlen(manifest_json), 0644u)) != LLB_TX_OK) {
+    (void)llb_omega_tx_abort(c, h);
+    return rc;
+  }
+
+  for (uint32_t s = 0u; s < rec_n; s++) {
+    int32_t tid = (tok_ids && s < n_toks) ? tok_ids[s] : (int32_t)(1000u + s);
+    rc = llb_omega_tx_record_step(c, h, tid, NULL, 0u, rng_counter + s);
+    if (rc != LLB_TX_OK) { (void)llb_omega_tx_abort(c, h); return rc; }
+  }
+
+  // Coordinator-derived checked witness admission (derives goal/world/checker/epoch & runs C11 checker!)
+  rc = llb_omega_tx_stage_witness(c, h, wire232);
+  if (rc != LLB_TX_OK) { (void)llb_omega_tx_abort(c, h); return rc; }
+
+  if ((rc = llb_omega_tx_freeze(c, h, rec_n)) != LLB_TX_OK ||
+      (rc = llb_omega_tx_prepare(c, h)) != LLB_TX_OK) {
+    (void)llb_omega_tx_abort(c, h);
+    return rc;
+  }
+
+  LlbOmegaReceipt receipt;
+  rc = llb_omega_tx_publish(c, h, &receipt);
+  if (rc != LLB_TX_OK) return rc;
+
+  if (out_next_epoch)    *out_next_epoch    = receipt.authority.world_epoch;
+  if (out_world_cid32)   memcpy(out_world_cid32,  receipt.authority.world_cid.bytes,  32u);
+  if (out_commit_cid32)  memcpy(out_commit_cid32, receipt.authority.commit_cid.bytes, 32u);
+  if (out_durable_bytes) *out_durable_bytes = receipt.durable_recovery_bytes;
+  return LLB_TX_OK;
 }

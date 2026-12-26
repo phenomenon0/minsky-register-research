@@ -34,15 +34,16 @@ Batcher/direct constructions are strictly excluded from all model prompts and re
 - **Bounded Grammar:** `DELETE a b`, `REPLACE a b <hex>`, `INSERT pos <hex>`, `FULL <hex>`, terminated by `END`; `<= 8` commands/proposal, `<= 96` comparators, strictly `0 <= i < j < n`. Malformed -> `LLB_EV_EXEC_ERROR` (non-refuting). No raw C11 model text executed.
 - **Primary Arms:** `arm0_flat` (`B=1, D=128, T=0.7`, ratchet + feedback), `arm1_bon` (`B=8, D=128, T=0.7`, stock parallel BoN), `arm2_omega` (`B=8, D=128, T=0.7`, AIM-516 `alpha=0.35`, `seed=0x51600128`, repulsive censor + C11 `232 B` witnesses + strict comparator ratchet).
 - **Ablations:** `a2_r`, `a2_h`, `a2_g` (`T=0.0`), `a2_e`, `a2_t`, `a2_b4` (`B=4, D=256`).
-- **Matched Budgets:** **Campaign T** = `4,096` physical decode rows/task (`B*D` charged unconditionally; zero abort refund); **Campaign W** = `24.000 s` monotonic wall/task.
-- **Hidden Grading:** Post-hoc disjoint non-binary 16-bit vectors (`gcc -O3 -Werror` + `clang-21 -fsanitize=address,undefined -fno-sanitize-recover=all -Werror`). Any public-vs-hidden disagreement -> `INVALID`.
+- **Matched Budgets:** **Campaign T** = `4,096` launched physical decode rows/task (`B * steps_executed = useful_tokens + padding_rows`; active padding and aborted launches are never refunded, while unlaunched steps after all lanes stop are not charged); **Campaign W** = `24.000 s` monotonic wall/task (after warm session startup; commit acknowledgement must finish by `24.000 s`).
+- **Hidden Grading:** Strictly post-campaign after all search finishes: disjoint non-binary 16-bit vectors (`gcc -O3 -Werror` + `clang-21 -fsanitize=address,undefined -fno-sanitize-recover=all -Werror`) over every retained incumbent in history. Missing hidden results or any public-vs-hidden disagreement -> `INVALID`.
 
 ## 4. Frozen Verdict Gates v2 Rules (`judge.py`)
-- `4,000` paired bootstrap resamples (`SplitMix64`, seed `20261016`, task-level + 5-width cluster sensitivity), exact 1-sided & 2-sided McNemar, survivor-bias-free censored restricted means (`4,096` rows / `24.0 s`).
+- `4,000` paired bootstrap resamples (`SplitMix64`, seed `20261016`, task-level + 5-width cluster sensitivity for both `ΔS` and `ΔG`), exact 1-sided & 2-sided McNemar, survivor-bias-free right-censored restricted means (`4,096` rows / `24.0 s`), and cohort efficiency ratios (`sum(physical_rows)/sum(solves)` for T, `sum(wall_sec)/sum(solves)` for W; `inf` if 0 solves).
 - **Strong Solve:** net wins `>= 2/20`, `CI90_lo(ΔS) > 0`, 1-sided McNemar `p < 0.0125`.
 - **Strong Gain:** `CI90_lo(ΔG) >= 0.05`.
-- **Strong Efficiency:** `CI90_hi(censored_ratio) <= 0.90`.
-- **Verdicts:** `PASS_POWER`, `PASS_SEARCH_EFFICIENCY`, `PASS_SILICON_ONLY`, `UNRESOLVED`, `KILL_POLICY`, `INVALID`.
+- **Quality Preservation (`V-G4`):** paired relative score `CI90_lo >= -1.0%` (`>= 0.99`) against each nonzero baseline; point regression `< 0.99` without superiority -> `KILL_POLICY`.
+- **Strong Efficiency:** `CI90_hi(tokens_per_solve_ratio) <= 0.90` (T) and `CI90_hi(time_to_solve_ratio) <= 0.90` (W).
+- **Verdicts:** `PASS_POWER` (requires BOTH Campaign T and Campaign W, all 20 unique tasks, verified hidden results, zero mock/dev flags), `PASS_SEARCH_EFFICIENCY`, `PASS_SILICON_ONLY`, `UNRESOLVED`, `KILL_POLICY`, `INVALID`.
 - **Mock Tagging:** `--mock-session` runs strictly emit `"mock_dry_run_only": true` and NEVER qualify for live architectural claims.
 
 ## SUMMARY
