@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 356" role="img" aria-label="Memory, conditioning, and precision dominance of 12.208 MiB deferred forward GDN commit over naive and QR-guarded backward Sherman-Morrison unrolling">
+  <title>Falsification — Backward Sherman-Morrison GDN Unrolling</title>
+  <desc>Top schematic shows backward Sherman-Morrison division by alpha_0=0.000328 and key-subspace coupling kappa=178,972 driving unguarded L=4 error to 4.26e10 and forcing the QR-guarded 96-cap hybrid to allocate 19.55 MiB (61.55 MiB worst-case S0 fallback). Bottom schematic contrasts 12.208 MiB read-only S0 deferred forward replay achieving 0.0 bit-exact error and 2.273x RTX 3090 speedup.</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #FAF9F6;
+        --ink: #202224;
+        --muted: #666966;
+        --slab: #DEDEDA;
+        --accent: #B8420C;
+        --err: #955858;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141516;
+          --ink: #F0EDE7;
+          --muted: #BBBDB8;
+          --slab: #36383A;
+          --accent: #F27622;
+          --err: #CE9090;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #141516;
+        --ink: #F0EDE7;
+        --muted: #BBBDB8;
+        --slab: #36383A;
+        --accent: #F27622;
+        --err: #CE9090;
+      }
+      .f-sans { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--muted)" stroke-width="1" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="480" height="356" fill="var(--bg)"/>
+
+  <text x="16" y="28" class="f-sans" font-size="18" font-weight="700" fill="var(--ink)">Elimination of Backward GDN Unrolling</text>
+
+  <!-- Row 1: Naive Backward (KILLED) -->
+  <rect x="16" y="46" width="448" height="68" rx="3" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="26" y="72" class="f-sans halo" font-size="17" font-weight="700" fill="var(--err)">1. Unguarded Backward Inverse (KILLED)</text>
+  <text x="26" y="98" class="f-sans halo" font-size="17" fill="var(--ink)">α₀=0.000328 · κ=178,972 → L=4 err 4.26e10</text>
+
+  <!-- Row 2: QR-Guarded Hybrid (DEMOTED) -->
+  <rect x="16" y="130" width="448" height="84" rx="3" fill="var(--slab)" stroke="var(--err)" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="26" y="156" class="f-sans" font-size="17" font-weight="700" fill="var(--ink)">2. FP64 QR-Guarded 96-Head Spill (DEMOTED)</text>
+  <text x="26" y="180" class="f-sans" font-size="17" fill="var(--ink)">19.55 MiB nominal → 61.55 MiB (492-head burst)</text>
+  <text x="26" y="202" class="f-sans" font-size="17" fill="var(--muted)">4.28e-5 FP32 drift · mutates S₀ pre-commit</text>
+
+  <!-- Row 3: Deferred Forward Commit (SHIPPED WINNER) -->
+  <rect x="16" y="230" width="448" height="106" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="26" y="256" class="f-sans" font-size="17" font-weight="700" fill="var(--accent)">3. Read-Only S₀ Forward Commit (SHIPPED)</text>
+  <text x="26" y="282" class="f-sans" font-size="17" font-weight="600" fill="var(--ink)">12.208 MiB total (3.958 log + 8.250 conv)</text>
+  <text x="26" y="306" class="f-sans" font-size="17" fill="var(--accent)">0.0 bit-exact (8/8 GPU, 17/17 CPU) · 0 divs</text>
+  <text x="26" y="328" class="f-sans" font-size="17" fill="var(--ink)">2.273× faster vs 288 MiB ring on RTX 3090</text>
+</svg>

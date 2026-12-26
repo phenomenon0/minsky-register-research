@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 376" role="img" aria-label="Landauer Jacobian contraction and backward conditioning blowup contrasted with register-deferred forward GDN commit and Griewank binomial pebbling">
+  <title>Reversible Computing, Pebbling and Landauer Conditioning</title>
+  <desc>Panel A contrasts backward Sherman-Morrison unrolling dividing by alpha_0 = 0.000328 (4.26e10 error at L=4) against register-only deferred forward commit keeping 48 MiB S0 read-only in HBM with 12.208 MiB recovery payload (2.27x speedup, 0 bit-diff). Panel B plots Griewank Revolve binomial checkpoint pebbles N_max = C(17+3, 17) = 1,140 blocks (1.167M tokens in 242.25 MiB VRAM).</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #FAF9F6;
+        --ink: #202224;
+        --muted: #666966;
+        --slab: #DEDEDA;
+        --accent: #B8420C;
+        --err: #955858;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141516;
+          --ink: #F0EDE7;
+          --muted: #BBBDB8;
+          --slab: #36383A;
+          --accent: #F27622;
+          --err: #CE9090;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #141516;
+        --ink: #F0EDE7;
+        --muted: #BBBDB8;
+        --slab: #36383A;
+        --accent: #F27622;
+        --err: #CE9090;
+      }
+      .f-sans { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--muted)" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="arr-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--err)"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="480" height="376" fill="var(--bg)"/>
+
+  <!-- Panel A: Landauer Contraction vs Register-Deferred Forward Commit -->
+  <text x="16" y="34" class="f-sans" font-size="17" font-weight="700" fill="var(--ink)">A. Landauer Contraction vs Read-Only S0 Log</text>
+
+  <!-- Locked S0 Anchor -->
+  <rect x="18" y="50" width="136" height="122" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="86" y="78" text-anchor="middle" class="f-mono" font-size="17" font-weight="700" fill="var(--ink)">HBM S0</text>
+  <text x="86" y="104" text-anchor="middle" class="f-mono" font-size="16.5" fill="var(--ink)">48.00 MiB</text>
+  <text x="86" y="130" text-anchor="middle" class="f-sans" font-size="16.5" fill="var(--muted)">Read-only</text>
+  <text x="86" y="156" text-anchor="middle" class="f-sans" font-size="16.5" fill="var(--muted)">0 spills</text>
+
+  <!-- Top Right: Forward Deferred Log -->
+  <line x1="156" y1="80" x2="184" y2="80" stroke="var(--accent)" stroke-width="2" marker-end="url(#arr-acc)"/>
+  <rect x="188" y="50" width="274" height="58" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="198" y="75" class="f-mono" font-size="16.5" font-weight="600" fill="var(--accent)">Log 3.96 + Conv 8.25 MiB</text>
+  <text x="198" y="98" class="f-sans" font-size="16.5" fill="var(--ink)">23.59× cut · 2.27× speed</text>
+
+  <!-- Bottom Right: Backward Inverse Blowup -->
+  <line x1="186" y1="144" x2="158" y2="144" stroke="var(--err)" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#arr-err)"/>
+  <rect x="188" y="116" width="274" height="56" rx="3" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="198" y="140" class="f-mono halo" font-size="16.5" font-weight="600" fill="var(--err)">1/α_0 (α_0 = 3.28e-4)</text>
+  <text x="198" y="162" class="f-sans halo" font-size="16.5" fill="var(--err)">L=4 err: 4.26e10 (killed)</text>
+
+  <line x1="16" y1="192" x2="464" y2="192" stroke="var(--slab)" stroke-width="1.5"/>
+
+  <!-- Panel B: Griewank Binomial Pebbling Timeline -->
+  <text x="16" y="220" class="f-sans" font-size="17" font-weight="700" fill="var(--ink)">B. Griewank Binomial Pebbles: N = C(s+r, s)</text>
+
+  <line x1="24" y1="268" x2="454" y2="268" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arr-acc)"/>
+
+  <circle cx="36" cy="268" r="7" fill="var(--accent)"/>
+  <circle cx="152" cy="268" r="7" fill="var(--accent)"/>
+  <circle cx="250" cy="268" r="7" fill="var(--accent)"/>
+  <circle cx="332" cy="268" r="7" fill="var(--accent)"/>
+  <circle cx="394" cy="268" r="7" fill="var(--accent)"/>
+  <circle cx="434" cy="268" r="7" fill="var(--accent)"/>
+
+  <path d="M 250 259 C 272 236, 304 236, 322 259" fill="none" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr-acc)"/>
+  <text x="286" y="240" text-anchor="middle" class="f-mono halo" font-size="16.5" fill="var(--accent)">r ≤ 3</text>
+
+  <text x="36" y="296" text-anchor="middle" class="f-mono" font-size="16.5" fill="var(--ink)">τ_0</text>
+  <text x="152" y="296" text-anchor="middle" class="f-mono" font-size="16.5" fill="var(--ink)">τ_1</text>
+  <text x="250" y="296" text-anchor="middle" class="f-mono" font-size="16.5" fill="var(--ink)">τ_2</text>
+  <text x="332" y="296" text-anchor="middle" class="f-mono" font-size="16.5" fill="var(--ink)">τ_3</text>
+  <text x="414" y="296" text-anchor="middle" class="f-mono" font-size="16.5" fill="var(--muted)">..s=17</text>
+
+  <rect x="18" y="316" width="444" height="42" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.3"/>
+  <text x="240" y="343" text-anchor="middle" class="f-sans" font-size="16.5" font-weight="600" fill="var(--ink)">C(20,17) = 1,140 blocks in 242.25 MiB VRAM</text>
+</svg>

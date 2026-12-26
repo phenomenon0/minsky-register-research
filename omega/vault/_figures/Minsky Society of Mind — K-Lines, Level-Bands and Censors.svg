@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 376" role="img" aria-label="AIM-516 Gaussian level-band envelope across 30 Gemma-4 MoE layers and Shewchuk-exact BF16 repulsive censor projection">
+  <title>Minsky Society of Mind — K-Lines, Level-Bands and Censors</title>
+  <desc>Top panel plots Minsky's AIM-516 Gaussian level-band envelope w(l)=exp(-(l-15)^2/32) across Gemma-4 layers 0..29: perceptual layers 0..5 and lexical layers 25..29 are clamped to 0, while middle layers 6..24 receive orthogonal Sylvester-Hadamard H_128 router steering (alpha=0.35 yields 8/8 distinct trajectories and 27.56 active experts at 491.2 tok/s). Bottom panel depicts Shewchuk-exact BF16 zero-sum repulsive censor deflection (18/32 flips, 0 graph resets).</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #FAF9F6;
+        --ink: #202224;
+        --muted: #666966;
+        --slab: #DEDEDA;
+        --accent: #B8420C;
+        --err: #955858;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141516;
+          --ink: #F0EDE7;
+          --muted: #BBBDB8;
+          --slab: #36383A;
+          --accent: #F27622;
+          --err: #CE9090;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #141516;
+        --ink: #F0EDE7;
+        --muted: #BBBDB8;
+        --slab: #36383A;
+        --accent: #F27622;
+        --err: #CE9090;
+      }
+      .f-sans { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--muted)" stroke-width="1" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="480" height="376" fill="var(--bg)"/>
+
+  <text x="16" y="34" class="f-sans" font-size="17" font-weight="700" fill="var(--ink)">A. AIM-516 Level-Band Envelope (Layers 0..29)</text>
+
+  <rect x="24" y="50" width="84" height="106" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.2"/>
+  <rect x="372" y="50" width="84" height="106" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.2"/>
+  <rect x="108" y="50" width="264" height="106" fill="none" stroke="var(--slab)" stroke-width="1.2"/>
+
+  <line x1="24" y1="156" x2="456" y2="156" stroke="var(--ink)" stroke-width="1.6"/>
+  <path d="M 24 156 L 108 156 L 108 148 C 154 144, 194 62, 240 62 C 286 62, 326 144, 372 148 L 372 156 L 456 156" fill="none" stroke="var(--accent)" stroke-width="2.6"/>
+
+  <text x="66" y="108" text-anchor="middle" class="f-mono halo" font-size="16.5" fill="var(--muted)">0..5</text>
+  <text x="240" y="88" text-anchor="middle" class="f-mono halo" font-size="16.5" font-weight="700" fill="var(--accent)">μ=15, σ=4</text>
+  <text x="240" y="142" text-anchor="middle" class="f-mono halo" font-size="16.5" fill="var(--ink)">H₁₂₈ (61,440 B)</text>
+  <text x="414" y="108" text-anchor="middle" class="f-mono halo" font-size="16.5" fill="var(--muted)">25..29</text>
+
+  <text x="24" y="179" class="f-mono" font-size="16.5" fill="var(--ink)">α=0.35: 8/8 trajs · u(8)=27.56 · 491 tok/s</text>
+
+  <line x1="16" y1="196" x2="464" y2="196" stroke="var(--slab)" stroke-width="1.5"/>
+
+  <text x="16" y="224" class="f-sans" font-size="17" font-weight="700" fill="var(--ink)">B. SoM Ch. 27 Pre-Emptive Repulsive Censor</text>
+
+  <rect x="16" y="242" width="198" height="68" rx="3" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.6"/>
+  <text x="26" y="268" class="f-mono halo" font-size="16.5" font-weight="700" fill="var(--err)">Failed r_fail − r_0</text>
+  <text x="26" y="294" class="f-sans halo" font-size="16.5" fill="var(--ink)">Captured at step 4</text>
+
+  <text x="229" y="282" text-anchor="middle" class="f-mono" font-size="17" fill="var(--accent)">→</text>
+
+  <rect x="244" y="242" width="220" height="68" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+  <text x="254" y="268" class="f-mono" font-size="16.5" font-weight="700" fill="var(--accent)">Σ bf16(v_e) == 0.0</text>
+  <text x="254" y="294" class="f-sans" font-size="16.5" fill="var(--ink)">18/32 flips · 0 resets</text>
+
+  <text x="16" y="333" class="f-sans" font-size="16.5" fill="var(--ink)">Shewchuk BF16 sum: 0/12,291 non-zero</text>
+  <text x="16" y="354" class="f-mono" font-size="16.5" fill="var(--muted)">LlbMonitor (72 B) + AIM-52 O(W) tag stream</text>
+</svg>

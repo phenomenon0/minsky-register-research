@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 356" role="img" aria-label="Comparison of MoE router flips under active-SWA TQ-3.5 versus H-Q8_0+1b QJL and residual KL divergence under 64-anchor COMMIT_COMPACT">
+  <title>Falsification — Active-SWA TQ-3.5 and Manifold Compaction</title>
+  <desc>Top horizontal bar chart compares MoE top-8 router flips out of 120 slots: H-Q8_0+1b QJL SWA + TQ-3.5 Global has 0/120 flips (16/16 greedy match), unrotated Q8_0 SWA has 17/120 flips, and forced TQ-3.5 on active SWA has 92/120 flips (3/16 greedy match, KILLED). Bottom panel shows 1,024-to-64 COMMIT_COMPACT retaining 1.6905 nats KL and 24/32 top-1 agreement.</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #FAF9F6;
+        --ink: #202224;
+        --muted: #666966;
+        --slab: #DEDEDA;
+        --accent: #B8420C;
+        --err: #955858;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141516;
+          --ink: #F0EDE7;
+          --muted: #BBBDB8;
+          --slab: #36383A;
+          --accent: #F27622;
+          --err: #CE9090;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #141516;
+        --ink: #F0EDE7;
+        --muted: #BBBDB8;
+        --slab: #36383A;
+        --accent: #F27622;
+        --err: #CE9090;
+      }
+      .f-sans { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--muted)" stroke-width="1" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="480" height="356" fill="var(--bg)"/>
+
+  <!-- Panel A: Active-SWA MoE Router Flips (out of 120 slots) -->
+  <text x="16" y="28" class="f-sans" font-size="18" font-weight="700" fill="var(--ink)">A. Active-SWA MoE Top-8 Router Flips (120 Slots)</text>
+
+  <!-- Row 1: H-Q8_0 + 1b QJL SWA (0/120) -->
+  <text x="16" y="62" class="f-mono" font-size="17" fill="var(--ink)">H-Q8+1b QJL</text>
+  <rect x="162" y="44" width="6" height="24" fill="var(--accent)"/>
+  <text x="176" y="62" class="f-mono" font-size="17" font-weight="700" fill="var(--accent)">0/120 (16/16 AR · KEPT)</text>
+
+  <!-- Row 2: Unrotated Q8_0 SWA (17/120 -> width 38px out of 270) -->
+  <text x="16" y="102" class="f-mono" font-size="17" fill="var(--muted)">Plain Q8_0</text>
+  <rect x="162" y="84" width="38" height="24" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.4"/>
+  <text x="208" y="102" class="f-mono" font-size="17" fill="var(--ink)">17/120 (14.2%)</text>
+
+  <!-- Row 3: Forced TQ-3.5 on SWA (92/120 -> width 207px out of 270) -->
+  <text x="16" y="142" class="f-mono" font-size="17" font-weight="700" fill="var(--err)">SWA TQ-3.5</text>
+  <rect x="162" y="124" width="207" height="24" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="376" y="142" class="f-mono" font-size="17" font-weight="700" fill="var(--err)">92/120</text>
+  <text x="16" y="170" class="f-sans" font-size="16.5" fill="var(--err)">SWA TQ-3.5: KL 0.1918 · greedy 16/16 → 3/16 (KILLED)</text>
+
+  <line x1="16" y1="188" x2="464" y2="188" stroke="var(--slab)" stroke-width="1.5"/>
+
+  <!-- Panel B: COMMIT_COMPACT Manifold Floor -->
+  <text x="16" y="216" class="f-sans" font-size="18" font-weight="700" fill="var(--ink)">B. K=V Manifold Compaction (1,024 → 64)</text>
+
+  <rect x="16" y="234" width="166" height="58" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="22" y="258" class="f-sans" font-size="17" font-weight="600" fill="var(--ink)">1,024 Folded Slots</text>
+  <text x="26" y="280" class="f-sans" font-size="17" fill="var(--muted)">1,024 KiB / KV head</text>
+
+  <text x="200" y="268" text-anchor="middle" class="f-mono" font-size="18" fill="var(--err)">→</text>
+
+  <rect x="222" y="234" width="242" height="58" rx="3" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="232" y="258" class="f-mono halo" font-size="17" font-weight="700" fill="var(--err)">m=64 + β_j (64.1 KiB)</text>
+  <text x="232" y="280" class="f-mono halo" font-size="17" fill="var(--ink)">KL=1.6905 · top1 24/32</text>
+
+  <text x="16" y="322" class="f-sans" font-size="17" fill="var(--ink)">16/16 associative clues preserved, yet 25% top-1 drift</text>
+  <text x="16" y="344" class="f-sans" font-size="17" fill="var(--muted)">Demoted to opt-in lossy archival codec</text>
+</svg>

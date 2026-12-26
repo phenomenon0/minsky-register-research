@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 364" role="img" aria-label="SO(2) planar query counter-rotation over immutable keys contrasted with multi-layer causal entanglement after interior span deletion">
+  <title>SO(2) RoPE Group Homomorphism vs Causal Entanglement</title>
+  <desc>Top panel shows orthogonal SO(2) counter-rotation R_{-Delta} applied to query vector Q in registers so immutable key slab R_n k yields exact inner product q^T R_{n+Delta-m} k with 2.42e-8 max drift. Bottom panel shows interior deletion P || E || S leaving span E's causal attention trace baked into suffix S across 30 stacked layers.</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #FAF9F6;
+        --ink: #202224;
+        --muted: #666966;
+        --slab: #DEDEDA;
+        --accent: #B8420C;
+        --err: #955858;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141516;
+          --ink: #F0EDE7;
+          --muted: #BBBDB8;
+          --slab: #36383A;
+          --accent: #F27622;
+          --err: #CE9090;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #141516;
+        --ink: #F0EDE7;
+        --muted: #BBBDB8;
+        --slab: #36383A;
+        --accent: #F27622;
+        --err: #CE9090;
+      }
+      .f-sans { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--muted)" stroke-width="1" opacity="0.45"/>
+    </pattern>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--ink)"/>
+    </marker>
+    <marker id="arr-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--accent)"/>
+    </marker>
+    <marker id="arr-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="var(--err)"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="480" height="364" fill="var(--bg)"/>
+
+  <!-- Panel A: SO(2) Isometry -->
+  <text x="16" y="34" class="f-sans" font-size="17" font-weight="700" fill="var(--ink)">A. Rigid Shift: SO(2) Adjoint Isometry</text>
+
+  <!-- SO(2) circle on left -->
+  <circle cx="88" cy="114" r="52" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="32" y1="114" x2="144" y2="114" stroke="var(--slab)" stroke-width="1.2"/>
+  <line x1="88" y1="58" x2="88" y2="170" stroke="var(--slab)" stroke-width="1.2"/>
+  <line x1="88" y1="114" x2="134" y2="87" stroke="var(--ink)" stroke-width="2.2" marker-end="url(#arr-ink)"/>
+  <text x="138" y="83" class="f-mono halo" font-size="16.5" fill="var(--ink)">R_n k</text>
+  <line x1="88" y1="114" x2="63" y2="68" stroke="var(--muted)" stroke-width="1.8" stroke-dasharray="3 2" marker-end="url(#arr-ink)"/>
+  <line x1="88" y1="114" x2="111" y2="67" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#arr-acc)"/>
+  <path d="M 71 79 A 38 38 0 0 1 103 77" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr-acc)"/>
+  <text x="18" y="62" class="f-mono halo" font-size="16.5" fill="var(--accent)">R_{-Δ}Q</text>
+
+  <!-- Right side of Panel A -->
+  <rect x="206" y="54" width="256" height="50" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="216" y="75" class="f-mono" font-size="16.5" font-weight="600" fill="var(--ink)">kv_k: 1,572,864 B</text>
+  <text x="216" y="96" class="f-sans" font-size="16.5" fill="var(--muted)">Read-only · 0 B copy</text>
+
+  <rect x="206" y="114" width="256" height="56" rx="3" fill="none" stroke="var(--accent)" stroke-width="1.6"/>
+  <text x="216" y="137" class="f-mono" font-size="16.5" font-weight="600" fill="var(--accent)">⟨R_{-Δ}R_m q, R_n k⟩</text>
+  <text x="216" y="160" class="f-sans" font-size="16.5" fill="var(--ink)">Drift: 2.42e-8 (sm_86)</text>
+
+  <line x1="16" y1="190" x2="464" y2="190" stroke="var(--slab)" stroke-width="1.5"/>
+
+  <!-- Panel B: Causal Entanglement under Interior Deletion -->
+  <text x="16" y="218" class="f-sans" font-size="17" font-weight="700" fill="var(--ink)">B. Interior Deletion: Causal Entanglement</text>
+
+  <rect x="20" y="236" width="110" height="44" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="75" y="264" text-anchor="middle" class="f-mono" font-size="17" font-weight="600" fill="var(--ink)">Prefix P</text>
+
+  <rect x="150" y="236" width="128" height="44" rx="3" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <text x="214" y="264" text-anchor="middle" class="f-mono halo" font-size="17" font-weight="600" fill="var(--err)">Excised E</text>
+
+  <rect x="298" y="236" width="164" height="44" rx="3" fill="var(--bg)" stroke="var(--err)" stroke-width="2"/>
+  <text x="380" y="264" text-anchor="middle" class="f-mono" font-size="17" font-weight="600" fill="var(--ink)">Suffix S (L=30)</text>
+
+  <path d="M 214 280 C 214 316, 345 316, 368 283" fill="none" stroke="var(--err)" stroke-width="2" marker-end="url(#arr-err)"/>
+  <text x="18" y="342" class="f-sans" font-size="16.5" fill="var(--err)">Baked mass α_s(E) &gt; 0 across 30 layers</text>
+</svg>

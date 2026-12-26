@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 370" role="img" aria-labelledby="s9-title s9-desc">
+  <title id="s9-title">Read-only DualGate two-token probing and cost-aware Kraft-Bayes ReTree topology selector</title>
+  <desc id="s9-desc">Left module shows G4DualGateState probing 8 two-token suffixes (236743 + digit) with 0 B target KV writes and 30-layer state hash invariance. Right module compares K=4 linear chain (239.3 tok/s) against M=8 anc_mask speculative tree (206.9-224.9 tok/s) under pi*(x) = argmax(E_j - rho T_j).</desc>
+  <style>
+    :root { --bg:#FAF9F6; --ink:#202224; --muted:#666966; --slab:#DEDEDA; --accent:#B8420C; --err:#955858; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; } }
+    :root[data-theme='dark'] { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; }
+    text { font-family: "Inter", "IBM Plex Sans", system-ui, sans-serif; }
+    .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arr9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="480" height="370" rx="6" fill="var(--bg)"/>
+
+  <text x="18" y="30" font-size="18" font-weight="700" fill="var(--ink)">DualGate Probe &amp; Kraft-Bayes ReTree</text>
+
+  <!-- Left: DualGate Read-Only Probe & 2-Token Suffix Repair -->
+  <rect x="18" y="52" width="194" height="196" rx="5" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="30" y="80" font-size="17" font-weight="700" fill="var(--ink)">DualGate Probe</text>
+  <text x="30" y="106" font-size="17" fill="var(--err)">Old: 1-tok [236743]</text>
+  <text x="30" y="132" font-size="17" font-weight="600" fill="var(--accent)">Fix: 2-tok [sp, d_l]</text>
+  <text x="30" y="158" font-size="17" fill="var(--ink)">28/28 distinct pairs</text>
+  <text x="30" y="184" font-size="17" fill="var(--ink)">0 B target KV write</text>
+  <text x="30" y="210" font-size="17" fill="var(--muted)">H0 == H_post (30L)</text>
+  <text x="30" y="236" font-size="17" fill="var(--muted)">128/128 cont, 4.8 ms</text>
+
+  <!-- Selector arrow to right topology arena -->
+  <line x1="214" y1="148" x2="246" y2="148" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#arr9)"/>
+
+  <!-- Right-Top: Escape route LIN4 (K=4 chain, 5 verify nodes, 12.68 ms -> 239.3 tok/s) -->
+  <rect x="252" y="52" width="210" height="86" rx="5" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.0"/>
+  <text x="262" y="76" font-size="17" font-weight="700" fill="var(--accent)">LIN4: 239.30 tok/s</text>
+  <!-- 5-node linear chain -->
+  <line x1="274" y1="100" x2="418" y2="100" stroke="var(--accent)" stroke-width="2.2"/>
+  <circle cx="274" cy="100" r="5" fill="var(--ink)"/>
+  <circle cx="310" cy="100" r="5" fill="var(--accent)"/>
+  <circle cx="346" cy="100" r="5" fill="var(--accent)"/>
+  <circle cx="382" cy="100" r="5" fill="var(--accent)"/>
+  <circle cx="418" cy="100" r="5" fill="var(--accent)"/>
+  <text x="264" y="128" font-size="17" fill="var(--muted)">E=3.82, T=15.67 ms</text>
+
+  <!-- Right-Bottom: Fixed M=8 Tree (TREE4_2_1 / TREE6_1, anc_mask bitmask, 16.0 ms -> 206.9-224.9 tok/s) -->
+  <rect x="252" y="152" width="210" height="114" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="264" y="176" font-size="17" font-weight="600" fill="var(--ink)">M=8 Tree: 206.9-224.9</text>
+  <!-- Branched M=8 DAG nodes -->
+  <line x1="274" y1="210" x2="310" y2="196" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="274" y1="210" x2="310" y2="224" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="310" y1="196" x2="348" y2="192" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="310" y1="196" x2="348" y2="212" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="348" y1="192" x2="386" y2="192" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="386" y1="192" x2="424" y2="192" stroke="var(--ink)" stroke-width="1.6"/>
+  <circle cx="274" cy="210" r="4.5" fill="var(--ink)"/>
+  <circle cx="310" cy="196" r="4.5" fill="var(--ink)"/>
+  <circle cx="310" cy="224" r="4.0" fill="var(--muted)"/>
+  <circle cx="348" cy="192" r="4.5" fill="var(--ink)"/>
+  <circle cx="348" cy="212" r="4.0" fill="var(--muted)"/>
+  <circle cx="386" cy="192" r="4.5" fill="var(--ink)"/>
+  <circle cx="424" cy="192" r="4.5" fill="var(--ink)"/>
+  <text x="262" y="254" font-size="17" fill="var(--muted)">E=4.0-4.7, T=20 ms</text>
+
+  <!-- Selector equation footer -->
+  <text x="18" y="294" font-size="17" font-weight="600" fill="var(--ink)">Selector: argmax_j [ E_j(x) - rho * T_j ]</text>
+  <line x1="18" y1="312" x2="462" y2="312" stroke="var(--slab)" stroke-width="1.4"/>
+  <text x="18" y="340" font-size="17" fill="var(--ink)">Adaptive: 240.89 tok/s (1.0015x, 512/512)</text>
+</svg>

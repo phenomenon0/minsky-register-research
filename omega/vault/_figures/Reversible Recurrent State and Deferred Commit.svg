@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 370" role="img" aria-label="Comparison of three Gated DeltaNet speculative rollback mechanisms for M=7 steps on a 48 MiB S0 state matrix">
+  <title>Gated DeltaNet M=7 Rollback Architectures on Qwen3.5-9B</title>
+  <desc>Three rows compare rollback mechanisms: Snapshot Ring allocates six 48 MiB copies (288 MiB, 384 MiB HBM traffic); Backward Sherman-Morrison inversion divides by alpha_0=0.000328 (kappa ~ 3,049 per step, 4.26e10 error at L=4); Deferred Register Replay keeps S0 read-only in HBM, uses 69 registers with 0 spills, logs 3.96 MiB plus 8.25 MiB conv (12.21 MiB total), and achieves 2.27x kernel speedup.</desc>
+  <style>
+    :root { --bg: #FAF9F6; --ink: #202224; --muted: #666966; --slab: #DEDEDA; --accent: #B8420C; --err: #955858; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141516; --ink: #F0EDE7; --muted: #BBBDB8; --slab: #36383A; --accent: #F27622; --err: #CE9090; } }
+    :root[data-theme="dark"], .theme-dark, body.dark { --bg: #141516; --ink: #F0EDE7; --muted: #BBBDB8; --slab: #36383A; --accent: #F27622; --err: #CE9090; }
+    svg { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+
+  <text x="18" y="28" font-size="18.5" font-weight="600" fill="var(--ink)" class="halo">GDN Rollback Regimes (S0 = 48 MiB, M = 7)</text>
+
+  <!-- Regime 1: Snapshot Ring -->
+  <text x="18" y="64" font-size="17" font-weight="600" fill="var(--muted)" class="halo">1. Snapshot Ring (Floor A)</text>
+  <text x="462" y="64" font-size="16.5" text-anchor="end" fill="var(--muted)" class="halo">288 MiB · 384 MiB HBM</text>
+  <rect x="18" y="74" width="44" height="32" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <rect x="68" y="74" width="44" height="32" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <rect x="118" y="74" width="44" height="32" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <rect x="168" y="74" width="44" height="32" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <rect x="218" y="74" width="44" height="32" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <rect x="268" y="74" width="44" height="32" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="326" y="96" font-size="16.5" fill="var(--muted)" class="halo">6× copies (1.00×)</text>
+
+  <!-- Regime 2: Backward Inversion -->
+  <line x1="18" y1="126" x2="462" y2="126" stroke="var(--slab)" stroke-width="1.5"/>
+  <text x="18" y="156" font-size="17" font-weight="600" fill="var(--err)" class="halo">2. Inverse Unroll (Demoted)</text>
+  <text x="462" y="156" font-size="16.5" text-anchor="end" fill="var(--err)" class="halo">κ ≈ 3,049 / step</text>
+  <rect x="18" y="166" width="136" height="32" rx="3" fill="var(--bg)" stroke="var(--err)" stroke-width="1.6"/>
+  <text x="86" y="188" font-size="16.5" text-anchor="middle" fill="var(--err)" class="halo">÷ α_0 = 0.000328</text>
+  <line x1="162" y1="182" x2="210" y2="182" stroke="var(--err)" stroke-width="1.8"/>
+  <polygon points="214,182 206,177 206,187" fill="var(--err)"/>
+  <text x="224" y="188" font-size="16.5" font-weight="600" fill="var(--err)" class="halo">L=4 err: 4.26×10¹⁰</text>
+
+  <!-- Regime 3: Deferred Register Replay -->
+  <line x1="18" y1="218" x2="462" y2="218" stroke="var(--slab)" stroke-width="1.5"/>
+  <text x="18" y="248" font-size="17" font-weight="600" fill="var(--ink)" class="halo">3. Deferred Register Replay</text>
+  <text x="462" y="248" font-size="16.5" font-weight="600" text-anchor="end" fill="var(--accent)" class="halo">2.27× · 0 B spills</text>
+
+  <!-- Read-only S0 slab -->
+  <rect x="18" y="260" width="110" height="48" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="73" y="282" font-size="16.5" font-weight="600" text-anchor="middle" fill="var(--ink)" class="halo">RO S0</text>
+  <text x="73" y="302" font-size="16.5" text-anchor="middle" fill="var(--muted)" class="halo">48 MiB HBM</text>
+
+  <!-- Register verify die -->
+  <rect x="148" y="260" width="136" height="48" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.0"/>
+  <text x="216" y="282" font-size="16.5" font-weight="600" text-anchor="middle" fill="var(--accent)" class="halo">69 regs/th</text>
+  <text x="216" y="302" font-size="16.5" text-anchor="middle" fill="var(--muted)" class="halo">verify 1..7</text>
+
+  <!-- Compact log + conv -->
+  <rect x="304" y="260" width="158" height="48" rx="3" fill="var(--slab)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="383" y="282" font-size="16.5" font-weight="600" text-anchor="middle" fill="var(--ink)" class="halo">3.96 + 8.25</text>
+  <text x="383" y="302" font-size="16.5" text-anchor="middle" fill="var(--accent)" class="halo">= 12.21 MiB</text>
+
+  <!-- Bottom proof bar -->
+  <text x="18" y="346" font-size="16.5" fill="var(--muted)" class="halo">HBM: 171.75 MiB (−55.3%) · 8/8 GPU exact</text>
+</svg>

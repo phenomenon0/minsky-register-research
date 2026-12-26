@@ -7,3 +7,7 @@ START_UTC=2026-12-26T19:02:44Z
 --- [19:47:17Z] Queueing dual GPU locks for Campaign=T Arm=arm1_bon ---
 --- [21:08:33Z] Completed GPU Search Campaign=T Arm=arm1_bon -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_t_arm1_bon.json ---
 --- [21:08:33Z] Queueing dual GPU locks for Campaign=T Arm=arm2_omega ---
+--- [22:34:17Z] Completed GPU Search Campaign=T Arm=arm2_omega -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_t_arm2_omega.json ---
+--- [22:34:17Z] Queueing dual GPU locks for Campaign=W Arm=arm0_flat ---
+--- [23:41:37Z] Completed GPU Search Campaign=W Arm=arm0_flat -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_w_arm0_flat.json ---
+--- [23:41:37Z] Queueing dual GPU locks for Campaign=W Arm=arm1_bon ---

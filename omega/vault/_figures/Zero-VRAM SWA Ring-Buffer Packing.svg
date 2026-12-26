@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 365" role="img" aria-labelledby="s6-title s6-desc">
+  <title id="s6-title">Modulo-2048 SWA circular ring slack packing and prefix-safe winner promotion</title>
+  <desc id="s6-desc">Left schematic shows a 2048-slot SWA circular ring divided into a 1024-slot active window and a 1024-slot hatched slack semicircle partitioned into B=8 disjoint D=128 branch segments. Right schematic shows linear 12288-slot folded global KV and prefix-safe promotion of accepted rows with G4LaneTerminal hidden anchors.</desc>
+  <style>
+    :root { --bg:#FAF9F6; --ink:#202224; --muted:#666966; --slab:#DEDEDA; --accent:#B8420C; --err:#955858; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; } }
+    :root[data-theme='dark'] { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; }
+    text { font-family: "Inter", "IBM Plex Sans", system-ui, sans-serif; }
+    .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1"/>
+    </pattern>
+    <marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="480" height="365" rx="6" fill="var(--bg)"/>
+
+  <text x="18" y="32" font-size="18" font-weight="700" fill="var(--ink)">SWA Ring Slack: C=2048, W=1024, BD&lt;=1024</text>
+
+  <!-- Left: Circular modulo-2048 SWA ring -->
+  <!-- Left semicircle: Active window [p - W, p) -->
+  <path d="M 126,74 A 86,86 0 0,0 126,246 L 126,214 A 54,54 0 0,1 126,106 Z" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <!-- Right semicircle: Slack [p, p + 1024) partitioned into 8 radial sectors -->
+  <path d="M 126,74 A 86,86 0 0,1 126,246 L 126,214 A 54,54 0 0,0 126,106 Z" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.8"/>
+  <!-- Highlighted winning lane m=3 sector (approx 22.5 deg to 45 deg below top) -->
+  <path d="M 187,99 A 86,86 0 0,1 205,127 L 176,139 A 54,54 0 0,0 164,122 Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.5"/>
+
+  <!-- Radial partition ticks across slack semicircle -->
+  <line x1="126" y1="74" x2="126" y2="106" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="126" y1="214" x2="126" y2="246" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="180" y1="160" x2="212" y2="160" stroke="var(--muted)" stroke-width="1.3"/>
+  <line x1="164" y1="198" x2="187" y2="221" stroke="var(--muted)" stroke-width="1.3"/>
+
+  <text x="126" y="156" text-anchor="middle" font-size="17" font-weight="600" fill="var(--ink)">&amp; 2047</text>
+  <text x="126" y="178" text-anchor="middle" font-size="17" fill="var(--muted)">25 SWA</text>
+
+  <text x="18" y="274" font-size="17" font-weight="600" fill="var(--ink)">Active [p-W, p)</text>
+  <text x="18" y="298" font-size="17" fill="var(--muted)">1024 live slots</text>
+
+  <!-- Right: Linear Folded Global K=V + Prefix-Safe Promotion -->
+  <text x="244" y="64" font-size="17" font-weight="600" fill="var(--ink)">Linear Global K=V (5L)</text>
+  <!-- Horizontal memory bar: [0..p) solid, [p..p+BD) 8 lane blocks, [p+BD..12288) free -->
+  <rect x="244" y="78" width="76" height="28" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.6"/>
+  <rect x="320" y="78" width="96" height="28" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.6"/>
+  <rect x="356" y="78" width="12" height="28" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.4"/>
+  <rect x="416" y="78" width="46" height="28" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 2"/>
+
+  <text x="244" y="128" font-size="17" fill="var(--muted)">0..p</text>
+  <text x="326" y="128" font-size="17" fill="var(--accent)">p + mD + t</text>
+  <text x="462" y="128" text-anchor="end" font-size="17" fill="var(--muted)">12k</text>
+
+  <!-- Prefix-safe promotion box (accepted r < D, excluding trailing pad) -->
+  <text x="244" y="164" font-size="17" font-weight="600" fill="var(--ink)">Winner lane m (r &lt; D):</text>
+  <rect x="244" y="178" width="118" height="26" fill="var(--slab)" stroke="var(--accent)" stroke-width="2.0"/>
+  <rect x="362" y="178" width="78" height="26" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.5" stroke-dasharray="4 2"/>
+  <line x1="362" y1="172" x2="362" y2="210" stroke="var(--accent)" stroke-width="2.4"/>
+
+  <text x="248" y="226" font-size="17" font-weight="600" fill="var(--accent)">Copy r rows</text>
+  <text x="462" y="226" text-anchor="end" font-size="17" fill="var(--err)">Drop D-r</text>
+
+  <!-- Arrow from winner r rows back to canonical lane 0 + G4LaneTerminal -->
+  <path d="M 280,234 L 280,256 L 340,256" fill="none" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#arr6)"/>
+  <text x="348" y="262" font-size="17" fill="var(--ink)">Lane 0 + h_x</text>
+  <text x="462" y="298" text-anchor="end" font-size="17" fill="var(--muted)">0 B KV, 8.18M scratch</text>
+
+  <line x1="18" y1="316" x2="462" y2="316" stroke="var(--slab)" stroke-width="1.4"/>
+  <text x="18" y="344" font-size="17" font-weight="600" fill="var(--ink)">slot = (p + m*D + t) &amp; 2047 | p+BD &lt;= 12288</text>
+</svg>

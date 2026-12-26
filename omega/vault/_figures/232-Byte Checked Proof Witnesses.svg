@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 380" role="img" aria-labelledby="title-12 desc-12">
+  <title id="title-12">232-Byte Checked Proof Witnesses</title>
+  <desc id="desc-12">Byte-offset schematic of the 232-byte OECP-2 Opcode 11 proof witness envelope [0..231], paired with the C11 deterministic checker admission gate and shared-DAG Bellman cost collapse from 6,500 to 1,500 to 300.</desc>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --ink: #202224;
+      --muted: #666966;
+      --slab: #DEDEDA;
+      --accent: #B8420C;
+      --err: #955858;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141516;
+        --ink: #F0EDE7;
+        --muted: #BBBDB8;
+        --slab: #36383A;
+        --accent: #F27622;
+        --err: #CE9090;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #141516;
+      --ink: #F0EDE7;
+      --muted: #BBBDB8;
+      --slab: #36383A;
+      --accent: #F27622;
+      --err: #CE9090;
+    }
+    text {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .halo {
+      paint-order: stroke;
+      stroke: var(--bg);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="480" height="380" fill="var(--bg)"/>
+
+  <!-- Panel 1: Exact 232-Byte Wire Packet [0..231] -->
+  <text x="20" y="28" font-size="18" font-weight="600" class="halo" fill="var(--ink)">OECP-2 Opcode 11 wire frame [0..231]</text>
+
+  <!-- Proportional 440px bar = 232 B -->
+  <rect x="20" y="46" width="61" height="48" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.6"/>
+  <rect x="81" y="46" width="182" height="48" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="142" y1="46" x2="142" y2="94" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="202" y1="46" x2="202" y2="94" stroke="var(--ink)" stroke-width="1.2"/>
+  <rect x="263" y="46" width="76" height="48" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.6"/>
+  <rect x="339" y="46" width="91" height="48" fill="var(--bg)" stroke="var(--accent)" stroke-width="2.2"/>
+  <rect x="430" y="46" width="30" height="48" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.6"/>
+
+  <text x="20" y="120" font-size="17" class="halo" fill="var(--ink)">[0..31] 32B ECP2 hdr</text>
+  <text x="460" y="120" font-size="17" font-weight="600" text-anchor="end" class="halo" fill="var(--accent)">[168..215] 48B body</text>
+
+  <text x="20" y="144" font-size="17" class="halo" fill="var(--muted)">[32..127] 3x32B CIDs</text>
+  <text x="460" y="144" font-size="17" font-weight="600" text-anchor="end" class="halo" fill="var(--ink)">[216..231] 16B seal</text>
+
+  <text x="20" y="168" font-size="17" class="halo" fill="var(--ink)">[128..167] 40B event</text>
+  <text x="460" y="168" font-size="17" text-anchor="end" class="halo" fill="var(--muted)">11.62 us AF_UNIX p50</text>
+
+  <line x1="20" y1="184" x2="460" y2="184" stroke="var(--muted)" stroke-width="1"/>
+
+  <!-- Panel 2: C11 Checker Stencil + Bellman Shared-DAG Work Collapse -->
+  <text x="20" y="210" font-size="18" font-weight="600" class="halo" fill="var(--ink)">C11 Check(g,W,C,w) + DAG cost collapse</text>
+
+  <!-- Checker gate stencil -->
+  <rect x="24" y="226" width="114" height="54" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <rect x="44" y="242" width="74" height="22" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+  <!-- Reject drop chute -->
+  <line x1="81" y1="280" x2="81" y2="296" stroke="var(--err)" stroke-width="2"/>
+  <line x1="73" y1="288" x2="89" y2="300" stroke="var(--err)" stroke-width="2.2"/>
+  <line x1="89" y1="288" x2="73" y2="300" stroke="var(--err)" stroke-width="2.2"/>
+
+  <!-- Arrow to Bellman DAG cost bars -->
+  <line x1="146" y1="253" x2="196" y2="253" stroke="var(--accent)" stroke-width="2.4"/>
+  <polygon points="206,253 193,246 193,260" fill="var(--accent)"/>
+
+  <!-- 3 Bellman cost bars: 6,500 -> 1,500 -> 300 -->
+  <rect x="222" y="224" width="54" height="62" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.6"/>
+  <rect x="304" y="268" width="54" height="18" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.6"/>
+  <rect x="386" y="280" width="54" height="6" fill="var(--accent)" stroke="var(--ink)" stroke-width="1.4"/>
+  <line x1="212" y1="286" x2="454" y2="286" stroke="var(--ink)" stroke-width="1.6"/>
+
+  <text x="20" y="318" font-size="17" class="halo" fill="var(--err)">1,856/1,856 bit-flip</text>
+  <text x="460" y="318" font-size="17" font-weight="600" text-anchor="end" class="halo" fill="var(--ink)">6,500 -&gt; 1,500 -&gt; 300</text>
+
+  <text x="20" y="342" font-size="17" class="halo" fill="var(--err)">105/105 print(x) rej</text>
+  <text x="460" y="342" font-size="17" font-weight="600" text-anchor="end" class="halo" fill="var(--accent)">-95.38% DAG work</text>
+
+  <text x="20" y="366" font-size="17" class="halo" fill="var(--muted)">14 live sort_n8 ok</text>
+  <text x="460" y="366" font-size="17" text-anchor="end" class="halo" fill="var(--muted)">59,578x vs warm KV</text>
+</svg>

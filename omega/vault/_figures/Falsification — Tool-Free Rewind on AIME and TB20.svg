@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 364" role="img" aria-label="Autopsy of December 21 and W1-C tool-free rewind kill-gate failures across AIME 2025 and Terminal-Bench 2.1">
+  <title>Falsification — Tool-Free Rewind on AIME and TB20</title>
+  <desc>Top panel shows AIME 2025 forensic split: physical POP breaks 9/12 false consensuses (including 4/4 Python rescues 21, 22, 24, 27), yet rigid 2,048-token caps lose AIME-08 and 17 (12/30 vs Flat 14/30), unquarantined Python crashes erase 15, 16, 20, 25, and selective W1A ties 14/30 at +15.23% wall (FAIL_KILL_GATE). Bottom panel shows TB20 Arm D losing 6/20 vs 7/20 at +133.5% sequential wall time.</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #FAF9F6;
+        --ink: #202224;
+        --muted: #666966;
+        --slab: #DEDEDA;
+        --accent: #B8420C;
+        --err: #955858;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141516;
+          --ink: #F0EDE7;
+          --muted: #BBBDB8;
+          --slab: #36383A;
+          --accent: #F27622;
+          --err: #CE9090;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #141516;
+        --ink: #F0EDE7;
+        --muted: #BBBDB8;
+        --slab: #36383A;
+        --accent: #F27622;
+        --err: #CE9090;
+      }
+      .f-sans { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--muted)" stroke-width="1" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="480" height="364" fill="var(--bg)"/>
+
+  <!-- Panel A: AIME 2025 (n=30) Kill-Gate Decomposition -->
+  <text x="16" y="28" class="f-sans" font-size="18" font-weight="700" fill="var(--ink)">A. AIME 2025 (n=30): De-Anchoring vs Kill Gates</text>
+
+  <rect x="16" y="42" width="214" height="78" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="26" y="65" class="f-mono" font-size="17" font-weight="700" fill="var(--accent)">POP De-Anchors 9/12</text>
+  <text x="26" y="89" class="f-sans" font-size="16.5" fill="var(--ink)">4/4 Py fixes recovered</text>
+  <text x="26" y="113" class="f-mono" font-size="17" fill="var(--muted)">6/7 true exits kept</text>
+
+  <rect x="244" y="42" width="220" height="78" rx="3" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="254" y="65" class="f-mono halo" font-size="17" font-weight="700" fill="var(--err)">Arm 3A/3B: 12/30</text>
+  <text x="254" y="89" class="f-sans halo" font-size="17" fill="var(--ink)">2048 cap: -08, -17</text>
+  <text x="254" y="113" class="f-sans halo" font-size="17" fill="var(--err)">Py crash: -15,16,20,25</text>
+
+  <rect x="16" y="128" width="448" height="44" rx="3" fill="var(--slab)" stroke="var(--err)" stroke-width="1.5"/>
+  <text x="26" y="156" class="f-mono" font-size="16.5" fill="var(--ink)">W1A: 14/30 == Flat at +15.23% wall (FAIL)</text>
+
+  <line x1="16" y1="190" x2="464" y2="190" stroke="var(--slab)" stroke-width="1.5"/>
+
+  <!-- Panel B: Terminal-Bench 2.1 (n=20) Sequential Penalty -->
+  <text x="16" y="218" class="f-sans" font-size="18" font-weight="700" fill="var(--ink)">B. Terminal-Bench 2.1 (n=20): Sequential Branching</text>
+
+  <!-- Wall time bars: Arm A 41.21s vs Arm D 96.22s -->
+  <text x="16" y="254" class="f-mono" font-size="17" fill="var(--ink)">Arm A (Flat)</text>
+  <rect x="148" y="236" width="110" height="24" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="266" y="254" class="f-mono" font-size="17" font-weight="600" fill="var(--ink)">7/20 · 41.21 s</text>
+
+  <text x="16" y="292" class="f-mono" font-size="17" font-weight="700" fill="var(--err)">Arm D (Seq)</text>
+  <rect x="148" y="274" width="256" height="24" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="410" y="292" class="f-mono" font-size="17" font-weight="700" fill="var(--err)">6/20</text>
+
+  <text x="16" y="324" class="f-sans" font-size="16.5" fill="var(--err)">96.22 s (+133.5%) · tie_prefer_b2 lost git-leak</text>
+  <text x="16" y="348" class="f-sans" font-size="16.5" fill="var(--muted)">33/39 logs lack disk_summary (kept UNKNOWN)</text>
+</svg>

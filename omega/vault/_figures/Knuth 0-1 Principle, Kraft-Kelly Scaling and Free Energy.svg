@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 372" role="img" aria-label="Knuth 0-1 bit-parallel comparator verification, correlated Kelly effective branch scaling, and Helmholtz free-energy crash quarantine">
+  <title>Knuth 0-1 Principle, Kraft-Kelly Scaling and Free Energy</title>
+  <desc>Top panel illustrates Knuth's 0-1 Principle evaluating 2^n &lt;= 4,096 binary inputs across 64 uint64_t machine words via bitwise AND/OR in 4.2 to 20.1 microseconds, emitting a 232-byte witness checked against disjoint hidden uint16_t C11 vectors. Bottom panel illustrates correlated Kelly effective branch scaling K_eff = K/(1+(K-1)rho) and free-energy crash zeroing (E_ver = +inf =&gt; A_i = 0) under dual 4,096-row and 24.0 s budgets.</desc>
+  <defs>
+    <style>
+      :root {
+        --bg: #FAF9F6;
+        --ink: #202224;
+        --muted: #666966;
+        --slab: #DEDEDA;
+        --accent: #B8420C;
+        --err: #955858;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141516;
+          --ink: #F0EDE7;
+          --muted: #BBBDB8;
+          --slab: #36383A;
+          --accent: #F27622;
+          --err: #CE9090;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #141516;
+        --ink: #F0EDE7;
+        --muted: #BBBDB8;
+        --slab: #36383A;
+        --accent: #F27622;
+        --err: #CE9090;
+      }
+      .f-sans { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+    </style>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="var(--muted)" stroke-width="1" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <rect x="0" y="0" width="480" height="372" fill="var(--bg)"/>
+
+  <text x="16" y="34" class="f-sans" font-size="17" font-weight="700" fill="var(--ink)">A. Knuth 0-1 Bit-Parallel Oracle (2^n ≤ 4,096)</text>
+
+  <line x1="20" y1="60" x2="220" y2="60" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="20" y1="86" x2="220" y2="86" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="20" y1="112" x2="220" y2="112" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="20" y1="138" x2="220" y2="138" stroke="var(--ink)" stroke-width="1.8"/>
+
+  <line x1="58" y1="60" x2="58" y2="86" stroke="var(--accent)" stroke-width="2.4"/>
+  <circle cx="58" cy="60" r="4" fill="var(--accent)"/>
+  <circle cx="58" cy="86" r="4" fill="var(--accent)"/>
+
+  <line x1="94" y1="112" x2="94" y2="138" stroke="var(--accent)" stroke-width="2.4"/>
+  <circle cx="94" cy="112" r="4" fill="var(--accent)"/>
+  <circle cx="94" cy="138" r="4" fill="var(--accent)"/>
+
+  <line x1="138" y1="60" x2="138" y2="112" stroke="var(--ink)" stroke-width="2.2"/>
+  <circle cx="138" cy="60" r="4" fill="var(--ink)"/>
+  <circle cx="138" cy="112" r="4" fill="var(--ink)"/>
+
+  <line x1="180" y1="86" x2="180" y2="138" stroke="var(--ink)" stroke-width="2.2"/>
+  <circle cx="180" cy="86" r="4" fill="var(--ink)"/>
+  <circle cx="180" cy="138" r="4" fill="var(--ink)"/>
+
+  <rect x="236" y="52" width="228" height="96" rx="3" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="248" y="77" class="f-mono" font-size="16.5" font-weight="700" fill="var(--ink)">lo = w_i &amp; w_j</text>
+  <text x="248" y="101" class="f-mono" font-size="16.5" font-weight="700" fill="var(--ink)">hi = w_i | w_j</text>
+  <text x="248" y="129" class="f-sans" font-size="16.5" fill="var(--accent)">4.2–20.1 µs · 4u / 5u</text>
+
+  <line x1="16" y1="168" x2="464" y2="168" stroke="var(--slab)" stroke-width="1.5"/>
+
+  <text x="16" y="196" class="f-sans" font-size="17" font-weight="700" fill="var(--ink)">B. Kelly Effective Width &amp; Free-Energy Gating</text>
+
+  <rect x="16" y="214" width="214" height="92" rx="3" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.8"/>
+  <text x="26" y="240" class="f-mono" font-size="16.5" font-weight="700" fill="var(--accent)">K_eff = K/(1+7ρ)</text>
+  <text x="26" y="266" class="f-sans" font-size="16.5" fill="var(--ink)">ρ→0: 8 indep lanes</text>
+  <text x="26" y="290" class="f-sans" font-size="16.5" fill="var(--muted)">ρ→1: 1 lane, 8× cost</text>
+
+  <rect x="244" y="214" width="220" height="92" rx="3" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="254" y="240" class="f-mono halo" font-size="16.5" font-weight="700" fill="var(--err)">Crash: E_ver = +∞</text>
+  <text x="254" y="266" class="f-mono halo" font-size="16.5" fill="var(--ink)">A_i = exp(−F/2T) = 0</text>
+  <text x="254" y="290" class="f-sans halo" font-size="16.5" fill="var(--ink)">Saves 4 AIME solves</text>
+
+  <rect x="16" y="318" width="448" height="38" rx="3" fill="var(--slab)"/>
+  <text x="26" y="343" class="f-mono" font-size="16.5" fill="var(--ink)">Dual cap: 4,096 rows (T) · 24.000 s (W)</text>
+</svg>
