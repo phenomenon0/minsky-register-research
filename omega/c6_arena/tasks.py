@@ -21,7 +21,7 @@ PREREG_SHA256 = (
     "f61a493d54665ee43c40acc00bb5bcbabe723d48bcad9f9d6fb41d84a9ece392"
 )
 PINNED_C11_SO_SHA256 = (
-    "69d55a255ab7712668ab0eeb1d984f857ac25375c2fb83e1983dc58e98fc5987"
+    "6956079e35994dacbfe189d96153ae9a9c3914bf04d53e8e249666969866ec99"
 )
 MINI_CANARY_TASK_IDS: Tuple[str, ...] = ("sort_n8", "median_n9", "extrema_n10")
 
