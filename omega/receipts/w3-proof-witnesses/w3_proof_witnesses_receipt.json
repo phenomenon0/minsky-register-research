@@ -1,0 +1,122 @@
+{
+  "experiment_id": "W3-Primitive-III",
+  "title": "Ceiling 5.0 Primitive III: Backward Proof Obligations, 232 B OECP-2 Proof Witnesses & Unified C11 LlbEvidenceStore Authority",
+  "branch": "exp/omega-w3-proof-witnesses",
+  "base_commit": "9f9f670f7db027ae5da725ffdaac5e24f0f72326",
+  "continuation_v2_source_commit": "539f93f",
+  "verdict": "PASS",
+  "gpu_used": false,
+  "gpu_flops": 0,
+  "source_sha256": {
+    "llb_continuation.h": "5bc6a12dba0856ff5b08ed7021c1d43346f625deecf25b6c2dcec3297a8c5052",
+    "llb_proof_dag.h": "1e9d44f663c00f8fb5387d006cf26847e1f1fc5efcb46891579e7b337b794191",
+    "llb_evidence_exports.c": "f51beaa115d6a2140e1a77e515c80d1a85a30a81f1c78c94b0e5cd2edbcab549",
+    "test_proof_dag_witness.c": "2560cfa9e1652023a7a9c48999f0ab126fa7d664d4faee682d2d45a82df50508",
+    "c11_evidence_bridge.py": "b0cd59881cdf5c1ef0b64a5a692e7950a6003f1cc959c0d815af0e0b135fa67e",
+    "test_c11_bridge_parity.py": "59f98e4db4c90ab02a0051f2fbecff22a6386f011bbff0b9c919a873bc1a9efe"
+  },
+  "toolchain_and_sanitizer_gates": {
+    "clang_21_strict_wshorten_werror": "PASS (clang 21.1.8, 0 warnings)",
+    "gcc_15_strict_werror": "PASS (gcc 15.2.1, 0 warnings)",
+    "clang_21_asan_ubsan_lsan": "PASS (0 errors, 0 leaks)",
+    "full_llb_oecp2_co_compilation": "PASS (90/90 checks, 0 symbol collisions)",
+    "valgrind_leak_check_full": "PASS (0 errors, 0 leaks)",
+    "cppcheck_c11": "PASS (0 warnings)",
+    "c11_checks_passed": 90,
+    "c11_checks_failed": 0,
+    "python_ctypes_parity_tests_passed": 9,
+    "python_ctypes_parity_tests_failed": 0
+  },
+  "wire_envelope": {
+    "oecp2_opcode": 11,
+    "oecp2_header_bytes": 32,
+    "goal_cid_bytes": 32,
+    "world_cid_bytes": 32,
+    "checker_cid_bytes": 32,
+    "evidence_event_wire_bytes": 40,
+    "witness_payload_bytes": 64,
+    "witness_body_bytes": 48,
+    "witness_sha256_seal128_bytes": 16,
+    "total_wire_bytes": 232,
+    "warm_kv_baseline_bytes_astra_s14": 13819980,
+    "cold_folded_kv_baseline_bytes_astra_s14": 251747372,
+    "warm_kv_v2_receipt_wire_bytes": 13822036,
+    "cold_folded_kv_v2_receipt_wire_bytes": 251749428,
+    "compression_vs_warm_kv_x": 59568.8793,
+    "compression_vs_cold_folded_kv_x": 1085117.9828,
+    "compression_vs_warm_kv_v2_x": 59577.7414,
+    "compression_vs_cold_folded_kv_v2_x": 1085126.8448
+  },
+  "deterministic_obligation_checkers": [
+    {
+      "checker_id": 1,
+      "enum_name": "LLB_CHK_RECURRENCE_CERT",
+      "domain_tag": "llb.chk.recurrence_cert.v1",
+      "mechanism": "128-bit exact modular nonlinear recurrence + strictly ordered 6-tuple sum, sum-of-squares, and product symmetric invariants"
+    },
+    {
+      "checker_id": 2,
+      "enum_name": "LLB_CHK_PATCH_BUILD_TEST",
+      "domain_tag": "llb.chk.patch_build_test.v1",
+      "mechanism": "Pinned-world SHA-256 verification + CRC16 span check + I/O/shell/preprocessor token ban + C delimiter/quote balance + fork/execv /usr/bin/cc -std=c11 -Werror compile + native unit-test binary execution"
+    },
+    {
+      "checker_id": 3,
+      "enum_name": "LLB_CHK_COUNTEREXAMPLE_REFUTE",
+      "domain_tag": "llb.chk.counterexample_refute.v1",
+      "mechanism": "128-bit exact degree-3 polynomial evaluation verifying x* in [L,U]^3 and P(x*) != Q(x*) to discharge LLB_EV_MATH_REFUTATION"
+    }
+  ],
+  "dag_cost_and_lemma_reuse": {
+    "cycle_rejection_self_2hop_multihop": true,
+    "diamond_tree_cost_unshared": 9200,
+    "diamond_monolith_alternative_tree_cost": 7200,
+    "diamond_shared_work_before": 5200,
+    "diamond_shared_work_after": 1200,
+    "diamond_shared_work_saved_pct": 76.9231,
+    "society_initial_optimistic_cost": 1700,
+    "society_cost_after_conjecture_refutation": 6500,
+    "society_cost_after_worker_b_recurrence_lemma": 1500,
+    "single_lemma_reuse_work_saved_pct": 76.9231,
+    "society_cost_after_worker_b_patch_lemma": 300,
+    "two_lemma_cumulative_work_saved_pct": 95.3846
+  },
+  "adversarial_security": {
+    "single_bit_flips_tested": 1856,
+    "single_bit_flips_rejected": 1856,
+    "single_bit_tamper_rejection_pct": 100.0,
+    "evidence_store_unmutated_on_tamper": true,
+    "fake_print_self_assertions_tested": 100,
+    "fake_print_self_assertions_rejected": 100,
+    "live_af_unix_fake_print_rejects": 5,
+    "false_verified_support_count": 0,
+    "cross_goal_and_cross_world_replay_rejected": true,
+    "witness_id_ge_64_fail_closed": true
+  },
+  "heterogeneous_multiprocess_af_unix": {
+    "os_processes_forked": 3,
+    "transport": "AF_UNIX SOCK_STREAM",
+    "coordinator_model": "Gemma-4-26B-A4B-it",
+    "coordinator_model_cid": "b83c1faa50f08cbc03ef67c90c5a4640036d22ee5f59c6ff6ee58b032c4987fc",
+    "proposer_model": "Qwen3.5-9B",
+    "proposer_model_cid": "a46b7655474b0a29fd592f3daedaf443a0ecb810874c4018cc537953a1051838",
+    "refuter_model": "DeepSeek-R1-7B",
+    "refuter_model_cid": "167a609e14e90ab478a7503aaf4c8abff91267f873f899ebc2cce5feab32dd29",
+    "cross_model_valid_transfers": 1003,
+    "latency_trials": 1000,
+    "latency_min_us": 9.157,
+    "latency_p50_us": 11.692,
+    "latency_p95_us": 13.446,
+    "latency_p99_us": 17.242,
+    "latency_mean_us": 11.885,
+    "speedup_vs_warm_kv_migration_42932us_x": 3671.91
+  },
+  "python_c11_single_authority_bridge": {
+    "shared_library": "/tmp/minsky-omega-build/w3-proof-witnesses/libllb_evidence.so",
+    "conflicted_single_claim_returns_no_winner": true,
+    "direct_verified_support_escalation_blocked": true,
+    "cvrdt_100_permutation_byte_exact_convergence": true,
+    "partition_isolation_problem_world_epoch": true,
+    "atomic_capacity_exhaustion_untouched": true
+  }
+}
