@@ -108,11 +108,11 @@ int llb_c7_build_and_ingest_code_witness_232b(LlbEvidenceStore* dst_store,
 
   uint64_t claim_id = oecp2_get_u64_le(workspace_cid32);
   int is_full_pass = ((flags & 1u) != 0u && passed == total && returncode == 0);
-  int is_exec_err  = ((flags & (8u | 16u)) != 0u);
   uint32_t checker_kind = is_full_pass ? (uint32_t)LLB_CHK_PATCH_BUILD_TEST
                                        : (uint32_t)LLB_CHK_COUNTEREXAMPLE_REFUTE;
+  // OECP-2 232 B proof witness envelopes strictly carry VERIFIED_SUPPORT or MATH_REFUTATION;
+  // exact failure taxonomy (sanitizer/timeout/compile error) is sealed inside body[36..39] flags.
   uint32_t ev_kind = is_full_pass ? (uint32_t)LLB_EV_VERIFIED_SUPPORT
-                   : is_exec_err  ? (uint32_t)LLB_EV_EXEC_ERROR
                                   : (uint32_t)LLB_EV_MATH_REFUTATION;
 
   int rc = llb_pwit_build_232b_frame(&gcid, &wcid, checker_kind,

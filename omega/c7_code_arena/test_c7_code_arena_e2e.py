@@ -115,7 +115,15 @@ class TestC7CodeArenaE2E(unittest.TestCase):
                     timeout=False, compile_error=False, wall_sec=0.12, returncode=0,
                 )
                 self.assertEqual(len(w232), 232)
-                self.assertEqual(store.n_atoms, 1)
+                # Also verify refutation 232 B witnesses for compile error, timeout, and sanitizer failure!
+                for rid, wid, ce, to, se in ((43, 2, True, False, False), (44, 3, False, True, False), (45, 4, False, False, True)):
+                    wf = store.build_and_ingest_code_witness(
+                        ws_cid, request_id=rid, witness_id=wid, passed=0, total=6,
+                        public_ok=False, is_c11=True, sanitizer_error=se,
+                        timeout=to, compile_error=ce, wall_sec=0.05, returncode=1,
+                    )
+                    self.assertEqual(len(wf), 232)
+                self.assertEqual(store.n_atoms, 4)
                 ep, wcid, ccid, dbytes = coord.commit_files(
                     problem_cid=store.problem_cid, worker=1, lane=1,
                     tok_ids=[11, 22, 33, 44], terminal_next_token=99, rng_counter=1234,
