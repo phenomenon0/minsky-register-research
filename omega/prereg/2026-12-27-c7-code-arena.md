@@ -1,0 +1,74 @@
+# Pre-Registration: Path 1 Domain-Native Diverse Verifier Arena (`C7-CODE`)
+
+| Provenance Field | Frozen Value |
+|---|---|
+| Pre-Registration ID | `2026-12-27-c7-code-arena` |
+| Date Frozen (UTC) | `2026-12-27` (strictly prior to any live `C7-CODE` GPU model trial) |
+| Unified Engine Commit | `feat/minsky-omega-v2-unified` @ `841f968` (`eureka-minsky-omega`; base `eureka-minsky-register` untouched @ `cafba10`) |
+| Unified Session Binary SHA-256 | `e9ce5c23549bb9b9bba5f80460e146b9da4ff08693d94a568ea0eadc24bc5574` (`/tmp/minsky-omega-build/v2-unified/session_v2_unified`) |
+| Unified C11 2PC Bridge SHA-256 | `890fcd941a5e71a84fd79a8b9c65fe6f5c702256377ab62dadd8936e1890cf0d` (`libllb_c7_tx_e6ea679e7476.so`) |
+| Target Model (Zero Training) | `/mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf` (`17,090,276,672 B`; SHA-256 `87121467dee16160e5678be823187079784ccda8f20d3ad2f77a77739581a148`) |
+| Frozen 24-Task Manifest SHA-256 | `f7ee99b39922be32aa6f167635a582bc0ddddab616cb3c3640498f32322738ce` |
+| Disjoint Hidden Suite SHA-256 | `b9a8b83c1ff9c0770f9a134acd10fd72ab67577bbe1af5cae586ede9835905a7` |
+| Target Hardware | Single NVIDIA GeForce RTX 3090 (`sm_86`, 24 GiB VRAM) + AMD Ryzen 7 7700X |
+
+---
+
+## 1. Objective and Zero-Trial Commitment
+
+This experiment tests Path 1 of the Minsky-Omega v2 roadmap: whether the unified Minsky-Omega inference and transactional execution stack (`G4SuffixBatch`, `G4AgencyBank`, repulsive MoE router censors, `LlbWorldStm`, `LlbOmegaTx`, and `232 B` `OECP-2` code-test witnesses) raises real software engineering solve rates on stock, untrained `Gemma-4 26B-A4B-it` under matched compute and wall-clock budgets.
+
+Zero live GPU inference calls have been run on any `C7-CODE` task at the moment this document is frozen. All 24 starter repositories, reference fixes, public test drivers, disjoint hidden test drivers, patch-grammar rules, three-arm configurations, dual compute budgets, and Verdict Gates v2 classification thresholds are locked below before execution.
+
+---
+
+## 2. Diverse 24-Task Benchmark Suite (6 Engineering Domains)
+
+The suite contains 24 self-contained C11 and Python engineering tasks spanning six distinct domains (4 tasks per domain). Every task includes a buggy starter workspace, a hidden reference fix verified solely during offline self-test (`test_c7_code_arena_e2e.py`), a public test harness providing structured failure diagnostics during search, and a strictly disjoint hidden test suite executed offline (`--grade-only`) after search finishes.
+
+| Domain | Tasks (Canary Marked `*`) | Language | Core Bug & Verification Surface |
+|---|---|---|---|
+| `c11_mem` | `c11_mem_tlv_parser`*, `c11_mem_utf8_validate`, `c11_mem_ringbuf`, `c11_mem_arena_alloc` | C11 | Integer overflow, heap OOB, UTF-8 overlong/surrogate rejection, wrap-around, power-of-2 alignment under ASan/UBSan |
+| `c11_algo` | `c11_algo_robin_hood_ht`*, `c11_algo_segtree_lazy`, `c11_algo_kmp_multi`, `c11_algo_spsc_queue` | C11 | Backward-shift deletion, lazy range propagation, `O(N+M)` KMP vs quadratic timeout, `uint32_t` wrap-around queue |
+| `py_algo` | `py_algo_regex_nfa`*, `py_algo_interval_set`, `py_algo_expr_eval`, `py_algo_topo_dag` | Python | Linear-time Thompson NFA (no ReDoS), half-open interval algebra, Pratt precedence & unary/right-assoc, Kahn topo sort |
+| `py_proto` | `py_proto_http_chunked`*, `py_proto_cron_next`, `py_proto_semver_range`, `py_proto_csv_stream` | Python | Byte-at-a-time HTTP/1.1 chunked state machine, century leap-year cron, SemVer 2.0 prerelease/tilde/caret, RFC 4180 CSV |
+| `num_bit` | `num_bit_f16_rtne`*, `num_bit_shewchuk_stats`, `num_bit_crc32c_gf2`, `num_bit_bigint_modexp` | C11 & Python | IEEE-754 binary16 round-to-nearest-even subnormals, exact Shewchuk summation, GF(2) CRC32C combine, 64-bit `mulmod`/`invmod` |
+| `multi_file` | `multi_c11_kv_wal`*, `multi_py_mvcc_txn`, `multi_c11_http_router`, `multi_py_build_dag` | C11 & Python | Cross-file coupled WAL/KV checksums, MVCC snapshot/write-skew locks, HTTP trie memory/specificity, build DAG critical path |
+
+Offline pre-GPU verification (`test_c7_code_arena_e2e.py`) confirmed 24/24 starter workspaces compile or parse cleanly (`0` warnings) and fail public tests, and 24/24 reference fixes pass 100% of public and disjoint hidden tests (`gcc -O3 -Wall -Wextra -Werror` and `clang-21 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all` on all C11 tasks; `python3 -I -B` on all Python tasks).
+
+---
+
+## 3. Patch Grammar, C11 Execution, and Anti-Gaming Controls
+
+1. **Bounded Surgical Patch Grammar:** All arms emit identical `FILE <relpath>` + `<<<<<<< SEARCH / ======= / >>>>>>> REPLACE` (or `FULL_FILE <relpath> ... <<<<<<< END_FILE`) blocks terminated by `\nEND`. The parser fails closed on truncated outputs, path traversal, edits to non-starter or test files, ambiguous search matches (`count != 1`), trailing prose, and no-op edits.
+2. **In-Search Public Verifier:** Candidate patches run in isolated `/tmp` directories (`clang-21` ASan/UBSan for C11; `python3 -I -B` for Python). Search maximizes `public_passed` and stops early as soon as `public_passed == public_test_count` (verified zero errors).
+3. **Offline Disjoint Hidden Grader:** Hidden test files are never loaded or referenced during GPU search. Phase-2 hidden grading runs `gcc -O3 -Wall -Wextra -Werror` and `clang-21` ASan/UBSan on every C11 final workspace and `python3 -I -B` on every Python final workspace. A task is scored `solved = True` if and only if BOTH public and hidden suites pass 100% (both compilers for C11).
+4. **Serial Control Fairness Fix:** `format_feedback_turn` tracks whether the previous serial turn ended on `<turn|>` (`finish == "stop"`) and never emits a duplicate `<turn|><turn|>` delimiter, preventing the premature serial EOS truncation observed in `C6-ARENA`.
+
+---
+
+## 4. Three-Arm Design, Calibration Canary, and Dual Matched Budgets
+
+All arms share `/mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf`, `ctx_cap = 12,288`, `--fold`, `T = 0.7`, identical prompt wording, identical patch parser, and identical public verifier:
+
+1. **Arm 0 (`arm0_flat`, `B = 1`, `D = 256`):** Serial single-lane iterative refinement with monotonic workspace ratcheting and structured test-failure feedback.
+2. **Arm 1 (`arm1_bon`, `B = 4`, `D = 256`):** Parallel Best-of-4 independent proposals from the starter workspace (`alpha = 0.0`, no agency bank, no repulsive censors, no cross-round workspace ratchet).
+3. **Arm 2 (`arm2_omega`, `B = 4`, `D = 256`):** Unified Minsky-Omega stack with `G4SuffixBatch`, `G4AgencyBank` (`hadamard`, `alpha = 0.35`, `seed = 0x51600727`), repulsive MoE router censors (`eta = 4.0`, `max_abs = 2.0`, `capture_rlog_step = 4`), monotonic workspace ratcheting, real C11 `232 B` `OECP-2` code-test witnesses (`C7EvidenceStore`), and real multi-file C11 `LlbWorldStm` + `LlbOmegaTx` 2PC commits verified on `PROMOTE_LANE` by `session_v2_unified --transactional`.
+
+### 4.1 Two-Stage Execution & Horizon Amendment Rule
+
+1. **Stage 1 (6-Task Diverse Calibration Canary — `CANARY_DIAGNOSTIC` only):** Run the 6 canary tasks (1 per domain) across all 3 arms under Campaign T (`4,096` physical decode rows/task) and Campaign W (`30.0 s`/task) to measure base coding solve rate, patch-syntax error rate, and truncation rate.
+2. **Pre-Declared Horizon Switch Rule:** If Stage-1 canary truncation (`finish == "length"`) exceeds 15% across arms on `D = 256`, the full 24-task showdown switches uniformly across all 3 arms to `D = 512` (`arm0_flat_d512: B=1, D=512`; `arm1_bon_b2: B=2, D=512`; `arm2_omega_b2: B=2, D=512`, keeping `B * D = 1,024` within SWA slack at `0 B` added KV) via a dated SHA-256 amendment before any non-canary task runs.
+3. **Stage 2 (Full 24-Task Dual-Campaign Showdown):** Evaluated strictly by `omega/c7_code_arena/judge_code.py` under Verdict Gates v2 (`B = 4,000` paired bootstrap resamples, `seed = 20261016`, task-level and 6-domain cluster CI90, exact 1-sided/2-sided McNemar, hidden-grounded gain `G_i`, and right-censored effort ratios).
+
+---
+
+## 5. Verdict Gates v2 Classification Criteria (Full 24-Task Stage 2)
+
+- **`PASS_POWER`:** In BOTH Campaign T (`4,096` physical rows/task) and Campaign W (`30.0 s`/task), `arm2_omega` achieves strictly positive paired solve-rate or hidden-grounded gain superiority (`CI90` lower bound `> 0`) against BOTH `arm0_flat` and `arm1_bon`, with zero structural or meter-reconciliation errors and zero regression on hidden pass integrity.
+- **`PASS_EFFICIENCY`:** Solve rate is non-inferior (`CI90` lower bound `>= -0.05`, no significant loss) while right-censored effort or cohort cost-per-solve drops by at least 25% (`ratio CI90` upper bound `<= 0.75`) in both campaigns.
+- **`PASS_SILICON_ONLY`:** `arm2_omega` beats `arm0_flat` on wall-clock Campaign W via batch throughput but does not separate from `arm1_bon` or `arm0_flat` on equal-row Campaign T.
+- **`UNRESOLVED`:** Near-tie or single-task flip noise (`CI90` straddles zero without catastrophic regression).
+- **`KILL_POLICY`:** `arm2_omega` regresses significantly below `arm0_flat` or `arm1_bon` (`CI90` upper bound `< 0`).
+- **`INVALID`:** Any provenance, manifest/hidden hash, STATS meter reconciliation, C11 dual-compiler hidden check, `232 B` witness, or `LlbOmegaTx` artifact verification failure.
