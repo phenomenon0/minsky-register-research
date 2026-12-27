@@ -1,0 +1,6 @@
+{
+  "verdict": "INVALID",
+  "invalid_reasons": [
+    "arm2_omega:extrema_n10: arm2_omega missing checked 232B witnesses"
+  ]
+}
