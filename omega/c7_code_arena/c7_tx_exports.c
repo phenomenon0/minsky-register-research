@@ -213,8 +213,15 @@ int llb_c7_omega_tx_commit_files(LlbOmegaCoordinator* c,
       n_files == 0u || !file_paths || !file_datas || !file_lens || !wire232) {
     return LLB_TX_ERR_ARG;
   }
+#ifdef LLB_OMEGA_TX_DEFAULT_BRANCH_TOKENS
+  if (n_toks > c->branch_token_cap) return LLB_TX_ERR_CAPACITY;
+  if (c->kv_len > c->history_token_cap || n_toks > c->history_token_cap - c->kv_len) {
+    return LLB_TX_ERR_CAPACITY;
+  }
+#else
   uint32_t rem_cap = (c->kv_len < LLB_OMEGA_TX_MAX_TOKENS) ? (LLB_OMEGA_TX_MAX_TOKENS - c->kv_len) : 0u;
   if (n_toks > rem_cap) return LLB_TX_ERR_CAPACITY;
+#endif
 
   // Fail-closed 232 B OECP-2 envelope integrity + request_id verification before 2PC!
   LlbProofWitnessEnvelope env;

@@ -89,10 +89,16 @@ ARM_CONFIGS: Dict[str, CodeArmConfig] = {
     "arm0_flat_d1792": CodeArmConfig("arm0_flat_d1792", 1, 1792, 0.7, True,  True,  False, False, True,  False, False, 0.0),
     "arm1_bon_d1792":  CodeArmConfig("arm1_bon_d1792",  4, 1792, 0.7, False, False, False, False, False, False, False, 0.0),
     "arm2_omega_d1792":CodeArmConfig("arm2_omega_d1792",4, 1792, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
-    # Unbounded-horizon trio (B=4, D=2048 with O(B*W) per-lane circular SWA rings)
+    # Unbounded-horizon trios (Engine V2.1 --unbounded-swa 4 --ctx 24576)
     "arm0_flat_d2048": CodeArmConfig("arm0_flat_d2048", 1, 2048, 0.7, True,  True,  False, False, True,  False, False, 0.0),
     "arm1_bon_d2048":  CodeArmConfig("arm1_bon_d2048",  4, 2048, 0.7, False, False, False, False, False, False, False, 0.0),
     "arm2_omega_d2048":CodeArmConfig("arm2_omega_d2048",4, 2048, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
+    "arm0_flat_d3072": CodeArmConfig("arm0_flat_d3072", 1, 3072, 0.7, True,  True,  False, False, True,  False, False, 0.0),
+    "arm1_bon_d3072":  CodeArmConfig("arm1_bon_d3072",  4, 3072, 0.7, False, False, False, False, False, False, False, 0.0),
+    "arm2_omega_d3072":CodeArmConfig("arm2_omega_d3072",4, 3072, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
+    "arm0_flat_d4096": CodeArmConfig("arm0_flat_d4096", 1, 4096, 0.7, True,  True,  False, False, True,  False, False, 0.0),
+    "arm1_bon_d4096":  CodeArmConfig("arm1_bon_d4096",  4, 4096, 0.7, False, False, False, False, False, False, False, 0.0),
+    "arm2_omega_d4096":CodeArmConfig("arm2_omega_d4096",4, 4096, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
     # Legacy B=2 D=512 trio (fits default --swa-cap 2048)
     "arm1_bon_b2":     CodeArmConfig("arm1_bon_b2",     2, 512, 0.7, False, False, False, False, False, False, False, 0.0),
     "arm2_omega_b2":   CodeArmConfig("arm2_omega_b2",   2, 512, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
@@ -111,7 +117,7 @@ def format_initial_prompt(
 ) -> str:
     file_blocks = []
     for fname, content in sorted(cur_files.items()):
-        file_blocks.append(f"=== FILE: {fname} ===\n{content.rstrip()}\n=== END FILE ===")
+        file_blocks.append(f"=== FILE {fname} ===\n{content.rstrip()}\n=== END FILE ===")
     files_txt = "\n\n".join(file_blocks)
     fb_txt = "\n".join(feedback[-4:]) if feedback else "None yet."
     editable_list = ", ".join(sorted(cur_files.keys()))
@@ -394,6 +400,8 @@ def run_task_arm(
 
     t_start = time.monotonic()
     client.reset(max_decode_tokens=(budget_rows if campaign == "T" else 0))
+    init_stats = client.stats()
+    ctx_cap_live = int(init_stats.get("ctx_cap", CTX_CAP))
     if arm.use_agency:
         client.set_agency_bank("hadamard", B=arm.B, alpha=arm.alpha, seed=DEFAULT_BANK_SEED)
     else:
@@ -504,6 +512,9 @@ def run_task_arm(
             if campaign == "T" and rem_rows < arm.B:
                 break
             cur_D = min(arm.D, rem_rows // arm.B) if campaign == "T" else arm.D
+            # Astra A1 forensic fix: avoid launching artificially shortened final rounds that always truncate!
+            if campaign == "T" and arm.D >= 1024 and cur_D < min(arm.D, 1024):
+                break
             if cur_D < 1:
                 break
 
@@ -542,7 +553,7 @@ def run_task_arm(
                 pending_feedback_turn = None
             elif pending_feedback_turn is not None:
                 ct = client.count_tokens(pending_feedback_turn, reset=False)
-                if cur_pos + int(ct["tokens"]) + arm.B * cur_D <= CTX_CAP:
+                if cur_pos + int(ct["tokens"]) + arm.B * cur_D <= ctx_cap_live:
                     pr_r = client.prefill(pending_feedback_turn, reset=False)
                     prefill_toks += int(pr_r["tokens"])
                     cur_pos = int(pr_r["pos"])
@@ -552,7 +563,7 @@ def run_task_arm(
                     prefill_toks += int(pr_r["tokens"])
                     cur_pos = int(pr_r["pos"])
                 pending_feedback_turn = None
-            elif cur_pos + arm.B * cur_D > CTX_CAP:
+            elif cur_pos + arm.B * cur_D > ctx_cap_live:
                 fb_send = feedback if arm.use_cex_feedback else []
                 pr_r = client.prefill(format_initial_prompt(task, base_files, base_ver, fb_send), reset=True)
                 prefill_toks += int(pr_r["tokens"])
@@ -612,8 +623,7 @@ def run_task_arm(
                     patch_errors += 1
                     _ingest_exec_err(lane)
                     round_diag_msgs.append(f"Patch syntax error: {ev['error']}")
-                    if first_repulsive_lane is None and lane >= 1 and cap_step is not None and ev["acc_len"] > cap_step:
-                        first_repulsive_lane = lane
+                    # Astra A1 forensic fix: NEVER fire repulsive MoE censors on syntax/truncation errors!
                     attempts.append({
                         "round": rounds, "req_id": req_id, "lane": lane, "finish": ev["finish"],
                         "patch_ok": False, "error": ev["error"], "phys_rows": phys_rows,
@@ -644,7 +654,9 @@ def run_task_arm(
                     else:
                         seen_failed_sigs.add(vr.fail_signature)
                     round_diag_msgs.append(f"PASS {vr.passed}/{vr.total}: {vr.diagnostic}")
-                    if first_repulsive_lane is None and lane >= 1 and cap_step is not None and ev["acc_len"] > cap_step:
+                    # Astra A1 forensic fix: trigger repulsive censors strictly on verified public test failures!
+                    if (first_repulsive_lane is None and lane >= 1 and cap_step is not None
+                            and ev["acc_len"] > cap_step and not vr.compile_error and not vr.timeout):
                         first_repulsive_lane = lane
 
                 # Rank by: (1) full public pass first, (2) highest public passed count, (3) lowest lane index

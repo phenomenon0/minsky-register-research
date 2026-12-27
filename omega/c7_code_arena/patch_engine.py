@@ -51,8 +51,8 @@ class PatchResult:
     error: str = ""
 
 
-_FILE_RE = re.compile(r"^FILE\s+([^\s]+)\s*$")
-_FULL_FILE_RE = re.compile(r"^FULL_FILE\s+([^\s]+)\s*$")
+_FILE_RE = re.compile(r"^FILE:?\s+([^\s]+)\s*$")
+_FULL_FILE_RE = re.compile(r"^FULL_FILE:?\s+([^\s]+)\s*$")
 
 
 def workspace_digest(files: Mapping[str, str]) -> str:
