@@ -89,14 +89,16 @@ class ArmConfig:
 
 
 ARM_CONFIGS: Dict[str, ArmConfig] = {
-    "arm0_flat":  ArmConfig("arm0_flat",  1, 128, 0.7, True,  True,  False, False, True,  False, False, 0.0),
-    "arm1_bon":   ArmConfig("arm1_bon",   8, 128, 0.7, False, False, False, False, False, False, False, 0.0),
-    "arm2_omega": ArmConfig("arm2_omega", 8, 128, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
-    "a2_r":       ArmConfig("a2_r",       8, 128, 0.7, False, True,  False, False, True,  True,  True,  0.0),
-    "a2_h":       ArmConfig("a2_h",       8, 128, 0.7, False, True,  True,  False, True,  True,  True,  0.35),
-    "a2_g":       ArmConfig("a2_g",       8, 128, 0.0, False, True,  True,  True,  True,  True,  True,  0.35),
-    "a2_e":       ArmConfig("a2_e",       8, 128, 0.7, False, True,  True,  True,  False, True,  True,  0.35),
-    "a2_t":       ArmConfig("a2_t",       8, 128, 0.7, False, True,  True,  True,  True,  True,  False, 0.35),
+    # Amendment A2 (2026-12-27T01:02:00Z): uniform D=256 horizon (B*D=1024 <= SWA slack, 0 B added KV)
+    "arm0_flat":  ArmConfig("arm0_flat",  1, 256, 0.7, True,  True,  False, False, True,  False, False, 0.0),
+    "arm1_bon":   ArmConfig("arm1_bon",   4, 256, 0.7, False, False, False, False, False, False, False, 0.0),
+    "arm2_omega": ArmConfig("arm2_omega", 4, 256, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
+    "a2_r":       ArmConfig("a2_r",       4, 256, 0.7, False, True,  False, False, True,  True,  True,  0.0),
+    "a2_h":       ArmConfig("a2_h",       4, 256, 0.7, False, True,  True,  False, True,  True,  True,  0.35),
+    "a2_g":       ArmConfig("a2_g",       4, 256, 0.0, False, True,  True,  True,  True,  True,  True,  0.35),
+    "a2_e":       ArmConfig("a2_e",       4, 256, 0.7, False, True,  True,  True,  False, True,  True,  0.35),
+    "a2_t":       ArmConfig("a2_t",       4, 256, 0.7, False, True,  True,  True,  True,  True,  False, 0.35),
+    "a2_b8":      ArmConfig("a2_b8",      8, 128, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
     "a2_b4":      ArmConfig("a2_b4",      4, 256, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
 }
 
@@ -104,14 +106,21 @@ ARM_CONFIGS: Dict[str, ArmConfig] = {
 def format_gemma4_initial_prompt(task: ArenaTask, cur_net: Tuple[Comparator, ...], feedback: Sequence[str]) -> str:
     ranks_s = ",".join(str(r) for r in task.ranks)
     fb_block = "\n".join(feedback[-4:]) if feedback else "None yet."
+    max_hex = format(task.width - 1, "x")
     body = (
         f"Optimize a {task.width}-wire comparator network for '{task.family}' "
         f"(ascending output ranks: {ranks_s}).\n"
-        f"Current verified network ({len(cur_net)} comps, target <= {task.target_cost}):\n"
+        f"Current verified network ({len(cur_net)} comps, 0-indexed 0..{len(cur_net) - 1}, target <= {task.target_cost}):\n"
         f"{encode_network_hex(cur_net)}\n"
         f"Recent feedback:\n{fb_block}\n"
-        "Respond ONLY with <=8 edit commands (DELETE a b | REPLACE a b <hex> | "
-        "INSERT pos <hex> | FULL <hex>) ending with END on the final line."
+        "Output ONLY <=8 edit commands then END on the final line (NO prose, NO markdown fences).\n"
+        f"Syntax: each comparator is two lowercase hex wires ij (0 <= i < j <= {max_hex}); "
+        "a b are 0-based comparator slice indices [a, b).\n"
+        "Commands: DELETE a b | REPLACE a b <hex> | INSERT pos <hex> | FULL <hex>\n"
+        "Example reply:\n"
+        "DELETE 0 2\n"
+        "REPLACE 4 6 0213\n"
+        "END"
     )
     return f"<bos><|turn>user\n{body}<turn|>\n<|turn>model\n<|channel>thought\n<channel|>"
 
@@ -119,9 +128,10 @@ def format_gemma4_initial_prompt(task: ArenaTask, cur_net: Tuple[Comparator, ...
 def format_gemma4_feedback_turn(cur_net: Tuple[Comparator, ...], target_cost: int, msg: str) -> str:
     body = (
         f"Update: {msg}\n"
-        f"Current verified network ({len(cur_net)} comps, target <= {target_cost}):\n"
+        f"Current verified network ({len(cur_net)} comps, 0-indexed 0..{len(cur_net) - 1}, target <= {target_cost}):\n"
         f"{encode_network_hex(cur_net)}\n"
-        "Propose <=8 edit commands ending with END on the final line."
+        "Output ONLY <=8 edit commands (DELETE a b | REPLACE a b <hex> | INSERT pos <hex> | FULL <hex>) "
+        "followed by END on the final line. No prose, no markdown fences."
     )
     return f"<turn|>\n<|turn>user\n{body}<turn|>\n<|turn>model\n<|channel>thought\n<channel|>"
 

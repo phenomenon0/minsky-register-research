@@ -599,7 +599,7 @@ class TestC6ArenaE2E(unittest.TestCase):
                         t0, arena_run.ARM_CONFIGS[arm_name], "W", 20261016, pool,
                     )
             self.assertEqual(row["final_cost"], 19, arm_name)
-            self.assertEqual(row["first_solve_rows"], 48, arm_name)
+            self.assertEqual(row["first_solve_rows"], 6 * arena_run.ARM_CONFIGS[arm_name].B, arm_name)
             self.assertEqual(row["first_solve_sec"], 23.999, arm_name)
             self.assertGreaterEqual(row["wall_sec"], row["first_solve_sec"], arm_name)
 
