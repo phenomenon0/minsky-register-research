@@ -10,6 +10,7 @@
 | Target Model | `/mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf` (17,090,276,672 B; full-file SHA-256 `87121467dee16160e5678be823187079784ccda8f20d3ad2f77a77739581a148`) |
 | Hidden Non-Binary Suite SHA-256 | `020d58e3a4da6cb74349213ce2e655b3a2660f2bbbf9f34dfc4f7a0115b7293b` (`4,108` disjoint non-binary `uint16_t` vectors/task, `82,160` total) |
 | Amendment A1 (Pre-GPU Repulsive & Wire Freeze) | Appended `2026-12-26T17:35:00Z` (`0` model trials run; freezes `capture_rlog_step = 4`, failed-lane selection rule, hidden-suite SHA-256, and commit-before-promote order over base `sha256: 99b99155b815321cd76ee97c5e3be5bd7ea147e91dd3c10ea50f07597a3a7edb`) |
+| Amendment A2 (Uniform `D = 256` Horizon & Syntax Spec) | Appended `2026-12-27T01:02:00Z` (`0` scored 20-task trials run; motivated by `DEV_SMOKE_ONLY` mini-canary `D = 128` truncation; sets uniform `D = 256` [`B = 1` serial, `B = 4` parallel = `1,024` SWA slack] and identical zero-hint grammar example across all 3 arms over A1 `sha256: f61a493d54665ee43c40acc00bb5bcbabe723d48bcad9f9d6fb41d84a9ece392`) |
 | Target Hardware | Single NVIDIA GeForce RTX 3090 (`sm_86`, 24 GiB VRAM) + AMD Ryzen 7 7700X (8 verification workers) |
 
 ---
@@ -150,6 +151,19 @@ This amendment is appended strictly prior to any `C6-ARENA` GPU or model executi
 2. **Frozen Router-Logit Capture Checkpoint (`CAPTURE_RLOG_STEP = 4`):** On every parallel batch arm with `use_repulsive == True` and requested burst depth `cur_D > 1`, `GENERATE_BATCH` passes 0-indexed `capture_rlog_step = min(4, cur_D - 1)`, and `SET_AGENCY_BANK("repulsive")` validates both `batch_id` and matching stored `capture_step`.
 3. **Deterministic Failed-Lane Selection Rule (`first_repulsive_lane`):** Repulsive bias compilation executes only on batch rounds where zero valid Knuth 0-1 proposals passed (`best_round is None`). Unbiased reference Lane `0` (`base_lane = 0`) must have decoded past `cap_step` (`accepted_length[0] > cap_step`). Candidate failure lanes are steered lanes `lane in {1, ..., B - 1}` that parsed cleanly (`parse_ok == True`, excluding `LLB_EV_EXEC_ERROR`), failed the Knuth 0-1 oracle (`oracle.ok == False`), and decoded past `cap_step` (`accepted_length[lane] > cap_step`). When multiple steered lanes qualify, `first_repulsive_lane` selects the **lowest lane index** in `{1, ..., B - 1}` and updates `policy_id = first_repulsive_lane` with `base_lane = 0`, `eta = 4.0`, `max_abs = 2.0`, and `lane_policies = [-1, 1, 2, ..., B - 1]`.
 4. **Authoritative Commit-Before-Promote Order:** On strictly improving Arm 2 rounds (`c_cost < len(incumbent)`), the authoritative C11 `LlbOmegaTx` transaction commits durably to disk first and retains durable commit artifacts on disk. `PROMOTE_LANE` then authenticates against `{tx_dir, tx_id = commit_cid_hex}` and verifies `accepted_prefix == w_len` before evaluating Campaign W's `24.000 s` post-commit deadline.
+
+---
+
+## 7. Amendment A2: Uniform `D = 256` Edit Horizon (`B = 4` Parallel) and Unambiguous Syntax Contract (`2026-12-27T01:02:00Z`)
+
+This amendment is appended strictly prior to any scored 20-task `C6-ARENA` execution (`0` scored 20-task trials run; triggered by the `DEV_SMOKE_ONLY` 3-task mini-canary receipt `omega/receipts/c6-arena/mini-canary/SUMMARY.md`, where `D = 128` bursts combined with an underspecified grammar prompt caused `0/153` parsed serial attempts on `Arm 0`, `3/224` on `Arm 1`, and `0` parses on `extrema_n10` across all arms). Zero changes are made to the 20 tasks, binary solve targets, budgets (`4,096` rows / `24.000 s`), public/hidden oracles, or Verdict Gates v2 thresholds:
+
+1. **Uniform `D = 256` Proposal Horizon (`0 B` Added KV):** Following Section 2.1 Item 4, all primary arms and causal ablations move uniformly to `D = 256` tokens per proposal:
+   - `arm0_flat`: `B = 1`, `D = 256`, `T = 0.7`.
+   - `arm1_bon`: `B = 4`, `D = 256`, `T = 0.7` (`B * D = 1,024 <= C - W = 1,024` SWA ring slack; `0 B` added KV; `1,024` physical rows/burst).
+   - `arm2_omega` and ablations `a2_r`, `a2_h`, `a2_g`, `a2_e`, `a2_t`: `B = 4`, `D = 256` (Lane `0` unbiased; Lanes `1..3` orthogonal `G4AgencyBank` policies at `alpha = 0.35`).
+   - Legacy `B = 8`, `D = 128` width is preserved as comparison ablation `a2_b8` (replacing `a2_b4`).
+2. **Uniform Zero-Hint Grammar Specification (Identical Across All Arms):** Both `format_gemma4_initial_prompt` and `format_gemma4_feedback_turn` state the exact 0-based comparator-index slice syntax (`[a, b)`), lowercase hex wire-pair encoding (`ij` with `0 <= i < j < width`), prohibition of prose or markdown fences, and one generic 2-line syntax example (`DELETE 0 2` / `REPLACE 4 6 0213` / `END`) containing zero algorithmic or Batcher hints.
 
 ---
 
