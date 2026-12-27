@@ -72,3 +72,18 @@ All arms share `/mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf`, `ctx_ca
 - **`UNRESOLVED`:** Near-tie or single-task flip noise (`CI90` straddles zero without catastrophic regression).
 - **`KILL_POLICY`:** `arm2_omega` regresses significantly below `arm0_flat` or `arm1_bon` (`CI90` upper bound `< 0`).
 - **`INVALID`:** Any provenance, manifest/hidden hash, STATS meter reconciliation, C11 dual-compiler hidden check, `232 B` witness, or `LlbOmegaTx` artifact verification failure.
+
+---
+
+## 6. Amendment A1 (`2026-12-27T03:45:00Z` — Calibrated `D = 1,792` Horizon & Budget Scaling)
+
+- **Base Preregistration SHA-256:** `250a92a4fa12a0007450b1f2e08f694cdb3f40c67d1dc2948730c33e5adce1e2`
+- **Triggering Calibration Evidence (`0` scored multi-arm runs completed):**
+  1. Initial `arm0_flat` Campaign T canary run at `D = 256` hit **`96/96` (`100.0%`) truncation (`finish == "length"`)**, exceeding the preregistered `15%` horizon-switch trigger in Section 4.1.
+  2. Follow-up 3-task `D = 1,024` diagnostic probe (`task-1643`) confirmed stock `Gemma-4 26B` one-shot solved `c11_mem_tlv_parser` (`PASS 6/6` under `clang-21` ASan/UBSan in `834` tokens), while `py_proto_http_chunked` and `num_bit_f16_rtne` emitted valid `SEARCH/REPLACE` patches truncated ~15 lines short at `1,024` tokens (~1,200–1,400 tokens needed).
+- **Uniform Pre-Scored Amendment (Applied Identically Across All 3 Arms):**
+  1. **Horizon & SWA Geometry:** All three arms switch uniformly to **`D = 1,792`** using `--swa-cap 8192` (`C - W = 7,168` suffix slots; `arm0_flat_d1792: B=1, D=1792`; `arm1_bon_d1792: B=4, D=1792`; `arm2_omega_d1792: B=4, D=1792`; `B * D = 7,168 <= 7,168`; `LLB_OMEGA_TX_MAX_TOKENS = 2048u`).
+  2. **Matched Dual Budgets:** Scaled to accommodate multiple complete `1,792`-token rounds across all 3 arms:
+     - **Campaign T:** `16,384` physical decode rows per task (reconciled against server `STATS`).
+     - **Campaign W:** `60.0 s` end-to-end monotonic wall-clock per task.
+  3. **Prompt Grammar Parity:** Prompt instructions list both `SEARCH/REPLACE` and `FULL_FILE` formats identically across all 3 arms (still zero task hints, zero hidden test exposure, identical fail-closed parser).

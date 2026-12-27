@@ -49,8 +49,14 @@ BOOTSTRAP_SEED = 20261016
 DEFAULT_CENSOR_T_ROWS = 4096.0
 DEFAULT_CENSOR_W_SEC = 30.0
 DEFAULT_ARM_TRIO: Tuple[str, str, str] = ("arm0_flat", "arm1_bon", "arm2_omega")
-DURABLE_TX_ARMS = frozenset({"arm2_omega", "arm2_omega_b2", "a2_r", "a2_h"})
-WITNESS_232B_ARMS = frozenset({"arm2_omega", "arm2_omega_b2", "a2_r", "a2_h", "a2_t"})
+DURABLE_TX_ARMS = frozenset({
+    "arm2_omega", "arm2_omega_b2", "arm2_omega_d512", "arm2_omega_d1024",
+    "arm2_omega_d1792", "arm2_omega_d2048", "a2_r", "a2_h",
+})
+WITNESS_232B_ARMS = frozenset({
+    "arm2_omega", "arm2_omega_b2", "arm2_omega_d512", "arm2_omega_d1024",
+    "arm2_omega_d1792", "arm2_omega_d2048", "a2_r", "a2_h", "a2_t",
+})
 
 
 def _is_strict_int(v: Any) -> bool:

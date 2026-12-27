@@ -73,12 +73,27 @@ class CodeArmConfig:
 
 
 ARM_CONFIGS: Dict[str, CodeArmConfig] = {
-    # Primary matched-horizon trio (B*D <= 1024 SWA slack, 0 B added KV)
+    # Primary matched-horizon trio (B*D <= 1024 default SWA cap=2048)
     "arm0_flat":       CodeArmConfig("arm0_flat",       1, 256, 0.7, True,  True,  False, False, True,  False, False, 0.0),
     "arm1_bon":        CodeArmConfig("arm1_bon",        4, 256, 0.7, False, False, False, False, False, False, False, 0.0),
     "arm2_omega":      CodeArmConfig("arm2_omega",      4, 256, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
-    # Long-patch trio (B*D = 1024, D=512 for multi-file or larger surgical edits)
+    # 2x edit horizon trio (B=4, D=512 with --swa-cap 4096; B*D=2048 <= 3072 slack)
     "arm0_flat_d512":  CodeArmConfig("arm0_flat_d512",  1, 512, 0.7, True,  True,  False, False, True,  False, False, 0.0),
+    "arm1_bon_d512":   CodeArmConfig("arm1_bon_d512",   4, 512, 0.7, False, False, False, False, False, False, False, 0.0),
+    "arm2_omega_d512": CodeArmConfig("arm2_omega_d512", 4, 512, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
+    # 4x edit horizon trio (B=4, D=1024 with --swa-cap 8192; B*D=4096 <= 7168 slack)
+    "arm0_flat_d1024": CodeArmConfig("arm0_flat_d1024", 1, 1024, 0.7, True,  True,  False, False, True,  False, False, 0.0),
+    "arm1_bon_d1024":  CodeArmConfig("arm1_bon_d1024",  4, 1024, 0.7, False, False, False, False, False, False, False, 0.0),
+    "arm2_omega_d1024":CodeArmConfig("arm2_omega_d1024",4, 1024, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
+    # Amendment A1 matched trio (B=4, D=1792 with --swa-cap 8192; B*D=7168 == C-W slack)
+    "arm0_flat_d1792": CodeArmConfig("arm0_flat_d1792", 1, 1792, 0.7, True,  True,  False, False, True,  False, False, 0.0),
+    "arm1_bon_d1792":  CodeArmConfig("arm1_bon_d1792",  4, 1792, 0.7, False, False, False, False, False, False, False, 0.0),
+    "arm2_omega_d1792":CodeArmConfig("arm2_omega_d1792",4, 1792, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
+    # Unbounded-horizon trio (B=4, D=2048 with O(B*W) per-lane circular SWA rings)
+    "arm0_flat_d2048": CodeArmConfig("arm0_flat_d2048", 1, 2048, 0.7, True,  True,  False, False, True,  False, False, 0.0),
+    "arm1_bon_d2048":  CodeArmConfig("arm1_bon_d2048",  4, 2048, 0.7, False, False, False, False, False, False, False, 0.0),
+    "arm2_omega_d2048":CodeArmConfig("arm2_omega_d2048",4, 2048, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
+    # Legacy B=2 D=512 trio (fits default --swa-cap 2048)
     "arm1_bon_b2":     CodeArmConfig("arm1_bon_b2",     2, 512, 0.7, False, False, False, False, False, False, False, 0.0),
     "arm2_omega_b2":   CodeArmConfig("arm2_omega_b2",   2, 512, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
     # Ablations on primary B=4, D=256 geometry
@@ -108,14 +123,18 @@ def format_initial_prompt(
         f"Current public test status: PASS {cur_ver.passed}/{cur_ver.total}\n"
         f"Current failure: {cur_ver.diagnostic}\n"
         f"Recent feedback:\n{fb_txt}\n\n"
-        "Output ONLY surgical patch block(s) followed by END on the final line (NO prose, NO markdown fences).\n"
-        "Use exact SEARCH/REPLACE matching the current file:\n"
+        "Output ONLY patch block(s) followed by END on the final line (NO prose, NO markdown fences).\n"
+        "Use surgical SEARCH/REPLACE (keep SEARCH blocks concise) OR FULL_FILE:\n"
         "FILE <filename>\n"
         "<<<<<<< SEARCH\n"
         "<exact lines from file>\n"
         "=======\n"
         "<replacement lines>\n"
         ">>>>>>> REPLACE\n"
+        "OR:\n"
+        "FULL_FILE <filename>\n"
+        "<complete updated file>\n"
+        "<<<<<<< END_FILE\n"
         "END"
     )
     return f"<bos><|turn>user\n{body}<turn|>\n<|turn>model\n<|channel>thought\n<channel|>"
@@ -134,7 +153,7 @@ def format_feedback_turn(
         f"Update: {msg}{extra}\n"
         f"Current public test status: PASS {cur_ver.passed}/{cur_ver.total}\n"
         f"Failure diagnostic: {cur_ver.diagnostic}\n"
-        "Output ONLY surgical FILE/SEARCH/REPLACE patch block(s) followed by END on the final line. "
+        "Output ONLY concise FILE/SEARCH/REPLACE or FULL_FILE patch block(s) followed by END on the final line. "
         "No prose, no markdown fences."
     )
     # CRITICAL FIX (C6-ARENA serial EOS bug): never double `<turn|>` when prior turn ended on EOG!
@@ -598,6 +617,7 @@ def run_task_arm(
                     attempts.append({
                         "round": rounds, "req_id": req_id, "lane": lane, "finish": ev["finish"],
                         "patch_ok": False, "error": ev["error"], "phys_rows": phys_rows,
+                        "text_head": ev["text"][:200], "text_tail": ev["text"][-120:],
                     })
                     continue
 
