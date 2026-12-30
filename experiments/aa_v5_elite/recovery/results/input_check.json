@@ -1,0 +1,35 @@
+{
+  "method": "Read-only comparison against 18 Dec baseline. Full inventory differs by one new receipt.",
+  "original_sha256": "771b6b0469a68b2c3d6326cc467d0a445cac0fe89157b5c3f0b467a488be901e",
+  "original_unchanged": {
+    "files": 706,
+    "bytes": 3563665255
+  },
+  "current": {
+    "bytes": 3563673125,
+    "files": 707
+  },
+  "additional_file": "aa/receipts/modal_harbor_terminal-bench-science_receipt.json",
+  "additional_sha256": "9aaa260e518adfd9d05251b15855ca6b30d1c2a9953bb35e5dc28259bd65f3c2",
+  "bytes_added": 7870,
+  "harbor_excluded_from_scores": {
+    "stock_9b": {
+      "rows": 8,
+      "generated": 5,
+      "dns_errors": 3,
+      "passed": 0
+    },
+    "minsky_9b": {
+      "rows": 8,
+      "generated": 0,
+      "dns_errors": 8,
+      "passed": 0
+    },
+    "qwen38_27b": {
+      "rows": 8,
+      "generated": 0,
+      "dns_errors": 8,
+      "passed": 0
+    }
+  }
+}

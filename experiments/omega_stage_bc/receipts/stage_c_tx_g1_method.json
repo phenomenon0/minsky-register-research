@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "kind": "METHOD",
+  "ext_wire_bytes": 112,
+  "payload_bytes": 3585,
+  "extension_cid": "04dace85a865c2c7d3961fff487af40a8a8bd015a1d3bd24f56a6bbe5c462de7",
+  "exec_model_cid": "ed672c1b1ca30222777bfb5576c31d089eb659e14ef60e8eb93afdbae6eb8367",
+  "deployed_plan_cid": "d4b441e975cb2d54394ab47043ac603be0be0285bd257a6683446e2b0fe8eecb",
+  "work_ledger_cid": "53ebf49a27c58fb34d4d839594d09432849415efd74857ad8df6eb048ff7f32b",
+  "work_total_cpu_ns": 10305779233333,
+  "work_total_gpu_tokens": 436423,
+  "work_aborted_events": 1,
+  "live_eq_fresh_execv_recovery": true
+}

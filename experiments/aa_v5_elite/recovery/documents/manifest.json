@@ -1,0 +1,154 @@
+{
+  "arms": [
+    "stock",
+    "v1",
+    "v3"
+  ],
+  "stage": "input preparation only",
+  "suites": {
+    "briefcase": {
+      "check_file_references": 270,
+      "checks_by_scoring": {
+        "binary": 55,
+        "pairwise": 8
+      },
+      "checks_by_task": {
+        "w1_t1": 13,
+        "w1_t2": 14,
+        "w1_t3": 24,
+        "w1_t4": 12
+      },
+      "expected_inventory_sha256": "f4ca48943537f16633e1a02508c6237f77f4d5936526676077ff7449ddfb81e4",
+      "files_present": 163,
+      "grader_sha256": "b1e423df1cfe083a2c3478a7d38aa0a5570a29461d8ac2cf6ab9982c921b0208",
+      "input_status": "ready",
+      "inventory_sha256": "f4ca48943537f16633e1a02508c6237f77f4d5936526676077ff7449ddfb81e4",
+      "model_inputs_sha256": "52f5ccfb437e966a7e918b7f6f918ce03f8ea4dcc85e8e0e4fdf57e92aa0070b",
+      "mounts_by_task": {
+        "w1_t1": 147,
+        "w1_t2": 147,
+        "w1_t3": 147,
+        "w1_t4": 147
+      },
+      "repo": "ArtificialAnalysis/AA-Briefcase-Lite",
+      "required_outputs": {
+        "w1_t1": [
+          "market_overview.tex",
+          "market_overview.pdf"
+        ],
+        "w1_t2": [
+          "market_model.xlsx"
+        ],
+        "w1_t3": [
+          "target_assessment.pptx"
+        ],
+        "w1_t4": [
+          "briefing.mp4",
+          "briefing.srt"
+        ]
+      },
+      "revision": "4dec557b47d43867a1648c0974db1d8208c8b677",
+      "source_entries_by_task": {
+        "w1_t1": 67,
+        "w1_t2": 67,
+        "w1_t3": 67,
+        "w1_t4": 67
+      },
+      "source_files_present": 147,
+      "source_graph_edges": 288,
+      "traceability_omissions": {
+        "W1-T3-P-01": 1
+      },
+      "triplets": 4
+    },
+    "gdp": {
+      "copy_restricted_positions": [
+        20
+      ],
+      "criteria_by_position": [
+        11,
+        5,
+        5,
+        4,
+        5,
+        23,
+        7,
+        10,
+        26,
+        7,
+        20,
+        17,
+        9,
+        4,
+        15,
+        29,
+        15,
+        9,
+        16,
+        20,
+        6,
+        18,
+        10,
+        15,
+        18,
+        5,
+        6,
+        10,
+        9,
+        12
+      ],
+      "criteria_total": 366,
+      "expected_inventory_sha256": "11904ab5b4413ca33fa946b6c0c9b4c395d6cf8595ebf949482e38d81c5955ed",
+      "files_present": 32,
+      "grader_sha256": "de71b47fa8b8d4ead21d694c808cf6d0b0292c5d8d0c1128bd338011a311eb8c",
+      "input_status": "ready",
+      "inventory_sha256": "11904ab5b4413ca33fa946b6c0c9b4c395d6cf8595ebf949482e38d81c5955ed",
+      "missing_pdf_positions": [],
+      "model_inputs_sha256": "8735f932fc87526cfb5bfd28393a4bd8c35a7290c8b8028a59d147ce6743e60e",
+      "page_total": 1536,
+      "pages_by_position": [
+        46,
+        8,
+        60,
+        58,
+        85,
+        85,
+        73,
+        88,
+        11,
+        32,
+        8,
+        192,
+        18,
+        40,
+        148,
+        27,
+        130,
+        27,
+        10,
+        23,
+        4,
+        4,
+        7,
+        32,
+        14,
+        6,
+        168,
+        96,
+        16,
+        20
+      ],
+      "pdfs_present": 30,
+      "repeated_pdf_positions": [
+        [
+          16,
+          18
+        ]
+      ],
+      "repo": "Oitaaa/GDP.pdf",
+      "revision": "7f7657830967e418091b010bc4ba0550a87d5e09",
+      "triplets": 30,
+      "unique_pdf_contents": 29
+    }
+  }
+}

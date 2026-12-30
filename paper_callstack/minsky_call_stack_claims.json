@@ -1,0 +1,298 @@
+{
+  "article_id": "minsky-call-stack-llm-inference",
+  "title": "A Call Stack for LLM Inference: Freeing Finished Subtask Memory for Faster Long Agents and Higher GPU Concurrency",
+  "register": "paper",
+  "edit_kind": "descriptive",
+  "created": "2026-12-23",
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "On Qwen3.5-9B (24 Gated DeltaNet + 8 Full-Attention layers), warp-batched block-32 Q8_0 GDN packing with FP16 Conv state shrinks recurrent checkpoints 3.58x from 51.00 MiB (53,477,376 B) FP32 to 14.25 MiB (14,942,208 B) and speeds up RTX 3090 VRAM round-trip switching 1.83x from 411.9 us to 224.9 us (4,446 switches/s).",
+      "grade": "measured",
+      "confidence": "high",
+      "date": "2026-12-14",
+      "hardware": "NVIDIA GeForce RTX 3090 (sm_86, 24 GiB)",
+      "method": "5-round CUDA warp-batched Q8_0 pack/unpack latency benchmark vs FP32 memcpy",
+      "source": "/home/omen/minsky-register-research/receipts/medium_9b_scaling_receipt.json",
+      "prose_token": "224.9 us",
+      "counter_evidence": "On BF16 PyTorch Gate-0, uniform Q8_0 exhibited step0_kl = 1.41e-2 on sensitive early GDN layers, motivating HYBRID_Q8 (17.062 MiB, first 6 GDN layers in FP16) to lower KL 20x to 3.4-6.4e-4; live Q4_K_M CUDA session replay matched 16/16 greedy tokens with 0 drift.",
+      "falsifier": "Q8_0 switch latency exceeding FP32 memcpy on GDDR6X or greedy replay drift > 0 in Q4_K_M."
+    },
+    {
+      "id": "C2",
+      "claim": "Q8_0 is the empirical quantization floor for Hybrid-SSM recurrent checkpoints: live Qwen4-35B-A3B GDN channels exhibit a 27.25x peak-to-average magnitude ratio that causes 4-bit Q4_0 to fail MoE routing, whereas Q8_0 achieves 39.20 dB SNR, 0.999940 cosine similarity, 32/32 depth-4 nested exact token parity, and stationary 4-cycle KL of 3.75e-9 across all 4 cycles.",
+      "grade": "measured",
+      "confidence": "high",
+      "date": "2026-12-14",
+      "hardware": "NVIDIA GeForce RTX 3090 & A100-SXM4-40GB",
+      "method": "Quantization ablation (FP32, FP16, Q8_0, Q4_0) + depth-4 nested & 4-cycle rollback verification",
+      "source": "/home/omen/minsky-register-research/receipts/leg1_compress_receipt.json",
+      "secondary_source": "/home/omen/minsky-register-research/receipts/cloud_matrix/CLOUD_MATRIX_VERIFICATION_REPORT.md",
+      "prose_token": "27.25x",
+      "counter_evidence": "On A100-40GB --minsky-test-compress, Q8_0 kept 32/32 AR and 32/32 TF exact tokens (0 flips) while tf_min_cos ranged 0.9477-0.9932 due to 256-expert top-8 routing sensitivity.",
+      "falsifier": "4-bit Q4_0 matching greedy MoE output without routing collapse."
+    },
+    {
+      "id": "C3",
+      "claim": "In Gemma-4 26B-A4B (25 SWA W=1,024 + 5 Global Full-Attention + 128-expert MoE), expanding the physical SWA ring from C=1,024 to C=2,048 eliminates 130,816 invalid Q-K references at M=512 (dropping KL from 2.573 and wrong argmax 532 to 0.0 KL and exact argmax 236,786) and opens a free 1,024-token zero-copy rollback runway.",
+      "grade": "measured",
+      "confidence": "high",
+      "date": "2026-12-18",
+      "hardware": "NVIDIA GeForce RTX 3090 (sm_86)",
+      "method": "Exact oracle invalid-reference count + live 26B pos=1,500 M=512 prefill comparison against 8x64 reference",
+      "source": "/home/omen/minsky-register-research/experiments/gemma4_minsky/receipts/eureka_26b_cuda_gate0_receipt.json",
+      "prose_token": "130,816",
+      "counter_evidence": "Doubling the physical SWA ring from C=1,024 to C=2,048 costs 200.0 MiB extra static VRAM (400.0 MiB allocated vs 200.0 MiB logical W=1,024) and requires prefill chunk size M <= C - W + 1 = 1,025.",
+      "falsifier": "Any invalid Q-K reference at M <= 1,025 or non-zero byte copy for child branch delta <= 1,024."
+    },
+    {
+      "id": "C4",
+      "claim": "Across 10,000 resident Gemma-4 26B-A4B Q4 PUSH/POP cycles on RTX 3090 (parent=1,500, child=1,564, delta=64 <= 1,024), total copied bytes is 0 B, CUDA-event p95 latency is 3.07 us (5.68 us push / 5.70 us pop p95 host wall), with 0.0 logit drift and identical FNV64 KV hashes; independently on Colab A100-80GB BF16 at delta=1,200, lossless rollback achieved 0.0 logit diff and 0/18,960 MoE router flips.",
+      "grade": "measured",
+      "confidence": "high",
+      "date": "2026-12-18",
+      "hardware": "RTX 3090 (10K Q4 CUDA) & Colab A100-SXM4-80GB (BF16 delta=1,200)",
+      "method": "10,000-cycle CUDA-event benchmark + FNV64 hash verification + full-weight BF16 MoE router audit",
+      "source": "/home/omen/minsky-register-research/experiments/gemma4_minsky/receipts/eureka_26b_cuda_e2e_qual_receipt.json",
+      "secondary_source": "/home/omen/minsky-register-research/experiments/gemma4_26b_colab/receipts/colab_g4_26b_fullweight_step4a_receipt.json",
+      "prose_token": "3.07 us",
+      "counter_evidence": "For child branches exceeding 1,024 tokens, delta eviction saves 200 KiB per extra row (34.375 MiB at delta=1,200 in 178.93 us GPU round-trip); quantizing SWA snapshots to lossy Q8_0 on the 26B-A4B Gate-0 proxy amplifies KL to 1.26e-2 BF16 / 1.15e-2 FP32 (1/16 AR match), requiring lossless SWA rollback.",
+      "falsifier": "Any non-zero FNV64 hash difference or MoE router flip after lossless POP."
+    },
+    {
+      "id": "C5",
+      "claim": "On Qwen4-35B-A3B (UD-IQ2_M, 40/40 VRAM layers, identical f16 KV, 5-round interleaved AB/BA) across 4K to 128K context, pure Call-Stack D1 KV folding cuts 128K peak KV 29.70x (126,775 -> 4,269 tokens; 3,249.85 -> 173.69 MiB), sustains 129.99 tok/s late decode (4.37x vs 29.72 tok/s flat), and cuts total wall time 2.05x (129.05 -> 63.00 s, +104.63%, 90% CI [104.31%, 104.99%]) with only 32.99 ms total PUSH/POP overhead across 48 turns (0.052% of wall).",
+      "grade": "measured",
+      "confidence": "high",
+      "date": "2026-12-14",
+      "hardware": "NVIDIA GeForce RTX 3090 (sm_86, 24 GiB)",
+      "method": "5-round interleaved ABC/CBA sweep across 4K, 16K, 32K, 64K, 128K with exact exhaustive 5^5 90% CIs",
+      "source": "/home/omen/minsky-register-research/receipts/kv_sweep_receipt.json",
+      "prose_token": "29.70x",
+      "counter_evidence": "At short 4K context with an uncompressed 64.25 MiB FP32 VRAM snapshot, total D1 VRAM (101.27 MiB) slightly exceeds flat KV (99.05 MiB) until Q8_0 (18.32 MiB) or HOST tier (37.02 MiB VRAM) is selected, and pure D1 wall speedup is a modest +5.76%.",
+      "falsifier": "VRAM layer overflow at 128K or overlapping 90% CIs between Flat and D1 wall times."
+    },
+    {
+      "id": "C6",
+      "claim": "On the matched 10-subtask RTX 3090 benchmark (ctx=12,288), the Minsky Call Stack cuts peak KV 5.69x on Qwen3.5-9B (9,227 -> 1,622 tok; 339.3 -> 64.9 MiB active state; 101.77 us median POP; 11.95 -> 11.64 s wall) and 5.71x on Gemma-4 26B-A4B (10,075 -> 1,765 tok; 19.97 us median POP; 0 B copied across all 10 frames), both achieving 16/16 greedy replay with 0 drift.",
+      "grade": "measured",
+      "confidence": "high",
+      "date": "2026-12-20",
+      "hardware": "NVIDIA GeForce RTX 3090 (24,121 MiB)",
+      "method": "10 sequential diagnostic subtasks (~800-900 tok log + 96 tok decode each), paired Flat vs Minsky",
+      "source": "/home/omen/minsky-register-research/experiments/arch_reporting/systems_bench/matched_systems_receipt.json",
+      "prose_token": "5.71x",
+      "counter_evidence": "On Gemma-4 26B at ctx=12,288, prefilling 761 capsule tokens makes total wall time +2.9% slower (19.11 -> 19.66 s) despite +6.0% faster late decode (126.89 -> 134.46 tok/s), because SWA cost is constant and global KV cost at 10K is still modest.",
+      "falsifier": "Any greedy replay mismatch on either backbone."
+    },
+    {
+      "id": "C7",
+      "claim": "Live cuMemAlloc residency probing across five GPU architectures verifies Q8_0 warm slab capacity on Qwen3.5-9B at 584 slabs (520 slots, 733 us switch) on Tesla T4 16 GB, 1,093 slabs (973 slots, 225 us) on RTX 3090 24 GB, 2,334 slabs (2,079 slots, 206 us) on A100-40GB, and 4,096+ live slots (5,173 analytical slabs at 73 GiB free, 200 us) on A100-80GB, versus 2 / 3 / 8 / 18 Flat-128K sessions — with a 456-token crossover and explicit separation from dedicated-4K active batched concurrency (58 / 108-109 / 233 F16 agents).",
+      "grade": "measured",
+      "confidence": "high",
+      "date": "2026-12-15",
+      "hardware": "Tesla T4 (sm_7.5), NVIDIA L4 (sm_8.9), RTX 3090 (sm_8.6), A100-SXM4-40GB, A100-SXM4-80GB",
+      "method": "Live cuMemAlloc allocation loops + 0-diff CPU oracle parity + compute-sanitizer memcheck (0 errors)",
+      "source": "/home/omen/minsky-register-research/receipts/cloud_matrix/CLOUD_MATRIX_VERIFICATION_REPORT.md",
+      "secondary_source": "/home/omen/minsky-register-research/receipts/medium_9b_scaling_receipt.json",
+      "prose_token": "2,334",
+      "counter_evidence": "Warm slab counts measure parked instant-switch residency sharing a pooled active KV budget, not simultaneous per-step batched decode; Tesla T4 initially failed PTX assembly due to sm_80-only cvt.rn.f16x2.f32 until patched in-tree.",
+      "falsifier": "OOM during cuMemAlloc probe or non-zero byte diff against CPU oracle."
+    },
+    {
+      "id": "C8",
+      "claim": "On the 20-task Terminal-Bench 2.1 containerized coding benchmark (RTX 3090, 140 runs), blind zero-training POP on stock Gemma-4 26B cut peak KV by 16.15% yet dropped accuracy from 7/20 to 5/20 (+18.86% wall) due to partial-draft amnesia loops; selective high-bloat gating rescued accuracy to 7/20 (0 regressions; 7,105.7 tok mean peak KV on Qwen3.5-9B), proving the call-stack substrate is lossless while autonomous firing policies require higher-layer RLVR training.",
+      "grade": "measured",
+      "confidence": "high",
+      "date": "2026-12-20",
+      "hardware": "NVIDIA GeForce RTX 3090 (local Docker execution)",
+      "method": "Paired 20-task Terminal-Bench 2.1 harness across 7 architectural modes",
+      "source": "/home/omen/minsky-register-research/experiments/arch_reporting/tb20_vs_default/results/arch_matrix_20task_receipt.json",
+      "prose_token": "7,105.7",
+      "counter_evidence": "Conservative zero-training gating fired sparingly (11-17 POPs per 20 tasks), leaving peak-KV savings (-7.9% Gemma vs Vanilla, -9.5% Qwen vs DECJZ) below a 25% efficiency gate.",
+      "falsifier": "Claiming blind zero-training rollback universally improves agent accuracy."
+    },
+    {
+      "id": "C9",
+      "claim": "Next layers resting on the Call Stack deliver orthogonal gains verified in preliminary receipts: Layer 2 DECJZ + D2 jump-forward (+68.2 pp GPQA-Diamond at 4K, +20.0 pp AIME 2025, 128K late decode 4.37x -> 6.93x), Layer 3 lossless Spill Archive LOAD h (47.06x resting KV cut at +55.4% reload tax), and Layer 4 global K=V folding (-50% global KV, 1,280 MiB at 128K) plus immutable-trunk NVMe LoRA ATTACH (60.3 ms warm, 0 B SSD writes, 0.0 detach drift, +17.95% active decode cost).",
+      "grade": "measured",
+      "confidence": "high",
+      "date": "2026-12-20",
+      "hardware": "RTX 3090 & Colab A100-SXM4-80GB",
+      "method": "Independent per-layer receipt benchmarks cleanly separated from Layer-1 Call Stack evaluation",
+      "source": "/home/omen/minsky-register-research/receipts/kv_sweep_receipt.json",
+      "secondary_source": "/home/omen/minsky-register-research/experiments/gemma4_26b_colab/receipts/colab_g4_26b_fullweight_step4a_receipt.json",
+      "prose_token": "6.93x",
+      "counter_evidence": "Layer-2 D2 jump-forward requires schema-constrained forced spans; Layer-3 spill adds reload latency on 100% cache misses; Layer-4 K=V folding requires channel-constant k_norm scalars and LoRA lenses add +17.95% active decode latency.",
+      "falsifier": "Conflating Layer-2..4 results with pure Layer-1 Call Stack numbers."
+    }
+  ],
+  "competing_hypotheses": [
+    {
+      "phenomenon": "Packing Qwen3.5-9B GDN recurrent state into block-32 Q8_0 during PUSH/POP runs 1.83x faster than raw FP32 memcpy on RTX 3090 (224.9 us vs 411.9 us).",
+      "hypotheses": [
+        {
+          "name": "Quantization arithmetic is extra compute overhead that slows down context switching",
+          "status": "ruled_out",
+          "discriminating_evidence": "GDDR6X round-trip switching of 51.00 MiB is strictly memory-bandwidth bound; fusing block-32 quantization into warp-batched CUDA kernels cuts transferred snapshot traffic 3.58x to 14.25 MiB, dropping wall latency 1.83x."
+        },
+        {
+          "name": "Reducing global VRAM read/write traffic dominates the trivial register-level max-abs and round-to-nearest arithmetic",
+          "status": "supported",
+          "discriminating_evidence": "Observed consistently across all five tested GPUs (T4: 1,035 -> 733 us; RTX 3090: 411.9 -> 224.9 us; A100-40GB: 458 -> 206 us)."
+        }
+      ]
+    },
+    {
+      "phenomenon": "Blind zero-training rollback on stock Gemma-4 26B dropped Terminal-Bench 2.1 accuracy from 7/20 to 5/20 while cutting peak KV by 16.15%.",
+      "hypotheses": [
+        {
+          "name": "GPU rollback corrupted KV or SWA state after POP",
+          "status": "ruled_out",
+          "discriminating_evidence": "RTX 3090 10,000-cycle verification proved 0.0 logit drift and identical FNV64 hashes, and Colab A100 BF16 proved 0/18,960 MoE router flips."
+        },
+        {
+          "name": "Zero-training behavioral amnesia: popping partial code drafts induced deterministic greedy regeneration loops",
+          "status": "supported",
+          "discriminating_evidence": "Transcript audit showed 10x identical oversized-script loops on multi-source-data-merger; switching to selective high-bloat gating immediately restored 7/20 with 0 regressions."
+        }
+      ]
+    }
+  ],
+  "regime_kill_switches": [
+    {
+      "regime": "Short-Context Crossover Inversion",
+      "threshold": "L < L_crossover = 456 tokens on Qwen3.5-9B Q8_0 (or short 10K horizon on Gemma-4 with capsule re-prefill)",
+      "consequence": "Recurrent checkpoint exceeds flat KV below 456 tokens; capsule prefill makes short-horizon Gemma-4 wall time +2.9% slower until long-horizon global KV savings dominate."
+    },
+    {
+      "regime": "Warm Parked Residency vs. Simultaneous Active Batching",
+      "threshold": "Attempting to decode > 108-109 F16 agents simultaneously in one RTX 3090 batch without time-slicing",
+      "consequence": "Exceeds active 4K-KV headroom even though 1,093 warm Q8_0 slabs fit in VRAM for 225 us switching."
+    },
+    {
+      "regime": "Gemma-4 Runway Exhaustion & Lossy MoE SWA Cliff",
+      "threshold": "Child branch delta > 1,024 tokens, OR applying lossy Q8_0 compression to Gemma-4 SWA rollback snapshots",
+      "consequence": "Delta > 1,024 incurs 200 KiB/row delta eviction (34.375 MiB at delta=1,200); lossy Q8_0 SWA induces MoE routing collapse (KL 1.26e-2, 1/16 AR)."
+    },
+    {
+      "regime": "Blind Zero-Training Rollback & Monolithic Derivations",
+      "threshold": "Auto-popping partial drafts without selective gating/RLVR, or slicing unbroken derivations (e.g., AIME2025-06 6,035 tok)",
+      "consequence": "Causes greedy amnesia loops (-10 pp on TB20) or discards required intermediate steps unless COMMIT promotes the winning frame."
+    }
+  ],
+  "model_checks": [
+    {
+      "name": "qwen9b_q8_frame_mib",
+      "expr": "24 * (544 + 64) / 1024.0",
+      "inputs": {},
+      "expected": 14.25,
+      "tol_rel": 1e-6
+    },
+    {
+      "name": "qwen9b_compression_ratio",
+      "expr": "51.0 / 14.25",
+      "inputs": {},
+      "expected": 3.578947,
+      "tol_rel": 0.001
+    },
+    {
+      "name": "qwen9b_switch_speedup",
+      "expr": "411.9 / 224.9",
+      "inputs": {},
+      "expected": 1.83148,
+      "tol_rel": 0.002
+    },
+    {
+      "name": "qwen9b_crossover_toks",
+      "expr": "(14.25 * 1024.0) / 32.0",
+      "inputs": {},
+      "expected": 456.0,
+      "tol_rel": 1e-6
+    },
+    {
+      "name": "qwen9b_vmm_page_tax_pct",
+      "expr": "(16.0 - 14.25) / 14.25 * 100.0",
+      "inputs": {},
+      "expected": 12.2807,
+      "tol_rel": 0.002
+    },
+    {
+      "name": "qwen9b_3090_slab_vs_slot",
+      "expr": "1093.0 / 973.0",
+      "inputs": {},
+      "expected": 1.12333,
+      "tol_rel": 0.002
+    },
+    {
+      "name": "gemma4_c1024_m512_invalid_refs",
+      "expr": "511 * 512 / 2.0",
+      "inputs": {},
+      "expected": 130816.0,
+      "tol_rel": 1e-6
+    },
+    {
+      "name": "gemma4_evict_1024_zero",
+      "expr": "min(1024, max(0, 1024 - (2048 - 1024))) * 204800",
+      "inputs": {},
+      "expected": 0.0,
+      "tol_abs": 1e-6
+    },
+    {
+      "name": "gemma4_evict_1200_mib",
+      "expr": "min(1024, max(0, 1200 - (2048 - 1024))) * 204800 / (1024.0 * 1024.0)",
+      "inputs": {},
+      "expected": 34.375,
+      "tol_rel": 1e-6
+    },
+    {
+      "name": "gemma4_moe_router_slots_total",
+      "expr": "15360 + 3600",
+      "inputs": {},
+      "expected": 18960.0,
+      "tol_abs": 1e-6
+    },
+    {
+      "name": "kv_sweep_128k_d1_kv_cut_x",
+      "expr": "126775.0 / 4269.0",
+      "inputs": {},
+      "expected": 29.69665,
+      "tol_rel": 0.001
+    },
+    {
+      "name": "kv_sweep_128k_d1_late_tps_x",
+      "expr": "129.99 / 29.72",
+      "inputs": {},
+      "expected": 4.3738,
+      "tol_rel": 0.002
+    },
+    {
+      "name": "kv_sweep_128k_d1_wall_x",
+      "expr": "129054.7 / 63004.9",
+      "inputs": {},
+      "expected": 2.04833,
+      "tol_rel": 0.002
+    },
+    {
+      "name": "kv_sweep_128k_pushpop_wall_pct",
+      "expr": "32.99 / 63004.9 * 100.0",
+      "inputs": {},
+      "expected": 0.05236,
+      "tol_rel": 0.005
+    },
+    {
+      "name": "matched_qwen9b_kv_cut_x",
+      "expr": "9227.0 / 1622.0",
+      "inputs": {},
+      "expected": 5.68866,
+      "tol_rel": 0.002
+    },
+    {
+      "name": "matched_gemma4_kv_cut_x",
+      "expr": "10075.0 / 1765.0",
+      "inputs": {},
+      "expected": 5.7082,
+      "tol_rel": 0.002
+    }
+  ]
+}

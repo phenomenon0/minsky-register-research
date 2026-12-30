@@ -1,0 +1,165 @@
+{
+  "method": "File mtimes and SHA-256 from local receipts on Dec 19. Credit and allocation observations are manually transcribed Colab CLI readings. Balance difference is account-wide, not an invoice or an itemized attribution.",
+  "public_sealed": {
+    "stock": {
+      "sha256": "7e2518bdf88d31b3c202e3cb80f49071943340f0daf5f3c5c4e8c2fcd98a826f",
+      "mtime_central": "2026-12-19T00:37:51-06:00"
+    },
+    "v3": {
+      "sha256": "7cc33b7601203e967157c87e0aafa4da6e63c1e6bb55d1ad620b8fde7af4a550",
+      "mtime_central": "2026-12-19T01:06:14-06:00"
+    }
+  },
+  "public_scored": {
+    "sha256": "6a94c3f46ee76667ecbe20ef0b15ba6585265c042efb53621b4fe344d2c0b36d",
+    "mtime_central": "2026-12-19T08:06:14-06:00"
+  },
+  "compute": {
+    "source": "colab --auth adc usage",
+    "initial_prepaid_units": 1656.04,
+    "last_prepaid_units": 1648.0,
+    "observed_change_units": -8.04,
+    "check_central": "2026-12-19 08:18 CST",
+    "last_rate_units_per_hour": 0,
+    "active_assignments": 0,
+    "new_purchases": 0,
+    "matched_l4_retries_after_expiry": 5,
+    "allocation_result": "HTTP 503 on each new L4 request"
+  },
+  "bf16_received": {
+    "stock": {
+      "response_3ccec5a4e97e225a3fce502a754dea606fe74c3644f7341fee96ef0eec6bab68.json": {
+        "sha256": "ea8a4a41443bca09152920ca06af8b0d4c32a5ea1dfac23fa444aea4ab7dd8a9",
+        "mtime_central": "2026-12-18T23:21:28-06:00"
+      },
+      "response_4722c75debab9ffc0c1985294609aae2d22eaba19482ef9f514eb5ff0928a155.json": {
+        "sha256": "b187e366ab88391beaa4286ff459bf7db683575991c65ce3576aca734d4bc9ce",
+        "mtime_central": "2026-12-18T23:03:51-06:00"
+      },
+      "response_5533e98c0650835adfc518623b267368c1696ed0e14c33d4166ba1238453a75b.json": {
+        "sha256": "4f73756b28890830af2ed4622d8d0d4d95dfa7bd27480e26e38b18cd7557223f",
+        "mtime_central": "2026-12-18T21:54:09-06:00"
+      },
+      "response_5775d585f4121809e7940f83a166b4ab220c17a0f76708ee93bf688f5a83d587.json": {
+        "sha256": "776cd62165fe661d7a7744a636e0c227dfdf5a29db71b3bfd6fd7a19adeb7124",
+        "mtime_central": "2026-12-18T22:33:31-06:00"
+      },
+      "response_d8a2b6c579dcb9e0fa2afe1fdc1025cb11556aeb55091dfd9ea1f61ad4555dff.json": {
+        "sha256": "cd271aca6e2a110afe4aa0d9d1536d36b7680fcbc67b9089f472b906c060f9f8",
+        "mtime_central": "2026-12-18T22:17:50-06:00"
+      },
+      "response_da8f46c6651fd64237662176931abfe9b40d6c59221c6cd10bea1e8afabdb7af.json": {
+        "sha256": "842a951267a798aa6ca3f51103d59816a1ba2b914cbe66004f295aa061fc5290",
+        "mtime_central": "2026-12-18T22:48:46-06:00"
+      },
+      "response_f057c20e45b5251417ad27204525cbd1c56ba40cec3e46bd7e47f082ada15ba5.json": {
+        "sha256": "635f00a1a4cfa38fcff60eeffcb1845753c55e4bcf749601ee18f82fc3aae10e",
+        "mtime_central": "2026-12-18T23:13:56-06:00"
+      }
+    },
+    "v3": {
+      "response_32ba73403bb31958086a4f198bdcee3f581fa1332fdca06e7a987315f2c7fe9c.json": {
+        "sha256": "8b4a091a59e125802f51b82d89fbb77215e3e611dbe45d6cc1718e797e6d2ac7",
+        "mtime_central": "2026-12-18T23:41:32-06:00"
+      },
+      "response_8226d749aebc253f52a04accaf409bf86103fceb3efbc0349e9cf7b3eae8ef40.json": {
+        "sha256": "e3b65c0329d1c5f8d9471883a520ad92a68ea83a310f69273047b40ef7c7775b",
+        "mtime_central": "2026-12-19T00:29:21-06:00"
+      },
+      "response_ebdb49aa98ade88818f4801daa1b68b4a1b1b0ae0241b3065bcd96189f9e53b0.json": {
+        "sha256": "d91b061647cc1816350f5a21cf170d3ebec202925f23d4717ad42660c7a92e35",
+        "mtime_central": "2026-12-19T00:08:21-06:00"
+      }
+    }
+  },
+  "receipts": {
+    "results/bf16/paired.json": {
+      "sha256": "09d2326c583f1ea871f7d23145936ec7bc75e033e796d8abd61670411c43111c",
+      "mtime_central": "2026-12-18T23:41:32-06:00"
+    },
+    "results/bf16/stock_execution.json": {
+      "sha256": "a67ce85f8b9a14a35d56966c25a15016557b1e01853053fb398fa21cd9d80df4",
+      "mtime_central": "2026-12-18T23:21:34-06:00"
+    },
+    "results/bf16/stock_pairs.json": {
+      "sha256": "5e3bcd1731a20a971eee2ef566065c5b9011d75fcce56ac67466d2727439377d",
+      "mtime_central": "2026-12-18T21:54:09-06:00"
+    },
+    "results/bf16/summary.json": {
+      "sha256": "0fa953ad7febc330ddbf648c0738da03582a9adf416ba3a2aa14dd29aeb67b90",
+      "mtime_central": "2026-12-18T23:44:18-06:00"
+    },
+    "results/bf16/v3_pairs.json": {
+      "sha256": "047a5b8d55da3e7777a8a7623b8d8977dce46eafb53c4eaee1bf1d0c67ab1e15",
+      "mtime_central": "2026-12-18T23:41:32-06:00"
+    },
+    "results/progress_bf16/paired.json": {
+      "sha256": "9514275c3c722569fbd1bfb56cd822d70a960a47056d924db7121dc6b12fe73d",
+      "mtime_central": "2026-12-19T08:07:20-06:00"
+    },
+    "results/progress_bf16/stock.json": {
+      "sha256": "d5d56b3371b786923c499a2f74eb095e97dcdc8134ced1bc8c115d4e90a15d75",
+      "mtime_central": "2026-12-19T08:07:11-06:00"
+    },
+    "results/progress_bf16/v3.json": {
+      "sha256": "2dc23fbadf254603b5f9f6eb41db68acb910ff7e769a5c3c7883ebfc264a7d84",
+      "mtime_central": "2026-12-19T08:07:20-06:00"
+    },
+    "results/q8/paired.json": {
+      "sha256": "d90e83c9e40ff76b4da2770fd2c17aaf34fd735363d6cd15f25934e6c661dc82",
+      "mtime_central": "2026-12-19T03:31:23-06:00"
+    },
+    "results/q8/stock_execution.json": {
+      "sha256": "bcefd72a65303787e028bf2cd6b89e4764d81f27cf83c1b3d9e590a291ba21d5",
+      "mtime_central": "2026-12-18T22:59:56-06:00"
+    },
+    "results/q8/stock_pairs.json": {
+      "sha256": "045535d241b9ac76635b3231169a5924b3ab08ce3908131bfc7e99ce19c1f286",
+      "mtime_central": "2026-12-18T22:18:00-06:00"
+    },
+    "results/q8/stock_retention.json": {
+      "sha256": "d3d6d157eab4f5bfdc36154464ec0ebd3baf27f88e4e5d0e5912ab65e9d2ded5",
+      "mtime_central": "2026-12-19T03:31:22-06:00"
+    },
+    "results/q8/summary.json": {
+      "sha256": "2379fe54d9315e228d2ea86858fbe6d5b9fe25ef3c9b0690eadcfce82aab8671",
+      "mtime_central": "2026-12-19T08:07:03-06:00"
+    },
+    "results/q8/v1_execution.json": {
+      "sha256": "c46908ef8568055bdf5da28a7e324c138667211cc543133e1b90225175b287f3",
+      "mtime_central": "2026-12-19T00:02:30-06:00"
+    },
+    "results/q8/v1_pairs.json": {
+      "sha256": "62944bbbe616de8636801470e75162472299cde9eabc2da0bd7a0f8ae28898a8",
+      "mtime_central": "2026-12-18T23:02:54-06:00"
+    },
+    "results/q8/v3_execution.json": {
+      "sha256": "667d9c02276b89a6c65340d136b4a32e58aebf14459a695caf1d28c321ee2741",
+      "mtime_central": "2026-12-18T22:15:38-06:00"
+    },
+    "results/q8/v3_pairs.json": {
+      "sha256": "d438da1825932c3adfe91b6db8fb214857e5b91025d68ecc6ead891c3d046775",
+      "mtime_central": "2026-12-18T21:13:02-06:00"
+    },
+    "results/q8/v3_retention.json": {
+      "sha256": "99c819fe72d621ccf0ff968a6917cc03ecec48436c7264873ca26975b05e5773",
+      "mtime_central": "2026-12-19T02:27:27-06:00"
+    },
+    "results/rollback-01/environment.json": {
+      "sha256": "25aa976f0e753fe51613487151f10d4f01dd427c2ac2bd8c65451d589ee89847",
+      "mtime_central": "2026-12-19T01:06:23-06:00"
+    },
+    "results/rollback-01/stock.json": {
+      "sha256": "fbe865b85a769009fc22e4e018ef88fe23ba0722d47dde93602ceacc39e7c501",
+      "mtime_central": "2026-12-19T01:06:46-06:00"
+    },
+    "results/rollback-01/v3.json": {
+      "sha256": "e7f6adda434def6bb7fe41adf8834d5092be30264e23375d112a9abf17a832e8",
+      "mtime_central": "2026-12-19T01:07:12-06:00"
+    }
+  },
+  "diagram": {
+    "sha256": "ce9ce2c25fc76d5cd5c548e2e8122fe64619c5a6ddfe8d1794455029200545c1",
+    "mtime_central": "2026-12-19T08:15:45-06:00"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "total_tasks": 128,
+  "splits": {
+    "discovery": 48,
+    "heldout": 64,
+    "ce2_drift": 16
+  },
+  "ref_pass": 128,
+  "buggy_fail_hidden": 128,
+  "manifest_sha256": "dba704959c263fef917bd773f1b6d14b7700340078daf84102b63f029b873ea3",
+  "failures": []
+}

@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "kind": "POLICY",
+  "ext_wire_bytes": 112,
+  "payload_bytes": 6829,
+  "extension_cid": "1da02782385f755360ed4d8e811f93838031d25877bbfcf2958f23bc6d61dd88",
+  "exec_model_cid": "ad7b565cb4e44b8630e6414c7b80d9a45483aa2ee586ca57b6a91f57544893df",
+  "deployed_plan_cid": "7d86dca2d2c153fdcd5ba479171b79df9209a1011a52e38da5af34d2996f1cf6",
+  "work_ledger_cid": "ad6af85484ece7ca943ef60000a54ade215f24c027dc1a1c37fa60d1102e86b9",
+  "work_total_cpu_ns": 10305779233333,
+  "work_total_gpu_tokens": 436423,
+  "work_aborted_events": 1,
+  "live_eq_fresh_execv_recovery": true
+}

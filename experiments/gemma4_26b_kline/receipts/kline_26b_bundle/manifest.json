@@ -1,0 +1,111 @@
+{
+  "adapter_hashes": {},
+  "backbone_model_id": "google/gemma-4-26B-A4B-it",
+  "backbone_revision": "4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "feature_dim": 11267,
+  "hidden_size": 2816,
+  "layer_idx": 25,
+  "margin_threshold": 0.25,
+  "modality_weights": [
+    1.0,
+    1.0,
+    0.75,
+    0.75,
+    0.0
+  ],
+  "pooling_mode": "modality_separated",
+  "pooling_spec": "normalize([alpha_T*mT, alpha_Q*hQ, alpha_V*mV, alpha_A*mA, presence])",
+  "prototype_index": {
+    "E_exec_recover": [
+      "exec_automation_rest",
+      "exec_bash_sci_kimi",
+      "exec_cli_repo",
+      "exec_cli_withheld_v3",
+      "exec_critpt_hard_sci",
+      "exec_critpt_live_repl",
+      "exec_multifile_repo",
+      "exec_office_api",
+      "exec_sci_offline_py",
+      "exec_sci_terminal"
+    ],
+    "E_stem_think": [
+      "phd_mc",
+      "stem_general"
+    ],
+    "stock_calibrated_omni": [
+      "omni_fact",
+      "omni_trap"
+    ],
+    "stock_lcb_ret4": [
+      "comp_code"
+    ]
+  },
+  "required_experts": [
+    "E_exec_recover",
+    "E_stem_think",
+    "stock_calibrated_omni",
+    "stock_lcb_ret4"
+  ],
+  "required_subskills": {},
+  "ridge_experts": [
+    "E_exec_recover",
+    "E_stem_think",
+    "stock_calibrated_omni",
+    "stock_lcb_ret4"
+  ],
+  "ridge_lambda": 1.0,
+  "schema_version": "gemma4_minsky_kline_v2",
+  "template_sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+  "tensor_sha256": {
+    "mu_mod::A": "5309e677c79cffae49a65728c61b436d3cdc2a2bab4c81bf0038415f74a56880",
+    "mu_mod::Q": "b72a235feb4f295b35bcf260bf2b52a887dd397315c219ceceaf451acc627c75",
+    "mu_mod::T": "a2a0b56ef30cf08f07b564704ef113a62cc573ae8d1cb7fd692c5837914de91a",
+    "mu_mod::V": "5309e677c79cffae49a65728c61b436d3cdc2a2bab4c81bf0038415f74a56880",
+    "mu_train": "94b0256b6f1a187ad279600635e5f7ead5a49a0bb3ea47dbd38a402489fa6cc9",
+    "proto::E_exec_recover::exec_automation_rest": "ee016ec9f936a32cb65fb6a669208f2664b73b6d2bc519a311a362e2f6190684",
+    "proto::E_exec_recover::exec_bash_sci_kimi": "9a26dc8653ce791fb32eaf7a7c05d7ed341cb2f02b920b2df9547741337975e5",
+    "proto::E_exec_recover::exec_cli_repo": "b94cf3d083381ca0c32960b4a2fdf4726ff6a15a3e5556db19b8f5f5f76d100d",
+    "proto::E_exec_recover::exec_cli_withheld_v3": "7b017e0ba2ded390d6ceb854be2122d66448f7e25811b4fe2a583ad36aed942c",
+    "proto::E_exec_recover::exec_critpt_hard_sci": "8aa5ec939801c8b2521cf6a09152bbe9aeb36fb1896716116fbaf2ed5e8c370e",
+    "proto::E_exec_recover::exec_critpt_live_repl": "d1e770e0fea14b0df9d54db7fcf686248102ca169ab0589d01aaa194bfc42daa",
+    "proto::E_exec_recover::exec_multifile_repo": "79e23c353d70e33deace644867e28b507a8b2997419cd3172dd4f00f9f2b99ca",
+    "proto::E_exec_recover::exec_office_api": "db6c97fb161060eb5531f5ac877d8aaba07e02d4feb813ec46064798ff681faf",
+    "proto::E_exec_recover::exec_sci_offline_py": "131b365192fb0b9a55b8b5319d2e0a0aa5e99b1ef8d68e71397528acbd134349",
+    "proto::E_exec_recover::exec_sci_terminal": "6dab66be7c40f8a2410506e1634eee80b297d3ecfa4a49f93a4de16e2e0a72e1",
+    "proto::E_stem_think::phd_mc": "e70a9c6beae10877f97e2c509da9b9bf53647f6cb045630a470743fc8d6fded9",
+    "proto::E_stem_think::stem_general": "c77a8c1a05eab17706d500395947bd8aab12560033693f5f1b879e2defa5fe60",
+    "proto::stock_calibrated_omni::omni_fact": "888cddf8a9f380a51c7b0f7c964c45e323d1d2cd2f3715e8ca70c9674e87a9b5",
+    "proto::stock_calibrated_omni::omni_trap": "96eb108a8694220420840d1e18c6b5c95c37d09f35fae056fc2c982331ee993f",
+    "proto::stock_lcb_ret4::comp_code": "f1c57b88d8ca69ca48c9c4ab17a2fea5ea1b3726ce28170874cc8ee01ea5a3c4",
+    "ridge_bias": "92db1d1ccce72f5e450dd28ea91c5401907a6ef49083e33a0cb1dabef943cdb2",
+    "ridge_weights": "8cb330667a9b9e996bb6b70c69c6fae1dcd3970041b57399c4c342252cec522f"
+  },
+  "tokenizer_sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+  "train_counts": {
+    "E_exec_recover": {
+      "exec_automation_rest": 35,
+      "exec_bash_sci_kimi": 35,
+      "exec_cli_repo": 35,
+      "exec_cli_withheld_v3": 35,
+      "exec_critpt_hard_sci": 35,
+      "exec_critpt_live_repl": 35,
+      "exec_multifile_repo": 18,
+      "exec_office_api": 35,
+      "exec_sci_offline_py": 35,
+      "exec_sci_terminal": 35
+    },
+    "E_stem_think": {
+      "phd_mc": 70,
+      "stem_general": 50
+    },
+    "stock_calibrated_omni": {
+      "omni_fact": 40,
+      "omni_trap": 40
+    },
+    "stock_lcb_ret4": {
+      "comp_code": 100
+    }
+  },
+  "weights_file": "kline_prototypes.pt",
+  "weights_file_sha256": "c68ddb1c0ca6954fef2af7012cf00a0dab23cb359a03ab57300c9e7fd5b9f1b2"
+}

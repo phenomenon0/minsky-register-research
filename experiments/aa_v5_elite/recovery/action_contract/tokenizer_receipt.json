@@ -1,0 +1,31 @@
+{
+  "files_sha256": {
+    "tokenizer.json": "fe000e3ed39ed12b8d2481d527d44f93c65d37e87645d2dcc80d1bf9d50d2927",
+    "tokenizer_config.json": "3891e840d7dc5fca0af33d3a25083a735e36fe06214e3f707024820cb6b9f89c"
+  },
+  "fixtures": {
+    "practice/finished": {
+      "active_labels": 1,
+      "input_tokens": 509,
+      "masked_prefix": 507,
+      "masked_tail": 1
+    },
+    "practice/first": {
+      "active_labels": 28,
+      "input_tokens": 425,
+      "masked_prefix": 396,
+      "masked_tail": 1
+    },
+    "practice/retry": {
+      "active_labels": 41,
+      "input_tokens": 548,
+      "masked_prefix": 506,
+      "masked_tail": 1
+    }
+  },
+  "instruct_eos": 248046,
+  "merges": 247587,
+  "template_sha256": "7f0e529032c25183bcd66c7f238da2d377f43be754a94e2725a58c4e16d2ed67",
+  "tokenizers": "0.23.2",
+  "vocabulary": 248077
+}

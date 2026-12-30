@@ -1,0 +1,199 @@
+{
+  "flat": {
+    "arms": [
+      "stock",
+      "v3"
+    ],
+    "n_paired": 48,
+    "scores_pct": [
+      64.2857,
+      64.2857
+    ],
+    "delta_pp": 0.0,
+    "ci90_pp": [
+      -12.5,
+      13.3929
+    ],
+    "rescues": 8,
+    "losses": 10,
+    "by_domain": {
+      "cli_repo": {
+        "rescues": [
+          "blind_panel_cli_20007"
+        ],
+        "losses": [
+          "blind_panel_cli_20001",
+          "blind_panel_cli_20010",
+          "blind_panel_cli_20015",
+          "blind_panel_cli_20019",
+          "blind_panel_cli_20038"
+        ],
+        "n": 16,
+        "baseline_correct": 9,
+        "candidate_correct": 5,
+        "contribution_pp": -7.1429
+      },
+      "sci_terminal": {
+        "rescues": [
+          "blind_panel_sciterm_20000",
+          "blind_panel_sciterm_20006",
+          "blind_panel_sciterm_20008",
+          "blind_panel_sciterm_20012"
+        ],
+        "losses": [],
+        "n": 16,
+        "baseline_correct": 12,
+        "candidate_correct": 16,
+        "contribution_pp": 10.7143
+      },
+      "sci_offline_py": {
+        "rescues": [
+          "blind_panel_scioff_20004",
+          "blind_panel_scioff_20011",
+          "blind_panel_scioff_20012"
+        ],
+        "losses": [
+          "blind_panel_scioff_20006",
+          "blind_panel_scioff_20008",
+          "blind_panel_scioff_20013",
+          "blind_panel_scioff_20016",
+          "blind_panel_scioff_20020"
+        ],
+        "n": 16,
+        "baseline_correct": 9,
+        "candidate_correct": 7,
+        "contribution_pp": -3.5714
+      }
+    }
+  },
+  "compact": {
+    "arms": [
+      "stock",
+      "v3"
+    ],
+    "n_paired": 48,
+    "scores_pct": [
+      63.3929,
+      71.4286
+    ],
+    "delta_pp": 8.0357,
+    "ci90_pp": [
+      -3.5714,
+      19.6429
+    ],
+    "rescues": 8,
+    "losses": 6,
+    "by_domain": {
+      "cli_repo": {
+        "rescues": [
+          "blind_panel_cli_20029"
+        ],
+        "losses": [
+          "blind_panel_cli_20010",
+          "blind_panel_cli_20025"
+        ],
+        "n": 16,
+        "baseline_correct": 9,
+        "candidate_correct": 8,
+        "contribution_pp": -1.7857
+      },
+      "sci_terminal": {
+        "rescues": [
+          "blind_panel_sciterm_20000",
+          "blind_panel_sciterm_20006",
+          "blind_panel_sciterm_20007",
+          "blind_panel_sciterm_20008",
+          "blind_panel_sciterm_20012"
+        ],
+        "losses": [],
+        "n": 16,
+        "baseline_correct": 11,
+        "candidate_correct": 16,
+        "contribution_pp": 13.3929
+      },
+      "sci_offline_py": {
+        "rescues": [
+          "blind_panel_scioff_20011",
+          "blind_panel_scioff_20014"
+        ],
+        "losses": [
+          "blind_panel_scioff_20002",
+          "blind_panel_scioff_20006",
+          "blind_panel_scioff_20008",
+          "blind_panel_scioff_20022"
+        ],
+        "n": 16,
+        "baseline_correct": 10,
+        "candidate_correct": 8,
+        "contribution_pp": -3.5714
+      }
+    }
+  },
+  "first": {
+    "arms": [
+      "stock",
+      "v3"
+    ],
+    "n_paired": 48,
+    "scores_pct": [
+      49.1071,
+      51.7857
+    ],
+    "delta_pp": 2.6786,
+    "ci90_pp": [
+      -9.8214,
+      15.1786
+    ],
+    "rescues": 9,
+    "losses": 10,
+    "by_domain": {
+      "cli_repo": {
+        "rescues": [],
+        "losses": [
+          "blind_panel_cli_20001",
+          "blind_panel_cli_20005",
+          "blind_panel_cli_20012",
+          "blind_panel_cli_20015",
+          "blind_panel_cli_20019",
+          "blind_panel_cli_20025",
+          "blind_panel_cli_20038"
+        ],
+        "n": 16,
+        "baseline_correct": 7,
+        "candidate_correct": 0,
+        "contribution_pp": -12.5
+      },
+      "sci_terminal": {
+        "rescues": [
+          "blind_panel_sciterm_20000",
+          "blind_panel_sciterm_20006",
+          "blind_panel_sciterm_20007",
+          "blind_panel_sciterm_20008",
+          "blind_panel_sciterm_20012"
+        ],
+        "losses": [],
+        "n": 16,
+        "baseline_correct": 11,
+        "candidate_correct": 16,
+        "contribution_pp": 13.3929
+      },
+      "sci_offline_py": {
+        "rescues": [
+          "blind_panel_scioff_20004",
+          "blind_panel_scioff_20010",
+          "blind_panel_scioff_20011",
+          "blind_panel_scioff_20012"
+        ],
+        "losses": [
+          "blind_panel_scioff_20002",
+          "blind_panel_scioff_20016",
+          "blind_panel_scioff_20020"
+        ],
+        "n": 16,
+        "baseline_correct": 4,
+        "candidate_correct": 5,
+        "contribution_pp": 1.7857
+      }
+    }
+  }
+}

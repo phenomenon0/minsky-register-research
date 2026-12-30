@@ -1,0 +1,102 @@
+{
+  "source_sha256": {
+    "scratch/aa_v5_exec_recover/frozen_directional_router_9b.pt": "d22d7222c295e6e42ac99872223308adbb8a628b2f10f88991b88e58541c64a2",
+    "receipts/modal_frozen_router_receipt.json": "b2a590dea8a2225d7fd052a51ed3246b12d5cc52bc632a9880ed4bab76e1ce25",
+    "cache/datasets/ArtificialAnalysis___aa-briefcase-lite/checks/0.0.0/4dec557b47d43867a1648c0974db1d8208c8b677/aa-briefcase-lite-train.arrow": "668b1449f15093d400522d8f6d430f4f705f7f79448cd476216b094b9062ce0c",
+    "cache/datasets/Oitaaa___gdp.pdf/default/0.0.0/7f7657830967e418091b010bc4ba0550a87d5e09/gdp.pdf-test.arrow": "d564dc32ce879e60220fdf6bc00a81201e3ea3c261b7ef7d423a37adbf1062c9",
+    "receipts/modal_aa_part_a_v1_raw.json": "fb4f765dbd46d05e3c45ee0285b0d52e7e2cbe944e724708be83560648606d54",
+    "hle/hle_stock_9b.json": "b265e2f2561c26b8998d526c35451c9482d8cc88643bbdbd9a0d80155f505844",
+    "hle/hle_minsky_9b.json": "65d4a05a87cc3d572677928d8a26c6f4e45c57d16094ed1593ff6eebb92fb425"
+  },
+  "method": "Inspect static metadata and count the original confusion matrix diagonals. Compare GDP IDs, prompts and available criteria to the historical Part A inputs. When supplied, inspect raw HLE/GDP metadata with the historical judge character limit.",
+  "router": {
+    "saved_block_zero_based": 15,
+    "saved_block": "block_16",
+    "best_cosine_in_historical_rows": "block_28",
+    "best_ridge_in_historical_rows": "block_16",
+    "receipt_counts": {
+      "block_16": {
+        "cosine_subprototypes": {
+          "n": 586,
+          "correct": 578,
+          "execution_route_count": 48,
+          "execution_route_total": 48
+        },
+        "ridge_probe": {
+          "n": 586,
+          "correct": 566,
+          "execution_route_count": 32,
+          "execution_route_total": 48
+        }
+      },
+      "block_24": {
+        "cosine_subprototypes": {
+          "n": 586,
+          "correct": 578,
+          "execution_route_count": 48,
+          "execution_route_total": 48
+        },
+        "ridge_probe": {
+          "n": 586,
+          "correct": 564,
+          "execution_route_count": 33,
+          "execution_route_total": 48
+        }
+      },
+      "block_28": {
+        "cosine_subprototypes": {
+          "n": 586,
+          "correct": 582,
+          "execution_route_count": 48,
+          "execution_route_total": 48
+        },
+        "ridge_probe": {
+          "n": 586,
+          "correct": 562,
+          "execution_route_count": 32,
+          "execution_route_total": 48
+        }
+      }
+    },
+    "scope": "Historical evaluation data also informed block selection. These are routing labels and reveal no answer accuracy. The permutation probe used ridge only."
+  },
+  "original_part_a": {
+    "briefcase_tasks": 4,
+    "briefcase_archived_checks": 24,
+    "briefcase_cache_checks": 63,
+    "briefcase_all_by_task": {
+      "w1_t1": 13,
+      "w1_t2": 14,
+      "w1_t3": 24,
+      "w1_t4": 12
+    },
+    "gdp_tasks": 30,
+    "gdp_original_prompt_matches": 30,
+    "gdp_cache_pdf_paths": 30,
+    "gdp_all_criteria": 366,
+    "gdp_criteria_archived": 214,
+    "gdp_tasks_over_8_criteria": 20
+  },
+  "later_cached_hle_gdp": {
+    "stock_9b": {
+      "hle_tasks": 150,
+      "hle_image": 40,
+      "hle_final_tag": 143,
+      "gdp_n": 30,
+      "gdp_judge_prompt_chars": 2200,
+      "gdp_judge_task_instructions_header": 4,
+      "gdp_header_attached": 30,
+      "gdp_criteria_archived": 214
+    },
+    "minsky_9b": {
+      "hle_tasks": 150,
+      "hle_image": 40,
+      "hle_final_tag": 144,
+      "gdp_n": 30,
+      "gdp_judge_prompt_chars": 2200,
+      "gdp_judge_task_instructions_header": 4,
+      "gdp_header_attached": 30,
+      "gdp_criteria_archived": 214
+    }
+  }
+}

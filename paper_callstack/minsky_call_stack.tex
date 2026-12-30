@@ -1,0 +1,530 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=0.84in,top=0.88in,bottom=0.88in,headheight=21pt,headsep=12pt]{geometry}
+\usepackage{mathpazo}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[scaled=0.84]{beramono}
+\usepackage{microtype}
+\DisableLigatures[f,-]{encoding = *, family = tt*}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,colortbl}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,fit}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{placeins}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=InkDark,citecolor=SignalAccent,urlcolor=SignalAccent,pdfborder={0 0 0}]{hyperref}
+
+% Monochrome-First + 1 Signal Accent Palette
+\definecolor{InkDark}{HTML}{1B1A17}
+\definecolor{InkMid}{HTML}{47453F}
+\definecolor{InkMuted}{HTML}{656159}
+\definecolor{RuleGray}{HTML}{D8D4C8}
+\definecolor{FillSoft}{HTML}{F4F2EC}
+\definecolor{SignalAccent}{HTML}{B84418}
+\definecolor{SignalTint}{HTML}{FBECE6}
+\definecolor{ErrTone}{HTML}{A63232}
+\definecolor{ErrTint}{HTML}{F9ECEC}
+
+\linespread{1.05}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\emergencystretch=1.8em
+\captionsetup{font=small,labelfont={bf,sf},textfont=rm,skip=6pt}
+
+\newtheorem{proposition}{Proposition}
+
+\titleformat{\section}{\large\bfseries\sffamily\color{InkDark}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\sffamily\color{InkMid}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt plus 3pt minus 2pt}{5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{InkMuted}A Call Stack for LLM Inference}
+\fancyhead[R]{\footnotesize\sffamily\color{InkMuted}The Minsky Call Stack · Freeing Subtask KV Memory}
+\fancyfoot[C]{\footnotesize\sffamily\color{InkMuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pushop}{\code{PUSH}}
+\newcommand{\popop}{\code{POP}}
+\newcommand{\commitop}{\code{COMMIT}}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{InkDark} A Call Stack for LLM Inference:\\[3pt]
+  \Large\mdseries Freeing Finished Subtask Memory for Faster Long Agents and Higher GPU Concurrency}\\[10pt]
+  {\normalsize\bfseries Jethro Adeniran} (\code{phenomenon0})\\[3pt]
+  {\small\color{InkMuted} December 2026 \quad$\cdot$\quad The Minsky Call Stack (\$0 model retraining; higher layers separated in Section~\ref{sec:nextlayers})}
+\end{center}
+
+\vspace{4pt}
+\noindent\color{InkDark}\rule{\linewidth}{1.0pt}\color{black}
+\vspace{-6pt}
+\begin{center}
+\begin{minipage}{0.94\linewidth}
+\small
+\textbf{\sffamily Abstract.}\enspace
+When an AI agent reads a long compiler log or runs a dead-end reasoning attempt, today's LLM servers keep every single token in the GPU's key-value (KV) cache until the session ends. There is no \code{free()}. As a result, a single long session slows down as memory reads grow, and a $24\text{ GB}$ GPU runs out of room after only a handful of concurrent agents.
+
+We add a simple call stack (\pushop, \popop, \commitop)---the \textbf{Minsky Call Stack}---to LLM inference. Because rotary position embeddings leave earlier keys unchanged, \popop{} reclaims a finished subtask's global KV memory in $O(1)$ time without copying a single byte. To make rollback exact across modern models, we handle two opposite architectures under the same interface: for hybrid state-space models (Qwen3.5, Qwen4), $8$-bit (\code{Q8\_0}) checkpointing shrinks recurrent state $3.58\times$ ($51.00\to 14.25\text{ MiB}$) and speeds switching $1.83\times$ ($411.9\to 224.9\,\mu\text{s}$); for sliding-window MoE models (Gemma-4 26B-A4B), doubling the window ring buffer ($1{,}024\to 2{,}048$ slots) fixes $130{,}816$ batched-prefill overwrite errors and makes rollbacks up to $1{,}024$ tokens zero-copy ($3.07\,\mu\text{s}$ on GPU, $5.70\,\mu\text{s}$ host wall, $0$ routing flips across $18{,}960$ MoE decisions on A100 BF16).
+
+On a $128\text{K}$-token multi-turn workload on one RTX~3090 (Qwen4-35B-A3B), freeing finished subtasks cuts peak KV memory from $3{,}250$ to $174\text{ MiB}$ ($29.70\times$ fewer tokens: $126{,}775\to 4{,}269$), keeps late decode at $129.99\text{ tok/s}$ instead of $29.72\text{ tok/s}$ ($4.37\times$ faster), and halves total runtime ($129.05\text{ s}\to 63.00\text{ s}$, $2.05\times$ faster, with $32.99\text{ ms}$ total push/pop overhead). Across five GPU generations (T4 through A100-80GB), parked warm Qwen3.5-9B agents scale from $3$ to $1{,}093$ on a $24\text{ GB}$ GPU and from $18$ to $4{,}096+$ on an $80\text{ GB}$ GPU---explicitly separated from $108\text{--}109$ agents decoding simultaneously with dedicated $4\text{K}$ context windows. We also report where this fails---short contexts under $456$ tokens, a $+2.9\%$ summary-prefill tax at $10\text{K}$ on Gemma-4, lossy MoE routing cliffs, and retry loops when an untrained model pops unfinished drafts on Terminal-Bench~2.1---and separate four higher layers (budget counters, cold spill storage, global $K{=}V$ folding with adapter swapping, and RL training for stack control) cleanly into Section~\ref{sec:nextlayers}.
+\end{minipage}
+\end{center}
+\vspace{-4pt}
+\noindent\color{RuleGray}\rule{\linewidth}{0.6pt}\color{black}
+\vspace{4pt}
+
+% ============================================================================
+\section{Introduction: The Missing \texttt{free()} in LLM Inference}
+% ============================================================================
+
+An autonomous LLM agent executing a multi-step engineering task spends most of its tokens reading transient inputs: terminal output, compiler stack traces, test logs, and exploratory reasoning drafts. Once the agent distills an $800$-token diagnostic log into a $70$-token verified finding, the raw trace provides no further benefit to downstream turns. Yet current inference engines manage GPU KV memory as an append-only heap supporting allocation (prefill and decode) without deallocation.
+
+That omission causes two compounding systems failures as agent workflows scale. First, a single long-running trajectory hits a \emph{memory-bandwidth wall}: on an NVIDIA RTX~3090 serving Qwen4-35B-A3B in full VRAM, late decode throughput collapses from $132.73\text{ tok/s}$ at $4\text{K}$ context down to $29.72\text{ tok/s}$ at $128\text{K}$ because every generated token must stream $3.17\text{ GiB}$ ($3{,}250\text{ MiB}$) of historical KV tensors across GDDR6X. Second, a multi-agent server hits a \emph{VRAM residency wall}: at $128\text{K}$ context, a single flat Qwen3.5-9B session consumes $4{,}096\text{ MiB}$ of F16 KV cache plus $51\text{ MiB}$ of recurrent state, restricting a $24\text{ GiB}$ GPU to only $3$ sessions.
+
+Existing serving systems address orthogonal dimensions of this problem. PagedAttention~\citep{kwon2023vllm} removes physical fragmentation via non-contiguous KV pages, and RadixAttention~\citep{zheng2024sglang} reuses shared read-only prompt prefixes across requests. Lossy eviction schemes such as StreamingLLM~\citep{xiao2024streamingllm} and H2O~\citep{zhang2023h2o} drop keys permanently inside a flat stream, trading recall fidelity for bounded memory. None provides an exact, scoped stack frame that reclaims completed subtasks inside a live trajectory across both hybrid state-space models and sliding-window Mixture-of-Experts models.
+
+In this paper, we focus strictly on the \textbf{Minsky Call Stack}---adding \pushop, \popop, and \commitop{} to LLM inference---and keep every primary experiment in Section~\ref{sec:eval} free of higher-level runtime features (no budget-counter jump-forward, cold spill reloading, or adapter swapping). Those higher layers sit cleanly above this interface and are organized separately in Section~\ref{sec:nextlayers}. We make four concrete contributions:
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=2.5pt,topsep=2pt]
+  \item \textbf{Scoped LIFO KV reclamation (Section~\ref{sec:abstraction}):} Formalization of \pushop, \popop, and \commitop{} over RoPE prefix invariance ($O(1)$ time, $0\text{ B}$ global KV movement) and the Rollback Boundary separating volatile GPU frames from persistent workspace state.
+  \item \textbf{Exact rollback across two opposite model families (Section~\ref{sec:geometries}):} Warp-batched $8$-bit (\code{Q8\_0}) checkpointing for hybrid state-space recurrence ($3.58\times$ smaller, $1.83\times$ faster switching, empirical \code{Q8\_0} floor) and physical ring doubling ($C=2W=2{,}048$) for sliding-window MoE rings ($0\text{ B}$ copy across $1{,}024$ tokens, $3.07\,\mu\text{s}$ CUDA p95, $0/18{,}960$ MoE router flips).
+  \item \textbf{Analytical capacity and crossover laws (Section~\ref{sec:laws}):} Closed-form equations distinguishing parked warm agents from simultaneous dedicated-$4\text{K}$ active batched concurrency, quantifying NVIDIA's $2\text{ MiB}$ VMM page tax and the $456$-token crossover threshold.
+  \item \textbf{Multi-horizon and five-GPU verification with explicit boundaries (Sections~\ref{sec:eval}--\ref{sec:limits}):} $4\text{K}$-to-$128\text{K}$ call-stack throughput ($129\to 63\text{ s}$, $30\to 130\text{ tok/s}$), matched $10$-subtask cross-architecture benchmarks, live \code{cuMemAlloc} residency across five GPU generations (catching a real \code{sm\_75} PTX defect), and a candid evaluation of short-horizon costs and zero-training retry loops.
+\end{enumerate}
+
+% ============================================================================
+\section{The Scoped Call-Stack Abstraction}
+\label{sec:abstraction}
+% ============================================================================
+
+Consider an agent inspecting sequential logs during one session. Before opening subtask $k$, the sequence holds a verified prefix $P$ ending at token position $p_{\mathrm{mark}}$. Inside the subtask, the engine prefills an $800$-token log and decodes $96$ tokens of temporary scratch reasoning $S$, extracting a compact $70$-token finding $C$. After recording $C$, the $896$ scratch tokens in $S$ no longer need to occupy GPU memory.
+
+\begin{proposition}[RoPE Prefix Invariance]
+In a causal Transformer with Rotary Position Embeddings~\citep{su2024rope}, the key and value vectors written at index $i$ depend solely on tokens $x_0,\dots,x_i$ and integer index $i$. Appending tokens at indices $j \ge p_{\mathrm{mark}}$ leaves every cached $(K_i, V_i)$ for $i < p_{\mathrm{mark}}$ bit-identical. Consequently, resetting the write cursor $\mathrm{pos} \leftarrow p_{\mathrm{mark}}$ reclaims all global KV slots in $[p_{\mathrm{mark}}, \mathrm{pos}_{\mathrm{end}})$ in $O(1)$ time with $0\text{ B}$ of global KV data movement.
+\end{proposition}
+
+When the compact capsule $C$ is subsequently prefilled starting at $p_{\mathrm{mark}}$, its tokens overwrite the freed physical slots cleanly with contiguous RoPE positions $p_{\mathrm{mark}}, \dots, p_{\mathrm{mark}} + |C| - 1$. We expose this mechanism via three LIFO operations---summarized in Algorithm~\ref{alg:callstack}---across a strict \textbf{Rollback Boundary}: volatile GPU working state (global KV slots $[p_{\mathrm{mark}}, \mathrm{pos})$, GDN/Conv state, and SWA ring rows written after \pushop) is rewound deterministically by \popop, while persistent workspace artifacts (disk files, external tool side effects, committed capsules, and host stack metadata) live outside the boundary and survive \popop. Crucially, \commitop{} discards saved checkpoint metadata without rewinding when a branch turns out to be a long monolithic derivation that must remain intact.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,>=Stealth]
+  % Row 1: During subtask
+  \node[anchor=east,text=InkMid] at (-0.2, 1.85) {During subtask};
+  \node[anchor=east,text=InkMuted] at (-0.2, 1.52) {\code{PUSH(p\_mark)}};
+  \draw[fill=FillSoft,draw=InkDark,line width=0.8pt] (0,1.4) rectangle (3.6,2.05);
+  \foreach \x in {0.6,1.2,1.8,2.4,3.0}{\draw[RuleGray] (\x,1.4)--(\x,2.05);}
+  \node[text=InkDark] at (1.8,1.72) {Parent Prefix $P$ ($0\dots p_{\mathrm{mark}}$)};
+
+  \draw[pattern=north east lines,pattern color=InkMuted!45,draw=InkMid,dashed,line width=0.7pt] (3.6,1.4) rectangle (10.6,2.05);
+  \node[fill=white,inner sep=2pt,text=InkDark] at (7.1,1.72) {Temporary Scratch Frame $S$ ($\approx 896$ tok log + draft)};
+
+  % p_mark hairline
+  \draw[SignalAccent,dashed,line width=0.9pt] (3.6,2.30) -- (3.6,0.05);
+  \fill[SignalAccent] (3.6,2.05) circle (2.2pt);
+  \node[text=SignalAccent,above] at (3.6,2.28) {\code{p\_mark}};
+  \draw[InkDark,line width=0.9pt] (10.6,2.18) -- (10.6,1.32);
+  \node[text=InkMuted,above] at (10.6,2.18) {\code{p\_end}};
+
+  % Rewind arrow
+  \draw[SignalAccent,line width=1.2pt,->] (10.6,1.32) .. controls (10.6,0.88) and (3.85,0.92) .. (3.65,0.72);
+  \node[fill=white,inner sep=1.8pt,text=SignalAccent] at (7.15,1.02) {\textbf{POP}: cursor rewind $\mathrm{pos}\leftarrow p_{\mathrm{mark}}$ $\cdot$ $O(1)$ time $\cdot$ $0\text{ B}$ global KV copied};
+
+  % Row 2: After POP + C
+  \node[anchor=east,text=InkMid] at (-0.2, 0.45) {After \code{POP}};
+  \node[anchor=east,text=InkMuted] at (-0.2, 0.14) {append $C$};
+  \draw[fill=FillSoft,draw=InkDark,line width=0.8pt] (0,0.05) rectangle (3.6,0.70);
+  \foreach \x in {0.6,1.2,1.8,2.4,3.0}{\draw[RuleGray] (\x,0.05)--(\x,0.70);}
+  \node[text=InkDark] at (1.8,0.38) {Prefix $P$ untouched in place};
+
+  \draw[fill=SignalTint,draw=SignalAccent,line width=1.0pt] (3.6,0.05) rectangle (4.95,0.70);
+  \node[text=SignalAccent] at (4.28,0.38) {\textbf{$C$ ($\sim 70$)}};
+
+  \draw[draw=RuleGray,dashed,line width=0.8pt] (4.95,0.05) rectangle (10.6,0.70);
+  \node[text=InkMuted] at (7.78,0.38) {Reclaimed KV slots ready for next subtask};
+
+  % Rollback boundary
+  \draw[InkDark,dashed,line width=0.9pt] (-1.6,-0.34) -- (10.7,-0.34);
+  \node[fill=white,inner sep=2.5pt,text=InkDark] at (4.6,-0.34) {\textbf{ROLLBACK BOUNDARY} (Volatile GPU Above / Persistent Workspace Below)};
+
+  \node[draw=InkMid,fill=FillSoft,rounded corners=1.5pt,inner sep=4pt,anchor=north,text=InkDark] at (0.6,-0.62) {Workspace Files (survive \code{POP})};
+  \node[draw=InkMid,fill=FillSoft,rounded corners=1.5pt,inner sep=4pt,anchor=north,text=InkDark] at (5.0,-0.62) {Committed Capsules ($C$ re-enters)};
+  \node[draw=InkMid,fill=FillSoft,rounded corners=1.5pt,inner sep=4pt,anchor=north,text=InkDark] at (9.1,-0.62) {Host Frame Stack (\code{p\_mark})};
+\end{tikzpicture}
+\caption{Scoped KV reclamation under RoPE prefix invariance. Resetting the write cursor frees temporary scratch slots $[p_{\mathrm{mark}}, p_{\mathrm{end}})$ in $O(1)$ time with $0\text{ B}$ of global KV movement, appends a compact finding $C$, and preserves disk files across the Rollback Boundary.}
+\label{fig:ribbon}
+\end{figure}
+
+\begin{algorithm}[t]
+\caption{Unified Minsky Call Stack Operations Across Both GPU Geometries}
+\label{alg:callstack}
+\begin{algorithmic}[1]
+\small
+\STATE \textbf{Procedure} \pushop():
+  \STATE \quad $f.\text{pos\_mark} \leftarrow \text{kv.pos}$ \hfill\COMMENT{$O(1)$, $0\text{ B}$ global KV copy}
+  \STATE \quad \textbf{if} Hybrid-SSM (Geometry I) \textbf{then} $f.\text{slab} \leftarrow \text{WarpPackQ8\_0}(S_{\mathrm{GDN}}, b_{\mathrm{conv}})$ \hfill\COMMENT{$14.25\text{ MiB}$ on 9B}
+  \STATE \quad \textbf{else if} SWA Ring (Geometry II) \textbf{then} $f.\text{delta\_buf} \leftarrow \emptyset$ \hfill\COMMENT{Lazy eviction only if $\Delta > C-W$}
+  \STATE \quad $\text{stack.append}(f)$
+\STATE \textbf{Procedure} \popop():
+  \STATE \quad $f \leftarrow \text{stack.pop}()$; \quad $\text{kv.pos} \leftarrow f.\text{pos\_mark}$ \hfill\COMMENT{Reclaims $[p_{\mathrm{mark}}, \mathrm{pos}_{\mathrm{end}})$}
+  \STATE \quad \textbf{if} Hybrid-SSM \textbf{then} $(S_{\mathrm{GDN}}, b_{\mathrm{conv}}) \leftarrow \text{WarpUnpackQ8\_0}(f.\text{slab})$
+  \STATE \quad \textbf{else if} SWA Ring \textbf{then} $\text{RestoreEvictedRows}(f.\text{delta\_buf})$; \quad $\text{d\_pos} \leftarrow f.\text{pos\_mark}$ \hfill\COMMENT{$0\text{ B}$ if $\Delta \le 1{,}024$}
+\STATE \textbf{Procedure} \commitop():
+  \STATE \quad $f \leftarrow \text{stack.pop}()$; \quad $\text{FreeMetadata}(f)$ \hfill\COMMENT{Promotes child KV into parent in place}
+\end{algorithmic}
+\end{algorithm}
+
+% ============================================================================
+\section{Exact Rollback Across Two Opposite Model Families}
+\label{sec:geometries}
+% ============================================================================
+
+Global attention layers obey RoPE prefix invariance automatically, whereas production architectures pair global attention with one of two sub-quadratic layer families whose GPU state follows opposite physics.
+
+\subsection{Hybrid State-Space Models (Qwen3.5 and Qwen4)}
+\label{sec:geom1}
+
+Hybrid Transformer-SSM models such as Qwen3.5 (4B/9B/27B/35B-A3B) and Qwen4-35B-A3B interleave Gated DeltaNet (GDN)~\citep{yang2024gdn} linear-recurrence layers with full attention at a $3{:}1$ ratio ($24$ GDN + $8$ full-attention layers in Qwen3.5-9B; $30$ GDN + $10$ full-attention in Qwen4-35B-A3B). Each GDN layer folds every incoming token destructively into an in-place FP32 matrix $S \in \mathbb{R}^{H\times d_k\times d_v}$ plus a short depthwise convolution buffer $b$. Rewinding the global KV cursor without restoring $(S,b)$ leaves the recurrent state polluted by discarded scratch tokens.
+
+On Qwen3.5-9B, raw FP32 recurrent state across $24$ GDN layers occupies $51.00\text{ MiB}$ ($53{,}477{,}376\text{ B}$; $64.25\text{ MiB}$ on Qwen4-35B-A3B), requiring $411.9\,\mu\text{s}$ round-trip over RTX~3090 GDDR6X ($2{,}428$ switches/s).
+
+\textbf{Warp-batched \code{Q8\_0} compression speeds up switching by relieving bandwidth.}
+Fusing symmetric block-32 \code{Q8\_0} quantization into the CUDA snapshot kernel ($34\text{ B}$ per $32$ FP32 elements of $S$; FP16 $64\text{ KiB/layer}$ for $b$) shrinks each Qwen3.5-9B frame \textbf{$3.58\times$} from $51.00\text{ MiB}$ to \textbf{$14.25\text{ MiB}$} ($14{,}942{,}208\text{ B}$; $18.32\text{ MiB}$ on Qwen4-35B-A3B). Because $51\text{ MiB}$ switching is memory-bandwidth bound, reducing DRAM traffic $3.58\times$ cuts RTX~3090 round-trip latency \textbf{$1.83\times$}, from $411.9\,\mu\text{s}$ down to \textbf{$224.9\,\mu\text{s}$} ($4{,}446$ switches/s; FP16 $25.50\text{ MiB}$ runs in $207.2\,\mu\text{s}$). The same speedup reproduces across Tesla~T4 ($1{,}035\to 733\,\mu\text{s}$) and A100-40GB ($458\to 206\,\mu\text{s}$).
+
+\textbf{Empirical \code{Q8\_0} quantization floor.}
+Inspecting live Qwen4-35B-A3B GDN channels reveals a \textbf{$27.25\times$} peak-to-average magnitude ratio. At $4$-bit (\code{Q4\_0}), quantization error perturbs top-$8$ MoE routing and collapses autoregressive generation. At \code{Q8\_0}, CUDA packing matches our CPU oracle to $0$ diff bytes with $39.20\text{ dB}$ SNR ($\cos = 0.999940$), live Qwen3.5-9B \code{Q4\_K\_M} replay matches $16/16$ greedy tokens ($0$ drift), and Qwen4-35B-A3B holds $32/32$ exact tokens across depth-$4$ nesting and $4$-cycle stationary round-trips ($\mathrm{cycle\_kl} = 3.75\times 10^{-9}$ across all $4$ cycles). On unquantized PyTorch BF16 Gate-0 (A100-40GB, Qwen3.5-9B), uniform \code{Q8\_0} exhibits $\mathrm{step0\_kl} = 1.41\times 10^{-2}$ on sensitive early GDN layers; pinning the first $6$ GDN layers to FP16 (\code{HYBRID\_Q8}, $17.062\text{ MiB}$) lowers KL $20\times$ to $3.4\text{--}6.4\times 10^{-4}$.
+
+\subsection{Sliding-Window MoE Models (Gemma-4 26B-A4B)}
+\label{sec:geom2}
+
+Sliding-window MoE models such as Gemma-4 26B-A4B ($25$ SWA layers with logical window $W=1{,}024$, $5$ global layers, $128$ experts top-$8$) contain zero destructive recurrent state: each SWA KV row at token index $t$ is an immutable vector stored in a circular ring at physical slot $t \bmod C$. Copying the full $200.0\text{ MiB}$ ring on \pushop{} is an anti-pattern. Moreover, auditing tight rings ($C=W=1{,}024$) revealed a latent batched-prefill bug: prefilling $M=512$ tokens overwrites slots still attended by earlier tokens in the same chunk, producing $511\times 512 / 2 = 130{,}816$ invalid Q-K references, spiking KL to $2.573$, and flipping argmax from $236{,}786$ to $532$.
+
+\begin{proposition}[SWA Ring Doubling and Exact Piecewise Delta Eviction]
+Doubling the physical SWA ring from $C=W$ to $C=2W$ ($2{,}048$ slots, $+200.0\text{ MiB}$ static VRAM) simultaneously guarantees zero invalid Q-K references for every prefill chunk $M \le C - W + 1 = 1{,}025$ and yields a $(C-W)=1{,}024$-token zero-copy rollback runway. For any child branch of length $\Delta$, the exact number of overwritten parent SWA rows requiring lossless backup is:
+\begin{equation}
+n_{\mathrm{evict}}(\Delta;\, C, W) \;=\; \min\!\Big(W,\; \max\big(0,\; \Delta - (C - W)\big)\Big).
+\label{eq:evict}
+\end{equation}
+\end{proposition}
+
+On Gemma-4 26B-A4B ($25$ SWA layers, $8$ KV heads, $d=256$, F16 K/V), each evicted row costs $200\text{ KiB}$ ($204{,}800\text{ B}$). For $\Delta \le 1{,}024$, $n_{\mathrm{evict}} = 0$ ($0\text{ B}$ copied): across \textbf{$10{,}000$ resident cycles} on RTX~3090 ($\text{parent}=1{,}500$, $\text{child}=1{,}564$, $\Delta=64$), CUDA-event p95 latency is \textbf{$3.07\,\mu\text{s}$} ($5.68\,\mu\text{s}$ push / $5.70\,\mu\text{s}$ pop p95 host wall), with $0\text{ B}$ copied, $0.0$ logit drift, and identical \code{FNV64} hashes. Beyond $1{,}024$, backup scales linearly: $1$ row ($200\text{ KiB}$) at $\Delta=1{,}025$, $176$ rows ($34.375\text{ MiB}$, $178.93\,\mu\text{s}$ GPU round-trip) at $\Delta=1{,}200$, capping at $200.0\text{ MiB}$ ($1{,}011.89\,\mu\text{s}$) for $\Delta \ge 2{,}048$. A depth-$2$ nested evicting stress test ($\text{peak\_pos}=3{,}200$) restored inner ($76$ rows, $15.56\text{ MB}$) and outer ($676$ rows, $138.44\text{ MB}$) frames with $0.0$ diff and exact \code{FNV64} hashes.
+
+\textbf{Lossless SWA requirement on MoE.}
+On the 26B-A4B Gate-0 proxy (\code{gate0\_gemma4\_cuda\_bf16\_receipt.json}), quantizing SWA snapshots to lossy \code{Q8\_0} amplified MoE routing divergence to $\mathrm{step0\_kl} = 1.26\times 10^{-2}$ BF16 ($1.15\times 10^{-2}$ FP32, $1/16$ AR match vs $9.01\times 10^{-4}$ dense 12B). In contrast, lossless physical rollback on full-weight BF16 Gemma-4 26B-A4B (Colab A100-80GB, $\Delta=1{,}200$) achieved $0.0$ max logit diff and \textbf{$0 / 18{,}960$ MoE router flips} ($15{,}360$ teacher-forced + $3{,}600$ autoregressive slots).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,>=Stealth]
+  % Left: C=1024 vs C=2048 ring diagrams
+  \node[anchor=west,InkDark,font=\sffamily\small\bfseries] at (-1.7, 2.55) {A. Circular SWA Ring ($W=1{,}024$)};
+  % Dial 1
+  \draw[InkMuted!30,line width=7pt] (-0.5, 1.05) circle (0.82);
+  \draw[ErrTone!55,line width=7pt] (-0.5, 1.87) arc (90:-90:0.82);
+  \draw[InkMid,line width=0.5pt] (-0.5, 1.05) circle (0.94);
+  \draw[RuleGray,line width=0.5pt] (-0.5, 1.05) circle (0.70);
+  \node[InkDark,font=\sffamily\scriptsize\bfseries] at (-0.5, 1.15) {$C=1{,}024$};
+  \node[ErrTone,font=\sffamily\scriptsize] at (-0.5, 0.88) {$130{,}816$ bad};
+  \node[ErrTone,font=\sffamily\scriptsize] at (-0.5, -0.15) {KL $2.573$ ($M=512$)};
+
+  % Dial 2
+  \draw[InkDark!25,line width=7pt] (2.3, 0.23) arc (-90:-270:0.82);
+  \draw[SignalAccent!45,line width=7pt] (2.3, 1.87) arc (90:-90:0.82);
+  \draw[SignalAccent,line width=0.9pt] (2.3, 1.87) arc (90:-90:0.82);
+  \draw[InkDark,line width=0.6pt] (2.3, 1.05) circle (0.94);
+  \draw[RuleGray,line width=0.5pt] (2.3, 1.05) circle (0.70);
+  \fill[SignalAccent] (2.3, 2.02) circle (1.8pt);
+  \node[SignalAccent,font=\sffamily\scriptsize] at (2.3, 2.22) {\code{p\_mark}};
+  \node[InkDark,font=\sffamily\scriptsize\bfseries] at (2.3, 1.15) {$C=2{,}048$};
+  \node[SignalAccent,font=\sffamily\scriptsize] at (2.3, 0.88) {$0\text{ B}$ runway};
+  \node[SignalAccent,font=\sffamily\scriptsize] at (2.3, -0.15) {$0$ bad $\cdot$ $3.07\,\mu\text{s}$};
+
+  % Right: Piecewise curve
+  \begin{scope}[shift={(5.3,0.1)}]
+    \node[anchor=west,text=InkDark,font=\sffamily\small\bfseries] at (-0.4, 2.58) {B. Exact Eviction Law $n_{\mathrm{evict}}(\Delta)$};
+    \draw[RuleGray,dashed] (2.0,0) -- (2.0,2.0);
+    \draw[RuleGray,dashed] (4.0,0) -- (4.0,2.0);
+    \draw[InkDark,->] (0,0) -- (5.2,0) node[right,text=InkMid,font=\sffamily\scriptsize] {$\Delta$};
+    \draw[InkDark,->] (0,0) -- (0,2.15) node[left,text=InkMid,font=\sffamily\scriptsize] {MiB};
+    \draw[SignalAccent,line width=1.8pt] (0,0) -- (2.0,0);
+    \draw[InkDark,line width=1.3pt] (2.0,0) -- (4.0,1.9) -- (5.0,1.9);
+    \fill[SignalAccent] (2.0,0) circle (2pt);
+    \fill[InkDark] (2.34,0.326) circle (1.8pt);
+    \fill[InkDark] (4.0,1.9) circle (1.8pt);
+    \node[below,InkMuted,font=\sffamily\scriptsize] at (0,0) {$0$};
+    \node[below,SignalAccent,font=\sffamily\scriptsize] at (2.0,0) {$1{,}024$};
+    \node[below,InkMuted,font=\sffamily\scriptsize] at (4.0,0) {$2{,}048$};
+    \node[left,InkMuted,font=\sffamily\scriptsize] at (0,1.9) {$200$};
+    \node[SignalAccent,font=\sffamily\scriptsize] at (1.0,0.28) {$0\text{ B}$ runway};
+    \node[InkDark,anchor=west,font=\sffamily\scriptsize] at (2.5,0.36) {$\Delta=1{,}200$: $34.4\text{ MiB}$ ($179\,\mu\text{s}$)};
+    \node[InkMid,anchor=east,font=\sffamily\scriptsize] at (3.9,1.95) {$200\text{ MiB}$ cap ($1{,}012\,\mu\text{s}$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Geometry II (SWA+MoE) rollback physics on Gemma-4 26B-A4B. Doubling $C=1{,}024\to 2{,}048$ removes all $130{,}816$ prefill collisions at $M=512$ and yields a $1{,}024$-token zero-copy runway ($0\text{ B}$ copied, $3.07\,\mu\text{s}$ CUDA p95) governed by Eq.~\eqref{eq:evict}.}
+\label{fig:swa}
+\end{figure}
+
+% ============================================================================
+\section{Analytical Capacity, Concurrency, and Crossover Laws}
+\label{sec:laws}
+% ============================================================================
+
+To avoid conflating parked session residency with simultaneous batched decode concurrency, we derive four closed-form equations grounded in measured GGUF tensor footprints and CUDA allocator physics. Let $V_{\mathrm{free}}$ be post-load GPU VRAM headroom, $S_{\mathrm{frame}}$ be one compressed checkpoint size ($14.25\text{ MiB}$ on Qwen3.5-9B \code{Q8\_0}), $P_{\mathrm{vmm}} = 2\text{ MiB}$ be NVIDIA's CUDA Virtual Memory Management allocation quantum, and $B_{\mathrm{kv}}$ be active KV bytes per token ($32.0\text{ KiB/tok}$ F16 or $17.0\text{ KiB/tok}$ Q8 on Qwen3.5-9B).
+
+\begin{align}
+N_{\mathrm{slab}} &= \left\lfloor \frac{V_{\mathrm{free}}}{S_{\mathrm{frame}}} \right\rfloor,
+&
+N_{\mathrm{slot}} &= \left\lfloor \frac{V_{\mathrm{free}}}{\lceil S_{\mathrm{frame}} / P_{\mathrm{vmm}} \rceil \cdot P_{\mathrm{vmm}}} \right\rfloor, \label{eq:warm} \\
+N_{\mathrm{active}}(L_{\mathrm{act}}) &= \left\lfloor \frac{V_{\mathrm{free}}}{S_{\mathrm{frame}} + L_{\mathrm{act}} \cdot B_{\mathrm{kv}}} \right\rfloor,
+&
+L_{\mathrm{crossover}} &= \frac{S_{\mathrm{frame}}}{B_{\mathrm{kv}}}. \label{eq:active}
+\end{align}
+
+Equation~\eqref{eq:warm} exposes NVIDIA's $2\text{ MiB}$ VMM page tax: a $14.25\text{ MiB}$ frame rounds up to $16.00\text{ MiB}$ per independent \code{cuMemAlloc} ($+12.28\%$ overhead), explaining why contiguous slab packing lifts RTX~3090 verified capacity ($\code{ctx}=16{,}384$, $V_{\mathrm{free}}=16{,}002.75\text{ MiB}$) from $973$ individual slots to $1{,}093$ slabs. Equation~\eqref{eq:active} cleanly separates warm instant-switch residency ($1{,}093$ parked agents swapping in $225\,\mu\text{s}$ over a shared active KV pool) from simultaneous batched decode with dedicated $4\text{K}$ KV windows ($108\text{--}109$ F16 agents or $185\text{--}189$ Q8 agents on RTX~3090), and yields the exact breakeven length $L_{\mathrm{crossover}} = 456\text{ tokens}$ ($1{,}632$ tokens for FP32). Beyond VRAM, flat \code{Q8\_0} blocks spill smoothly to host RAM ($857$ live / $1{,}341$ per $32\text{ GiB}$ / $6{,}261$ per $128\text{ GiB}$ at $1.88\text{--}2.17\text{ ms}$ over PCIe~4.0) and NVMe ($57{,}244$ 35B frames per TB).
+
+% ============================================================================
+\section{Experimental Evaluation}
+\label{sec:eval}
+% ============================================================================
+
+Every benchmark below evaluates pure Layer-1 Call Stack execution (\pushop, \popop, \commitop) with Layer-2 jump-forward and Layer-3/4 extensions excluded.
+
+\subsection{Long-Trajectory KV Reclamation and Throughput (4K to 128K)}
+
+We evaluated Qwen4-35B-A3B (\code{UD-IQ2\_M}, $40/40$ VRAM layers, $0$ overflow, identical \code{f16} KV) on RTX~3090 across $4\text{K}$ to $128\text{K}$ using $5$ interleaved \code{ABC}/\code{CBA} rounds per horizon ($4$ turns at $4\text{K}$ to $48$ turns at $128\text{K}$) and exact exhaustive $5^5=3{,}125$ $90\%$ confidence intervals (Table~\ref{tab:sweep}, Figure~\ref{fig:sweep}).
+
+\begin{table}[t]
+\centering
+\caption{Pure Call-Stack D1 scaling from $4\text{K}$ to $128\text{K}$ on RTX~3090 (Qwen4-35B-A3B, 5-round AB/BA, \code{f16} KV).}
+\label{tab:sweep}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Horizon & Turns & Flat KV (tok/MiB) & D1 KV (tok/MiB) & Cut & Flat tok/s & D1 tok/s & D1 Wall [90\% CI] & Push/Pop \\
+\midrule
+4K (VRAM) & 4 & 3,864 / 99.1 & 1,444 / 101.3 & $2.68\times$ & 132.73 & 160.54 ($1.21\times$) & $+5.76\%$ [5.20, 6.06] & 2.63 ms \\
+4K (HOST) & 4 & 3,864 / 99.1 & 1,444 / 37.0 & $2.68\times$ & 133.24 & 159.94 ($1.20\times$) & $+4.98\%$ [4.45, 5.07] & 21.57 ms \\
+16K (VRAM) & 8 & 15,920 / 408.1 & 2,660 / 132.4 & $5.98\times$ & 98.35 & 137.56 ($1.40\times$) & $+14.01\%$ [13.70, 14.31] & 5.68 ms \\
+32K (VRAM) & 16 & 31,845 / 816.3 & 2,949 / 139.9 & $10.80\times$ & 74.12 & 135.94 ($1.83\times$) & $+28.02\%$ [27.65, 28.13] & 10.95 ms \\
+64K (VRAM) & 32 & 64,228 / 1,646.5 & 3,493 / 153.8 & $18.39\times$ & 49.23 & 133.45 ($2.71\times$) & $+62.17\%$ [62.05, 62.41] & 22.83 ms \\
+\rowcolor{SignalTint}
+\textbf{128K (VRAM)} & \textbf{48} & \textbf{126,775 / 3,249.9} & \textbf{4,269 / 173.7} & \textbf{29.70$\times$} & \textbf{29.72} & \textbf{129.99 (4.37$\times$)} & \textbf{+104.63\% [104.31, 104.99]} & \textbf{32.99 ms} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize,>=Stealth]
+  % Left: Late Decode tok/s
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=west,InkDark,font=\sffamily\small\bfseries] at (-0.3, 2.65) {A. Late Decode Throughput (tok/s)};
+    \draw[RuleGray] (0,0.75) -- (5.0,0.75) (0,1.5) -- (5.0,1.5) (0,2.25) -- (5.0,2.25);
+    \draw[InkDark] (0,0) -- (5.0,0) (0,0) -- (0,2.35);
+    \foreach \y/\lbl in {0/0, 0.75/60, 1.5/120, 2.25/180}{\node[left,InkMuted,font=\sffamily\scriptsize] at (0,\y) {\lbl};}
+    \foreach \x/\lbl in {0.4/4K, 1.45/16K, 2.5/32K, 3.55/64K, 4.6/128K}{\node[below,InkMuted,font=\sffamily\scriptsize] at (\x,0) {\lbl};}
+    % Flat: 132.7->1.66, 98.4->1.23, 74.1->0.93, 49.2->0.62, 29.7->0.37
+    \draw[InkMid,dashed,line width=1.1pt] (0.4,1.66)--(1.45,1.23)--(2.5,0.93)--(3.55,0.62)--(4.6,0.37);
+    \foreach \p in {(0.4,1.66),(1.45,1.23),(2.5,0.93),(3.55,0.62),(4.6,0.37)}{\fill[InkMid] \p circle (1.8pt);}
+    % D1: 160.5->2.01, 137.6->1.72, 135.9->1.70, 133.5->1.67, 130.0->1.625
+    \draw[SignalAccent,line width=1.6pt] (0.4,2.01)--(1.45,1.72)--(2.5,1.70)--(3.55,1.67)--(4.6,1.625);
+    \foreach \p in {(0.4,2.01),(1.45,1.72),(2.5,1.70),(3.55,1.67),(4.6,1.625)}{\fill[SignalAccent] \p circle (2pt);}
+    \draw[SignalAccent,line width=0.9pt,<->] (4.82,0.37) -- (4.82,1.625);
+    \node[SignalAccent,anchor=east,font=\sffamily\scriptsize\bfseries] at (4.76,1.05) {$4.37\times$};
+    \node[SignalAccent,anchor=east,font=\sffamily\scriptsize] at (4.55,1.88) {Call Stack D1 ($130.0$)};
+    \node[InkMid,anchor=east,font=\sffamily\scriptsize] at (4.5,0.18) {Flat ($29.7$)};
+  \end{scope}
+
+  % Right: Peak KV + Frame MiB
+  \begin{scope}[shift={(6.4,0)}]
+    \node[anchor=west,InkDark,font=\sffamily\small\bfseries] at (-0.3, 2.65) {B. Peak KV + Snapshot VRAM (MiB)};
+    \draw[RuleGray] (0,0.75) -- (5.0,0.75) (0,1.5) -- (5.0,1.5) (0,2.25) -- (5.0,2.25);
+    \draw[InkDark] (0,0) -- (5.0,0) (0,0) -- (0,2.35);
+    \foreach \y/\lbl in {0/0, 0.75/1167, 1.5/2333, 2.25/3500}{\node[left,InkMuted,font=\sffamily\scriptsize] at (0,\y) {\lbl};}
+    \foreach \x/\lbl in {0.55/4K, 1.55/16K, 2.55/32K, 3.55/64K, 4.55/128K}{\node[below,InkMuted,font=\sffamily\scriptsize] at (\x,0) {\lbl};}
+    % Flat bars (scale 2.25/3500 = 0.000643)
+    \foreach \x/\h in {0.3/0.064, 1.3/0.262, 2.3/0.525, 3.3/1.058, 4.3/2.089}{
+      \draw[pattern=north east lines,pattern color=InkMuted!55,draw=InkMid] (\x,0) rectangle (\x+0.24,\h);
+    }
+    % D1 bars
+    \foreach \x/\h in {0.56/0.065, 1.56/0.085, 2.56/0.090, 3.56/0.099, 4.56/0.112}{
+      \draw[fill=SignalAccent,draw=SignalAccent] (\x,0) rectangle (\x+0.24,\h);
+    }
+    \node[InkDark,above,font=\sffamily\scriptsize] at (4.42,2.10) {$3{,}250$};
+    \node[SignalAccent,above,font=\sffamily\scriptsize] at (4.68,0.14) {$174$};
+    \node[SignalAccent,font=\sffamily\scriptsize\bfseries] at (2.1,1.68) {$29.70\times$ token cut};
+    \node[InkMuted,font=\sffamily\scriptsize] at (2.1,1.42) {($32.99\text{ ms}$ push/pop = $0.052\%$)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Pure Call-Stack D1 long-trajectory scaling ($4\text{K}\to 128\text{K}$, Qwen4-35B-A3B, RTX~3090). Late decode holds flat near $130\text{ tok/s}$ ($4.37\times$ over flat, $2.05\times$ wall) while VRAM plateaus at $174\text{ MiB}$.}
+\label{fig:sweep}
+\end{figure}
+
+Flat decode falls $77.6\%$ from $4\text{K}$ to $128\text{K}$, whereas pure Call-Stack folding holds steady at $129.99\text{ tok/s}$ ($4.37\times$), cutting wall time from $129.05\text{ s}$ to $63.00\text{ s}$ ($2.05\times$) and peak KV tokens $29.70\times$ ($126{,}775\to 4{,}269$). Cumulative \pushop/\popop{} latency across $48$ turns is $32.99\text{ ms}$ ($0.052\%$ of total wall time). At $4\text{K}$ with an uncompressed $64.25\text{ MiB}$ FP32 VRAM frame, total D1 VRAM ($101.27\text{ MiB}$) slightly exceeds flat KV ($99.05\text{ MiB}$) until \code{HOST} ($37.02\text{ MiB}$ VRAM) or \code{Q8\_0} ($18.32\text{ MiB}$) is used.
+
+\subsection{Matched Cross-Geometry 10-Subtask Benchmark}
+
+On RTX~3090 ($\code{ctx}=12{,}288$, $10$ diagnostic subtasks of $\sim 800\text{--}900$ tok log + $96$ tok decode), both geometries achieve virtually identical peak KV cuts and literal $16/16$ greedy replay ($0$ drift): Qwen3.5-9B cuts peak KV $5.69\times$ ($9{,}227\to 1{,}622$ tok; $339.3\to 64.9\text{ MiB}$ active state; median \popop{} $101.77\,\mu\text{s}$; wall $11.95\to 11.64\text{ s}$), while Gemma-4 26B cuts peak KV $5.71\times$ ($10{,}075\to 1{,}765$ tok; median \popop{} $19.97\,\mu\text{s}$; $0\text{ B}$ copied across all $10$ frames; late decode $126.89\to 134.46\text{ tok/s}$, $+6.0\%$). At this short $10\text{K}$ horizon, prefilling $761$ capsule tokens makes Gemma-4 total wall time $+2.9\%$ slower ($19.11\to 19.66\text{ s}$) because SWA attention stays constant-cost until longer global-KV horizons dominate.
+
+\subsection{Warm Agent Residency Across Five GPU Architectures}
+
+Table~\ref{tab:cloud} reports live \code{cuMemAlloc} capacity, CPU-oracle parity ($0$ diff bytes), and \code{compute-sanitizer} ($0$ errors) across five GPU architectures plus Intel Xeon and AMD EPYC CPUs. Testing on Tesla~T4 (\code{sm\_7.5}) caught a real PTX portability bug: \code{q4\_f2h}/\code{q4\_f2h2} emitted \code{cvt.rn.f16x2.f32} (requiring \code{sm\_80+}), fixed in-tree with a scalar \code{cvt.rn.f16.f32} guard to reach $100\%$ pass (\code{t4\_pass.json}). On NVIDIA~L4 (\code{sm\_8.9}), CPU tests, memcheck, bit-exact 4B/9B/27B kernels, and Qwen4 CUDA Graph benchmarks passed before cold-NVRTC hit a $300\text{ s}$ timeout on \code{--minsky-test-d1 --exact}.
+
+\begin{table}[t]
+\centering
+\caption{Live verified \code{cuMemAlloc} warm residency and switch latency across five GPUs, separated from dedicated-$4\text{K}$ active batched concurrency.}
+\label{tab:cloud}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+GPU (SM) & Model & Free VRAM & Flat-128K & \code{Q8\_0} (Slot/Slab) & Gain & Active 4K (F16/Q8) & FP32 $\to$ Q8\_0 \\
+\midrule
+Tesla T4 (\code{sm\_7.5}, 16G) & Qwen3.5-4B-Q4 & 11.24 GiB & 2 & 703 / \textbf{789} & $394.5\times$ & 79 / 136 & $1{,}034\to$\,\textbf{728}\,$\mu$s \\
+Tesla T4 (\code{sm\_7.5}, 16G) & Qwen3.5-9B-Q4 & 8.38 GiB & 2 & 520 / \textbf{584} & $292.0\times$ & 58 / 101 & $1{,}035\to$\,\textbf{733}\,$\mu$s \\
+RTX 3090 (\code{sm\_8.6}, 24G) & Qwen3.5-9B-Q4 & 15.63 GiB & 3 & 973 / \textbf{1,093} & $364.3\times$ & 108--109 / 185--189 & $412\to$\,\textbf{225}\,$\mu$s \\
+A100-40GB (\code{sm\_8.0}) & Qwen3.5-9B-Q4 & 32.74 GiB & 8 & 2,079 / \textbf{2,334} & $291.8\times$ & 233 / 404 & $458\to$\,\textbf{206}\,$\mu$s \\
+A100-40GB (\code{sm\_8.0}) & Qwen3.5-27B-Q4 & 21.67 GiB & 2 & 522 / \textbf{522} & $261.0\times$ & 73 / 123 & $1{,}051\to$\,\textbf{556}\,$\mu$s \\
+A100-40GB (\code{sm\_8.0}) & Qwen4-35B-IQ4 & 18.96 GiB & 5 & 958 / \textbf{1,045} & $209.0\times$ & 155 / 223 & $567\to$\,\textbf{252}\,$\mu$s \\
+\rowcolor{SignalTint}
+A100-80GB (\code{sm\_8.0}) & Qwen3.5-9B-Q4 & $\sim 73\text{ GiB}$ & 18 & \textbf{4,096+ cap} (5,173) & $227\times+$ & --- & \textbf{200}\,$\mu$s \\
+A100-80GB (\code{sm\_8.0}) & Qwen4-35B-IQ4 & 59.05 GiB & 17 & \textbf{2,993 slot} & $176.1\times$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Correctness and API verification.}
+Across all targets: $3{,}203/3{,}203$ C11 assertions pass under Clang ASan/UBSan/IntSan and GCC with Valgrind ($0$ errors); CUDA \code{compute-sanitizer} reports $0$ errors across all $5$ GPUs; A100-40GB passes live exact D1 rollback ($4/4$ literal $0.0$ logit diff, $193.1\text{ tok/s}$) and HTTP \code{T1--T9} ($9/9$ PASS in $6.68\text{ s}$); Gemma-4 passes $10{,}000$ resident cycles ($0\text{ B}$, $3.07\,\mu\text{s}$ CUDA, identical \code{FNV64}), depth-$2$ evicting rollback ($0.0$ diff), and A100 BF16 $\Delta=1{,}200$ ($0/18{,}960$ MoE flips).
+
+% ============================================================================
+\section{Limitations, Failure Regimes, and Empirical Boundaries}
+\label{sec:limits}
+% ============================================================================
+
+We document five hard empirical boundaries where the Call Stack stops winning or requires higher-layer control:
+(1)~\emph{Warm vs.\ active concurrency}: $1{,}093$ parked slabs on RTX~3090 share an active KV pool ($225\,\mu\text{s}$ switch), whereas simultaneous dedicated-$4\text{K}$ F16 batching caps at $108\text{--}109$ agents.
+(2)~\emph{Short-context crossover and capsule prefill}: below $L_{\mathrm{crossover}}=456$ tokens on Qwen3.5-9B, checkpoints exceed flat KV; on Gemma-4 at $10\text{K}$, capsule prefill adds $+2.9\%$ wall time.
+(3)~\emph{SWA runway exhaustion and MoE cliff}: $\Delta>1{,}024$ incurs $200\text{ KiB/row}$ delta backup, and lossy \code{Q8\_0} SWA triggers MoE routing collapse ($\mathrm{KL}=1.26\times 10^{-2}$, $1/16$ AR).
+(4)~\emph{Monolithic derivations}: unbroken single-chain proofs (e.g., \code{AIME2025-06}, $6{,}035$ contiguous tokens) degrade under forced \popop{} and must invoke \commitop.
+(5)~\emph{Zero-training control policy boundary (Terminal-Bench~2.1)}: on the $20$-task containerized Terminal-Bench~2.1 matrix (RTX~3090, $140$ runs), blind automatic \popop{} on stock Gemma-4 26B cut peak KV $-16.15\%$ yet dropped accuracy from $7/20$ to $5/20$ ($+18.86\%$ wall). Because hardware rollback is bit-exact, transcript audit traced this drop to \emph{behavioral amnesia}: popping truncated code drafts left the greedy model in the identical prior state, causing $10\times$ oversized-script loops on \code{multi-source-data-merger}. Selective high-bloat gating immediately rescued accuracy to $7/20$ ($0$ regressions; $7{,}105.7$ tok peak KV on Qwen3.5-9B), though conservative triggers stayed below a $25\%$ efficiency gate---confirming that autonomous firing policies belong in a higher learned layer.
+
+% ============================================================================
+\section{Next Layers Built on the Minsky Call Stack}
+\label{sec:nextlayers}
+% ============================================================================
+
+Isolating the Call Stack as \textbf{Layer~1 (Memory and Rollback Substrate)} lets four orthogonal upper layers stack cleanly on top without muddying Layer~1's systems claims (Figure~\ref{fig:layers}, Table~\ref{tab:layers}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+  \draw[InkMid,line width=0.8pt] (-0.25,3.26)--(-0.4,3.26)--(-0.4,1.02)--(-0.25,1.02);
+  \node[anchor=east,text=InkDark,align=right] at (-0.5,2.14) {\textbf{Next Layers}\\{\scriptsize\color{InkMuted}(Section~\ref{sec:nextlayers})}};
+
+  \draw[SignalAccent,line width=1.2pt] (-0.25,0.82)--(-0.4,0.82)--(-0.4,-0.26)--(-0.25,-0.26);
+  \node[anchor=east,text=SignalAccent,align=right] at (-0.5,0.28) {\textbf{This Paper}\\{\scriptsize\color{InkMuted}(Sections~2--6)}};
+
+  \draw[fill=FillSoft,draw=InkMid,dashed] (0,2.78) rectangle (12.4,3.26);
+  \node[anchor=west,text=InkDark] at (0.2,3.02) {\textbf{Layer 5:} Learned Control (RLVR)};
+  \node[anchor=east,text=InkMuted,font=\sffamily\scriptsize] at (12.2,3.02) {Native \code{PUSH}/\code{POP}/\code{COMMIT} (closes TB20 gap)};
+
+  \draw[fill=FillSoft,draw=InkMid,dashed] (0,2.20) rectangle (12.4,2.68);
+  \node[anchor=west,text=InkDark] at (0.2,2.44) {\textbf{Layer 4:} Global $K{=}V$ \& NVMe LoRA};
+  \node[anchor=east,text=InkMuted,font=\sffamily\scriptsize] at (12.2,2.44) {$-50\%$ global KV ($1{,}280\text{ MiB}$) $\cdot$ $60.3\text{ ms}$ \code{ATTACH}};
+
+  \draw[fill=FillSoft,draw=InkMid,dashed] (0,1.62) rectangle (12.4,2.10);
+  \node[anchor=west,text=InkDark] at (0.2,1.86) {\textbf{Layer 3:} Cold Spill Archive (\code{LOAD h})};
+  \node[anchor=east,text=InkMuted,font=\sffamily\scriptsize] at (12.2,1.86) {$47.06\times$ resting KV cut $\cdot$ on-demand re-prefill};
+
+  \draw[fill=FillSoft,draw=InkMid,dashed] (0,1.02) rectangle (12.4,1.52);
+  \node[anchor=west,text=InkDark] at (0.2,1.27) {\textbf{Layer 2:} CPU Registers (\code{DECJZ} \& D2)};
+  \node[anchor=east,text=InkMuted,font=\sffamily\scriptsize] at (12.2,1.27) {$+68.2\text{ pp}$ GPQA $\cdot$ 128K decode $4.37\times\to 6.93\times$};
+
+  \foreach \x in {2.4,6.2,10.0}{\draw[SignalAccent,line width=1.1pt] (\x,1.02)--(\x,0.82);}
+
+  \draw[fill=SignalTint,draw=SignalAccent,line width=1.3pt] (0,-0.26) rectangle (12.4,0.82);
+  \fill[SignalAccent] (0,-0.26) rectangle (0.14,0.82);
+  \node[anchor=west,text=SignalAccent,font=\sffamily\small\bfseries] at (0.3,0.52) {Layer 1: The Minsky Call Stack (Memory \& Rollback Substrate)};
+  \node[anchor=west,text=InkDark,font=\sffamily\scriptsize] at (0.3,0.06) {RoPE \code{PUSH}/\code{POP}/\code{COMMIT} ($0\text{ B}$ global) $\cdot$ Geom.~I \code{Q8\_0} GDN ($14.25\text{ MiB}$) $\cdot$ Geom.~II $C{=}2W$ Ring ($3.07\,\mu\text{s}$) $\cdot$ Slab Pool};
+\end{tikzpicture}
+\caption{Five-layer runtime stack positioning the Minsky Call Stack (Layer~1, solid foundation) beneath four orthogonal upper layers.}
+\label{fig:layers}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Orthogonal upper layers resting on the Minsky Call Stack with preliminary receipt-verified operating points.}
+\label{tab:layers}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.0cm}X@{}}
+\toprule
+Layer & Mechanism & Preliminary Verified Receipt Operating Point \\
+\midrule
+\textbf{Layer 2 (Next)} & CPU Registers (\code{DECJZ} \& D2 Jump-Forward) & Callee-save 64-bit counters~\citep{minsky1967computation}: GPQA-Diamond $0.5\%\to 66.7\%$ (2K), $2.5\%\to 70.7\%$ (4K, BF16 Gemma-4); AIME~2025 $33.3\%\to 53.3\%$ ($p=0.03125$, $0/79$ truncated); D1+D2 lifts $128\text{K}$ decode $4.37\times\to 6.93\times$ ($205.85\text{ tok/s}$), wall $2.05\times\to 2.41\times$ ($53.65\text{ s}$). \\
+\textbf{Layer 3 (Next)} & Lossless Spill Archive (\code{LOAD h}) & Serializes popped tokens on \popop{} for exact re-prefill: $12/12$ Codebase Recall at $47.06\times$ lower resting KV ($17{,}364\to 369$ tok), $+55.4\%$ reload wall tax on $12$ forced cache misses. \\
+\textbf{Layer 4 (Next)} & Global $K{=}V$ Folding \& NVMe LoRA Lenses & Constant scalar global \code{k\_norm} ($5/5$, $\sigma=0$) deletes global $K$ ($-50\%$, $1{,}280\text{ MiB}$ at $128\text{K}$, \code{0x7e00} NaN-poison verified); read-only rank-$64$ NVMe \code{ATTACH} loads in $60.3\text{ ms}$ warm ($0\text{ B}$ SSD writes, $0.0$ detach drift, $+17.95\%$ active decode). \\
+\textbf{Layer 5 (Next)} & Learned Control (RLVR) & End-to-end reinforcement learning teaching agents when to emit \pushop/\popop/\commitop/\code{LOAD} natively, closing Section~\ref{sec:limits}'s Terminal-Bench~2.1 zero-training gap. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Related Work and Reproducibility}
+\label{sec:related}
+% ============================================================================
+
+\textbf{Paged and prefix-sharing KV managers.}
+vLLM~\citep{kwon2023vllm}, SGLang~\citep{zheng2024sglang}, and FlashAttention~\citep{dao2022flashattention} eliminate fragmentation, reuse inter-request prefixes, and accelerate attention I/O over append-only contexts. The Minsky Call Stack is complementary, adding intra-trajectory LIFO reclamation plus destructive GDN and circular SWA rollback while quantifying CUDA's $2\text{ MiB}$ VMM page tax.
+
+\textbf{Lossy KV eviction and Hybrid-SSM serving.}
+StreamingLLM~\citep{xiao2024streamingllm}, H2O~\citep{zhang2023h2o}, and SnapKV bound flat contexts by permanently dropping tokens. Scoped reclamation instead frees completed subtask frames at semantic boundaries while preserving parent prefixes intact. For Hybrid-SSM~\citep{yang2024gdn} and SWA+MoE architectures, we uncover the opposite rollback physics governing each family.
+
+\textbf{Reproducibility.}
+All machine-readable receipts, SHA-256 logs, and exact $5^5$ bootstrap scripts are archived in \path{/home/omen/minsky-register-research/}:
+\path{kv_sweep_receipt.json}, \path{medium_9b_scaling_receipt.json}, \path{leg1_compress_receipt.json}, \path{cloud_matrix/CLOUD_MATRIX_VERIFICATION_REPORT.md}, \path{eureka_26b_cuda_gate0_receipt.json}, \path{eureka_26b_cuda_e2e_qual_receipt.json}, \path{colab_g4_26b_fullweight_step4a_receipt.json}, \path{matched_systems_receipt.json}, and \path{arch_matrix_20task_receipt.json}.
+
+\bibliographystyle{plainnat}
+\begin{thebibliography}{9}
+\small
+\bibitem[Minsky(1967)]{minsky1967computation}
+M.~Minsky. \emph{Computation: Finite and Infinite Machines}. Prentice-Hall, 1967.
+
+\bibitem[Vaswani et~al.(2017)]{vaswani2017attention}
+A.~Vaswani et~al. Attention is all you need. In \emph{NeurIPS}, 2017.
+
+\bibitem[Dao et~al.(2022)]{dao2022flashattention}
+T.~Dao, D.~Y. Fu, S.~Ermon, A.~Rudra, and C.~R{\'e}. FlashAttention: Fast and memory-efficient exact attention with IO-awareness. In \emph{NeurIPS}, 2022.
+
+\bibitem[Kwon et~al.(2023)]{kwon2023vllm}
+W.~Kwon et~al. Efficient memory management for large language model serving with PagedAttention. In \emph{SOSP}, 2023.
+
+\bibitem[Zhang et~al.(2023)]{zhang2023h2o}
+Z.~Zhang et~al. H2O: Heavy-hitter oracle for efficient generative inference of large language models. In \emph{NeurIPS}, 2023.
+
+\bibitem[Su et~al.(2024)]{su2024rope}
+J.~Su, M.~Ahmed, Y.~Lu, S.~Pan, W.~Bo, and Y.~Liu. RoFormer: Enhanced transformer with rotary position embedding. \emph{Neurocomputing}, 568, 2024.
+
+\bibitem[Xiao et~al.(2024)]{xiao2024streamingllm}
+G.~Xiao, Y.~Tian, B.~Chen, S.~Han, and M.~Lewis. Efficient streaming language models with attention sinks. In \emph{ICLR}, 2024.
+
+\bibitem[Zheng et~al.(2024)]{zheng2024sglang}
+L.~Zheng et~al. SGLang: Efficient execution of structured language model programs. In \emph{NeurIPS}, 2024.
+
+\bibitem[Yang et~al.(2024)]{yang2024gdn}
+S.~Yang, J.~Kautz, and A.~Hatamizadeh. Gated Delta Networks: Improving Mamba2 with delta rule. \emph{arXiv:2412.06464}, 2024.
+\end{thebibliography}
+
+\end{document}

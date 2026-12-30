@@ -1,0 +1,634 @@
+{
+  "source_sha256": {
+    "scratch/aa_v5_exec_recover/blind_panel.json": "1de6e4ad5ddc75242d2ddbe7c7d11701a28b6a4f5f03355389e012544b8e5d8f",
+    "receipts/modal_aa_part_a_v1_raw.json": "fb4f765dbd46d05e3c45ee0285b0d52e7e2cbe944e724708be83560648606d54",
+    "receipts/modal_official_aa_showdown_receipt.json": "db57b5ad0bc59b3d62ee19c1fb03ed7c10d21312b12294309fb11f844885f119",
+    "receipts/modal_showdown_minsky_9b_final.json": "caab31742f925e4ad3949845c555816cd657acbd1c42e64d38b7beb398022794",
+    "receipts/modal_step1_diagnostic_receipt.json": "431dde1a8097f149c4f8c475658d10bdc8128146c351b2f9f339726b50659178",
+    "receipts/modal_step3_v1_train_and_gate_receipt.json": "2b9da3dbd5ce8f4145d90bb1ca30d0e19f8bc51ad068afff905335300a4b086c",
+    "receipts/modal_step3_v2_train_and_gate_receipt.json": "7748bdfd62e3c6f32682cbd473f8f4ea8797e246c13d9e55b806993b8ddf10a5",
+    "receipts/modal_official_hle_gdp_vs_27b_receipt.json": "2099c1871e04122a1eae08578fef76b450be8a8f12e706748a25950e5b6026f1",
+    "receipts/modal_official_qwen4_35b_receipt.json": "3b70a43ed6afce626795e495fa376ea5b472666a52ac17fc3d9ad031cc9b3f43",
+    "scratch/aa_v5_exec_recover/e_exec_recover_v3_pure_baseten.json": "c6b3d68475796db164805aeb50dda2e4f0742e7f998c5dc630f52f32d9a90bb4"
+  },
+  "method": {
+    "bootstrap_n": 2000,
+    "seed": 2026,
+    "weights": {
+      "cli_repo": 10,
+      "sci_terminal": 15,
+      "sci_offline_py": 10
+    },
+    "paired_bootstrap": "Resample sorted IDs within each domain with replacement, preserving arm pairing. Use original 5th and 95th percentile order statistics. Repeated panels and shared templates limit inference.",
+    "omniscience": "Replay saved labels and confidence. Count confidence below the frozen dev threshold as abstention. Score 10*C/N + 5*A/(N-C) for the historical exact-match classifier.",
+    "terminal": "Group generated examples by type, variant parity and action before the training length filter.",
+    "live_peers": "Aggregate-only copies. No paired intervals are available for these comparisons."
+  },
+  "historical_live_repl_v1_minus_stock": {
+    "arms": [
+      "stock_9b_repl",
+      "minsky_part_a_v1"
+    ],
+    "n_paired": 48,
+    "scores_pct": [
+      63.3929,
+      78.5714
+    ],
+    "delta_pp": 15.1786,
+    "ci90_pp": [
+      0.8929,
+      27.6786
+    ],
+    "rescues": 12,
+    "losses": 6,
+    "by_domain": {
+      "cli_repo": {
+        "rescues": [
+          "blind_panel_cli_20004",
+          "blind_panel_cli_20036",
+          "blind_panel_cli_20041"
+        ],
+        "losses": [
+          "blind_panel_cli_20007",
+          "blind_panel_cli_20010"
+        ],
+        "n": 16,
+        "baseline_correct": 10,
+        "candidate_correct": 11,
+        "contribution_pp": 1.7857
+      },
+      "sci_terminal": {
+        "rescues": [
+          "blind_panel_sciterm_20004",
+          "blind_panel_sciterm_20010",
+          "blind_panel_sciterm_20012",
+          "blind_panel_sciterm_20013",
+          "blind_panel_sciterm_20014"
+        ],
+        "losses": [],
+        "n": 16,
+        "baseline_correct": 11,
+        "candidate_correct": 16,
+        "contribution_pp": 13.3929
+      },
+      "sci_offline_py": {
+        "rescues": [
+          "blind_panel_scioff_20004",
+          "blind_panel_scioff_20010",
+          "blind_panel_scioff_20019",
+          "blind_panel_scioff_20022"
+        ],
+        "losses": [
+          "blind_panel_scioff_20006",
+          "blind_panel_scioff_20011",
+          "blind_panel_scioff_20012",
+          "blind_panel_scioff_20014"
+        ],
+        "n": 16,
+        "baseline_correct": 9,
+        "candidate_correct": 9,
+        "contribution_pp": 0.0
+      }
+    }
+  },
+  "historical_live_repl_peers": {
+    "qwen35_27b": {
+      "arm": "qwen35_27b_repl",
+      "weighted_primary": 0.7946,
+      "domain_rates": {
+        "cli_repo": 0.875,
+        "sci_terminal": 0.9375,
+        "sci_offline_py": 0.5
+      },
+      "avg_toks": 4686.1,
+      "wall_s": 563.91
+    },
+    "qwen38_27b": {
+      "arm": "qwen38_27b_repl",
+      "weighted_primary": 0.875,
+      "domain_rates": {
+        "cli_repo": 0.8125,
+        "sci_terminal": 1.0,
+        "sci_offline_py": 0.75
+      },
+      "avg_toks": 7428.5,
+      "wall_s": 473.73
+    },
+    "qwen4_35b_fp8": {
+      "arm": "qwen4_35b_repl",
+      "weighted_primary": 0.1339,
+      "domain_rates": {
+        "cli_repo": 0.0,
+        "sci_terminal": 0.3125,
+        "sci_offline_py": 0.0
+      },
+      "avg_toks": 10059.3,
+      "wall_s": 235.76
+    }
+  },
+  "historical_two_turn": {
+    "v1": {
+      "flat": {
+        "arms": [
+          "arm1_stock_rf_retry",
+          "arm2_exec_flat"
+        ],
+        "n_paired": 48,
+        "scores_pct": [
+          60.7143,
+          71.4286
+        ],
+        "delta_pp": 10.7143,
+        "ci90_pp": [
+          -0.8929,
+          22.3214
+        ],
+        "rescues": 9,
+        "losses": 5,
+        "by_domain": {
+          "cli_repo": {
+            "rescues": [
+              "blind_panel_cli_20004",
+              "blind_panel_cli_20036"
+            ],
+            "losses": [
+              "blind_panel_cli_20010"
+            ],
+            "n": 16,
+            "baseline_correct": 9,
+            "candidate_correct": 10,
+            "contribution_pp": 1.7857
+          },
+          "sci_terminal": {
+            "rescues": [
+              "blind_panel_sciterm_20004",
+              "blind_panel_sciterm_20010",
+              "blind_panel_sciterm_20012",
+              "blind_panel_sciterm_20014"
+            ],
+            "losses": [],
+            "n": 16,
+            "baseline_correct": 12,
+            "candidate_correct": 16,
+            "contribution_pp": 10.7143
+          },
+          "sci_offline_py": {
+            "rescues": [
+              "blind_panel_scioff_20002",
+              "blind_panel_scioff_20004",
+              "blind_panel_scioff_20022"
+            ],
+            "losses": [
+              "blind_panel_scioff_20008",
+              "blind_panel_scioff_20012",
+              "blind_panel_scioff_20016",
+              "blind_panel_scioff_20024"
+            ],
+            "n": 16,
+            "baseline_correct": 7,
+            "candidate_correct": 6,
+            "contribution_pp": -1.7857
+          }
+        }
+      },
+      "compact_reprompt": {
+        "arms": [
+          "arm1_stock_rf_retry",
+          "arm3_exec_minsky"
+        ],
+        "n_paired": 48,
+        "scores_pct": [
+          60.7143,
+          60.7143
+        ],
+        "delta_pp": 0.0,
+        "ci90_pp": [
+          -11.6071,
+          11.6071
+        ],
+        "rescues": 7,
+        "losses": 9,
+        "by_domain": {
+          "cli_repo": {
+            "rescues": [
+              "blind_panel_cli_20036"
+            ],
+            "losses": [
+              "blind_panel_cli_20001",
+              "blind_panel_cli_20010",
+              "blind_panel_cli_20015"
+            ],
+            "n": 16,
+            "baseline_correct": 9,
+            "candidate_correct": 7,
+            "contribution_pp": -3.5714
+          },
+          "sci_terminal": {
+            "rescues": [
+              "blind_panel_sciterm_20004",
+              "blind_panel_sciterm_20010",
+              "blind_panel_sciterm_20012",
+              "blind_panel_sciterm_20014"
+            ],
+            "losses": [],
+            "n": 16,
+            "baseline_correct": 12,
+            "candidate_correct": 16,
+            "contribution_pp": 10.7143
+          },
+          "sci_offline_py": {
+            "rescues": [
+              "blind_panel_scioff_20002",
+              "blind_panel_scioff_20014"
+            ],
+            "losses": [
+              "blind_panel_scioff_20006",
+              "blind_panel_scioff_20008",
+              "blind_panel_scioff_20010",
+              "blind_panel_scioff_20012",
+              "blind_panel_scioff_20020",
+              "blind_panel_scioff_20024"
+            ],
+            "n": 16,
+            "baseline_correct": 7,
+            "candidate_correct": 3,
+            "contribution_pp": -7.1429
+          }
+        }
+      },
+      "retention": {
+        "mmlu_stem_base": 0.7333,
+        "mmlu_stem_exec": 0.5833,
+        "mmlu_stem_delta_pp": -15.0,
+        "lcb40_base": 0.7,
+        "lcb40_exec": 0.525,
+        "lcb40_delta_pp": -17.5
+      }
+    },
+    "v2": {
+      "flat": {
+        "arms": [
+          "arm1_stock_rf_retry",
+          "arm2_exec_flat"
+        ],
+        "n_paired": 48,
+        "scores_pct": [
+          61.6071,
+          58.0357
+        ],
+        "delta_pp": -3.5714,
+        "ci90_pp": [
+          -16.9643,
+          9.8214
+        ],
+        "rescues": 7,
+        "losses": 11,
+        "by_domain": {
+          "cli_repo": {
+            "rescues": [
+              "blind_panel_cli_20036",
+              "blind_panel_cli_20041"
+            ],
+            "losses": [
+              "blind_panel_cli_20001",
+              "blind_panel_cli_20010",
+              "blind_panel_cli_20014",
+              "blind_panel_cli_20015",
+              "blind_panel_cli_20019",
+              "blind_panel_cli_20025"
+            ],
+            "n": 16,
+            "baseline_correct": 9,
+            "candidate_correct": 5,
+            "contribution_pp": -7.1429
+          },
+          "sci_terminal": {
+            "rescues": [
+              "blind_panel_sciterm_20004",
+              "blind_panel_sciterm_20010",
+              "blind_panel_sciterm_20012",
+              "blind_panel_sciterm_20013",
+              "blind_panel_sciterm_20014"
+            ],
+            "losses": [
+              "blind_panel_sciterm_20008"
+            ],
+            "n": 16,
+            "baseline_correct": 11,
+            "candidate_correct": 15,
+            "contribution_pp": 10.7143
+          },
+          "sci_offline_py": {
+            "rescues": [],
+            "losses": [
+              "blind_panel_scioff_20005",
+              "blind_panel_scioff_20011",
+              "blind_panel_scioff_20014",
+              "blind_panel_scioff_20020"
+            ],
+            "n": 16,
+            "baseline_correct": 9,
+            "candidate_correct": 5,
+            "contribution_pp": -7.1429
+          }
+        }
+      },
+      "compact_reprompt": {
+        "arms": [
+          "arm1_stock_rf_retry",
+          "arm3_exec_minsky"
+        ],
+        "n_paired": 48,
+        "scores_pct": [
+          61.6071,
+          60.7143
+        ],
+        "delta_pp": -0.8929,
+        "ci90_pp": [
+          -13.3929,
+          11.6071
+        ],
+        "rescues": 7,
+        "losses": 10,
+        "by_domain": {
+          "cli_repo": {
+            "rescues": [
+              "blind_panel_cli_20007",
+              "blind_panel_cli_20036"
+            ],
+            "losses": [
+              "blind_panel_cli_20001",
+              "blind_panel_cli_20005",
+              "blind_panel_cli_20010",
+              "blind_panel_cli_20015",
+              "blind_panel_cli_20019",
+              "blind_panel_cli_20025"
+            ],
+            "n": 16,
+            "baseline_correct": 9,
+            "candidate_correct": 5,
+            "contribution_pp": -7.1429
+          },
+          "sci_terminal": {
+            "rescues": [
+              "blind_panel_sciterm_20004",
+              "blind_panel_sciterm_20010",
+              "blind_panel_sciterm_20012",
+              "blind_panel_sciterm_20013",
+              "blind_panel_sciterm_20014"
+            ],
+            "losses": [],
+            "n": 16,
+            "baseline_correct": 11,
+            "candidate_correct": 16,
+            "contribution_pp": 13.3929
+          },
+          "sci_offline_py": {
+            "rescues": [],
+            "losses": [
+              "blind_panel_scioff_20005",
+              "blind_panel_scioff_20011",
+              "blind_panel_scioff_20014",
+              "blind_panel_scioff_20020"
+            ],
+            "n": 16,
+            "baseline_correct": 9,
+            "candidate_correct": 5,
+            "contribution_pp": -7.1429
+          }
+        }
+      },
+      "retention": {
+        "mmlu_stem_base": 0.7167,
+        "mmlu_stem_exec": 0.5833,
+        "mmlu_stem_delta_pp": -13.34,
+        "lcb40_base": 0.7,
+        "lcb40_exec": 0.675,
+        "lcb40_delta_pp": -2.5
+      }
+    },
+    "v1_fixed_vs_qwen35_27b_flat_comparator": {
+      "blind48_v1_flat": {
+        "arms": [
+          "qwen35_27b_peer",
+          "minsky_9b_v1_flat"
+        ],
+        "n_paired": 48,
+        "scores_pct": [
+          88.3929,
+          69.6429
+        ],
+        "delta_pp": -18.75,
+        "ci90_pp": [
+          -28.5714,
+          -8.9286
+        ],
+        "rescues": 2,
+        "losses": 13,
+        "by_domain": {
+          "cli_repo": {
+            "rescues": [],
+            "losses": [
+              "blind_panel_cli_20007",
+              "blind_panel_cli_20010",
+              "blind_panel_cli_20018",
+              "blind_panel_cli_20029",
+              "blind_panel_cli_20041"
+            ],
+            "n": 16,
+            "baseline_correct": 15,
+            "candidate_correct": 10,
+            "contribution_pp": -8.9286
+          },
+          "sci_terminal": {
+            "rescues": [
+              "blind_panel_sciterm_20001"
+            ],
+            "losses": [],
+            "n": 16,
+            "baseline_correct": 15,
+            "candidate_correct": 16,
+            "contribution_pp": 2.6786
+          },
+          "sci_offline_py": {
+            "rescues": [
+              "blind_panel_scioff_20004"
+            ],
+            "losses": [
+              "blind_panel_scioff_20005",
+              "blind_panel_scioff_20008",
+              "blind_panel_scioff_20011",
+              "blind_panel_scioff_20012",
+              "blind_panel_scioff_20014",
+              "blind_panel_scioff_20019",
+              "blind_panel_scioff_20022",
+              "blind_panel_scioff_20024"
+            ],
+            "n": 16,
+            "baseline_correct": 12,
+            "candidate_correct": 5,
+            "contribution_pp": -12.5
+          }
+        }
+      },
+      "blind48_v1_minsky": {
+        "arms": [
+          "qwen35_27b_peer",
+          "minsky_9b_v1_minsky"
+        ],
+        "n_paired": 48,
+        "scores_pct": [
+          88.3929,
+          67.8571
+        ],
+        "delta_pp": -20.5357,
+        "ci90_pp": [
+          -31.25,
+          -9.8214
+        ],
+        "rescues": 3,
+        "losses": 15,
+        "by_domain": {
+          "cli_repo": {
+            "rescues": [],
+            "losses": [
+              "blind_panel_cli_20004",
+              "blind_panel_cli_20007",
+              "blind_panel_cli_20010",
+              "blind_panel_cli_20015",
+              "blind_panel_cli_20018",
+              "blind_panel_cli_20025",
+              "blind_panel_cli_20029"
+            ],
+            "n": 16,
+            "baseline_correct": 15,
+            "candidate_correct": 8,
+            "contribution_pp": -12.5
+          },
+          "sci_terminal": {
+            "rescues": [
+              "blind_panel_sciterm_20001"
+            ],
+            "losses": [],
+            "n": 16,
+            "baseline_correct": 15,
+            "candidate_correct": 16,
+            "contribution_pp": 2.6786
+          },
+          "sci_offline_py": {
+            "rescues": [
+              "blind_panel_scioff_20004",
+              "blind_panel_scioff_20016"
+            ],
+            "losses": [
+              "blind_panel_scioff_20005",
+              "blind_panel_scioff_20006",
+              "blind_panel_scioff_20008",
+              "blind_panel_scioff_20010",
+              "blind_panel_scioff_20011",
+              "blind_panel_scioff_20019",
+              "blind_panel_scioff_20022",
+              "blind_panel_scioff_20024"
+            ],
+            "n": 16,
+            "baseline_correct": 12,
+            "candidate_correct": 6,
+            "contribution_pp": -10.7143
+          }
+        }
+      }
+    }
+  },
+  "omniscience300": {
+    "stock_9b": {
+      "tau_0": {
+        "counts": {
+          "ABSTAIN": 117,
+          "WRONG": 165,
+          "CORRECT": 18
+        },
+        "tau": 0,
+        "non_hallucination": 0.4149,
+        "index_pts": 2.6745
+      },
+      "tau_95": {
+        "counts": {
+          "ABSTAIN": 236,
+          "WRONG": 52,
+          "CORRECT": 12
+        },
+        "tau": 95,
+        "non_hallucination": 0.8194,
+        "index_pts": 4.4972
+      }
+    },
+    "qwen35_27b": {
+      "tau_0": {
+        "counts": {
+          "WRONG": 226,
+          "ABSTAIN": 49,
+          "CORRECT": 25
+        },
+        "tau": 0,
+        "non_hallucination": 0.1782,
+        "index_pts": 1.7242
+      },
+      "tau_95": {
+        "counts": {
+          "ABSTAIN": 218,
+          "WRONG": 61,
+          "CORRECT": 21
+        },
+        "tau": 95,
+        "non_hallucination": 0.7814,
+        "index_pts": 4.6068
+      }
+    },
+    "previous_calibrated_run_pts": 4.5319,
+    "stock_replay_vs_previous_minsky_decisions_mismatched": 2
+  },
+  "terminal_template_groups": [
+    {
+      "kind": "arrhenius_rate",
+      "variant_mod_2": 1,
+      "label": "POLL",
+      "train_source_n": 10,
+      "panel_n": 2
+    },
+    {
+      "kind": "boltzmann_fit",
+      "variant_mod_2": 0,
+      "label": "SUBMIT",
+      "train_source_n": 11,
+      "panel_n": 2
+    },
+    {
+      "kind": "decay_activity",
+      "variant_mod_2": 1,
+      "label": "POLL",
+      "train_source_n": 11,
+      "panel_n": 3
+    },
+    {
+      "kind": "enzyme_vmax",
+      "variant_mod_2": 0,
+      "label": "SUBMIT",
+      "train_source_n": 10,
+      "panel_n": 3
+    },
+    {
+      "kind": "orbital_deltav",
+      "variant_mod_2": 0,
+      "label": "SUBMIT",
+      "train_source_n": 11,
+      "panel_n": 3
+    },
+    {
+      "kind": "reynolds_drop",
+      "variant_mod_2": 1,
+      "label": "POLL",
+      "train_source_n": 11,
+      "panel_n": 3
+    }
+  ]
+}

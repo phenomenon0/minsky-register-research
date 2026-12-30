@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "kind": "KERNEL",
+  "ext_wire_bytes": 112,
+  "payload_bytes": 130172,
+  "extension_cid": "d17fc8421cbb6e576d8a394adbe70c9231cc70a95fc51e32815a18bb84d39610",
+  "exec_model_cid": "4f29f6091436b161df702c472678bb1b61c63d7366d91ac4252f4438542f4210",
+  "deployed_plan_cid": "06c51cfb9aa3a2880108eadc42e820ddae666dfb536410d8380669172ad24e1b",
+  "work_ledger_cid": "0caf9625119d2e6b2d5c8d30edb7355ef4acba691c0cd4b17f4c4285f078ac63",
+  "work_total_cpu_ns": 32000000000,
+  "work_total_gpu_tokens": 0,
+  "work_aborted_events": 0,
+  "live_eq_fresh_execv_recovery": true
+}

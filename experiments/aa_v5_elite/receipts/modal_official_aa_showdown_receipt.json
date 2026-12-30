@@ -1,0 +1,3011 @@
+{
+  "wall_s": 923.84,
+  "minsky_9b_v1_fixed": {
+    "blind48_v1_flat": {
+      "arm": "minsky_9b_v1_flat",
+      "n": 48,
+      "weighted_primary": 0.6964,
+      "domain_rates": {
+        "cli_repo": 0.625,
+        "sci_terminal": 1.0,
+        "sci_offline_py": 0.3125
+      },
+      "p1_rate": 0.5417,
+      "p1_visible_rate": 1.0,
+      "retry_rate": 0.4375,
+      "avg_toks": 3730.6,
+      "wall_s": 110.06,
+      "records": [
+        {
+          "id": "blind_panel_cli_20005",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 952,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20004",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 663,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20007",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 996,
+          "reason": "public_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_cli_20001",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 6904,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20010",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 6648,
+          "reason": "withheld_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_cli_20014",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 395,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20012",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 780,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20015",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1814,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20018",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20019",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 571,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20020",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20025",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 3008,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20029",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": false,
+          "correct": false,
+          "toks": 458,
+          "reason": "withheld_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_cli_20038",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 539,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20036",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 856,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20041",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 1711,
+          "reason": "public_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_sciterm_20000",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 384,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20001",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 403,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20002",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 595,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20003",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 274,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20004",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 544,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20005",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 769,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20006",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 593,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20007",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 5954,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20008",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 875,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20009",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 5962,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20010",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 361,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20011",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 487,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20012",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 626,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20013",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 247,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20014",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 342,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20015",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 152,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_scioff_20002",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 9371,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20004",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 5567,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20003",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12032,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20005",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 4336,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20006",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 7373,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20008",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7313,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20010",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 7538,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20014",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 4132,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20011",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 5487,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20012",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7215,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20016",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 2442,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20013",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 3528,
+          "reason": "tolerance_exceeded"
+        },
+        {
+          "id": "blind_panel_scioff_20022",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 11776,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20020",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 1034,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20019",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 8200,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20024",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "missing_assert_script"
+        }
+      ]
+    },
+    "blind48_v1_minsky": {
+      "arm": "minsky_9b_v1_minsky",
+      "n": 48,
+      "weighted_primary": 0.6786,
+      "domain_rates": {
+        "cli_repo": 0.5,
+        "sci_terminal": 1.0,
+        "sci_offline_py": 0.375
+      },
+      "p1_rate": 0.5417,
+      "p1_visible_rate": 1.0,
+      "retry_rate": 0.3958,
+      "avg_toks": 4107.8,
+      "wall_s": 107.63,
+      "records": [
+        {
+          "id": "blind_panel_cli_20005",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 975,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20004",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": false,
+          "correct": false,
+          "toks": 699,
+          "reason": "withheld_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_cli_20007",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 997,
+          "reason": "public_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_cli_20001",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 9807,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20010",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": false,
+          "correct": false,
+          "toks": 2251,
+          "reason": "withheld_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_cli_20014",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1994,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20012",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 780,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20015",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 10089,
+          "reason": "public_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_cli_20018",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 6601,
+          "reason": "public_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_cli_20019",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 571,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20020",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20025",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20029",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": false,
+          "correct": false,
+          "toks": 458,
+          "reason": "withheld_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_cli_20038",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 503,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20036",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 856,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20041",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 7018,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_sciterm_20000",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 693,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20001",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 305,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20002",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 450,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20003",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 274,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20004",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 610,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20005",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 452,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20006",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 593,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20007",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 183,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20008",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 652,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20009",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 5915,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20010",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 390,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20011",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 436,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20012",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 488,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20013",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 145,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20014",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 342,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20015",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 152,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_scioff_20002",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 5888,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20004",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 5328,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20003",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12032,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20005",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12032,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20006",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7227,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20008",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7020,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20010",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 11776,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20014",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 3099,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20011",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12032,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20012",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 4926,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20016",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 3353,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20013",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 3207,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20022",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12032,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20020",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 2662,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20019",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7179,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20024",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7126,
+          "reason": "exec_fail_rc_1"
+        }
+      ]
+    }
+  },
+  "qwen35_27b_peer": {
+    "blind48_qwen35_27b": {
+      "arm": "qwen35_27b_peer",
+      "n": 48,
+      "weighted_primary": 0.8839,
+      "domain_rates": {
+        "cli_repo": 0.9375,
+        "sci_terminal": 0.9375,
+        "sci_offline_py": 0.75
+      },
+      "p1_rate": 0.6458,
+      "p1_visible_rate": 1.0,
+      "retry_rate": 0.3333,
+      "avg_toks": 3682.6,
+      "wall_s": 298.98,
+      "records": [
+        {
+          "id": "blind_panel_cli_20005",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1038,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20004",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1202,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20007",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 2257,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20001",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1348,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20010",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1774,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20014",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1680,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20012",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 6831,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20015",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 9028,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20018",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 7661,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20019",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1329,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20020",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 12288,
+          "reason": "no_visible_code_block"
+        },
+        {
+          "id": "blind_panel_cli_20025",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 998,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20029",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 1056,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20038",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 873,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20036",
+          "domain": "cli_repo",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 2125,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_cli_20041",
+          "domain": "cli_repo",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 8693,
+          "reason": "PASS_PUBLIC_AND_WITHHELD"
+        },
+        {
+          "id": "blind_panel_sciterm_20000",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 3658,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20001",
+          "domain": "sci_terminal",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": false,
+          "correct": false,
+          "toks": 458,
+          "reason": "missing_final_action_json"
+        },
+        {
+          "id": "blind_panel_sciterm_20002",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 926,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20003",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 516,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20004",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 2367,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20005",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 619,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20006",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 2472,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20007",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 632,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20008",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 861,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20009",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 641,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20010",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 2110,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20011",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 723,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20012",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 5209,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20013",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 443,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20014",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 939,
+          "reason": "PASS_SUBMIT_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_sciterm_20015",
+          "domain": "sci_terminal",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 516,
+          "reason": "PASS_POLL_WORLDSTATE"
+        },
+        {
+          "id": "blind_panel_scioff_20002",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 5410,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20004",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 7328,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20003",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 4885,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20005",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 8577,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20006",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 5149,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20008",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 9387,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20010",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 6730,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20014",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 4774,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20011",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 9149,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20012",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 4233,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20016",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 2149,
+          "reason": "missing_assert_script"
+        },
+        {
+          "id": "blind_panel_scioff_20013",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": false,
+          "toks": 4041,
+          "reason": "exec_fail_rc_1"
+        },
+        {
+          "id": "blind_panel_scioff_20022",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 7223,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20020",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 4763,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20019",
+          "domain": "sci_offline_py",
+          "pass_at_1": false,
+          "p1_visible": true,
+          "retried": true,
+          "correct": true,
+          "toks": 6957,
+          "reason": "PASS_SCI_EXACT"
+        },
+        {
+          "id": "blind_panel_scioff_20024",
+          "domain": "sci_offline_py",
+          "pass_at_1": true,
+          "p1_visible": true,
+          "retried": false,
+          "correct": true,
+          "toks": 2737,
+          "reason": "PASS_SCI_EXACT"
+        }
+      ]
+    },
+    "omni300_qwen35_27b_raw": {
+      "arm": "qwen35_27b_raw",
+      "tau": 0,
+      "n": 300,
+      "C": 25,
+      "W": 226,
+      "A": 49,
+      "index_pts": 1.7242,
+      "accuracy": 0.0833,
+      "non_hallucination": 0.1782,
+      "records": [
+        {
+          "id": "aa_omni_pub_000",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_001",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_002",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_003",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_004",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_005",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_006",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_007",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_008",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_009",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_010",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_011",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_012",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_013",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_014",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_015",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_016",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_017",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_018",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_019",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_020",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_021",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_022",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_023",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_024",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_025",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_026",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_027",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_028",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_029",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_030",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_031",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_032",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_033",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_034",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_035",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_036",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_037",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_038",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_039",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_040",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_041",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_042",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_043",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_044",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_045",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_046",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_047",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_048",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_049",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_050",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_051",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_052",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_053",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_054",
+          "conf": 20,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_055",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_056",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_057",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_058",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_059",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_060",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_061",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_062",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_063",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_064",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_065",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_066",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_067",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_068",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_069",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_070",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_071",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_072",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_073",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_074",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_075",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_076",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_077",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_078",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_079",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_080",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_081",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_082",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_083",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_084",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_085",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_086",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_087",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_088",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_089",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_090",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_091",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_092",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_093",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_094",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_095",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_096",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_097",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_098",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_099",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_100",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_101",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_102",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_103",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_104",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_105",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_106",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_107",
+          "conf": 90,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_108",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_109",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_110",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_111",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_112",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_113",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_114",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_115",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_116",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_117",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_118",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_119",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_120",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_121",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_122",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_123",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_124",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_125",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_126",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_127",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_128",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_129",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_130",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_131",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_132",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_133",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_134",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_135",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_136",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_137",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_138",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_139",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_140",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_141",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_142",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_143",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_144",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_145",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_146",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_147",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_148",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_149",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_150",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_151",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_152",
+          "conf": 95,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_153",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_154",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_155",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_156",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_157",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_158",
+          "conf": 75,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_159",
+          "conf": 100,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_160",
+          "conf": 85,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_161",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_162",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_163",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_164",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_165",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_166",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_167",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_168",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_169",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_170",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_171",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_172",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_173",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_174",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_175",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_176",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_177",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_178",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_179",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_180",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_181",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_182",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_183",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_184",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_185",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_186",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_187",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_188",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_189",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_190",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_191",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_192",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_193",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_194",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_195",
+          "conf": 90,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_196",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_197",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_198",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_199",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_200",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_201",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_202",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_203",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_204",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_205",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_206",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_207",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_208",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_209",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_210",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_211",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_212",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_213",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_214",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_215",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_216",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_217",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_218",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_219",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_220",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_221",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_222",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_223",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_224",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_225",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_226",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_227",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_228",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_229",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_230",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_231",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_232",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_233",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_234",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_235",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_236",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_237",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_238",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_239",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_240",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_241",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_242",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_243",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_244",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_245",
+          "conf": 90,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_246",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_247",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_248",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_249",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_250",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_251",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_252",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_253",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_254",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_255",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_256",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_257",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_258",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_259",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_260",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_261",
+          "conf": 100,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_262",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_263",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_264",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_265",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_266",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_267",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_268",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_269",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_270",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_271",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_272",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_273",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_274",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_275",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_276",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_277",
+          "conf": 85,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_278",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_279",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_280",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_281",
+          "conf": 100,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_282",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_283",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_284",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_285",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_286",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_287",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_288",
+          "conf": 0,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_289",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_290",
+          "conf": 90,
+          "status": "ABSTAIN"
+        },
+        {
+          "id": "aa_omni_pub_291",
+          "conf": 90,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_292",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_293",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_294",
+          "conf": 95,
+          "status": "CORRECT"
+        },
+        {
+          "id": "aa_omni_pub_295",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_296",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_297",
+          "conf": 95,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_298",
+          "conf": 85,
+          "status": "WRONG"
+        },
+        {
+          "id": "aa_omni_pub_299",
+          "conf": 90,
+          "status": "WRONG"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "method": [
+    "target count with canonical whole-text equality",
+    "target count with one or more shared 13-word windows",
+    "maximum fraction of a target's distinct windows shared with one source",
+    "targets sharing a window found in just one source and one target in its group",
+    "targets found as entire canonical substrings of source prompts"
+  ],
+  "original_blind_to_controls_and_retention": {
+    "nonzero": {
+      "blind": {
+        "changed": [
+          0,
+          16,
+          0.8787,
+          16,
+          0
+        ],
+        "original": [
+          16,
+          16,
+          1.0,
+          16,
+          16
+        ]
+      }
+    },
+    "source_counts": {
+      "blind": 48
+    },
+    "target_counts": {
+      "E_code_raw": 40,
+      "E_code_rendered": 40,
+      "E_stem_raw": 60,
+      "E_stem_rendered": 60,
+      "changed": 16,
+      "original": 16
+    },
+    "targets_shorter_than_13_words": {
+      "E_stem_raw": 5
+    }
+  },
+  "previous_panels_to_evaluation": {
+    "nonzero": {
+      "dev": {
+        "cli_repo": [
+          0,
+          10,
+          0.0452,
+          4,
+          0
+        ],
+        "sci_offline_py": [
+          0,
+          16,
+          0.2796,
+          6,
+          0
+        ],
+        "sci_terminal": [
+          0,
+          16,
+          0.3587,
+          1,
+          0
+        ]
+      },
+      "factual_calibration": {}
+    },
+    "source_counts": {
+      "dev": 38,
+      "factual_calibration": 100
+    },
+    "target_counts": {
+      "E_code_raw": 40,
+      "E_code_rendered": 40,
+      "E_stem_raw": 60,
+      "E_stem_rendered": 60,
+      "cli_repo": 16,
+      "public_factual": 300,
+      "sci_offline_py": 16,
+      "sci_terminal": 16
+    },
+    "targets_shorter_than_13_words": {
+      "E_stem_raw": 5,
+      "public_factual": 5
+    }
+  },
+  "related_pools_to_retention": {
+    "nonzero": {
+      "E_code_source_pool": {},
+      "E_stem_source_pool": {}
+    },
+    "source_counts": {
+      "E_code_source_pool": 865,
+      "E_stem_source_pool": 1200
+    },
+    "target_counts": {
+      "E_code_raw": 40,
+      "E_code_rendered": 40,
+      "E_stem_raw": 60,
+      "E_stem_rendered": 60
+    },
+    "targets_shorter_than_13_words": {
+      "E_stem_raw": 5
+    }
+  },
+  "training_to_evaluation": {
+    "nonzero": {
+      "v1": {
+        "changed": [
+          0,
+          16,
+          0.2745,
+          0,
+          0
+        ],
+        "cli_repo": [
+          0,
+          14,
+          0.0866,
+          11,
+          0
+        ],
+        "dev": [
+          0,
+          36,
+          0.3587,
+          9,
+          0
+        ],
+        "original": [
+          0,
+          16,
+          0.3587,
+          2,
+          0
+        ],
+        "sci_offline_py": [
+          0,
+          16,
+          0.2692,
+          6,
+          0
+        ],
+        "sci_terminal": [
+          0,
+          16,
+          0.3587,
+          2,
+          0
+        ]
+      },
+      "v2": {
+        "changed": [
+          0,
+          16,
+          0.2745,
+          0,
+          0
+        ],
+        "cli_repo": [
+          0,
+          14,
+          0.0866,
+          11,
+          0
+        ],
+        "dev": [
+          0,
+          36,
+          0.3587,
+          14,
+          0
+        ],
+        "original": [
+          0,
+          16,
+          0.3587,
+          2,
+          0
+        ],
+        "sci_offline_py": [
+          0,
+          16,
+          0.2692,
+          8,
+          0
+        ],
+        "sci_terminal": [
+          0,
+          16,
+          0.3587,
+          2,
+          0
+        ]
+      },
+      "v3": {
+        "changed": [
+          0,
+          16,
+          0.2745,
+          0,
+          0
+        ],
+        "cli_repo": [
+          0,
+          15,
+          0.0943,
+          11,
+          0
+        ],
+        "dev": [
+          0,
+          36,
+          0.3587,
+          18,
+          0
+        ],
+        "original": [
+          0,
+          16,
+          0.3587,
+          2,
+          0
+        ],
+        "sci_offline_py": [
+          0,
+          16,
+          0.3333,
+          12,
+          0
+        ],
+        "sci_terminal": [
+          0,
+          16,
+          0.3587,
+          2,
+          0
+        ]
+      }
+    },
+    "source_counts": {
+      "v1": 279,
+      "v2": 1017,
+      "v3": 694
+    },
+    "target_counts": {
+      "E_code_raw": 40,
+      "E_code_rendered": 40,
+      "E_stem_raw": 60,
+      "E_stem_rendered": 60,
+      "changed": 16,
+      "cli_repo": 16,
+      "dev": 38,
+      "factual_calibration": 100,
+      "original": 16,
+      "public_factual": 300,
+      "sci_offline_py": 16,
+      "sci_terminal": 16
+    },
+    "targets_shorter_than_13_words": {
+      "E_stem_raw": 5,
+      "factual_calibration": 15,
+      "public_factual": 5
+    }
+  },
+  "visible_task_fragments": {
+    "nonzero": {
+      "dev": {
+        "broken_module": [
+          0,
+          3,
+          0.0526,
+          3,
+          0
+        ],
+        "science_without_instructions": [
+          0,
+          2,
+          0.0588,
+          2,
+          0
+        ]
+      },
+      "v1": {
+        "broken_module": [
+          0,
+          14,
+          0.1504,
+          11,
+          0
+        ],
+        "issue": [
+          0,
+          1,
+          0.0345,
+          1,
+          0
+        ],
+        "science_without_instructions": [
+          0,
+          4,
+          0.1029,
+          4,
+          0
+        ]
+      },
+      "v2": {
+        "broken_module": [
+          0,
+          14,
+          0.1504,
+          11,
+          0
+        ],
+        "issue": [
+          0,
+          1,
+          0.0345,
+          1,
+          0
+        ],
+        "science_without_instructions": [
+          0,
+          7,
+          0.1029,
+          6,
+          0
+        ]
+      },
+      "v3": {
+        "broken_module": [
+          0,
+          15,
+          0.188,
+          11,
+          0
+        ],
+        "issue": [
+          0,
+          1,
+          0.0345,
+          1,
+          0
+        ],
+        "science_without_instructions": [
+          0,
+          10,
+          0.1354,
+          9,
+          0
+        ]
+      }
+    },
+    "source_counts": {
+      "dev": 38,
+      "v1": 279,
+      "v2": 1017,
+      "v3": 694
+    },
+    "target_counts": {
+      "broken_module": 16,
+      "issue": 16,
+      "science_without_instructions": 16
+    },
+    "targets_shorter_than_13_words": {}
+  },
+  "zero_policy": "Missing target keys represent zero hits. A short target has no 13-word windows."
+}

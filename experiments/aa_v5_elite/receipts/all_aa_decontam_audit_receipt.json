@@ -1,0 +1,66 @@
+{
+  "timestamp": "2026-12-18T16:29:01Z",
+  "wall_s": 15.91,
+  "index_meta": {
+    "stride": 1,
+    "window_words": 13,
+    "total_eval_prompts_indexed": 5209,
+    "unique_13grams": 525330,
+    "coverage_manifest": {
+      "local:math500_all": 500,
+      "local:aime24_eval": 30,
+      "local:aime25_eval": 30,
+      "local:livecodebench_lite_eval": 120,
+      "local:mmlu_pro_stem_eval": 120,
+      "local:bfcl_parallel_multiple_eval": 40,
+      "local:bfcl_irrelevance_eval": 40,
+      "local:bfcl_mt_long_ctx_eval": 24,
+      "hf:GPQA-Diamond": 198,
+      "hf:AA-Omniscience-Public-v1.1": 300,
+      "hf:HLE-Diamond": 1000,
+      "hf:HLE-Full": 2500,
+      "hf:terminal-bench-science": 70,
+      "hf:terminal-bench-3.0": 74,
+      "hf:GDP.pdf": 100,
+      "hf:AA-Briefcase-Lite": 63,
+      "local_id_disjoint:dev_panel.json": 38,
+      "local_id_disjoint:blind_panel.json": 48,
+      "local_id_disjoint:factual_cal_panel.json": 100
+    },
+    "note": "Private AA test suites cannot be checked locally; checked coverage is explicitly enumerated above."
+  },
+  "datasets": {
+    "e_exec_recover_train.json": {
+      "total": 279,
+      "contaminated": 0,
+      "clean": 279,
+      "scrubbed": false,
+      "sha256": "df9e960f4e0d05a8521f24f3658e4d75760d47fb2957fd235d8efc7866a8d53f",
+      "sample_hits": []
+    },
+    "e_exec_recover_wave2_delta.json": {
+      "total": 138,
+      "contaminated": 0,
+      "clean": 138,
+      "scrubbed": false,
+      "sha256": "1df96ae7c7e339afc2fe02e45d4188c6b6cf9956edb8608e08e2765321052cf8",
+      "sample_hits": []
+    },
+    "e_exec_recover_w3_pure_baseten_delta.json": {
+      "total": 277,
+      "contaminated": 0,
+      "clean": 277,
+      "scrubbed": false,
+      "sha256": "51beb7e301bbb4f58e6c0be76d291f575b20335fa82bc7106693cebc770d181e",
+      "sample_hits": []
+    },
+    "e_exec_recover_v3_pure_baseten.json": {
+      "total": 694,
+      "contaminated": 0,
+      "clean": 694,
+      "scrubbed": false,
+      "sha256": "c6b3d68475796db164805aeb50dda2e4f0742e7f998c5dc630f52f32d9a90bb4",
+      "sample_hits": []
+    }
+  }
+}

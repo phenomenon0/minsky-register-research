@@ -1,0 +1,9 @@
+test_briefcase_all_files_no_grader_leakage (test_bridge.DocumentBridgeTests.test_briefcase_all_files_no_grader_leakage) ... ok
+test_gdp_exact_order_and_full_rubric (test_bridge.DocumentBridgeTests.test_gdp_exact_order_and_full_rubric) ... ok
+test_incomplete_or_changed_cache_releases_no_triplets (test_bridge.DocumentBridgeTests.test_incomplete_or_changed_cache_releases_no_triplets) ... ok
+test_triplets_and_manifest (test_bridge.DocumentBridgeTests.test_triplets_and_manifest) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.778s
+
+OK

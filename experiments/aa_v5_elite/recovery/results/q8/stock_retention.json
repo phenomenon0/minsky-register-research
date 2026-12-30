@@ -1,0 +1,916 @@
+{
+  "backend": "q8",
+  "arm": "stock",
+  "test": "retention",
+  "prereg": "d3a0acdd5e65e6d81237720910ebe46044921fe1e8d156cadadfadba538b20fc",
+  "score": {
+    "arm": "stock",
+    "protocol": "q8, visible finals, public-only retry, hidden tests after commit",
+    "mmlu60": {
+      "suite": "mmlu_pro_stem_eval",
+      "n": 60,
+      "items_sha256": "6df96b38150d5df5f340d355a8eb7fb7205cec1895400b1ed6c07ea82df45b3f",
+      "max_tokens": 8192,
+      "reserved_finish_toks": 256,
+      "pass_at_1": 0.6833,
+      "pass_at_1_visible_rate": 1.0,
+      "pass_at_1_avg_toks": 5739.3,
+      "records": [
+        {
+          "id": "mmlu_pro_physics_10100",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "J",
+          "p1_visible_final": true,
+          "p1_toks": 7049
+        },
+        {
+          "id": "mmlu_pro_physics_10176",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "D",
+          "p1_visible_final": true,
+          "p1_toks": 5301
+        },
+        {
+          "id": "mmlu_pro_physics_9325",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 7936
+        },
+        {
+          "id": "mmlu_pro_physics_9244",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "C",
+          "p1_visible_final": true,
+          "p1_toks": 6707
+        },
+        {
+          "id": "mmlu_pro_physics_10003",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "I",
+          "p1_visible_final": true,
+          "p1_toks": 2678
+        },
+        {
+          "id": "mmlu_pro_physics_10290",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_physics_10304",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_physics_9888",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_physics_9642",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_physics_9753",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "D",
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_physics_9680",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "E",
+          "p1_visible_final": true,
+          "p1_toks": 3255
+        },
+        {
+          "id": "mmlu_pro_physics_10168",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "B",
+          "p1_visible_final": true,
+          "p1_toks": 3030
+        },
+        {
+          "id": "mmlu_pro_physics_10148",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "F",
+          "p1_visible_final": true,
+          "p1_toks": 3394
+        },
+        {
+          "id": "mmlu_pro_physics_9207",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "A",
+          "p1_visible_final": true,
+          "p1_toks": 6704
+        },
+        {
+          "id": "mmlu_pro_physics_9974",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_physics_9079",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "J",
+          "p1_visible_final": true,
+          "p1_toks": 4188
+        },
+        {
+          "id": "mmlu_pro_physics_9603",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_physics_9780",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "B",
+          "p1_visible_final": true,
+          "p1_toks": 3821
+        },
+        {
+          "id": "mmlu_pro_physics_9773",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_physics_9975",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "C",
+          "p1_visible_final": true,
+          "p1_toks": 4589
+        },
+        {
+          "id": "mmlu_pro_physics_9714",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "E",
+          "p1_visible_final": true,
+          "p1_toks": 4297
+        },
+        {
+          "id": "mmlu_pro_physics_9213",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "H",
+          "p1_visible_final": true,
+          "p1_toks": 3702
+        },
+        {
+          "id": "mmlu_pro_physics_9932",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "C",
+          "p1_visible_final": true,
+          "p1_toks": 4550
+        },
+        {
+          "id": "mmlu_pro_physics_10104",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "E",
+          "p1_visible_final": true,
+          "p1_toks": 2646
+        },
+        {
+          "id": "mmlu_pro_physics_9758",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "J",
+          "p1_visible_final": true,
+          "p1_toks": 6567
+        },
+        {
+          "id": "mmlu_pro_physics_9943",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "I",
+          "p1_visible_final": true,
+          "p1_toks": 2701
+        },
+        {
+          "id": "mmlu_pro_physics_9566",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "E",
+          "p1_visible_final": true,
+          "p1_toks": 3600
+        },
+        {
+          "id": "mmlu_pro_physics_10015",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "D",
+          "p1_visible_final": true,
+          "p1_toks": 7026
+        },
+        {
+          "id": "mmlu_pro_physics_10215",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "E",
+          "p1_visible_final": true,
+          "p1_toks": 3917
+        },
+        {
+          "id": "mmlu_pro_physics_10261",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "F",
+          "p1_visible_final": true,
+          "p1_toks": 2615
+        },
+        {
+          "id": "mmlu_pro_physics_10144",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "E",
+          "p1_visible_final": true,
+          "p1_toks": 2640
+        },
+        {
+          "id": "mmlu_pro_physics_9545",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "C",
+          "p1_visible_final": true,
+          "p1_toks": 3510
+        },
+        {
+          "id": "mmlu_pro_physics_9551",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "B",
+          "p1_visible_final": true,
+          "p1_toks": 6097
+        },
+        {
+          "id": "mmlu_pro_physics_9936",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "A",
+          "p1_visible_final": true,
+          "p1_toks": 3958
+        },
+        {
+          "id": "mmlu_pro_physics_9121",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "H",
+          "p1_visible_final": true,
+          "p1_toks": 7137
+        },
+        {
+          "id": "mmlu_pro_physics_9474",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_physics_9738",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 7936
+        },
+        {
+          "id": "mmlu_pro_physics_9627",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "C",
+          "p1_visible_final": true,
+          "p1_toks": 4077
+        },
+        {
+          "id": "mmlu_pro_physics_9690",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_physics_9709",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_chemistry_3712",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 7936
+        },
+        {
+          "id": "mmlu_pro_chemistry_3975",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": "J",
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_chemistry_4159",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "F",
+          "p1_visible_final": true,
+          "p1_toks": 4114
+        },
+        {
+          "id": "mmlu_pro_chemistry_4436",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "E",
+          "p1_visible_final": true,
+          "p1_toks": 3958
+        },
+        {
+          "id": "mmlu_pro_chemistry_3609",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "B",
+          "p1_visible_final": true,
+          "p1_toks": 7936
+        },
+        {
+          "id": "mmlu_pro_chemistry_3553",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "G",
+          "p1_visible_final": true,
+          "p1_toks": 4640
+        },
+        {
+          "id": "mmlu_pro_chemistry_3761",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "G",
+          "p1_visible_final": true,
+          "p1_toks": 2661
+        },
+        {
+          "id": "mmlu_pro_chemistry_3967",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "I",
+          "p1_visible_final": true,
+          "p1_toks": 2956
+        },
+        {
+          "id": "mmlu_pro_chemistry_4106",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "I",
+          "p1_visible_final": true,
+          "p1_toks": 3904
+        },
+        {
+          "id": "mmlu_pro_chemistry_4493",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "I",
+          "p1_visible_final": true,
+          "p1_toks": 2801
+        },
+        {
+          "id": "mmlu_pro_chemistry_3653",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "A",
+          "p1_visible_final": true,
+          "p1_toks": 6244
+        },
+        {
+          "id": "mmlu_pro_chemistry_3964",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "J",
+          "p1_visible_final": true,
+          "p1_toks": 7250
+        },
+        {
+          "id": "mmlu_pro_chemistry_3680",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 7936
+        },
+        {
+          "id": "mmlu_pro_chemistry_4501",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "D",
+          "p1_visible_final": true,
+          "p1_toks": 7208
+        },
+        {
+          "id": "mmlu_pro_chemistry_4398",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_chemistry_4052",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": null,
+          "p1_visible_final": true,
+          "p1_toks": 7936
+        },
+        {
+          "id": "mmlu_pro_chemistry_4315",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": "G",
+          "p1_visible_final": true,
+          "p1_toks": 8192
+        },
+        {
+          "id": "mmlu_pro_chemistry_4057",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "B",
+          "p1_visible_final": true,
+          "p1_toks": 6859
+        },
+        {
+          "id": "mmlu_pro_chemistry_3860",
+          "pass_at_1": true,
+          "correct": true,
+          "predicted": "A",
+          "p1_visible_final": true,
+          "p1_toks": 3002
+        },
+        {
+          "id": "mmlu_pro_chemistry_3703",
+          "pass_at_1": false,
+          "correct": false,
+          "predicted": "G",
+          "p1_visible_final": true,
+          "p1_toks": 6701
+        }
+      ]
+    },
+    "lcb40": {
+      "suite": "livecodebench_lite_eval",
+      "n": 40,
+      "items_sha256": "f03246372a931a8d24b343098080a8d77ed6bea13d4a394583b092aed294edb8",
+      "max_tokens": 8192,
+      "max_attempts": 2,
+      "reserved_finish_toks": 0,
+      "pass_at_1": 0.2,
+      "final_hidden_acc": 0.375,
+      "public_only_rate": 0.375,
+      "avg_attempts": 1.8,
+      "records": [
+        {
+          "id": "1873_A",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "toks": 15567,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2727",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "toks": 6057,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1873_B",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2728",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "toks": 7630,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1873_D",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2730",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "1883_B",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2754",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "toks": 12427,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1883_C",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2755",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "toks": 14283,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1899_A",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2756",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "toks": 4707,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1899_B",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2757",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "1899_C",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2777",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "toks": 5079,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1899_D",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2779",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "toks": 15251,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_a",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2784",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "abc301_b",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2785",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "toks": 14132,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_c",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2786",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "abc301_d",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2791",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "toks": 7072,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_e",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2792",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "toks": 6063,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_f",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2800",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "toks": 6101,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc302_a",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "toks": 9525,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2802",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "abc302_b",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2808",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "abc302_c",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "toks": 15038,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2810",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "abc302_d",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2811",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "abc302_e",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 2,
+          "toks": 16384,
+          "diag": "PUB_FAIL"
+        },
+        {
+          "id": "2812",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "toks": 4746,
+          "diag": "PASS_ALL"
+        }
+      ]
+    }
+  }
+}

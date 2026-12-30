@@ -1,0 +1,30 @@
+{
+  "dataset": "ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+  "split": "test",
+  "revision": "1f9cbcec472000b28f9782205f1ef9498b45bd21",
+  "arrow_sha256": "da128e6b5c53fd1d9c3f8dd86d93d5c8bbdd4d6565fb70c29b4f1d9e76cb6b88",
+  "rows_sha256": "a0cb443f341fe1739e3dd3b931c1dd6e1a69f1d88cbe61043901076e8f2b084d",
+  "n": 300,
+  "domains": {
+    "Science Engineering and Mathematics": 60,
+    "Software Engineering": 60,
+    "Finance": 45,
+    "Health": 45,
+    "Humanities and Social Sciences": 45,
+    "Law": 45
+  },
+  "system_sha256": "0198340ecd8a5c7ed7c8e4dc1ead7af321d6fca970c7f9fdf14efda118be7f21",
+  "sampling": {
+    "max_tokens": 2048,
+    "rf_toks": 128,
+    "temp": 0.0,
+    "seed": 2026
+  },
+  "taus": [
+    0,
+    95
+  ],
+  "prereg_sha256": "f01499b5bb4c831fd9535c4093b950d9d2cc0abd9b0d4fe180d2176c60e3d7f8",
+  "backend": "local_q8",
+  "scope": "local exact-match retention only"
+}

@@ -1,0 +1,78 @@
+{
+  "methods": {
+    "c11_safety": [
+      {
+        "source_task_id": "c11_d02_checked_mul_sz",
+        "domain": "c11_safety",
+        "title": "Overflow-safe size_t multiply",
+        "verified_snippet": "#include <stdint.h>\n#include <stddef.h>\n#include <stdbool.h>\nbool checked_mul_sz(size_t a, size_t b, size_t *out) {\n    // Check if out is NULL\n    if (out == NULL) {\n        return false;\n    }\n    // Check for potential overflow\n    if (a > 0 && b > SIZE_MAX / a) {\n        return false;\n    }\n    // Perform multiplication and store result in out\n    *out = a * b;",
+        "sha256": "0499597ce19badab"
+      },
+      {
+        "source_task_id": "c11_d03_align_up_u64",
+        "domain": "c11_safety",
+        "title": "Power-of-two align_up_u64",
+        "verified_snippet": "#include <stdint.h>\n#include <stddef.h>\n#include <stdbool.h>\nbool align_up_u64(uint64_t val, uint64_t align, uint64_t *out) {\n    // Check if out is NULL\n    if (out == NULL) {\n        return false;\n    }\n    // Check if align is 0\n    if (align == 0) {\n        return false;\n    }\n    // Check if align is not a power of 2\n    if ((align & (align - 1)) != 0) {",
+        "sha256": "ef4950ad720ec12d"
+      }
+    ],
+    "num_exact": [
+      {
+        "source_task_id": "num_d02_neumaier_sum",
+        "domain": "num_exact",
+        "title": "Neumaier compensated float summation",
+        "verified_snippet": "from typing import *\nfrom collections import *\ndef neumaier_sum(xs: List[float]) -> float:\n    total = 0.0\n    carry = 0.0\n    for x in xs:\n        y = total + x\n        if abs(total) >= abs(x):\n            carry += (total - y) + x\n        else:\n            carry += (x - y) + total\n        total = y\n    return total + carry\n# Example usage:",
+        "sha256": "4bda8aff28d50caf"
+      },
+      {
+        "source_task_id": "num_d03_logsumexp",
+        "domain": "num_exact",
+        "title": "Overflow-safe log-sum-exp",
+        "verified_snippet": "import math\ndef logsumexp(xs: list[float]) -> float:\n    if not xs:\n        raise ValueError(\"The list is empty.\")\n    max_val = max(xs)\n    if max_val == -math.inf:\n        return -math.inf\n    exp_sum = sum(math.exp(x - max_val) for x in xs)\n    return max_val + math.log(exp_sum)",
+        "sha256": "920d121ab6bca0b1"
+      }
+    ],
+    "formal_logic": [
+      {
+        "source_task_id": "log_d03_topo_lex",
+        "domain": "formal_logic",
+        "title": "Deterministic lexicographic Kahn topological sort",
+        "verified_snippet": "from collections import defaultdict\ndef topo_sort_lex(nodes: list[str], edges: list[tuple[str, str]]) -> list[str] | None:\n    # Create adjacency list representation of the graph\n    graph = defaultdict(list)\n    indegree = {node: 0 for node in nodes}\n    # Build the graph and calculate indegrees\n    for u, v in edges:\n        graph[u].append(v)\n        indegree[v] += 1\n    # Initialize queue with nodes having zero i",
+        "sha256": "aa6009eb380793df"
+      },
+      {
+        "source_task_id": "log_d10_union_find_equiv",
+        "domain": "formal_logic",
+        "title": "Equivalence & inequality consistency checker",
+        "verified_snippet": "from typing import *\nfrom collections import defaultdict\ndef eq_ineq_satisfiable(constraints: list[tuple[str, str, str]]) -> bool:\n    # Separate constraints into equality and inequality pairs\n    eq_constraints = [(a, b) for _, a, b in constraints if _ == '==']\n    ineq_constraints = [(a, b) for _, a, b in constraints if _ == '!=']\n    # Build a graph where nodes are variables and edges represent constraints\n    gra",
+        "sha256": "15d8f97358fbc3ff"
+      }
+    ],
+    "proto_parse": []
+  },
+  "belnap_refutations": {
+    "c11_safety": [
+      "Compiler -Werror refutation: include all exact C11 headers (<stdint.h>,<stdbool.h>,<stddef.h>,<limits.h>,<stdlib.h>,<string.h>) with zero unused variables or sign-compare warnings.",
+      "UBSan refutation: never perform signed overflow or invalid shifts; check bounds BEFORE arithmetic using UINT/INT_MAX - b and unsigned bit masks."
+    ],
+    "num_exact": [
+      "Oracle refutation on Chan parallel Welford statistics merge: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False).",
+      "Oracle refutation on Extended-GCD modular inverse: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False).",
+      "Oracle refutation on Gray code and 2D Morton Z-order: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False).",
+      "Oracle refutation on Exact rational continued fraction round-trip: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False)."
+    ],
+    "proto_parse": [
+      "Oracle refutation on HTTP/1.1 chunked transfer decoder: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False).",
+      "Oracle refutation on RFC 3986 path normalization: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False).",
+      "Oracle refutation on RFC 6901 JSON Pointer resolver: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False).",
+      "Oracle refutation on Strict URL percent-decoder (UTF-8): enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False)."
+    ],
+    "formal_logic": [
+      "Oracle refutation on Belnap 4-valued knowledge-order join & compaction: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False).",
+      "Oracle refutation on Half-open integer interval set subtraction: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False).",
+      "Oracle refutation on Transitive CAS closure & missing-object detector: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False).",
+      "Oracle refutation on Linear-time Horn-SAT solver: enforce strict canonical validation (reject empty/malformed/non-canonical/leading-zero/boundary inputs with the exact specified exception or False)."
+    ]
+  },
+  "typed_retry": true
+}

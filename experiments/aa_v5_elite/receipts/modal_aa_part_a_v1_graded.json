@@ -1,0 +1,41 @@
+{
+  "tag": "part_a_v1",
+  "stock_9b": {
+    "blind48_live_repl": {
+      "arm": "stock_9b_repl",
+      "weighted_primary": 0.6339,
+      "domain_rates": {
+        "cli_repo": 0.625,
+        "sci_terminal": 0.6875,
+        "sci_offline_py": 0.5625
+      },
+      "avg_toks": 6018.6,
+      "wall_s": 197.3
+    },
+    "gdp_pdf_all_pass": 0.0,
+    "gdp_pdf_mean_rubric": 0.1481,
+    "gdp_n": 30,
+    "briefcase_lite_all_pass": 0.0,
+    "briefcase_lite_mean_rubric": 0.0,
+    "briefcase_n": 4
+  },
+  "minsky_9b": {
+    "blind48_live_repl": {
+      "arm": "minsky_part_a_v1",
+      "weighted_primary": 0.7857,
+      "domain_rates": {
+        "cli_repo": 0.6875,
+        "sci_terminal": 1.0,
+        "sci_offline_py": 0.5625
+      },
+      "avg_toks": 5840.0,
+      "wall_s": 204.15
+    },
+    "gdp_pdf_all_pass": 0.0,
+    "gdp_pdf_mean_rubric": 0.1004,
+    "gdp_n": 30,
+    "briefcase_lite_all_pass": 0.0,
+    "briefcase_lite_mean_rubric": 0.0,
+    "briefcase_n": 4
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "collapse-filter": false,
+  "search": "-path:GRAPH_DESIGN_PROPOSAL",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:00_MOC_Minsky_Ceiling_7_Roof",
+      "color": {
+        "a": 1,
+        "rgb": 2106150
+      }
+    },
+    {
+      "query": "path:01_Roof_and_Laws",
+      "color": {
+        "a": 1,
+        "rgb": 4212554
+      }
+    },
+    {
+      "query": "path:02_Four_Ranked_Loops",
+      "color": {
+        "a": 1,
+        "rgb": 6055020
+      }
+    },
+    {
+      "query": "path:03_Mechanisms_and_Things",
+      "color": {
+        "a": 1,
+        "rgb": 2457210
+      }
+    },
+    {
+      "query": "path:04_Sources_Lineage",
+      "color": {
+        "a": 1,
+        "rgb": 8554634
+      }
+    },
+    {
+      "query": "path:05_Tutorials",
+      "color": {
+        "a": 1,
+        "rgb": 5265502
+      }
+    },
+    {
+      "query": "tag:#c7/unresolved-stage-bc",
+      "color": {
+        "a": 1,
+        "rgb": 11555153
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.1,
+  "lineSizeMultiplier": 0.9,
+  "collapse-forces": false,
+  "centerStrength": 0.5,
+  "repelStrength": 12,
+  "linkStrength": 1,
+  "linkDistance": 220,
+  "scale": 0.9,
+  "close": false
+}

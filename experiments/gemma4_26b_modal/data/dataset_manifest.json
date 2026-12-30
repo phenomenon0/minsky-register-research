@@ -1,0 +1,114 @@
+{
+  "schema_version": "gemma4_26b_exec_dataset_v2_hardened",
+  "tokenizer_source": "/home/omen/.cache/huggingface/hub/models--google--gemma-4-26B-A4B-it/snapshots/4d7ae4984b7db7de8f8457170b3f1a419ee76d52",
+  "max_seq": 4096,
+  "source_files_sha256": {
+    "v1": "df9e960f4e0d05a8521f24f3658e4d75760d47fb2957fd235d8efc7866a8d53f",
+    "v2": "3f35a50733c6814055cfda5a809880da7fe52606b8495d7b6a3e9fc8872a1158",
+    "w3": "51beb7e301bbb4f58e6c0be76d291f575b20335fa82bc7106693cebc770d181e"
+  },
+  "blind_panel_sha256": "1de6e4ad5ddc75242d2ddbe7c7d11701a28b6a4f5f03355389e012544b8e5d8f",
+  "train_json_sha256": "6e0b547b919874e0f7909fcacbc2855ea217ff754048014344408c2df6806b2b",
+  "counts": {
+    "final_rows": 754,
+    "unique_families": 742,
+    "dropped_contaminated": 149,
+    "dropped_oversize_no_truncation": 0,
+    "dropped_malformed_or_unclosed": 3,
+    "split_physical_rollback_families": 12,
+    "rows_with_supervised_minsky_push": 12,
+    "rows_with_supervised_minsky_pop": 12,
+    "rows_with_masked_minsky_ret_seg": 165,
+    "stop_control_rows": 40,
+    "sciterm_path_shortcut_blind_hits": 0,
+    "buckets": {
+      "already_correct_stop": 40,
+      "automation_rest": 60,
+      "bash_sci_kimi": 73,
+      "cli_repo": 37,
+      "cli_withheld_v3": 51,
+      "critpt_hard_sci": 41,
+      "critpt_live_repl": 90,
+      "multifile_repo": 18,
+      "office_api": 36,
+      "real_hermes_tool": 77,
+      "real_nemotron_terminal": 60,
+      "real_swe_smith": 60,
+      "sci_offline_py": 47,
+      "sci_terminal": 64
+    },
+    "rollback_subkinds": {
+      "pop_decision": 12,
+      "post_pop_recovery": 12,
+      "single_turn": 730
+    },
+    "teachers": {
+      "deepseek-ai/DeepSeek-V4.1-Flash-1214-Fast": 316,
+      "deterministic_stop_control": 40,
+      "hf_real:real_hermes_tool": 77,
+      "hf_real:real_nemotron_terminal": 60,
+      "hf_real:real_swe_smith": 60,
+      "moonshotai/Kimi-K3.1-Pro": 201
+    }
+  },
+  "token_masking_audit": {
+    "total_tokens": 1418750,
+    "supervised_tokens": 308109,
+    "supervised_fraction": 0.2172,
+    "avg_total_toks": 1881.6,
+    "avg_sup_toks": 408.6,
+    "tokens_by_role": {
+      "eos": 754,
+      "failed_action": 6777,
+      "minsky_ctrl": 300,
+      "minsky_ret": 22445,
+      "prompt": 879016,
+      "thought_prefix": 202169,
+      "tool_output": 234,
+      "verified_action": 307055
+    },
+    "leaked_masked_tokens": 0,
+    "truncated_finals": 0,
+    "minsky_ret_or_think_in_supervised_loss": 0
+  },
+  "decontam_coverage": {
+    "local:math500_all": 500,
+    "local:aime24_eval": 30,
+    "local:aime25_eval": 30,
+    "local:livecodebench_lite_eval": 120,
+    "local:mmlu_pro_stem_eval": 120,
+    "local:bfcl_parallel_multiple_eval": 40,
+    "local:bfcl_irrelevance_eval": 40,
+    "local:bfcl_mt_long_ctx_eval": 24,
+    "hf:GPQA-Diamond": 198,
+    "hf:AA-Omniscience-Public-v1.1": 300,
+    "hf:HLE-Diamond": 1000,
+    "hf:HLE-Full": 2500,
+    "aa_panel:blind_panel.json": 48,
+    "aa_panel:dev_panel.json": 38,
+    "aa_panel:factual_cal_panel.json": 100
+  },
+  "gate1a_grader_selftest": {
+    "base_gate1a_selftest": {
+      "passed_all": true,
+      "passed": 16,
+      "total": 16,
+      "failed": []
+    },
+    "gemma4_checks": {
+      "gemma4_unclosed_thought_rejected": true,
+      "gemma4_unclosed_with_spoof_think_rejected": true,
+      "gemma4_reopened_channel_rejected": true,
+      "gemma4_thought_only_answer_rejected": true,
+      "gemma4_closed_thought_visible_accepted": true,
+      "gemma4_sciterm_wrong_job_id_rejected": true,
+      "gemma4_sciterm_nan_value_rejected": true,
+      "gemma4_repo_withheld_cheat_rejected": true
+    },
+    "all_passed": true
+  },
+  "shared_panel_audit_notes": {
+    "blind_panel_immutable_copy": true,
+    "blind_panel_scioff_20019_note": "Shared blind_panel item `blind_panel_scioff_20019` specifies laminar formula f=64/Re (gold_float=3919.2147 Pa) while Q=2.5e-4 m^3/s gives Re=12684>2300. Kept byte-identical to shared panel for cross-lane parity; receipt also reports blind47_excl_scioff_20019 sensitivity."
+  }
+}

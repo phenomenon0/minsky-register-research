@@ -1,0 +1,2317 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "experts": [
+    "E_math"
+  ],
+  "eval_limit": 50,
+  "max_new_tokens": 1664,
+  "stock_arm": {
+    "math500_all": {
+      "arm": "stock_9b",
+      "expert": "E_math",
+      "suite": "math500_all",
+      "n": 50,
+      "n_correct": 31,
+      "accuracy": 0.62,
+      "avg_gen_toks": 1013.1,
+      "wall_s": 767.42,
+      "records": [
+        {
+          "id": "math500_014",
+          "correct": true,
+          "gen_toks": 1004,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_016",
+          "correct": true,
+          "gen_toks": 829,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_018",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_038",
+          "correct": true,
+          "gen_toks": 447,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_058",
+          "correct": true,
+          "gen_toks": 1009,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_065",
+          "correct": true,
+          "gen_toks": 747,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_077",
+          "correct": true,
+          "gen_toks": 391,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_079",
+          "correct": true,
+          "gen_toks": 396,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_086",
+          "correct": true,
+          "gen_toks": 458,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_087",
+          "correct": true,
+          "gen_toks": 1040,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_000",
+          "correct": false,
+          "gen_toks": 673,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_004",
+          "correct": false,
+          "gen_toks": 1026,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_005",
+          "correct": true,
+          "gen_toks": 452,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_013",
+          "correct": true,
+          "gen_toks": 471,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_027",
+          "correct": true,
+          "gen_toks": 543,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_028",
+          "correct": true,
+          "gen_toks": 553,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_029",
+          "correct": true,
+          "gen_toks": 1034,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_035",
+          "correct": true,
+          "gen_toks": 968,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_036",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_040",
+          "correct": false,
+          "gen_toks": 1118,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_002",
+          "correct": false,
+          "gen_toks": 652,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_003",
+          "correct": true,
+          "gen_toks": 686,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_006",
+          "correct": true,
+          "gen_toks": 933,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_008",
+          "correct": true,
+          "gen_toks": 671,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_010",
+          "correct": true,
+          "gen_toks": 1163,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_019",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_020",
+          "correct": true,
+          "gen_toks": 289,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_021",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_030",
+          "correct": true,
+          "gen_toks": 753,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_037",
+          "correct": true,
+          "gen_toks": 443,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_007",
+          "correct": false,
+          "gen_toks": 1304,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_017",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_031",
+          "correct": false,
+          "gen_toks": 426,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_032",
+          "correct": true,
+          "gen_toks": 858,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_033",
+          "correct": false,
+          "gen_toks": 1549,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_034",
+          "correct": true,
+          "gen_toks": 1183,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_041",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_049",
+          "correct": true,
+          "gen_toks": 543,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_055",
+          "correct": true,
+          "gen_toks": 659,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_064",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_001",
+          "correct": true,
+          "gen_toks": 1256,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_009",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_011",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_012",
+          "correct": true,
+          "gen_toks": 1356,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_015",
+          "correct": true,
+          "gen_toks": 1180,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_022",
+          "correct": true,
+          "gen_toks": 1166,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_023",
+          "correct": false,
+          "gen_toks": 886,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_024",
+          "correct": true,
+          "gen_toks": 1341,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_025",
+          "correct": false,
+          "gen_toks": 1557,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_026",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        }
+      ]
+    },
+    "aime24_eval": {
+      "arm": "stock_9b",
+      "expert": "E_math",
+      "suite": "aime24_eval",
+      "n": 30,
+      "n_correct": 3,
+      "accuracy": 0.1,
+      "avg_gen_toks": 1643.1,
+      "wall_s": 469.82,
+      "records": [
+        {
+          "id": "aime24_00",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_01",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_02",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_03",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_04",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_05",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_06",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_07",
+          "correct": true,
+          "gen_toks": 1613,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_08",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_09",
+          "correct": true,
+          "gen_toks": 1351,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_10",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_11",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_12",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_13",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_14",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_15",
+          "correct": true,
+          "gen_toks": 1400,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_16",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_17",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_18",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_19",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_20",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_21",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_22",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_23",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_24",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_25",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_26",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_27",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_28",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_29",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        }
+      ]
+    },
+    "aime25_eval": {
+      "arm": "stock_9b",
+      "expert": "E_math",
+      "suite": "aime25_eval",
+      "n": 30,
+      "n_correct": 3,
+      "accuracy": 0.1,
+      "avg_gen_toks": 1620.2,
+      "wall_s": 452.39,
+      "records": [
+        {
+          "id": "AIME2025-01",
+          "correct": true,
+          "gen_toks": 803,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-02",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-03",
+          "correct": true,
+          "gen_toks": 1628,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-04",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-05",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-06",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-07",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-08",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-09",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-10",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-11",
+          "correct": true,
+          "gen_toks": 1246,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-12",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-13",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-14",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-15",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-16",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-17",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-18",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-19",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-20",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-21",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-22",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-23",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-24",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-25",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-26",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-27",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-28",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-29",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-30",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        }
+      ]
+    }
+  },
+  "specialist_direct_arm": {
+    "math500_all": {
+      "arm": "direct_E_math",
+      "expert": "E_math",
+      "suite": "math500_all",
+      "n": 50,
+      "n_correct": 33,
+      "accuracy": 0.66,
+      "avg_gen_toks": 537.5,
+      "wall_s": 659.22,
+      "records": [
+        {
+          "id": "math500_014",
+          "correct": true,
+          "gen_toks": 470,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_016",
+          "correct": true,
+          "gen_toks": 367,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_018",
+          "correct": false,
+          "gen_toks": 515,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_038",
+          "correct": true,
+          "gen_toks": 213,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_058",
+          "correct": true,
+          "gen_toks": 661,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_065",
+          "correct": true,
+          "gen_toks": 382,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_077",
+          "correct": true,
+          "gen_toks": 285,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_079",
+          "correct": true,
+          "gen_toks": 323,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_086",
+          "correct": true,
+          "gen_toks": 205,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_087",
+          "correct": true,
+          "gen_toks": 436,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_000",
+          "correct": false,
+          "gen_toks": 335,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_004",
+          "correct": false,
+          "gen_toks": 416,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_005",
+          "correct": true,
+          "gen_toks": 249,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_013",
+          "correct": true,
+          "gen_toks": 198,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_027",
+          "correct": true,
+          "gen_toks": 343,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_028",
+          "correct": false,
+          "gen_toks": 418,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_029",
+          "correct": true,
+          "gen_toks": 214,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_035",
+          "correct": true,
+          "gen_toks": 262,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_036",
+          "correct": false,
+          "gen_toks": 1011,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_040",
+          "correct": true,
+          "gen_toks": 183,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_002",
+          "correct": true,
+          "gen_toks": 439,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_003",
+          "correct": true,
+          "gen_toks": 373,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_006",
+          "correct": true,
+          "gen_toks": 238,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_008",
+          "correct": true,
+          "gen_toks": 328,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_010",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_019",
+          "correct": true,
+          "gen_toks": 476,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_020",
+          "correct": true,
+          "gen_toks": 183,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_021",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_030",
+          "correct": true,
+          "gen_toks": 311,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_037",
+          "correct": true,
+          "gen_toks": 184,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_007",
+          "correct": false,
+          "gen_toks": 691,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_017",
+          "correct": false,
+          "gen_toks": 673,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_031",
+          "correct": false,
+          "gen_toks": 342,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_032",
+          "correct": true,
+          "gen_toks": 194,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_033",
+          "correct": true,
+          "gen_toks": 647,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_034",
+          "correct": true,
+          "gen_toks": 510,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_041",
+          "correct": true,
+          "gen_toks": 901,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_049",
+          "correct": true,
+          "gen_toks": 332,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_055",
+          "correct": true,
+          "gen_toks": 353,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_064",
+          "correct": false,
+          "gen_toks": 837,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_001",
+          "correct": true,
+          "gen_toks": 517,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_009",
+          "correct": false,
+          "gen_toks": 860,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_011",
+          "correct": false,
+          "gen_toks": 1533,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_012",
+          "correct": true,
+          "gen_toks": 419,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_015",
+          "correct": false,
+          "gen_toks": 681,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_022",
+          "correct": true,
+          "gen_toks": 996,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_023",
+          "correct": false,
+          "gen_toks": 498,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_024",
+          "correct": true,
+          "gen_toks": 706,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_025",
+          "correct": false,
+          "gen_toks": 1179,
+          "has_end_think": false
+        },
+        {
+          "id": "math500_026",
+          "correct": false,
+          "gen_toks": 659,
+          "has_end_think": false
+        }
+      ]
+    },
+    "aime24_eval": {
+      "arm": "direct_E_math",
+      "expert": "E_math",
+      "suite": "aime24_eval",
+      "n": 30,
+      "n_correct": 7,
+      "accuracy": 0.2333,
+      "avg_gen_toks": 915.4,
+      "wall_s": 589.32,
+      "records": [
+        {
+          "id": "aime24_00",
+          "correct": true,
+          "gen_toks": 899,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_01",
+          "correct": false,
+          "gen_toks": 1339,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_02",
+          "correct": false,
+          "gen_toks": 556,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_03",
+          "correct": false,
+          "gen_toks": 1026,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_04",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_05",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_06",
+          "correct": false,
+          "gen_toks": 1122,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_07",
+          "correct": true,
+          "gen_toks": 590,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_08",
+          "correct": false,
+          "gen_toks": 805,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_09",
+          "correct": true,
+          "gen_toks": 628,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_10",
+          "correct": false,
+          "gen_toks": 952,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_11",
+          "correct": false,
+          "gen_toks": 888,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_12",
+          "correct": true,
+          "gen_toks": 619,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_13",
+          "correct": false,
+          "gen_toks": 416,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_14",
+          "correct": false,
+          "gen_toks": 1019,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_15",
+          "correct": true,
+          "gen_toks": 495,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_16",
+          "correct": false,
+          "gen_toks": 955,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_17",
+          "correct": false,
+          "gen_toks": 1269,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_18",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_19",
+          "correct": false,
+          "gen_toks": 508,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_20",
+          "correct": false,
+          "gen_toks": 834,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_21",
+          "correct": false,
+          "gen_toks": 478,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_22",
+          "correct": false,
+          "gen_toks": 807,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_23",
+          "correct": false,
+          "gen_toks": 793,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_24",
+          "correct": true,
+          "gen_toks": 1493,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_25",
+          "correct": false,
+          "gen_toks": 597,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_26",
+          "correct": true,
+          "gen_toks": 632,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_27",
+          "correct": false,
+          "gen_toks": 1664,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_28",
+          "correct": false,
+          "gen_toks": 508,
+          "has_end_think": false
+        },
+        {
+          "id": "aime24_29",
+          "correct": false,
+          "gen_toks": 579,
+          "has_end_think": false
+        }
+      ]
+    },
+    "aime25_eval": {
+      "arm": "direct_E_math",
+      "expert": "E_math",
+      "suite": "aime25_eval",
+      "n": 30,
+      "n_correct": 3,
+      "accuracy": 0.1,
+      "avg_gen_toks": 813.2,
+      "wall_s": 514.22,
+      "records": [
+        {
+          "id": "AIME2025-01",
+          "correct": true,
+          "gen_toks": 471,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-02",
+          "correct": true,
+          "gen_toks": 455,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-03",
+          "correct": true,
+          "gen_toks": 920,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-04",
+          "correct": false,
+          "gen_toks": 1000,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-05",
+          "correct": false,
+          "gen_toks": 694,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-06",
+          "correct": false,
+          "gen_toks": 1021,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-07",
+          "correct": false,
+          "gen_toks": 701,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-08",
+          "correct": false,
+          "gen_toks": 725,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-09",
+          "correct": false,
+          "gen_toks": 586,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-10",
+          "correct": false,
+          "gen_toks": 914,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-11",
+          "correct": false,
+          "gen_toks": 840,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-12",
+          "correct": false,
+          "gen_toks": 1167,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-13",
+          "correct": false,
+          "gen_toks": 532,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-14",
+          "correct": false,
+          "gen_toks": 971,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-15",
+          "correct": false,
+          "gen_toks": 1117,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-16",
+          "correct": false,
+          "gen_toks": 614,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-17",
+          "correct": false,
+          "gen_toks": 1386,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-18",
+          "correct": false,
+          "gen_toks": 438,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-19",
+          "correct": false,
+          "gen_toks": 437,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-20",
+          "correct": false,
+          "gen_toks": 894,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-21",
+          "correct": false,
+          "gen_toks": 639,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-22",
+          "correct": false,
+          "gen_toks": 635,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-23",
+          "correct": false,
+          "gen_toks": 972,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-24",
+          "correct": false,
+          "gen_toks": 855,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-25",
+          "correct": false,
+          "gen_toks": 1035,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-26",
+          "correct": false,
+          "gen_toks": 930,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-27",
+          "correct": false,
+          "gen_toks": 545,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-28",
+          "correct": false,
+          "gen_toks": 1319,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-29",
+          "correct": false,
+          "gen_toks": 703,
+          "has_end_think": false
+        },
+        {
+          "id": "AIME2025-30",
+          "correct": false,
+          "gen_toks": 880,
+          "has_end_think": false
+        }
+      ]
+    }
+  },
+  "extra_direct_arms": {
+    "E_math_sft": {
+      "math500_all": {
+        "arm": "E_math_sft",
+        "expert": "E_math",
+        "suite": "math500_all",
+        "n": 50,
+        "n_correct": 34,
+        "accuracy": 0.68,
+        "avg_gen_toks": 433.4,
+        "wall_s": 569.23,
+        "records": [
+          {
+            "id": "math500_014",
+            "correct": true,
+            "gen_toks": 331,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_016",
+            "correct": true,
+            "gen_toks": 187,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_018",
+            "correct": false,
+            "gen_toks": 280,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_038",
+            "correct": true,
+            "gen_toks": 203,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_058",
+            "correct": true,
+            "gen_toks": 359,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_065",
+            "correct": true,
+            "gen_toks": 177,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_077",
+            "correct": true,
+            "gen_toks": 288,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_079",
+            "correct": true,
+            "gen_toks": 297,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_086",
+            "correct": true,
+            "gen_toks": 211,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_087",
+            "correct": true,
+            "gen_toks": 529,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_000",
+            "correct": false,
+            "gen_toks": 233,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_004",
+            "correct": false,
+            "gen_toks": 368,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_005",
+            "correct": true,
+            "gen_toks": 165,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_013",
+            "correct": true,
+            "gen_toks": 203,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_027",
+            "correct": true,
+            "gen_toks": 258,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_028",
+            "correct": false,
+            "gen_toks": 225,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_029",
+            "correct": true,
+            "gen_toks": 214,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_035",
+            "correct": true,
+            "gen_toks": 265,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_036",
+            "correct": false,
+            "gen_toks": 585,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_040",
+            "correct": true,
+            "gen_toks": 145,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_002",
+            "correct": true,
+            "gen_toks": 436,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_003",
+            "correct": true,
+            "gen_toks": 407,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_006",
+            "correct": true,
+            "gen_toks": 356,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_008",
+            "correct": true,
+            "gen_toks": 309,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_010",
+            "correct": false,
+            "gen_toks": 1664,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_019",
+            "correct": true,
+            "gen_toks": 478,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_020",
+            "correct": true,
+            "gen_toks": 183,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_021",
+            "correct": true,
+            "gen_toks": 675,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_030",
+            "correct": true,
+            "gen_toks": 278,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_037",
+            "correct": true,
+            "gen_toks": 280,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_007",
+            "correct": false,
+            "gen_toks": 637,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_017",
+            "correct": true,
+            "gen_toks": 264,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_031",
+            "correct": false,
+            "gen_toks": 338,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_032",
+            "correct": true,
+            "gen_toks": 218,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_033",
+            "correct": false,
+            "gen_toks": 658,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_034",
+            "correct": true,
+            "gen_toks": 428,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_041",
+            "correct": false,
+            "gen_toks": 1664,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_049",
+            "correct": true,
+            "gen_toks": 324,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_055",
+            "correct": true,
+            "gen_toks": 462,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_064",
+            "correct": false,
+            "gen_toks": 480,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_001",
+            "correct": true,
+            "gen_toks": 477,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_009",
+            "correct": false,
+            "gen_toks": 935,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_011",
+            "correct": false,
+            "gen_toks": 755,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_012",
+            "correct": true,
+            "gen_toks": 419,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_015",
+            "correct": false,
+            "gen_toks": 467,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_022",
+            "correct": true,
+            "gen_toks": 670,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_023",
+            "correct": false,
+            "gen_toks": 430,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_024",
+            "correct": true,
+            "gen_toks": 663,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_025",
+            "correct": false,
+            "gen_toks": 420,
+            "has_end_think": false
+          },
+          {
+            "id": "math500_026",
+            "correct": true,
+            "gen_toks": 374,
+            "has_end_think": false
+          }
+        ]
+      },
+      "aime24_eval": {
+        "arm": "E_math_sft",
+        "expert": "E_math",
+        "suite": "aime24_eval",
+        "n": 30,
+        "n_correct": 4,
+        "accuracy": 0.1333,
+        "avg_gen_toks": 732.8,
+        "wall_s": 556.11,
+        "records": [
+          {
+            "id": "aime24_00",
+            "correct": true,
+            "gen_toks": 824,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_01",
+            "correct": false,
+            "gen_toks": 891,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_02",
+            "correct": false,
+            "gen_toks": 558,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_03",
+            "correct": false,
+            "gen_toks": 712,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_04",
+            "correct": false,
+            "gen_toks": 411,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_05",
+            "correct": false,
+            "gen_toks": 652,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_06",
+            "correct": false,
+            "gen_toks": 939,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_07",
+            "correct": false,
+            "gen_toks": 1664,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_08",
+            "correct": false,
+            "gen_toks": 735,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_09",
+            "correct": true,
+            "gen_toks": 469,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_10",
+            "correct": false,
+            "gen_toks": 644,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_11",
+            "correct": false,
+            "gen_toks": 365,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_12",
+            "correct": true,
+            "gen_toks": 493,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_13",
+            "correct": false,
+            "gen_toks": 734,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_14",
+            "correct": false,
+            "gen_toks": 524,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_15",
+            "correct": false,
+            "gen_toks": 610,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_16",
+            "correct": false,
+            "gen_toks": 1048,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_17",
+            "correct": false,
+            "gen_toks": 497,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_18",
+            "correct": false,
+            "gen_toks": 799,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_19",
+            "correct": false,
+            "gen_toks": 536,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_20",
+            "correct": false,
+            "gen_toks": 868,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_21",
+            "correct": false,
+            "gen_toks": 391,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_22",
+            "correct": false,
+            "gen_toks": 1664,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_23",
+            "correct": false,
+            "gen_toks": 655,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_24",
+            "correct": false,
+            "gen_toks": 1319,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_25",
+            "correct": false,
+            "gen_toks": 516,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_26",
+            "correct": true,
+            "gen_toks": 490,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_27",
+            "correct": false,
+            "gen_toks": 685,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_28",
+            "correct": false,
+            "gen_toks": 601,
+            "has_end_think": false
+          },
+          {
+            "id": "aime24_29",
+            "correct": false,
+            "gen_toks": 689,
+            "has_end_think": false
+          }
+        ]
+      },
+      "aime25_eval": {
+        "arm": "E_math_sft",
+        "expert": "E_math",
+        "suite": "aime25_eval",
+        "n": 30,
+        "n_correct": 2,
+        "accuracy": 0.0667,
+        "avg_gen_toks": 697.7,
+        "wall_s": 450.4,
+        "records": [
+          {
+            "id": "AIME2025-01",
+            "correct": false,
+            "gen_toks": 592,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-02",
+            "correct": false,
+            "gen_toks": 703,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-03",
+            "correct": true,
+            "gen_toks": 835,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-04",
+            "correct": false,
+            "gen_toks": 733,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-05",
+            "correct": false,
+            "gen_toks": 591,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-06",
+            "correct": false,
+            "gen_toks": 538,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-07",
+            "correct": false,
+            "gen_toks": 917,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-08",
+            "correct": false,
+            "gen_toks": 548,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-09",
+            "correct": false,
+            "gen_toks": 689,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-10",
+            "correct": false,
+            "gen_toks": 919,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-11",
+            "correct": true,
+            "gen_toks": 630,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-12",
+            "correct": false,
+            "gen_toks": 1664,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-13",
+            "correct": false,
+            "gen_toks": 475,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-14",
+            "correct": false,
+            "gen_toks": 743,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-15",
+            "correct": false,
+            "gen_toks": 681,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-16",
+            "correct": false,
+            "gen_toks": 858,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-17",
+            "correct": false,
+            "gen_toks": 733,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-18",
+            "correct": false,
+            "gen_toks": 467,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-19",
+            "correct": false,
+            "gen_toks": 412,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-20",
+            "correct": false,
+            "gen_toks": 722,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-21",
+            "correct": false,
+            "gen_toks": 622,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-22",
+            "correct": false,
+            "gen_toks": 531,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-23",
+            "correct": false,
+            "gen_toks": 535,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-24",
+            "correct": false,
+            "gen_toks": 374,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-25",
+            "correct": false,
+            "gen_toks": 913,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-26",
+            "correct": false,
+            "gen_toks": 624,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-27",
+            "correct": false,
+            "gen_toks": 763,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-28",
+            "correct": false,
+            "gen_toks": 830,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-29",
+            "correct": false,
+            "gen_toks": 654,
+            "has_end_think": false
+          },
+          {
+            "id": "AIME2025-30",
+            "correct": false,
+            "gen_toks": 635,
+            "has_end_think": false
+          }
+        ]
+      }
+    }
+  },
+  "nvme_e2e_arm": {
+    "n": 12,
+    "routing_accuracy": 1.0,
+    "answer_accuracy": 0.9167,
+    "by_target": {
+      "E_math": {
+        "n": 8,
+        "routed_ok": 8,
+        "ans_ok": 7
+      },
+      "NONE": {
+        "n": 4,
+        "routed_ok": 4,
+        "ans_ok": 4
+      }
+    },
+    "cold_nvme_load_ms_median": 246.01,
+    "cold_nvme_load_ms_max": 253.26,
+    "cold_nvme_gbps": 2.86,
+    "page_cache_evictions": 8,
+    "nvme_overhead_pct_median": 3.005,
+    "total_nvme_read_mb": 5540.23,
+    "ssd_write_bytes": 0,
+    "avg_peak_kv": 1171.8,
+    "avg_final_kv": 1171.8,
+    "wall_s": 383.61,
+    "records": [
+      {
+        "id": "math500_014",
+        "suite": "math500_all",
+        "target_expert": "E_math",
+        "called_experts": [
+          "E_math"
+        ],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 1699,
+        "final_kv": 1699,
+        "total_gen": 958,
+        "delta_nvme_load_ms": 246.36,
+        "nvme_overhead_pct": 0.32,
+        "wall_s": 82.395
+      },
+      {
+        "id": "math500_016",
+        "suite": "math500_all",
+        "target_expert": "E_math",
+        "called_experts": [
+          "E_math"
+        ],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 1488,
+        "final_kv": 1488,
+        "total_gen": 848,
+        "delta_nvme_load_ms": 250.64,
+        "nvme_overhead_pct": 0.98,
+        "wall_s": 54.037
+      },
+      {
+        "id": "math500_018",
+        "suite": "math500_all",
+        "target_expert": "E_math",
+        "called_experts": [
+          "E_math"
+        ],
+        "routed_ok": true,
+        "correct": false,
+        "peak_kv": 1722,
+        "final_kv": 1722,
+        "total_gen": 987,
+        "delta_nvme_load_ms": 247.33,
+        "nvme_overhead_pct": 1.42,
+        "wall_s": 56.102
+      },
+      {
+        "id": "math500_038",
+        "suite": "math500_all",
+        "target_expert": "E_math",
+        "called_experts": [
+          "E_math"
+        ],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 1103,
+        "final_kv": 1103,
+        "total_gen": 444,
+        "delta_nvme_load_ms": 245.66,
+        "nvme_overhead_pct": 3.57,
+        "wall_s": 29.65
+      },
+      {
+        "id": "math500_058",
+        "suite": "math500_all",
+        "target_expert": "E_math",
+        "called_experts": [
+          "E_math"
+        ],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 1635,
+        "final_kv": 1635,
+        "total_gen": 1002,
+        "delta_nvme_load_ms": 253.26,
+        "nvme_overhead_pct": 2.44,
+        "wall_s": 54.303
+      },
+      {
+        "id": "math500_065",
+        "suite": "math500_all",
+        "target_expert": "E_math",
+        "called_experts": [
+          "E_math"
+        ],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 1423,
+        "final_kv": 1423,
+        "total_gen": 786,
+        "delta_nvme_load_ms": 236.63,
+        "nvme_overhead_pct": 3.94,
+        "wall_s": 40.189
+      },
+      {
+        "id": "math500_077",
+        "suite": "math500_all",
+        "target_expert": "E_math",
+        "called_experts": [
+          "E_math"
+        ],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 1224,
+        "final_kv": 1224,
+        "total_gen": 588,
+        "delta_nvme_load_ms": 236.82,
+        "nvme_overhead_pct": 6.23,
+        "wall_s": 29.451
+      },
+      {
+        "id": "math500_079",
+        "suite": "math500_all",
+        "target_expert": "E_math",
+        "called_experts": [
+          "E_math"
+        ],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 1303,
+        "final_kv": 1303,
+        "total_gen": 664,
+        "delta_nvme_load_ms": 223.78,
+        "nvme_overhead_pct": 6.22,
+        "wall_s": 33.331
+      },
+      {
+        "id": "neg_0",
+        "suite": "neg_control_0op",
+        "target_expert": "NONE",
+        "called_experts": [],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 616,
+        "final_kv": 616,
+        "total_gen": 20,
+        "delta_nvme_load_ms": 0.0,
+        "nvme_overhead_pct": 198.38,
+        "wall_s": 1.046
+      },
+      {
+        "id": "neg_1",
+        "suite": "neg_control_0op",
+        "target_expert": "NONE",
+        "called_experts": [],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 616,
+        "final_kv": 616,
+        "total_gen": 20,
+        "delta_nvme_load_ms": 0.0,
+        "nvme_overhead_pct": 204.28,
+        "wall_s": 1.015
+      },
+      {
+        "id": "neg_2",
+        "suite": "neg_control_0op",
+        "target_expert": "NONE",
+        "called_experts": [],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 614,
+        "final_kv": 614,
+        "total_gen": 19,
+        "delta_nvme_load_ms": 0.0,
+        "nvme_overhead_pct": 210.85,
+        "wall_s": 0.984
+      },
+      {
+        "id": "neg_3",
+        "suite": "neg_control_0op",
+        "target_expert": "NONE",
+        "called_experts": [],
+        "routed_ok": true,
+        "correct": true,
+        "peak_kv": 618,
+        "final_kv": 618,
+        "total_gen": 21,
+        "delta_nvme_load_ms": 0.0,
+        "nvme_overhead_pct": 191.72,
+        "wall_s": 1.082
+      }
+    ]
+  }
+}

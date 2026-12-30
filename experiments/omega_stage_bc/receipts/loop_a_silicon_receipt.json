@@ -1,0 +1,15 @@
+{
+  "schema": "minsky.c7.loop_a_silicon.v1",
+  "prereg_sha256": "796ec80ccd8f27e5c37ef809534d9f0e73093dfde35c2971201b9632c3138a20",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "lean_proof_hash": "b462cdee66e6c6db5f491545e455643ba98ba5002f8ad5698d341e88f9beb199",
+  "ee_kernel_header_sha256": "b58806288aeb7dc9f3abd6100107c46e856f91f515c28ebbbbdb293ef8190a33",
+  "shape": {"K": 3840, "N": 15360, "n_pairs": 48},
+  "rollback_on_injected_fault_ok": true,
+  "kernels": [
+    {"name":"ee_rmsnorm_q8","M":1,"base_med_us":7.664,"ee_med_us":11.040,"speedup":0.7323,"ci90":[0.7036,0.7667],"q8_byte_diffs":0},
+    {"name":"ee_rmsnorm_q8","M":8,"base_med_us":7.952,"ee_med_us":11.264,"speedup":0.7083,"ci90":[0.6903,0.7256],"q8_byte_diffs":0},
+    {"name":"ee_linear_q8_split","M":1,"base_med_us":135.056,"ee_med_us":74.560,"speedup":1.8147,"ci90":[1.8019,1.8277],"max_abs_err":3.051758e-05},
+    {"name":"ee_linear_q8_split","M":8,"base_med_us":1066.128,"ee_med_us":573.616,"speedup":1.8366,"ci90":[1.8275,1.8453],"max_abs_err":3.051758e-05}
+  ]
+}

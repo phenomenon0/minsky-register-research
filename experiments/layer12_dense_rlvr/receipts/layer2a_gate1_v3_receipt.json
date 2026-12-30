@@ -1,0 +1,3328 @@
+{
+  "stage": "gate1",
+  "model_id": "Qwen/Qwen3.5-9B",
+  "config": {
+    "dtype": "bfloat16",
+    "snap_fmt": "hybrid_q8",
+    "step_by_step_inject": false,
+    "lora_r": 32,
+    "lora_alpha": 64,
+    "sft_lr": 0.0002,
+    "sft_epochs": 1,
+    "grad_accum": 8,
+    "max_seq_len": 3072,
+    "grpo_steps": 24,
+    "group_size": 4,
+    "grpo_lr": 2e-05,
+    "kl_beta": 0.04,
+    "rollout_max_new_tokens": 512,
+    "working_kv_cap": 4096,
+    "eval_limit_per_suite": 6
+  },
+  "sft": {
+    "n_segments": 1918,
+    "skipped_long": 5,
+    "epochs": 1,
+    "opt_steps": 240,
+    "first_loss": 0.7030084729194641,
+    "final_loss": 5.97358530285419e-06,
+    "mean_last10_loss": 0.05149948937369118,
+    "wall_s": 913.34,
+    "adapter_dir": "/content/minsky_runs/gate1_run/sft_lora"
+  },
+  "grpo": {
+    "num_steps": 24,
+    "group_size": 4,
+    "updated_steps": 6,
+    "skipped_zero_var": 18,
+    "nan_steps": 0,
+    "max_rollout_vs_train_lp_diff": 0.190866,
+    "mean_kl": 0.42904,
+    "mean_std_reward": 0.0067,
+    "wall_s": 1136.87,
+    "adapter_dir": "/content/minsky_runs/gate1_run/grpo_lora",
+    "step_logs": [
+      {
+        "step": 1,
+        "quadrant": "Q3",
+        "mean_reward": 1.2876,
+        "std_reward": 0.0019,
+        "acc": 1.0,
+        "loss": 0.04635,
+        "mean_kl": 0.42009,
+        "parity_diff": 0.18267,
+        "pop_avg": 1.0,
+        "commit_avg": 0.0,
+        "reg_avg": 0.0,
+        "peak_kv_avg": 674.5
+      },
+      {
+        "step": 2,
+        "quadrant": "Q1",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 3,
+        "quadrant": "Q1",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 4,
+        "quadrant": "Q3",
+        "mean_reward": 1.3127,
+        "std_reward": 0.0025,
+        "acc": 1.0,
+        "loss": 0.0537,
+        "mean_kl": 0.38839,
+        "parity_diff": 0.12796,
+        "pop_avg": 1.0,
+        "commit_avg": 0.0,
+        "reg_avg": 0.0,
+        "peak_kv_avg": 523.8
+      },
+      {
+        "step": 5,
+        "quadrant": "Q3",
+        "mean_reward": 1.3107,
+        "std_reward": 0.0048,
+        "acc": 1.0,
+        "loss": 0.05391,
+        "mean_kl": 0.39935,
+        "parity_diff": 0.1172,
+        "pop_avg": 1.0,
+        "commit_avg": 0.0,
+        "reg_avg": 0.0,
+        "peak_kv_avg": 535.8
+      },
+      {
+        "step": 6,
+        "quadrant": "Q4_TOOL",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 7,
+        "quadrant": "Q2",
+        "mean_reward": 1.3082,
+        "std_reward": 0.0,
+        "acc": 1.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 8,
+        "quadrant": "Q1",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 9,
+        "quadrant": "Q4_TOOL",
+        "mean_reward": 1.0779,
+        "std_reward": 0.0723,
+        "acc": 1.0,
+        "loss": -0.72879,
+        "mean_kl": 0.2259,
+        "parity_diff": 0.14272,
+        "pop_avg": 0.75,
+        "commit_avg": 0.0,
+        "reg_avg": 0.0,
+        "peak_kv_avg": 1744.8
+      },
+      {
+        "step": 10,
+        "quadrant": "Q1",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 11,
+        "quadrant": "Q3",
+        "mean_reward": 1.3264,
+        "std_reward": 0.0008,
+        "acc": 1.0,
+        "loss": 0.05977,
+        "mean_kl": 0.64849,
+        "parity_diff": 0.10098,
+        "pop_avg": 1.0,
+        "commit_avg": 0.0,
+        "reg_avg": 0.0,
+        "peak_kv_avg": 441.5
+      },
+      {
+        "step": 12,
+        "quadrant": "Q1",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 13,
+        "quadrant": "Q2",
+        "mean_reward": 1.3225,
+        "std_reward": 0.0,
+        "acc": 1.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 14,
+        "quadrant": "Q2",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 15,
+        "quadrant": "Q2",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 16,
+        "quadrant": "Q2",
+        "mean_reward": 1.327,
+        "std_reward": 0.0,
+        "acc": 1.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 17,
+        "quadrant": "Q2",
+        "mean_reward": 1.3198,
+        "std_reward": 0.0,
+        "acc": 1.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 18,
+        "quadrant": "Q3",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 19,
+        "quadrant": "Q0_NEG",
+        "mean_reward": 1.0,
+        "std_reward": 0.0,
+        "acc": 1.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 20,
+        "quadrant": "Q2",
+        "mean_reward": 1.3145,
+        "std_reward": 0.0,
+        "acc": 1.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 21,
+        "quadrant": "Q3",
+        "mean_reward": 1.2711,
+        "std_reward": 0.0794,
+        "acc": 1.0,
+        "loss": -0.38752,
+        "mean_kl": 0.49204,
+        "parity_diff": 0.19087,
+        "pop_avg": 0.75,
+        "commit_avg": 0.0,
+        "reg_avg": 1.0,
+        "peak_kv_avg": 548.5
+      },
+      {
+        "step": 22,
+        "quadrant": "Q2",
+        "mean_reward": 1.3362,
+        "std_reward": 0.0,
+        "acc": 1.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 23,
+        "quadrant": "Q4_TOOL",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      },
+      {
+        "step": 24,
+        "quadrant": "Q1",
+        "mean_reward": 0.0,
+        "std_reward": 0.0,
+        "acc": 0.0,
+        "skipped_zero_var": true
+      }
+    ]
+  },
+  "eval": {
+    "q0_short_neg_control": {
+      "flat_unbounded": {
+        "mode": "flat_unbounded",
+        "n": 6,
+        "acc": 0.8333,
+        "trunc_rate": 0.0,
+        "mean_peak_kv": 173.8,
+        "mean_final_kv": 173.8,
+        "mean_wall_s": 1.182,
+        "total_wall_s": 7.1,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q0_neg_0000_4860",
+            "ok": true,
+            "peak_kv": 125,
+            "final_kv": 125,
+            "gen_toks": 21,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 0.392
+          },
+          {
+            "id": "q0_neg_0001_5189",
+            "ok": false,
+            "peak_kv": 178,
+            "final_kv": 178,
+            "gen_toks": 73,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.331
+          },
+          {
+            "id": "q0_neg_0002_3449",
+            "ok": true,
+            "peak_kv": 196,
+            "final_kv": 196,
+            "gen_toks": 75,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.368
+          },
+          {
+            "id": "q0_neg_0003_1897",
+            "ok": true,
+            "peak_kv": 119,
+            "final_kv": 119,
+            "gen_toks": 17,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 0.318
+          },
+          {
+            "id": "q0_neg_0004_1067",
+            "ok": true,
+            "peak_kv": 183,
+            "final_kv": 183,
+            "gen_toks": 77,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.406
+          },
+          {
+            "id": "q0_neg_0005_3025",
+            "ok": true,
+            "peak_kv": 242,
+            "final_kv": 242,
+            "gen_toks": 125,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 2.278
+          }
+        ]
+      },
+      "flat_kv_cap": {
+        "mode": "flat_kv_cap",
+        "n": 6,
+        "acc": 0.8333,
+        "trunc_rate": 0.0,
+        "mean_peak_kv": 173.8,
+        "mean_final_kv": 173.8,
+        "mean_wall_s": 1.18,
+        "total_wall_s": 7.08,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q0_neg_0000_4860",
+            "ok": true,
+            "peak_kv": 125,
+            "final_kv": 125,
+            "gen_toks": 21,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 0.391
+          },
+          {
+            "id": "q0_neg_0001_5189",
+            "ok": false,
+            "peak_kv": 178,
+            "final_kv": 178,
+            "gen_toks": 73,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.33
+          },
+          {
+            "id": "q0_neg_0002_3449",
+            "ok": true,
+            "peak_kv": 196,
+            "final_kv": 196,
+            "gen_toks": 75,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.367
+          },
+          {
+            "id": "q0_neg_0003_1897",
+            "ok": true,
+            "peak_kv": 119,
+            "final_kv": 119,
+            "gen_toks": 17,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 0.318
+          },
+          {
+            "id": "q0_neg_0004_1067",
+            "ok": true,
+            "peak_kv": 183,
+            "final_kv": 183,
+            "gen_toks": 77,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.404
+          },
+          {
+            "id": "q0_neg_0005_3025",
+            "ok": true,
+            "peak_kv": 242,
+            "final_kv": 242,
+            "gen_toks": 125,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 2.271
+          }
+        ]
+      },
+      "minsky_grpo": {
+        "mode": "minsky",
+        "n": 6,
+        "acc": 1.0,
+        "trunc_rate": 0.0,
+        "mean_peak_kv": 382.3,
+        "mean_final_kv": 382.3,
+        "mean_wall_s": 0.6,
+        "total_wall_s": 3.61,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q0_neg_0000_4860",
+            "ok": true,
+            "peak_kv": 379,
+            "final_kv": 379,
+            "gen_toks": 22,
+            "truncated": false,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 0.65
+          },
+          {
+            "id": "q0_neg_0001_5189",
+            "ok": true,
+            "peak_kv": 380,
+            "final_kv": 380,
+            "gen_toks": 22,
+            "truncated": false,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 0.649
+          },
+          {
+            "id": "q0_neg_0002_3449",
+            "ok": true,
+            "peak_kv": 393,
+            "final_kv": 393,
+            "gen_toks": 19,
+            "truncated": false,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 0.569
+          },
+          {
+            "id": "q0_neg_0003_1897",
+            "ok": true,
+            "peak_kv": 373,
+            "final_kv": 373,
+            "gen_toks": 18,
+            "truncated": false,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 0.539
+          },
+          {
+            "id": "q0_neg_0004_1067",
+            "ok": true,
+            "peak_kv": 382,
+            "final_kv": 382,
+            "gen_toks": 23,
+            "truncated": false,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 0.683
+          },
+          {
+            "id": "q0_neg_0005_3025",
+            "ok": true,
+            "peak_kv": 387,
+            "final_kv": 387,
+            "gen_toks": 17,
+            "truncated": false,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 0.511
+          }
+        ]
+      }
+    },
+    "q1_reg_id": {
+      "flat_unbounded": {
+        "mode": "flat_unbounded",
+        "n": 6,
+        "acc": 0.3333,
+        "trunc_rate": 0.5,
+        "mean_peak_kv": 966.2,
+        "mean_final_kv": 966.2,
+        "mean_wall_s": 12.412,
+        "total_wall_s": 74.47,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q1_ledger_2reg_33_96482",
+            "ok": false,
+            "peak_kv": 1172,
+            "final_kv": 1172,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.977
+          },
+          {
+            "id": "q1_threshold_counter_14_87377",
+            "ok": true,
+            "peak_kv": 810,
+            "final_kv": 810,
+            "gen_toks": 588,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 10.641
+          },
+          {
+            "id": "q1_nested_depth_fsm_27_21940",
+            "ok": false,
+            "peak_kv": 1049,
+            "final_kv": 1049,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.862
+          },
+          {
+            "id": "q1_grid_walk_2d_28_28521",
+            "ok": false,
+            "peak_kv": 1096,
+            "final_kv": 1096,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.909
+          },
+          {
+            "id": "q1_freq_3bin_33_59634",
+            "ok": false,
+            "peak_kv": 754,
+            "final_kv": 754,
+            "gen_toks": 463,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 8.381
+          },
+          {
+            "id": "q1_decjz_mod_loop_20_98914",
+            "ok": true,
+            "peak_kv": 916,
+            "final_kv": 916,
+            "gen_toks": 758,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 13.7
+          }
+        ]
+      },
+      "flat_kv_cap": {
+        "mode": "flat_kv_cap",
+        "n": 6,
+        "acc": 0.3333,
+        "trunc_rate": 0.5,
+        "mean_peak_kv": 966.2,
+        "mean_final_kv": 966.2,
+        "mean_wall_s": 12.324,
+        "total_wall_s": 73.95,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q1_ledger_2reg_33_96482",
+            "ok": false,
+            "peak_kv": 1172,
+            "final_kv": 1172,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.861
+          },
+          {
+            "id": "q1_threshold_counter_14_87377",
+            "ok": true,
+            "peak_kv": 810,
+            "final_kv": 810,
+            "gen_toks": 588,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 10.549
+          },
+          {
+            "id": "q1_nested_depth_fsm_27_21940",
+            "ok": false,
+            "peak_kv": 1049,
+            "final_kv": 1049,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.767
+          },
+          {
+            "id": "q1_grid_walk_2d_28_28521",
+            "ok": false,
+            "peak_kv": 1096,
+            "final_kv": 1096,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.793
+          },
+          {
+            "id": "q1_freq_3bin_33_59634",
+            "ok": false,
+            "peak_kv": 754,
+            "final_kv": 754,
+            "gen_toks": 463,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 8.323
+          },
+          {
+            "id": "q1_decjz_mod_loop_20_98914",
+            "ok": true,
+            "peak_kv": 916,
+            "final_kv": 916,
+            "gen_toks": 758,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 13.649
+          }
+        ]
+      },
+      "minsky_grpo": {
+        "mode": "minsky",
+        "n": 6,
+        "acc": 0.6667,
+        "trunc_rate": 0.3333,
+        "mean_peak_kv": 1761.3,
+        "mean_final_kv": 1735.3,
+        "mean_wall_s": 20.207,
+        "total_wall_s": 121.25,
+        "op_totals": {
+          "push": 2,
+          "pop": 1,
+          "commit": 0,
+          "load": 0,
+          "reg": 196,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q1_ledger_2reg_33_96482",
+            "ok": false,
+            "peak_kv": 1569,
+            "final_kv": 1413,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 2,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 36,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.573
+          },
+          {
+            "id": "q1_threshold_counter_14_87377",
+            "ok": true,
+            "peak_kv": 1293,
+            "final_kv": 1293,
+            "gen_toks": 401,
+            "truncated": false,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 20,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 12.364
+          },
+          {
+            "id": "q1_nested_depth_fsm_27_21940",
+            "ok": true,
+            "peak_kv": 1819,
+            "final_kv": 1819,
+            "gen_toks": 626,
+            "truncated": false,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 33,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 19.413
+          },
+          {
+            "id": "q1_grid_walk_2d_28_28521",
+            "ok": true,
+            "peak_kv": 1857,
+            "final_kv": 1857,
+            "gen_toks": 649,
+            "truncated": false,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 30,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 19.902
+          },
+          {
+            "id": "q1_freq_3bin_33_59634",
+            "ok": true,
+            "peak_kv": 1985,
+            "final_kv": 1985,
+            "gen_toks": 715,
+            "truncated": false,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 36,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 22.014
+          },
+          {
+            "id": "q1_decjz_mod_loop_20_98914",
+            "ok": false,
+            "peak_kv": 2045,
+            "final_kv": 2045,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 41,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.974
+          }
+        ]
+      }
+    },
+    "q1_reg_ood_4x": {
+      "flat_unbounded": {
+        "mode": "flat_unbounded",
+        "n": 6,
+        "acc": 0.1667,
+        "trunc_rate": 0.8333,
+        "mean_peak_kv": 1462.0,
+        "mean_final_kv": 1462.0,
+        "mean_wall_s": 13.76,
+        "total_wall_s": 82.57,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q1_ledger_2reg_129_47456",
+            "ok": false,
+            "peak_kv": 2053,
+            "final_kv": 2053,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.948
+          },
+          {
+            "id": "q1_threshold_counter_85_43790",
+            "ok": false,
+            "peak_kv": 1501,
+            "final_kv": 1501,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.927
+          },
+          {
+            "id": "q1_nested_depth_fsm_102_66891",
+            "ok": false,
+            "peak_kv": 1353,
+            "final_kv": 1353,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.935
+          },
+          {
+            "id": "q1_grid_walk_2d_88_27628",
+            "ok": false,
+            "peak_kv": 1486,
+            "final_kv": 1486,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.915
+          },
+          {
+            "id": "q1_freq_3bin_118_64598",
+            "ok": false,
+            "peak_kv": 1505,
+            "final_kv": 1505,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.904
+          },
+          {
+            "id": "q1_decjz_mod_loop_113_37820",
+            "ok": true,
+            "peak_kv": 874,
+            "final_kv": 874,
+            "gen_toks": 715,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 12.932
+          }
+        ]
+      },
+      "flat_kv_cap": {
+        "mode": "flat_kv_cap",
+        "n": 6,
+        "acc": 0.1667,
+        "trunc_rate": 0.8333,
+        "mean_peak_kv": 1462.0,
+        "mean_final_kv": 1462.0,
+        "mean_wall_s": 13.741,
+        "total_wall_s": 82.45,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q1_ledger_2reg_129_47456",
+            "ok": false,
+            "peak_kv": 2053,
+            "final_kv": 2053,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.917
+          },
+          {
+            "id": "q1_threshold_counter_85_43790",
+            "ok": false,
+            "peak_kv": 1501,
+            "final_kv": 1501,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.915
+          },
+          {
+            "id": "q1_nested_depth_fsm_102_66891",
+            "ok": false,
+            "peak_kv": 1353,
+            "final_kv": 1353,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.938
+          },
+          {
+            "id": "q1_grid_walk_2d_88_27628",
+            "ok": false,
+            "peak_kv": 1486,
+            "final_kv": 1486,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.905
+          },
+          {
+            "id": "q1_freq_3bin_118_64598",
+            "ok": false,
+            "peak_kv": 1505,
+            "final_kv": 1505,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.876
+          },
+          {
+            "id": "q1_decjz_mod_loop_113_37820",
+            "ok": true,
+            "peak_kv": 874,
+            "final_kv": 874,
+            "gen_toks": 715,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 12.895
+          }
+        ]
+      },
+      "minsky_grpo": {
+        "mode": "minsky",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 1.0,
+        "mean_peak_kv": 2556.5,
+        "mean_final_kv": 2556.5,
+        "mean_wall_s": 23.841,
+        "total_wall_s": 143.06,
+        "op_totals": {
+          "push": 1,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 238,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q1_ledger_2reg_129_47456",
+            "ok": false,
+            "peak_kv": 3154,
+            "final_kv": 3154,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 1,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 39,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.872
+          },
+          {
+            "id": "q1_threshold_counter_85_43790",
+            "ok": false,
+            "peak_kv": 2585,
+            "final_kv": 2585,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 39,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.822
+          },
+          {
+            "id": "q1_nested_depth_fsm_102_66891",
+            "ok": false,
+            "peak_kv": 2445,
+            "final_kv": 2445,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 42,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.863
+          },
+          {
+            "id": "q1_grid_walk_2d_88_27628",
+            "ok": false,
+            "peak_kv": 2527,
+            "final_kv": 2527,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 37,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.77
+          },
+          {
+            "id": "q1_freq_3bin_118_64598",
+            "ok": false,
+            "peak_kv": 2567,
+            "final_kv": 2567,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 40,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.766
+          },
+          {
+            "id": "q1_decjz_mod_loop_113_37820",
+            "ok": false,
+            "peak_kv": 2061,
+            "final_kv": 2061,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 41,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.951
+          }
+        ]
+      }
+    },
+    "q2_real_repo_fold": {
+      "flat_unbounded": {
+        "mode": "flat_unbounded",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 1.0,
+        "mean_peak_kv": 1171.7,
+        "mean_final_kv": 1171.7,
+        "mean_wall_s": 14.123,
+        "total_wall_s": 84.74,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q2_stream_fold_10f_10921",
+            "ok": false,
+            "peak_kv": 997,
+            "final_kv": 997,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.861
+          },
+          {
+            "id": "q2_stream_fold_15f_10298",
+            "ok": false,
+            "peak_kv": 1077,
+            "final_kv": 1077,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.02
+          },
+          {
+            "id": "q2_stream_fold_11f_62074",
+            "ok": false,
+            "peak_kv": 1190,
+            "final_kv": 1190,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.226
+          },
+          {
+            "id": "q2_stream_fold_16f_73131",
+            "ok": false,
+            "peak_kv": 1067,
+            "final_kv": 1067,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.913
+          },
+          {
+            "id": "q2_stream_fold_11f_80969",
+            "ok": false,
+            "peak_kv": 1190,
+            "final_kv": 1190,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.115
+          },
+          {
+            "id": "q2_stream_fold_16f_38110",
+            "ok": false,
+            "peak_kv": 1509,
+            "final_kv": 1509,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.604
+          }
+        ]
+      },
+      "flat_kv_cap": {
+        "mode": "flat_kv_cap",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 1.0,
+        "mean_peak_kv": 1171.7,
+        "mean_final_kv": 1171.7,
+        "mean_wall_s": 14.161,
+        "total_wall_s": 84.97,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q2_stream_fold_10f_10921",
+            "ok": false,
+            "peak_kv": 997,
+            "final_kv": 997,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.89
+          },
+          {
+            "id": "q2_stream_fold_15f_10298",
+            "ok": false,
+            "peak_kv": 1077,
+            "final_kv": 1077,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.957
+          },
+          {
+            "id": "q2_stream_fold_11f_62074",
+            "ok": false,
+            "peak_kv": 1190,
+            "final_kv": 1190,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.207
+          },
+          {
+            "id": "q2_stream_fold_16f_73131",
+            "ok": false,
+            "peak_kv": 1067,
+            "final_kv": 1067,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.969
+          },
+          {
+            "id": "q2_stream_fold_11f_80969",
+            "ok": false,
+            "peak_kv": 1190,
+            "final_kv": 1190,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.233
+          },
+          {
+            "id": "q2_stream_fold_16f_38110",
+            "ok": false,
+            "peak_kv": 1509,
+            "final_kv": 1509,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.713
+          }
+        ]
+      },
+      "minsky_grpo": {
+        "mode": "minsky",
+        "n": 6,
+        "acc": 0.5,
+        "trunc_rate": 0.5,
+        "mean_peak_kv": 2081.3,
+        "mean_final_kv": 1580.3,
+        "mean_wall_s": 22.594,
+        "total_wall_s": 135.57,
+        "op_totals": {
+          "push": 74,
+          "pop": 71,
+          "commit": 0,
+          "load": 0,
+          "reg": 9,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q2_stream_fold_10f_10921",
+            "ok": true,
+            "peak_kv": 2056,
+            "final_kv": 1134,
+            "gen_toks": 660,
+            "truncated": false,
+            "ops": {
+              "push": 10,
+              "pop": 10,
+              "commit": 0,
+              "load": 0,
+              "read_file": 10,
+              "tool_call": 0,
+              "reg": 3,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 20.298
+          },
+          {
+            "id": "q2_stream_fold_15f_10298",
+            "ok": false,
+            "peak_kv": 2201,
+            "final_kv": 2201,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 14,
+              "pop": 13,
+              "commit": 0,
+              "load": 0,
+              "read_file": 14,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.776
+          },
+          {
+            "id": "q2_stream_fold_11f_62074",
+            "ok": true,
+            "peak_kv": 1659,
+            "final_kv": 1192,
+            "gen_toks": 717,
+            "truncated": false,
+            "ops": {
+              "push": 11,
+              "pop": 11,
+              "commit": 0,
+              "load": 0,
+              "read_file": 11,
+              "tool_call": 0,
+              "reg": 3,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 22.005
+          },
+          {
+            "id": "q2_stream_fold_16f_73131",
+            "ok": false,
+            "peak_kv": 2181,
+            "final_kv": 1845,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 14,
+              "pop": 13,
+              "commit": 0,
+              "load": 0,
+              "read_file": 14,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.678
+          },
+          {
+            "id": "q2_stream_fold_11f_80969",
+            "ok": true,
+            "peak_kv": 2343,
+            "final_kv": 1192,
+            "gen_toks": 717,
+            "truncated": false,
+            "ops": {
+              "push": 11,
+              "pop": 11,
+              "commit": 0,
+              "load": 0,
+              "read_file": 11,
+              "tool_call": 0,
+              "reg": 3,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 22.118
+          },
+          {
+            "id": "q2_stream_fold_16f_38110",
+            "ok": false,
+            "peak_kv": 2048,
+            "final_kv": 1918,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 14,
+              "pop": 13,
+              "commit": 0,
+              "load": 0,
+              "read_file": 14,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.691
+          }
+        ]
+      }
+    },
+    "q2_real_repo_selective_load": {
+      "flat_unbounded": {
+        "mode": "flat_unbounded",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 0.3333,
+        "mean_peak_kv": 841.5,
+        "mean_final_kv": 841.5,
+        "mean_wall_s": 9.425,
+        "total_wall_s": 56.56,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q2_stream_load_14f_18888",
+            "ok": false,
+            "peak_kv": 851,
+            "final_kv": 851,
+            "gen_toks": 599,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 10.792
+          },
+          {
+            "id": "q2_stream_load_14f_19380",
+            "ok": false,
+            "peak_kv": 558,
+            "final_kv": 558,
+            "gen_toks": 306,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 5.537
+          },
+          {
+            "id": "q2_stream_load_13f_89134",
+            "ok": false,
+            "peak_kv": 813,
+            "final_kv": 813,
+            "gen_toks": 567,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 10.252
+          },
+          {
+            "id": "q2_stream_load_15f_18294",
+            "ok": false,
+            "peak_kv": 1027,
+            "final_kv": 1027,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.903
+          },
+          {
+            "id": "q2_stream_load_14f_83269",
+            "ok": false,
+            "peak_kv": 332,
+            "final_kv": 332,
+            "gen_toks": 80,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.475
+          },
+          {
+            "id": "q2_stream_load_12f_73933",
+            "ok": false,
+            "peak_kv": 1468,
+            "final_kv": 1468,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.593
+          }
+        ]
+      },
+      "flat_kv_cap": {
+        "mode": "flat_kv_cap",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 0.3333,
+        "mean_peak_kv": 841.5,
+        "mean_final_kv": 841.5,
+        "mean_wall_s": 9.424,
+        "total_wall_s": 56.55,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q2_stream_load_14f_18888",
+            "ok": false,
+            "peak_kv": 851,
+            "final_kv": 851,
+            "gen_toks": 599,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 10.797
+          },
+          {
+            "id": "q2_stream_load_14f_19380",
+            "ok": false,
+            "peak_kv": 558,
+            "final_kv": 558,
+            "gen_toks": 306,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 5.529
+          },
+          {
+            "id": "q2_stream_load_13f_89134",
+            "ok": false,
+            "peak_kv": 813,
+            "final_kv": 813,
+            "gen_toks": 567,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 10.244
+          },
+          {
+            "id": "q2_stream_load_15f_18294",
+            "ok": false,
+            "peak_kv": 1027,
+            "final_kv": 1027,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.894
+          },
+          {
+            "id": "q2_stream_load_14f_83269",
+            "ok": false,
+            "peak_kv": 332,
+            "final_kv": 332,
+            "gen_toks": 80,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.477
+          },
+          {
+            "id": "q2_stream_load_12f_73933",
+            "ok": false,
+            "peak_kv": 1468,
+            "final_kv": 1468,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.603
+          }
+        ]
+      },
+      "minsky_grpo": {
+        "mode": "minsky",
+        "n": 6,
+        "acc": 1.0,
+        "trunc_rate": 0.0,
+        "mean_peak_kv": 2006.5,
+        "mean_final_kv": 1112.0,
+        "mean_wall_s": 21.781,
+        "total_wall_s": 130.7,
+        "op_totals": {
+          "push": 88,
+          "pop": 88,
+          "commit": 0,
+          "load": 6,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "q2_stream_load_14f_18888",
+            "ok": true,
+            "peak_kv": 2147,
+            "final_kv": 1126,
+            "gen_toks": 711,
+            "truncated": false,
+            "ops": {
+              "push": 15,
+              "pop": 15,
+              "commit": 0,
+              "load": 1,
+              "read_file": 14,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 22.1
+          },
+          {
+            "id": "q2_stream_load_14f_19380",
+            "ok": true,
+            "peak_kv": 2046,
+            "final_kv": 1128,
+            "gen_toks": 713,
+            "truncated": false,
+            "ops": {
+              "push": 15,
+              "pop": 15,
+              "commit": 0,
+              "load": 1,
+              "read_file": 14,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 22.209
+          },
+          {
+            "id": "q2_stream_load_13f_89134",
+            "ok": true,
+            "peak_kv": 1949,
+            "final_kv": 1081,
+            "gen_toks": 667,
+            "truncated": false,
+            "ops": {
+              "push": 14,
+              "pop": 14,
+              "commit": 0,
+              "load": 1,
+              "read_file": 13,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 20.949
+          },
+          {
+            "id": "q2_stream_load_15f_18294",
+            "ok": true,
+            "peak_kv": 1983,
+            "final_kv": 1175,
+            "gen_toks": 759,
+            "truncated": false,
+            "ops": {
+              "push": 16,
+              "pop": 16,
+              "commit": 0,
+              "load": 1,
+              "read_file": 15,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.723
+          },
+          {
+            "id": "q2_stream_load_14f_83269",
+            "ok": true,
+            "peak_kv": 1880,
+            "final_kv": 1128,
+            "gen_toks": 713,
+            "truncated": false,
+            "ops": {
+              "push": 15,
+              "pop": 15,
+              "commit": 0,
+              "load": 1,
+              "read_file": 14,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 22.233
+          },
+          {
+            "id": "q2_stream_load_12f_73933",
+            "ok": true,
+            "peak_kv": 2034,
+            "final_kv": 1034,
+            "gen_toks": 621,
+            "truncated": false,
+            "ops": {
+              "push": 13,
+              "pop": 13,
+              "commit": 0,
+              "load": 1,
+              "read_file": 12,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 19.472
+          }
+        ]
+      }
+    },
+    "q3_math500_L45_eval": {
+      "flat_unbounded": {
+        "mode": "flat_unbounded",
+        "n": 6,
+        "acc": 0.1667,
+        "trunc_rate": 0.8333,
+        "mean_peak_kv": 909.7,
+        "mean_final_kv": 909.7,
+        "mean_wall_s": 13.01,
+        "total_wall_s": 78.07,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "math500_L5_009",
+            "ok": false,
+            "peak_kv": 1014,
+            "final_kv": 1014,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.835
+          },
+          {
+            "id": "math500_L5_012",
+            "ok": false,
+            "peak_kv": 934,
+            "final_kv": 934,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.842
+          },
+          {
+            "id": "math500_L5_022",
+            "ok": false,
+            "peak_kv": 990,
+            "final_kv": 990,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.81
+          },
+          {
+            "id": "math500_L5_024",
+            "ok": false,
+            "peak_kv": 966,
+            "final_kv": 966,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.862
+          },
+          {
+            "id": "math500_L5_026",
+            "ok": false,
+            "peak_kv": 915,
+            "final_kv": 915,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.818
+          },
+          {
+            "id": "math500_L4_032",
+            "ok": true,
+            "peak_kv": 639,
+            "final_kv": 639,
+            "gen_toks": 494,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 8.894
+          }
+        ]
+      },
+      "flat_kv_cap": {
+        "mode": "flat_kv_cap",
+        "n": 6,
+        "acc": 0.1667,
+        "trunc_rate": 0.8333,
+        "mean_peak_kv": 909.7,
+        "mean_final_kv": 909.7,
+        "mean_wall_s": 13.036,
+        "total_wall_s": 78.22,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "math500_L5_009",
+            "ok": false,
+            "peak_kv": 1014,
+            "final_kv": 1014,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.822
+          },
+          {
+            "id": "math500_L5_012",
+            "ok": false,
+            "peak_kv": 934,
+            "final_kv": 934,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.851
+          },
+          {
+            "id": "math500_L5_022",
+            "ok": false,
+            "peak_kv": 990,
+            "final_kv": 990,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.797
+          },
+          {
+            "id": "math500_L5_024",
+            "ok": false,
+            "peak_kv": 966,
+            "final_kv": 966,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.931
+          },
+          {
+            "id": "math500_L5_026",
+            "ok": false,
+            "peak_kv": 915,
+            "final_kv": 915,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.906
+          },
+          {
+            "id": "math500_L4_032",
+            "ok": true,
+            "peak_kv": 639,
+            "final_kv": 639,
+            "gen_toks": 494,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 8.908
+          }
+        ]
+      },
+      "minsky_grpo": {
+        "mode": "minsky",
+        "n": 6,
+        "acc": 0.6667,
+        "trunc_rate": 0.0,
+        "mean_peak_kv": 671.5,
+        "mean_final_kv": 575.5,
+        "mean_wall_s": 6.91,
+        "total_wall_s": 41.47,
+        "op_totals": {
+          "push": 7,
+          "pop": 5,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "math500_L5_009",
+            "ok": true,
+            "peak_kv": 918,
+            "final_kv": 826,
+            "gen_toks": 419,
+            "truncated": false,
+            "ops": {
+              "push": 2,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 12.225
+          },
+          {
+            "id": "math500_L5_012",
+            "ok": false,
+            "peak_kv": 527,
+            "final_kv": 478,
+            "gen_toks": 118,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 3.5
+          },
+          {
+            "id": "math500_L5_022",
+            "ok": false,
+            "peak_kv": 698,
+            "final_kv": 515,
+            "gen_toks": 231,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 6.769
+          },
+          {
+            "id": "math500_L5_024",
+            "ok": true,
+            "peak_kv": 694,
+            "final_kv": 503,
+            "gen_toks": 252,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 7.364
+          },
+          {
+            "id": "math500_L5_026",
+            "ok": true,
+            "peak_kv": 682,
+            "final_kv": 682,
+            "gen_toks": 275,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 8.038
+          },
+          {
+            "id": "math500_L4_032",
+            "ok": true,
+            "peak_kv": 510,
+            "final_kv": 449,
+            "gen_toks": 121,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 3.563
+          }
+        ]
+      }
+    },
+    "q3_aime2025_eval_only": {
+      "flat_unbounded": {
+        "mode": "flat_unbounded",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 1.0,
+        "mean_peak_kv": 1031.7,
+        "mean_final_kv": 1031.7,
+        "mean_wall_s": 13.961,
+        "total_wall_s": 83.77,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "AIME2025-01",
+            "ok": false,
+            "peak_kv": 985,
+            "final_kv": 985,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.953
+          },
+          {
+            "id": "AIME2025-02",
+            "ok": false,
+            "peak_kv": 1013,
+            "final_kv": 1013,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.926
+          },
+          {
+            "id": "AIME2025-03",
+            "ok": false,
+            "peak_kv": 987,
+            "final_kv": 987,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.902
+          },
+          {
+            "id": "AIME2025-04",
+            "ok": false,
+            "peak_kv": 1084,
+            "final_kv": 1084,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.023
+          },
+          {
+            "id": "AIME2025-05",
+            "ok": false,
+            "peak_kv": 1145,
+            "final_kv": 1145,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.106
+          },
+          {
+            "id": "AIME2025-06",
+            "ok": false,
+            "peak_kv": 976,
+            "final_kv": 976,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.855
+          }
+        ]
+      },
+      "flat_kv_cap": {
+        "mode": "flat_kv_cap",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 1.0,
+        "mean_peak_kv": 1031.7,
+        "mean_final_kv": 1031.7,
+        "mean_wall_s": 13.962,
+        "total_wall_s": 83.77,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "AIME2025-01",
+            "ok": false,
+            "peak_kv": 985,
+            "final_kv": 985,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.896
+          },
+          {
+            "id": "AIME2025-02",
+            "ok": false,
+            "peak_kv": 1013,
+            "final_kv": 1013,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.846
+          },
+          {
+            "id": "AIME2025-03",
+            "ok": false,
+            "peak_kv": 987,
+            "final_kv": 987,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.869
+          },
+          {
+            "id": "AIME2025-04",
+            "ok": false,
+            "peak_kv": 1084,
+            "final_kv": 1084,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.024
+          },
+          {
+            "id": "AIME2025-05",
+            "ok": false,
+            "peak_kv": 1145,
+            "final_kv": 1145,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.185
+          },
+          {
+            "id": "AIME2025-06",
+            "ok": false,
+            "peak_kv": 976,
+            "final_kv": 976,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 13.949
+          }
+        ]
+      },
+      "minsky_grpo": {
+        "mode": "minsky",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 0.0,
+        "mean_peak_kv": 740.8,
+        "mean_final_kv": 593.5,
+        "mean_wall_s": 8.216,
+        "total_wall_s": 49.3,
+        "op_totals": {
+          "push": 6,
+          "pop": 4,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "AIME2025-01",
+            "ok": false,
+            "peak_kv": 700,
+            "final_kv": 700,
+            "gen_toks": 274,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 8.037
+          },
+          {
+            "id": "AIME2025-02",
+            "ok": false,
+            "peak_kv": 749,
+            "final_kv": 547,
+            "gen_toks": 260,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 7.601
+          },
+          {
+            "id": "AIME2025-03",
+            "ok": false,
+            "peak_kv": 661,
+            "final_kv": 532,
+            "gen_toks": 199,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 5.837
+          },
+          {
+            "id": "AIME2025-04",
+            "ok": false,
+            "peak_kv": 765,
+            "final_kv": 765,
+            "gen_toks": 274,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 7.98
+          },
+          {
+            "id": "AIME2025-05",
+            "ok": false,
+            "peak_kv": 693,
+            "final_kv": 507,
+            "gen_toks": 260,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 7.631
+          },
+          {
+            "id": "AIME2025-06",
+            "ok": false,
+            "peak_kv": 877,
+            "final_kv": 510,
+            "gen_toks": 419,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 12.207
+          }
+        ]
+      }
+    },
+    "bfcl_parallel_multiple_eval": {
+      "flat_unbounded": {
+        "mode": "flat_unbounded",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 0.3333,
+        "mean_peak_kv": 931.3,
+        "mean_final_kv": 931.3,
+        "mean_wall_s": 7.621,
+        "total_wall_s": 45.73,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "parallel_multiple_0",
+            "ok": false,
+            "peak_kv": 1320,
+            "final_kv": 1320,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.181
+          },
+          {
+            "id": "parallel_multiple_1",
+            "ok": false,
+            "peak_kv": 1790,
+            "final_kv": 1790,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.944
+          },
+          {
+            "id": "parallel_multiple_2",
+            "ok": false,
+            "peak_kv": 1108,
+            "final_kv": 1108,
+            "gen_toks": 733,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 13.275
+          },
+          {
+            "id": "parallel_multiple_3",
+            "ok": false,
+            "peak_kv": 485,
+            "final_kv": 485,
+            "gen_toks": 68,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.249
+          },
+          {
+            "id": "parallel_multiple_4",
+            "ok": false,
+            "peak_kv": 414,
+            "final_kv": 414,
+            "gen_toks": 57,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.046
+          },
+          {
+            "id": "parallel_multiple_5",
+            "ok": false,
+            "peak_kv": 471,
+            "final_kv": 471,
+            "gen_toks": 56,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.032
+          }
+        ]
+      },
+      "flat_kv_cap": {
+        "mode": "flat_kv_cap",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 0.3333,
+        "mean_peak_kv": 931.3,
+        "mean_final_kv": 931.3,
+        "mean_wall_s": 7.62,
+        "total_wall_s": 45.73,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "parallel_multiple_0",
+            "ok": false,
+            "peak_kv": 1320,
+            "final_kv": 1320,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.172
+          },
+          {
+            "id": "parallel_multiple_1",
+            "ok": false,
+            "peak_kv": 1790,
+            "final_kv": 1790,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.954
+          },
+          {
+            "id": "parallel_multiple_2",
+            "ok": false,
+            "peak_kv": 1108,
+            "final_kv": 1108,
+            "gen_toks": 733,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 13.27
+          },
+          {
+            "id": "parallel_multiple_3",
+            "ok": false,
+            "peak_kv": 485,
+            "final_kv": 485,
+            "gen_toks": 68,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.247
+          },
+          {
+            "id": "parallel_multiple_4",
+            "ok": false,
+            "peak_kv": 414,
+            "final_kv": 414,
+            "gen_toks": 57,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.045
+          },
+          {
+            "id": "parallel_multiple_5",
+            "ok": false,
+            "peak_kv": 471,
+            "final_kv": 471,
+            "gen_toks": 56,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 1.031
+          }
+        ]
+      },
+      "minsky_grpo": {
+        "mode": "minsky",
+        "n": 6,
+        "acc": 0.3333,
+        "trunc_rate": 0.6667,
+        "mean_peak_kv": 1409.5,
+        "mean_final_kv": 1399.0,
+        "mean_wall_s": 16.883,
+        "total_wall_s": 101.31,
+        "op_totals": {
+          "push": 15,
+          "pop": 14,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "parallel_multiple_0",
+            "ok": false,
+            "peak_kv": 1742,
+            "final_kv": 1742,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 17,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 22.967
+          },
+          {
+            "id": "parallel_multiple_1",
+            "ok": false,
+            "peak_kv": 2022,
+            "final_kv": 2022,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 29,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.415
+          },
+          {
+            "id": "parallel_multiple_2",
+            "ok": true,
+            "peak_kv": 785,
+            "final_kv": 773,
+            "gen_toks": 135,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 2,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 4.05
+          },
+          {
+            "id": "parallel_multiple_3",
+            "ok": false,
+            "peak_kv": 1130,
+            "final_kv": 1093,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 13,
+              "pop": 12,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 12,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.298
+          },
+          {
+            "id": "parallel_multiple_4",
+            "ok": true,
+            "peak_kv": 775,
+            "final_kv": 761,
+            "gen_toks": 139,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 2,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 4.177
+          },
+          {
+            "id": "parallel_multiple_5",
+            "ok": false,
+            "peak_kv": 2003,
+            "final_kv": 2003,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 27,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.393
+          }
+        ]
+      }
+    },
+    "bfcl_irrelevance_eval": {
+      "flat_unbounded": {
+        "mode": "flat_unbounded",
+        "n": 6,
+        "acc": 1.0,
+        "trunc_rate": 0.0,
+        "mean_peak_kv": 549.0,
+        "mean_final_kv": 549.0,
+        "mean_wall_s": 5.282,
+        "total_wall_s": 31.7,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "irrelevance_0",
+            "ok": true,
+            "peak_kv": 395,
+            "final_kv": 395,
+            "gen_toks": 163,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 2.951
+          },
+          {
+            "id": "irrelevance_1",
+            "ok": true,
+            "peak_kv": 638,
+            "final_kv": 638,
+            "gen_toks": 390,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 7.025
+          },
+          {
+            "id": "irrelevance_2",
+            "ok": true,
+            "peak_kv": 647,
+            "final_kv": 647,
+            "gen_toks": 383,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 6.905
+          },
+          {
+            "id": "irrelevance_3",
+            "ok": true,
+            "peak_kv": 504,
+            "final_kv": 504,
+            "gen_toks": 222,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 4.013
+          },
+          {
+            "id": "irrelevance_4",
+            "ok": true,
+            "peak_kv": 668,
+            "final_kv": 668,
+            "gen_toks": 420,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 7.564
+          },
+          {
+            "id": "irrelevance_5",
+            "ok": true,
+            "peak_kv": 442,
+            "final_kv": 442,
+            "gen_toks": 179,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 3.236
+          }
+        ]
+      },
+      "flat_kv_cap": {
+        "mode": "flat_kv_cap",
+        "n": 6,
+        "acc": 1.0,
+        "trunc_rate": 0.0,
+        "mean_peak_kv": 549.0,
+        "mean_final_kv": 549.0,
+        "mean_wall_s": 5.283,
+        "total_wall_s": 31.7,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "irrelevance_0",
+            "ok": true,
+            "peak_kv": 395,
+            "final_kv": 395,
+            "gen_toks": 163,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 2.947
+          },
+          {
+            "id": "irrelevance_1",
+            "ok": true,
+            "peak_kv": 638,
+            "final_kv": 638,
+            "gen_toks": 390,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 7.027
+          },
+          {
+            "id": "irrelevance_2",
+            "ok": true,
+            "peak_kv": 647,
+            "final_kv": 647,
+            "gen_toks": 383,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 6.912
+          },
+          {
+            "id": "irrelevance_3",
+            "ok": true,
+            "peak_kv": 504,
+            "final_kv": 504,
+            "gen_toks": 222,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 4.01
+          },
+          {
+            "id": "irrelevance_4",
+            "ok": true,
+            "peak_kv": 668,
+            "final_kv": 668,
+            "gen_toks": 420,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 7.566
+          },
+          {
+            "id": "irrelevance_5",
+            "ok": true,
+            "peak_kv": 442,
+            "final_kv": 442,
+            "gen_toks": 179,
+            "truncated": false,
+            "ops": {},
+            "wall_s": 3.238
+          }
+        ]
+      },
+      "minsky_grpo": {
+        "mode": "minsky",
+        "n": 6,
+        "acc": 1.0,
+        "trunc_rate": 0.0,
+        "mean_peak_kv": 584.2,
+        "mean_final_kv": 555.7,
+        "mean_wall_s": 2.489,
+        "total_wall_s": 14.94,
+        "op_totals": {
+          "push": 6,
+          "pop": 6,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "irrelevance_0",
+            "ok": true,
+            "peak_kv": 545,
+            "final_kv": 525,
+            "gen_toks": 68,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 2.024
+          },
+          {
+            "id": "irrelevance_1",
+            "ok": true,
+            "peak_kv": 595,
+            "final_kv": 552,
+            "gen_toks": 105,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 3.085
+          },
+          {
+            "id": "irrelevance_2",
+            "ok": true,
+            "peak_kv": 605,
+            "final_kv": 566,
+            "gen_toks": 100,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 2.926
+          },
+          {
+            "id": "irrelevance_3",
+            "ok": true,
+            "peak_kv": 589,
+            "final_kv": 577,
+            "gen_toks": 63,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 1.878
+          },
+          {
+            "id": "irrelevance_4",
+            "ok": true,
+            "peak_kv": 603,
+            "final_kv": 558,
+            "gen_toks": 110,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 3.233
+          },
+          {
+            "id": "irrelevance_5",
+            "ok": true,
+            "peak_kv": 568,
+            "final_kv": 556,
+            "gen_toks": 60,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 0,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 1.789
+          }
+        ]
+      }
+    },
+    "bfcl_mt_long_ctx_eval": {
+      "flat_unbounded": {
+        "mode": "flat_unbounded",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 1.0,
+        "mean_peak_kv": 1478.3,
+        "mean_final_kv": 1478.3,
+        "mean_wall_s": 14.362,
+        "total_wall_s": 86.18,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "multi_turn_long_context_0",
+            "ok": false,
+            "peak_kv": 1565,
+            "final_kv": 1565,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.4
+          },
+          {
+            "id": "multi_turn_long_context_1",
+            "ok": false,
+            "peak_kv": 1547,
+            "final_kv": 1547,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.525
+          },
+          {
+            "id": "multi_turn_long_context_2",
+            "ok": false,
+            "peak_kv": 1244,
+            "final_kv": 1244,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.03
+          },
+          {
+            "id": "multi_turn_long_context_3",
+            "ok": false,
+            "peak_kv": 1461,
+            "final_kv": 1461,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.408
+          },
+          {
+            "id": "multi_turn_long_context_4",
+            "ok": false,
+            "peak_kv": 1568,
+            "final_kv": 1568,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.436
+          },
+          {
+            "id": "multi_turn_long_context_5",
+            "ok": false,
+            "peak_kv": 1485,
+            "final_kv": 1485,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.371
+          }
+        ]
+      },
+      "flat_kv_cap": {
+        "mode": "flat_kv_cap",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 1.0,
+        "mean_peak_kv": 1478.3,
+        "mean_final_kv": 1478.3,
+        "mean_wall_s": 14.361,
+        "total_wall_s": 86.17,
+        "op_totals": {
+          "push": 0,
+          "pop": 0,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "multi_turn_long_context_0",
+            "ok": false,
+            "peak_kv": 1565,
+            "final_kv": 1565,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.33
+          },
+          {
+            "id": "multi_turn_long_context_1",
+            "ok": false,
+            "peak_kv": 1547,
+            "final_kv": 1547,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.547
+          },
+          {
+            "id": "multi_turn_long_context_2",
+            "ok": false,
+            "peak_kv": 1244,
+            "final_kv": 1244,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.047
+          },
+          {
+            "id": "multi_turn_long_context_3",
+            "ok": false,
+            "peak_kv": 1461,
+            "final_kv": 1461,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.421
+          },
+          {
+            "id": "multi_turn_long_context_4",
+            "ok": false,
+            "peak_kv": 1568,
+            "final_kv": 1568,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.442
+          },
+          {
+            "id": "multi_turn_long_context_5",
+            "ok": false,
+            "peak_kv": 1485,
+            "final_kv": 1485,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {},
+            "wall_s": 14.376
+          }
+        ]
+      },
+      "minsky_grpo": {
+        "mode": "minsky",
+        "n": 6,
+        "acc": 0.0,
+        "trunc_rate": 0.8333,
+        "mean_peak_kv": 1654.3,
+        "mean_final_kv": 1654.3,
+        "mean_wall_s": 20.036,
+        "total_wall_s": 120.23,
+        "op_totals": {
+          "push": 1,
+          "pop": 1,
+          "commit": 0,
+          "load": 0,
+          "reg": 0,
+          "syntax_err": 0,
+          "wasted_load": 0
+        },
+        "items": [
+          {
+            "id": "multi_turn_long_context_0",
+            "ok": false,
+            "peak_kv": 2044,
+            "final_kv": 2044,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 27,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 22.978
+          },
+          {
+            "id": "multi_turn_long_context_1",
+            "ok": false,
+            "peak_kv": 818,
+            "final_kv": 818,
+            "gen_toks": 189,
+            "truncated": false,
+            "ops": {
+              "push": 1,
+              "pop": 1,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 5,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 5.68
+          },
+          {
+            "id": "multi_turn_long_context_2",
+            "ok": false,
+            "peak_kv": 1544,
+            "final_kv": 1544,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 12,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 22.517
+          },
+          {
+            "id": "multi_turn_long_context_3",
+            "ok": false,
+            "peak_kv": 2019,
+            "final_kv": 2019,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 34,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.407
+          },
+          {
+            "id": "multi_turn_long_context_4",
+            "ok": false,
+            "peak_kv": 1672,
+            "final_kv": 1672,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 14,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 22.624
+          },
+          {
+            "id": "multi_turn_long_context_5",
+            "ok": false,
+            "peak_kv": 1829,
+            "final_kv": 1829,
+            "gen_toks": 768,
+            "truncated": true,
+            "ops": {
+              "push": 0,
+              "pop": 0,
+              "commit": 0,
+              "load": 0,
+              "read_file": 0,
+              "tool_call": 23,
+              "reg": 0,
+              "syntax_err": 0,
+              "wasted_load": 0
+            },
+            "wall_s": 23.01
+          }
+        ]
+      }
+    }
+  },
+  "wall_s": 4251.38
+}

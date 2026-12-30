@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-19T07:06:23.643921+00:00",
+  "arms": [
+    "stock",
+    "v3"
+  ],
+  "budget": 0.0001,
+  "weights": {
+    "Qwen3.5-9B-Q8_0.gguf": "809626574d0cb43d4becfa56169980da2bb448f2299270f7be443cb89d0a6ae4",
+    "E_exec_recover_v3.f32.gguf": "806ba2c1e94b7658eb56d0fdd8de53af8943e5f979d3431300afca6b2f8bbb75"
+  },
+  "probe_sha256": "e52594d6aa5984ac3ce961aa740136a2c80b5ae5de7373509283324116e3c063",
+  "prereg_sha256": "9eefbf0445f8d5264e839584af1874ae8dd3f1e558b8778a7c1341ada1c44500",
+  "code_manifest_sha256": "340d94a1baf7f9dc9b94f8e3a3c91a687894b29471624d664b97900bee896e0b",
+  "libraries": {
+    "libggml-base.so": "5cecf739a4d281bc0e4bed610f851f8a8720c4fd1eb03530ee5f6059bfd28177",
+    "libggml-cpu.so": "dd12d8efeb111fb893655174e7d80bfaa36d48fc65a91ec69b67cb1f20c36dfc",
+    "libggml-cuda.so": "abb5ca0a58fac7c81b685cc75df3b33380b1f569c1700611a3e7250c24f1e7c1",
+    "libggml.so": "784025c36fee929e79d5f483d66a5e02569dccd5e3df87ca23275b9b8677f6f6",
+    "libllama-cli-impl.so": "b09c07863b1b9a065454e050eb56efa03d865bac5d39e600c6ed35709b7c355e",
+    "libllama-common.so": "83c3e0ebac53ebfdbe12e5b7873a27e16af5cd41c408b06089fb5154198f2867",
+    "libllama-server-impl.so": "458dd1510c359f826a687c6226230115f12f68dd33c51e48cf9c9b914d2c5e80",
+    "libllama.so": "350dfb90d0d84dfc6300240df718f449b3b9305b4dc7db00bbbf41d987f38848",
+    "libmtmd.so": "6aa0d94e144e292b1cf115c52993bcef7e94285ddad7125649f4145a5714f295"
+  },
+  "compiler": "g++ (GCC) 15.2.1 20260123 (Red Hat 15.2.1-7)"
+}

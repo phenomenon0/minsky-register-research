@@ -1,0 +1,2265 @@
+{
+  "role": "math",
+  "model": "Qwen/Qwen3.5-9B",
+  "results": {
+    "aime24_8k": {
+      "arm": "E_math_think",
+      "suite": "aime24",
+      "n": 30,
+      "k_branches": 6,
+      "max_tokens": 8192,
+      "pass_at_1": 0.4333,
+      "pass_at_1_eos_rate": 0.4333,
+      "pass_at_1_avg_toks": 5851.9,
+      "maj_k_acc": 0.6333,
+      "oracle_pass_at_k": 0.6667,
+      "eos_rate": 0.5111,
+      "avg_branch_toks": 5488.2,
+      "wall_s": 156.7,
+      "records": [
+        {
+          "id": "aime24_00",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "204",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_01",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 5,
+            "unique_answers": 1,
+            "winning_key": "113",
+            "top_votes": 2,
+            "total_weight": 2
+          }
+        },
+        {
+          "id": "aime24_02",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_03",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_04",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_05",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 3,
+            "winning_key": "104",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_06",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 4,
+            "unique_answers": 1,
+            "winning_key": "721",
+            "top_votes": 4,
+            "total_weight": 4
+          }
+        },
+        {
+          "id": "aime24_07",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "25",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_08",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "809",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "aime24_09",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "116",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "aime24_10",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 1,
+            "winning_key": "104",
+            "top_votes": 6,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "aime24_11",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 1,
+            "winning_key": "294",
+            "top_votes": 8,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "aime24_12",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "540",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_13",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_14",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 1,
+            "winning_key": "480",
+            "top_votes": 8,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "aime24_15",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "73",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_16",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_17",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "601",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_18",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 4,
+            "unique_answers": 1,
+            "winning_key": "23",
+            "top_votes": 4,
+            "total_weight": 4
+          }
+        },
+        {
+          "id": "aime24_19",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "321",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_20",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_21",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_22",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_23",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "45",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_24",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "33",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_25",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_26",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "55",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "aime24_27",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 1,
+            "winning_key": "699",
+            "top_votes": 8,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "aime24_28",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_29",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 2,
+            "winning_key": "900",
+            "top_votes": 4,
+            "total_weight": 6
+          }
+        }
+      ]
+    },
+    "aime24_16k": {
+      "arm": "E_math_think",
+      "suite": "aime24",
+      "n": 30,
+      "k_branches": 6,
+      "max_tokens": 16384,
+      "pass_at_1": 0.4333,
+      "pass_at_1_eos_rate": 0.4333,
+      "pass_at_1_avg_toks": 10494.1,
+      "maj_k_acc": 0.6333,
+      "oracle_pass_at_k": 0.6667,
+      "eos_rate": 0.5611,
+      "avg_branch_toks": 9201.1,
+      "wall_s": 334.51,
+      "records": [
+        {
+          "id": "aime24_00",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "204",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_01",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 1,
+            "winning_key": "113",
+            "top_votes": 6,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "aime24_02",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_03",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_04",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_05",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 3,
+            "winning_key": "104",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_06",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 1,
+            "winning_key": "721",
+            "top_votes": 6,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "aime24_07",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "25",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_08",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "809",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "aime24_09",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "116",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "aime24_10",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 1,
+            "winning_key": "104",
+            "top_votes": 6,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "aime24_11",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 1,
+            "winning_key": "294",
+            "top_votes": 8,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "aime24_12",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "540",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_13",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 5,
+            "unique_answers": 1,
+            "winning_key": "35",
+            "top_votes": 2,
+            "total_weight": 2
+          }
+        },
+        {
+          "id": "aime24_14",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "480",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_15",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "73",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_16",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_17",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "601",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_18",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 1,
+            "winning_key": "23",
+            "top_votes": 6,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "aime24_19",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "321",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_20",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_21",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_22",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_23",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "45",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_24",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "33",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "aime24_25",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 5,
+            "unique_answers": 1,
+            "winning_key": "100",
+            "top_votes": 2,
+            "total_weight": 2
+          }
+        },
+        {
+          "id": "aime24_26",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "55",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "aime24_27",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 1,
+            "winning_key": "699",
+            "top_votes": 8,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "aime24_28",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "aime24_29",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 3,
+            "winning_key": "900",
+            "top_votes": 4,
+            "total_weight": 8
+          }
+        }
+      ]
+    },
+    "aime25_8k": {
+      "arm": "E_math_think",
+      "suite": "aime25",
+      "n": 30,
+      "k_branches": 6,
+      "max_tokens": 8192,
+      "pass_at_1": 0.3,
+      "pass_at_1_eos_rate": 0.3,
+      "pass_at_1_avg_toks": 6441.5,
+      "maj_k_acc": 0.5667,
+      "oracle_pass_at_k": 0.5667,
+      "eos_rate": 0.4778,
+      "avg_branch_toks": 5680.7,
+      "wall_s": 155.53,
+      "records": [
+        {
+          "id": "AIME2025-01",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "70",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-02",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "16",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "AIME2025-03",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "504",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-04",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "77",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "AIME2025-05",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "117",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-06",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 5,
+            "unique_answers": 1,
+            "winning_key": "9",
+            "top_votes": 2,
+            "total_weight": 2
+          }
+        },
+        {
+          "id": "AIME2025-07",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 1,
+            "winning_key": "62",
+            "top_votes": 6,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "AIME2025-08",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 1,
+            "winning_key": "588",
+            "top_votes": 6,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "AIME2025-09",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 4,
+            "unique_answers": 2,
+            "winning_key": "12",
+            "top_votes": 2,
+            "total_weight": 4
+          }
+        },
+        {
+          "id": "AIME2025-10",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "468",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-11",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "49",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "AIME2025-12",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-13",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 4,
+            "winning_key": "95",
+            "top_votes": 2,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "AIME2025-14",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-15",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 1,
+            "winning_key": "106",
+            "top_votes": 8,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "AIME2025-16",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "237",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-17",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "293",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "AIME2025-18",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 1,
+            "winning_key": "<exact_answer>. could be fraction. need compute",
+            "top_votes": 1,
+            "total_weight": 1
+          }
+        },
+        {
+          "id": "AIME2025-19",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 1,
+            "winning_key": "82",
+            "top_votes": 8,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "AIME2025-20",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "149",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-21",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-22",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-23",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-24",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 5,
+            "unique_answers": 1,
+            "winning_key": "113",
+            "top_votes": 2,
+            "total_weight": 2
+          }
+        },
+        {
+          "id": "AIME2025-25",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 1,
+            "winning_key": "19",
+            "top_votes": 8,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "AIME2025-26",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 2,
+            "winning_key": "104",
+            "top_votes": 6,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "AIME2025-27",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-28",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-29",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-30",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        }
+      ]
+    },
+    "aime25_16k": {
+      "arm": "E_math_think",
+      "suite": "aime25",
+      "n": 30,
+      "k_branches": 6,
+      "max_tokens": 16384,
+      "pass_at_1": 0.3,
+      "pass_at_1_eos_rate": 0.3333,
+      "pass_at_1_avg_toks": 11909.8,
+      "maj_k_acc": 0.5667,
+      "oracle_pass_at_k": 0.6,
+      "eos_rate": 0.5111,
+      "avg_branch_toks": 9815.7,
+      "wall_s": 352.39,
+      "records": [
+        {
+          "id": "AIME2025-01",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "70",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-02",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "16",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "AIME2025-03",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "504",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-04",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "77",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "AIME2025-05",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "117",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-06",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 5,
+            "unique_answers": 1,
+            "winning_key": "9",
+            "top_votes": 2,
+            "total_weight": 2
+          }
+        },
+        {
+          "id": "AIME2025-07",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 1,
+            "winning_key": "62",
+            "top_votes": 6,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "AIME2025-08",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 1,
+            "winning_key": "588",
+            "top_votes": 6,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "AIME2025-09",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 4,
+            "unique_answers": 2,
+            "winning_key": "12",
+            "top_votes": 2,
+            "total_weight": 4
+          }
+        },
+        {
+          "id": "AIME2025-10",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "468",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-11",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "49",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "AIME2025-12",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-13",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 4,
+            "winning_key": "95",
+            "top_votes": 2,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "AIME2025-14",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-15",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 1,
+            "winning_key": "106",
+            "top_votes": 8,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "AIME2025-16",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "237",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-17",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "293",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "AIME2025-18",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 1,
+            "winning_key": "<exact_answer>. could be fraction. need compute",
+            "top_votes": 1,
+            "total_weight": 1
+          }
+        },
+        {
+          "id": "AIME2025-19",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 2,
+            "winning_key": "82",
+            "top_votes": 8,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "AIME2025-20",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "149",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "AIME2025-21",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 5,
+            "unique_answers": 1,
+            "winning_key": "600",
+            "top_votes": 2,
+            "total_weight": 2
+          }
+        },
+        {
+          "id": "AIME2025-22",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 3,
+            "winning_key": "294",
+            "top_votes": 2,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "AIME2025-23",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-24",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 5,
+            "unique_answers": 1,
+            "winning_key": "113",
+            "top_votes": 2,
+            "total_weight": 2
+          }
+        },
+        {
+          "id": "AIME2025-25",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 1,
+            "winning_key": "19",
+            "top_votes": 8,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "AIME2025-26",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 2,
+            "winning_key": "104",
+            "top_votes": 8,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "AIME2025-27",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-28",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-29",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        },
+        {
+          "id": "AIME2025-30",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 0,
+            "top_votes": 0
+          }
+        }
+      ]
+    },
+    "math500_8k": {
+      "arm": "E_math_think",
+      "suite": "math500",
+      "n": 50,
+      "k_branches": 6,
+      "max_tokens": 8192,
+      "pass_at_1": 0.68,
+      "pass_at_1_eos_rate": 0.9,
+      "pass_at_1_avg_toks": 1432.6,
+      "maj_k_acc": 0.74,
+      "oracle_pass_at_k": 0.8,
+      "eos_rate": 0.9333,
+      "avg_branch_toks": 1410.9,
+      "wall_s": 113.85,
+      "records": [
+        {
+          "id": "math500_014",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "\\sqrt{51}",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_016",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "-50",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_018",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 4,
+            "unique_answers": 1,
+            "winning_key": "28",
+            "top_votes": 4,
+            "total_weight": 4
+          }
+        },
+        {
+          "id": "math500_038",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "2000",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_058",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "9901",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_065",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "1",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_077",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "4",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_079",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "2",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_086",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "240",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_087",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "1",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_000",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 4,
+            "winning_key": "(3 pi/2)",
+            "top_votes": 4,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_004",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "Evelyn",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_005",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "42",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_013",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "5",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_027",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "78",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_028",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "-2+7i",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_029",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "225",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_035",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "3",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_036",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "3 5 7",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_040",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "12 cm",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_002",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 3,
+            "winning_key": "4.6666667",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_003",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "9",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_006",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "27",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_008",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "3\\sqrt{13}",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_010",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "2220",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_019",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "3",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_020",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "6+9i",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_021",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 3,
+            "unique_answers": 1,
+            "winning_key": "13535",
+            "top_votes": 6,
+            "total_weight": 6
+          }
+        },
+        {
+          "id": "math500_030",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "528",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_037",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "72",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_007",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "90",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_017",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "\\pi",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "math500_031",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "11\\sqrt{2}",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_032",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "720",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "math500_033",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "0.3888",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_034",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "-125",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_041",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "17",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_049",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "83",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_055",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "3",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_064",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "0.546875",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "math500_001",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "p - q",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_009",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 6,
+            "unique_answers": 1,
+            "winning_key": "4",
+            "top_votes": 1,
+            "total_weight": 1
+          }
+        },
+        {
+          "id": "math500_011",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 3,
+            "winning_key": "0.053571429",
+            "top_votes": 6,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "math500_012",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "284",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_015",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "6-5i",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_022",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "5",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "math500_023",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "5",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_024",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "10",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "math500_025",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 2,
+            "winning_key": "-2 1",
+            "top_votes": 8,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "math500_026",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "144",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        }
+      ]
+    }
+  },
+  "composite_formulas": {
+    "comp_rec_00": "The recurrence\n\\[\na_n=2a_{n-1}+5a_{n-2},\\qquad n\\ge2,\n\\]\ncan be written as a linear transition from the vector \\([a_{n-1},a_{n-2}]^T\\) to \\([a_n,a_{n-1}]^T\\):\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}2&5\\\\[2pt]1&0\\end{bmatrix}\n\\begin{bmatrix}a_{n-1}\\\\ a_{n-2}\\end{bmatrix}.\n\\]\nHence, for \\(n\\ge1\\),\n\\[\n\\boxed{\\;\nM=\\begin{bmatrix}2&5\\\\[2pt]1&0\\end{bmatrix},\\qquad\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=M^{\\,n-1}\\begin{bmatrix}a_1\\\\ a_0\\end{bmatrix}.\n\\;}\n\\]\n\nWith \\(a_0=6,\\ a_1=7\\), the characteristic equation \\(r^2-2r-5=0\\) has roots \\(1\\pm\\sqrt6\\). Thus\n\\[\n\\boxed{\\;\na_n\n=3\\bigl((1+\\sqrt6)^n+(1-\\sqrt6)^n\\bigr)\n+\\frac{1}{2\\sqrt6}\\bigl((1+\\sqrt6)^n-(1-\\sqrt6)^n\\bigr).\n\\;}\n\\]",
+    "comp_rec_01": "For \\(n\\ge 2\\),\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}4&4\\\\1&0\\end{bmatrix}\n\\begin{bmatrix}a_{n-1}\\\\ a_{n-2}\\end{bmatrix}.\n\\]\nIterating from \\(n=1\\) gives\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}4&4\\\\1&0\\end{bmatrix}^{\\,n-1}\n\\begin{bmatrix}a_1\\\\ a_0\\end{bmatrix}.\n\\]\n\nFINAL_ANSWER: M = [[4, 4], [1, 0]]",
+    "comp_rec_02": "The recurrence\n\\[\na_n=2a_{n-1}+a_{n-2}\n\\]\ncan be written in vector form as\n\\[\n\\begin{pmatrix}a_n\\\\ a_{n-1}\\end{pmatrix}\n=\n\\begin{pmatrix}2&1\\\\[2pt]1&0\\end{pmatrix}\n\\begin{pmatrix}a_{n-1}\\\\ a_{n-2}\\end{pmatrix}.\n\\]\nThus the transition matrix is\n\\[\nM=\\begin{pmatrix}2&1\\\\1&0\\end{pmatrix},\n\\]\nand for \\(n\\ge 1\\),\n\\[\n\\begin{pmatrix}a_n\\\\ a_{n-1}\\end{pmatrix}\n=M^{\\,n-1}\\begin{pmatrix}a_1\\\\ a_0\\end{pmatrix}\n=M^{\\,n-1}\\begin{pmatrix}8\\\\ 6\\end{pmatrix}.\n\\]\n\nFINAL_ANSWER: M = [[2,1],[1,0]], and [a_n; a_{n-1}] = M^{n-1} [8; 6].",
+    "comp_rec_03": "For \\(n\\ge 2\\), the recurrence\n\\[\na_n=6a_{n-1}+3a_{n-2}\n\\]\ncan be written in vector form by setting\n\\[\n\\mathbf{v}_n=\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}.\n\\]\nThen\n\\[\n\\mathbf{v}_n\n=\\begin{bmatrix}6&3\\\\[2pt]1&0\\end{bmatrix}\n\\begin{bmatrix}a_{n-1}\\\\ a_{n-2}\\end{bmatrix}\n=M\\,\\mathbf{v}_{n-1},\n\\]\nso by induction\n\\[\n\\mathbf{v}_n=M^{\\,n-1}\\mathbf{v}_1,\n\\qquad\n\\mathbf{v}_1=\\begin{bmatrix}a_1\\\\ a_0\\end{bmatrix}.\n\\]\n\nThus the required \\(2\\times 2\\) transition matrix is\n\\[\n\\boxed{M=\\begin{pmatrix}6&3\\\\[2pt]1&0\\end{pmatrix}}.\n\\]",
+    "comp_rec_04": "The recurrence\n\\[\na_n=5a_{n-1}+a_{n-2}\n\\]\ncan be written in vector form as\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}5&1\\\\[2pt]1&0\\end{bmatrix}\n\\begin{bmatrix}a_{n-1}\\\\ a_{n-2}\\end{bmatrix}.\n\\]\nThus the transition matrix is\n\\[\nM=\\begin{bmatrix}5&1\\\\1&0\\end{bmatrix},\n\\]\nand for \\(n\\ge 1\\),\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=M^{\\,n-1}\\begin{bmatrix}a_1\\\\ a_0\\end{bmatrix}.\n\\]\n\nFINAL_ANSWER: M = [[5, 1], [1, 0]]",
+    "comp_rec_05": "The recurrence\n\\[\na_n=4a_{n-1}+5a_{n-2},\\qquad n\\ge2,\n\\]\ncan be written in vector form by setting\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}4&5\\\\ 1&0\\end{bmatrix}\n\\begin{bmatrix}a_{n-1}\\\\ a_{n-2}\\end{bmatrix}.\n\\]\nThus the transition matrix is\n\\[\nM=\\begin{bmatrix}4&5\\\\ 1&0\\end{bmatrix},\n\\]\nand for all \\(n\\ge1\\),\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=M^{\\,n-1}\\begin{bmatrix}a_1\\\\ a_0\\end{bmatrix}.\n\\]\n\nThe characteristic equation \\(r^2-4r-5=0\\) has roots \\(5\\) and \\(-1\\), so\n\\[\na_n=A\\cdot5^n+B\\cdot(-1)^n.\n\\]\nUsing \\(a_0=2\\) and \\(a_1=9\\):\n\\[\nA+B=2,\\qquad 5A-B=9\n\\]\ngives \\(A=\\frac{11}{6},\\;B=\\frac16\\). Hence\n\\[\n\\boxed{a_n=\\frac{11\\cdot5^n+(-1)^n}{6}}.\n\\]\n\nFINAL_ANSWER: M=[[4,5],[1,0]], a_n=(11\u00b75^n+(-1)^n)/6.",
+    "comp_rec_06": "The recurrence\n\\[\na_n=2a_{n-1}+4a_{n-2},\\qquad n\\ge 2\n\\]\ncan be written in vector form by setting\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}2&4\\\\ 1&0\\end{bmatrix}\n\\begin{bmatrix}a_{n-1}\\\\ a_{n-2}\\end{bmatrix}.\n\\]\nThus the transition matrix is\n\\[\nM=\\begin{bmatrix}2&4\\\\ 1&0\\end{bmatrix},\n\\]\nand for all \\(n\\ge 1\\),\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=M^{\\,n-1}\\begin{bmatrix}a_1\\\\ a_0\\end{bmatrix}.\n\\]\n\nFINAL_ANSWER: M = [[2, 4], [1, 0]]",
+    "comp_rec_07": "For the recurrence\n\\[\na_n=7a_{n-1}+3a_{n-2},\\qquad n\\ge 2,\n\\]\nthe state vector \\(\\begin{bmatrix}a_n\\\\a_{n-1}\\end{bmatrix}\\) is obtained from \\(\\begin{bmatrix}a_{n-1}\\\\a_{n-2}\\end{bmatrix}\\) by\n\\[\n\\begin{bmatrix}a_n\\\\a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}\n7 & 3\\\\\n1 & 0\n\\end{bmatrix}\n\\begin{bmatrix}a_{n-1}\\\\a_{n-2}\\end{bmatrix}.\n\\]\nIterating this relation \\(n-1\\) times from the initial vector \\(\\begin{bmatrix}a_1\\\\a_0\\end{bmatrix}\\) gives\n\\[\n\\begin{bmatrix}a_n\\\\a_{n-1}\\end{bmatrix}\n=\nM^{\\,n-1}\n\\begin{bmatrix}a_1\\\\a_0\\end{bmatrix},\n\\]\nwhere\n\\[\nM=\\begin{pmatrix}7&3\\\\1&0\\end{pmatrix}.\n\\]\n\nFINAL_ANSWER: M = [[7, 3], [1, 0]]",
+    "comp_rec_08": "For \\(n\\ge 2\\),\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}7&6\\\\1&0\\end{bmatrix}\n\\begin{bmatrix}a_{n-1}\\\\ a_{n-2}\\end{bmatrix}.\n\\]\nIterating from \\(n=1\\) gives\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}7&6\\\\1&0\\end{bmatrix}^{\\,n-1}\n\\begin{bmatrix}a_1\\\\ a_0\\end{bmatrix}.\n\\]\n\nFINAL_ANSWER: M = [[7,6],[1,0]] and [a_n; a_{n-1}] = M^{n-1}[a_1; a_0].",
+    "comp_rec_09": "The recurrence\n\\[\na_n=5a_{n-1}+6a_{n-2},\\qquad n\\ge 2\n\\]\ncan be written as a linear transition from the vector \\([a_{n-1},a_{n-2}]^T\\) to \\([a_n,a_{n-1}]^T\\):\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}5&6\\\\[2pt]1&0\\end{bmatrix}\n\\begin{bmatrix}a_{n-1}\\\\ a_{n-2}\\end{bmatrix}.\n\\]\nIterating this from \\(n=1\\) gives\n\\[\n\\begin{bmatrix}a_n\\\\ a_{n-1}\\end{bmatrix}\n=\n\\begin{bmatrix}5&6\\\\[2pt]1&0\\end{bmatrix}^{\\!n-1}\n\\begin{bmatrix}a_1\\\\ a_0\\end{bmatrix},\n\\qquad n\\ge 1.\n\\]\n\nFINAL_ANSWER: M = [[5, 6], [1, 0]] and [a_n, a_{n-1}]^T = M^{n-1} [a_1, a_0]^T for n \u2265 1.",
+    "comp_poly_00": "We have\n\\[\nS(n)=\\sum_{k=1}^n(9k^2+7k)=9\\sum_{k=1}^n k^2+7\\sum_{k=1}^n k.\n\\]\nUsing the standard formulas\n\\[\n\\sum_{k=1}^n k=\\frac{n(n+1)}2,\\qquad\n\\sum_{k=1}^n k^2=\\frac{n(n+1)(2n+1)}6,\n\\]\nwe get\n\\[\nS(n)=9\\cdot\\frac{n(n+1)(2n+1)}6+7\\cdot\\frac{n(n+1)}2\n=\\frac32\\,n(n+1)(2n+1)+\\frac72\\,n(n+1).\n\\]\nFactor \\(n(n+1)/2\\):\n\\[\nS(n)=\\frac{n(n+1)}2\\bigl(3(2n+1)+7\\bigr)\n=\\frac{n(n+1)}2(6n+10)\n=n(n+1)(3n+5).\n\\]\nThus, modulo the prime \\(998244353\\),\n\\[\nS(n)\\equiv n(n+1)(3n+5)\\pmod{998244353}.\n\\]\n\nFINAL_ANSWER: n(n+1)(3n+5)",
+    "comp_poly_01": "We use the standard power-sum formulas modulo the prime \\(P=998244353\\):\n\n\\[\n\\sum_{k=1}^n k = \\frac{n(n+1)}{2},\\qquad\n\\sum_{k=1}^n k^2 = \\frac{n(n+1)(2n+1)}{6}.\n\\]\n\nThus\n\n\\[\n\\begin{aligned}\nS(n)\n&= 2\\sum_{k=1}^n k^2 + 8\\sum_{k=1}^n k \\\\\n&= 2\\cdot\\frac{n(n+1)(2n+1)}{6} + 8\\cdot\\frac{n(n+1)}{2} \\\\\n&= \\frac{n(n+1)(2n+1)}{3} + 4n(n+1) \\\\\n&= n(n+1)\\left(\\frac{2n+1}{3}+4\\right) \\\\\n&= \\frac{n(n+1)(2n+13)}{3}.\n\\end{aligned}\n\\]\n\nSince \\(P\\equiv 2\\pmod 3\\), the modular inverse of \\(3\\) is\n\n\\[\n3^{-1}\\equiv \\frac{P+1}{3}=332748118\\pmod P.\n\\]\n\nTherefore, the exact closed-form polynomial formula modulo \\(998244353\\) is\n\n\\[\n\\boxed{S(n)\\equiv n(n+1)(2n+13)\\cdot 332748118\\pmod{998244353}}.\n\\]\n\nFINAL_ANSWER: S(n) = n*(n+1)*(2*n+13)/3 mod 998244353, where 3^{-1} = 332748118.",
+    "comp_poly_02": "We have\n\\[\nS(n)=\\sum_{k=1}^n(7k^2+9k)=7\\sum_{k=1}^n k^2+9\\sum_{k=1}^n k.\n\\]\nUsing the standard formulas\n\\[\n\\sum_{k=1}^n k=\\frac{n(n+1)}2,\\qquad \n\\sum_{k=1}^n k^2=\\frac{n(n+1)(2n+1)}6,\n\\]\nwe get\n\\[\nS(n)=7\\cdot\\frac{n(n+1)(2n+1)}6+9\\cdot\\frac{n(n+1)}2\n=\\frac{n(n+1)}6\\bigl(7(2n+1)+27\\bigr).\n\\]\nSimplifying,\n\\[\n7(2n+1)+27=14n+34=2(7n+17),\n\\]\nso\n\\[\nS(n)=\\frac{n(n+1)(7n+17)}3.\n\\]\n\nWorking modulo the prime \\(P=998244353\\), we divide by \\(3\\) using its modular inverse. Since\n\\[\n3\\cdot 332748118=998244354\\equiv 1\\pmod P,\n\\]\nwe have \\(3^{-1}\\equiv 332748118\\pmod P\\).\n\nThus the exact closed-form polynomial formula modulo \\(998244353\\) is\n\\[\n\\boxed{S(n)\\equiv n(n+1)(7n+17)\\cdot 332748118\\pmod{998244353}}.\n\\]",
+    "comp_poly_03": "We use the standard power-sum formulas:\n\n\\[\n\\sum_{k=1}^n k = \\frac{n(n+1)}{2},\\qquad\n\\sum_{k=1}^n k^2 = \\frac{n(n+1)(2n+1)}{6}.\n\\]\n\nThus\n\n\\[\n\\begin{aligned}\nS(n)\n&= 6\\sum_{k=1}^n k^2 + 12\\sum_{k=1}^n k \\\\\n&= 6\\cdot\\frac{n(n+1)(2n+1)}{6}\n   + 12\\cdot\\frac{n(n+1)}{2} \\\\\n&= n(n+1)(2n+1) + 6n(n+1) \\\\\n&= n(n+1)\\bigl((2n+1)+6\\bigr) \\\\\n&= n(n+1)(2n+7).\n\\end{aligned}\n\\]\n\nTherefore, modulo the prime \\(998244353\\),\n\n\\[\nS(n) \\equiv n(n+1)(2n+7) \\pmod{998244353}.\n\\]\n\nFINAL_ANSWER: n(n+1)(2n+7)",
+    "comp_poly_04": "We have\n\\[\nS(n)=\\sum_{k=1}^n(9k^2+4k)=9\\sum_{k=1}^n k^2+4\\sum_{k=1}^n k.\n\\]\nUsing the standard formulas\n\\[\n\\sum_{k=1}^n k=\\frac{n(n+1)}2,\\qquad\n\\sum_{k=1}^n k^2=\\frac{n(n+1)(2n+1)}6,\n\\]\nwe get\n\\[\nS(n)=9\\cdot\\frac{n(n+1)(2n+1)}6+4\\cdot\\frac{n(n+1)}2\n=\\frac32\\,n(n+1)(2n+1)+2\\,n(n+1).\n\\]\nFactor \\(n(n+1)\\):\n\\[\nS(n)=n(n+1)\\left(\\frac32(2n+1)+2\\right)\n=n(n+1)\\left(3n+\\frac72\\right)\n=\\frac{n(n+1)(6n+7)}2.\n\\]\nModulo the prime \\(P=998244353\\), division by \\(2\\) is multiplication by the modular inverse\n\\[\n2^{-1}\\equiv\\frac{P+1}2=499122177\\pmod P.\n\\]\nHence the exact closed-form polynomial formula is\n\\[\n\\boxed{S(n)\\equiv n(n+1)(6n+7)\\cdot 499122177\\pmod{998244353}}.\n\\]",
+    "comp_poly_05": "\\[\nS(n)=\\sum_{k=1}^n(4k^2+8k)\n=4\\sum_{k=1}^n k^2+8\\sum_{k=1}^n k\n\\]\nUsing\n\\[\n\\sum_{k=1}^n k=\\frac{n(n+1)}2,\\qquad\n\\sum_{k=1}^n k^2=\\frac{n(n+1)(2n+1)}6,\n\\]\nwe get\n\\[\nS(n)=4\\cdot\\frac{n(n+1)(2n+1)}6\n+8\\cdot\\frac{n(n+1)}2\n=\\frac{2}{3}\\,n(n+1)(2n+1)+4n(n+1).\n\\]\nFactoring and simplifying,\n\\[\nS(n)=\\frac{2}{3}\\,n(n+1)(2n+7).\n\\]\nModulo the prime \\(P=998244353\\), the inverse of \\(3\\) is\n\\[\n3^{-1}\\equiv\\frac{P+1}{3}=332748118\\pmod P.\n\\]\nHence the exact closed-form polynomial formula modulo \\(P\\) is\n\\[\n\\boxed{S(n)\\equiv 2\\cdot n\\cdot(n+1)\\cdot(2n+7)\\cdot 332748118\\pmod{998244353}}.\n\\]",
+    "comp_poly_06": "We have\n\\[\nS(n)=\\sum_{k=1}^n(3k^2+2k)\n=3\\sum_{k=1}^n k^2+2\\sum_{k=1}^n k.\n\\]\nUsing the standard formulas\n\\[\n\\sum_{k=1}^n k=\\frac{n(n+1)}2,\\qquad\n\\sum_{k=1}^n k^2=\\frac{n(n+1)(2n+1)}6,\n\\]\nwe get\n\\[\nS(n)=3\\cdot\\frac{n(n+1)(2n+1)}6\n+2\\cdot\\frac{n(n+1)}2\n=\\frac{n(n+1)(2n+1)}2+n(n+1).\n\\]\nFactor \\(n(n+1)\\):\n\\[\nS(n)=n(n+1)\\left(\\frac{2n+1}{2}+1\\right)\n=n(n+1)\\frac{2n+3}{2}.\n\\]\nThus, modulo the prime \\(P=998244353\\),\n\\[\nS(n)\\equiv n(n+1)(2n+3)\\cdot 2^{-1}\\pmod P,\n\\]\nwhere \\(2^{-1}\\equiv 499122177\\pmod P\\).\n\nFINAL_ANSWER: S(n) \u2261 n(n+1)(2n+3)\u00b7499122177 (mod 998244353).",
+    "comp_poly_07": "We have\n\\[\nS(n)=\\sum_{k=1}^n(3k^2+10k)=3\\sum_{k=1}^n k^2+10\\sum_{k=1}^n k.\n\\]\nUsing the standard formulas\n\\[\n\\sum_{k=1}^n k=\\frac{n(n+1)}2,\\qquad\n\\sum_{k=1}^n k^2=\\frac{n(n+1)(2n+1)}6,\n\\]\nwe get\n\\[\nS(n)=3\\cdot\\frac{n(n+1)(2n+1)}6+10\\cdot\\frac{n(n+1)}2\n=\\frac{n(n+1)(2n+1)}2+5n(n+1).\n\\]\nFactor \\(n(n+1)\\):\n\\[\nS(n)=n(n+1)\\left(\\frac{2n+1}{2}+5\\right)\n=n(n+1)\\frac{2n+1+10}{2}\n=\\frac{n(n+1)(2n+11)}2.\n\\]\nModulo the prime \\(P=998244353\\), division by \\(2\\) is multiplication by the modular inverse\n\\[\n2^{-1}\\equiv\\frac{P+1}{2}=499122177\\pmod P.\n\\]\nThus the exact closed-form polynomial formula modulo \\(998244353\\) is\n\\[\nS(n)\\equiv n(n+1)(2n+11)\\cdot 2^{-1}\n\\equiv n(n+1)(2n+11)\\cdot 499122177\\pmod{998244353}.\n\\]\n\nFINAL_ANSWER: S(n) \u2261 n(n+1)(2n+11)\u00b72^{-1} (mod 998244353), where 2^{-1} \u2261 499122177.",
+    "comp_poly_08": "\\[\nS(n)=\\sum_{k=1}^n(4k^2+k)\n=4\\sum_{k=1}^n k^2+\\sum_{k=1}^n k\n=4\\cdot\\frac{n(n+1)(2n+1)}6+\\frac{n(n+1)}2.\n\\]\n\nCombining over the common denominator \\(6\\):\n\\[\nS(n)=\\frac{n(n+1)\\bigl(4(2n+1)+3\\bigr)}6\n=\\frac{n(n+1)(8n+7)}6.\n\\]\n\nModulo the prime \\(P=998244353\\), the inverse of \\(6\\) is\n\\[\n6^{-1}\\equiv\\frac{P+1}{6}=166374059\\pmod P.\n\\]\n\nHence the exact closed-form polynomial formula modulo \\(998244353\\) is\n\\[\n\\boxed{S(n)\\equiv n(n+1)(8n+7)\\cdot 166374059\\pmod{998244353}}.\n\\]\n\nFINAL_ANSWER: S(n) = n(n+1)(8n+7) * 166374059 mod 998244353",
+    "comp_poly_09": "\\[\nS(n)=\\sum_{k=1}^n(8k^2+14k)\n=8\\frac{n(n+1)(2n+1)}6+14\\frac{n(n+1)}2\n=\\frac{n(n+1)(8n+25)}3.\n\\]\n\nSince \\(998244353\\equiv2\\pmod3\\), the modular inverse of \\(3\\) is\n\\[\n3^{-1}\\equiv\\frac{998244353+1}{3}=332748118\\pmod{998244353}.\n\\]\n\nThus, modulo \\(998244353\\),\n\\[\nS(n)\\equiv n(n+1)(8n+25)\\cdot 332748118\n\\equiv 665496238\\,n^3+11\\,n^2+332748126\\,n\\pmod{998244353}.\n\\]\n\nFINAL_ANSWER: S(n) \u2261 n(n+1)(8n+25)\u00b7332748118 (mod 998244353) \u2261 665496238 n^3 + 11 n^2 + 332748126 n (mod 998244353).",
+    "comp_binom_00": "Using the Binomial Theorem,\n\\[\n(1+8)^n=\\sum_{k=0}^n \\binom nk 8^k=9^n.\n\\]\nSubtract the \\(k=0\\) and \\(k=1\\) terms:\n\\[\n\\sum_{k=2}^n \\binom nk 8^k\n=9^n-\\binom n0 8^0-\\binom n1 8^1\n=9^n-1-8n.\n\\]\n\nFINAL_ANSWER: 9^n - 8n - 1",
+    "comp_binom_01": "Using the Binomial Theorem,\n\\[\n(1+4)^n=\\sum_{k=0}^n \\binom nk 4^k=5^n.\n\\]\nSubtract the \\(k=0\\) and \\(k=1\\) terms:\n\\[\n\\binom n0 4^0=1,\\qquad \\binom n1 4^1=4n.\n\\]\nHence, for \\(n\\ge 2\\),\n\\[\n\\sum_{k=2}^n \\binom nk 4^k\n=5^n-1-4n.\n\\]\n\nFINAL_ANSWER: 5^n - 4n - 1",
+    "comp_binom_02": "Using the Binomial Theorem,\n\\[\n(1+6)^n=\\sum_{k=0}^n \\binom nk 6^k=7^n.\n\\]\nSubtract the \\(k=0\\) and \\(k=1\\) terms:\n\\[\n\\sum_{k=2}^n \\binom nk 6^k\n=7^n-\\binom n0 6^0-\\binom n1 6^1\n=7^n-1-6n.\n\\]\n\nFINAL_ANSWER: 7^n - 6n - 1",
+    "comp_binom_03": "Using the Binomial Theorem,\n\\[\n(1+3)^n=\\sum_{k=0}^n \\binom nk 3^k=4^n.\n\\]\nSubtract the \\(k=0\\) and \\(k=1\\) terms:\n\\[\n\\binom n0 3^0=1,\\qquad \\binom n1 3^1=3n.\n\\]\nHence, for \\(n\\ge 2\\),\n\\[\n\\sum_{k=2}^n \\binom nk 3^k\n=4^n-1-3n.\n\\]\n\nFINAL_ANSWER: 4^n - 3n - 1",
+    "comp_binom_04": "Using the Binomial Theorem,\n\\[\n(1+9)^n=\\sum_{k=0}^n \\binom nk 9^k=10^n.\n\\]\nSubtract the \\(k=0\\) and \\(k=1\\) terms:\n\\[\n\\binom n0 9^0=1,\\qquad \\binom n1 9^1=9n.\n\\]\nHence, for \\(n\\ge 2\\),\n\\[\n\\sum_{k=2}^n \\binom nk 9^k=10^n-9n-1.\n\\]\n\nFINAL_ANSWER: 10^n - 9n - 1",
+    "comp_binom_05": "Using the Binomial Theorem,\n\\[\n(1+8)^n=\\sum_{k=0}^n \\binom nk 8^k=9^n.\n\\]\nSubtract the \\(k=0\\) and \\(k=1\\) terms:\n\\[\n\\sum_{k=2}^n \\binom nk 8^k\n=9^n-\\binom n0 8^0-\\binom n1 8^1\n=9^n-1-8n.\n\\]\n\nFINAL_ANSWER: 9^n - 8n - 1",
+    "comp_binom_06": "\\[\n\\sum_{k=2}^n \\binom{n}{k}11^k\n= (1+11)^n - \\binom{n}{0}11^0 - \\binom{n}{1}11^1\n= 12^n - 1 - 11n.\n\\]\n\nFINAL_ANSWER: 12^n - 11n - 1",
+    "comp_binom_07": "\\[\n\\sum_{k=2}^n \\binom{n}{k}11^k\n= (1+11)^n - \\binom{n}{0}11^0 - \\binom{n}{1}11^1\n= 12^n - 1 - 11n.\n\\]\n\nFINAL_ANSWER: 12^n - 11n - 1",
+    "comp_binom_08": "Using the Binomial Theorem,\n\\[\n(1+5)^n=\\sum_{k=0}^n \\binom nk 5^k=6^n.\n\\]\nSubtract the \\(k=0\\) and \\(k=1\\) terms:\n\\[\n\\binom n0 5^0=1,\\qquad \\binom n1 5^1=5n.\n\\]\nHence\n\\[\n\\sum_{k=2}^n \\binom nk 5^k\n=6^n-1-5n.\n\\]\n\nFINAL_ANSWER: 6^n - 5n - 1",
+    "comp_binom_09": "Using the Binomial Theorem,\n\\[\n(1+3)^n=\\sum_{k=0}^n \\binom nk 3^k=4^n.\n\\]\nSubtract the \\(k=0\\) and \\(k=1\\) terms:\n\\[\n\\binom n0 3^0=1,\\qquad \\binom n1 3^1=3n.\n\\]\nHence, for \\(n\\ge 2\\),\n\\[\n\\sum_{k=2}^n \\binom nk 3^k\n=4^n-1-3n.\n\\]\n\nFINAL_ANSWER: 4^n - 3n - 1"
+  }
+}

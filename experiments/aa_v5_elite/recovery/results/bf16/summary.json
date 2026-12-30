@@ -1,0 +1,141 @@
+{
+  "method": "Qwen3.5-9B. Paired within one backend. Scores normalized by 10/15/10 for CLI/terminal/offline. Execution intervals resample IDs within domain, retention intervals resample IDs. Central 90%, 2000 replicates, seed 2026. Controls are diagnostic, not official AA results.",
+  "backend": "bf16",
+  "inputs": {
+    "v3_pairs.json": "047a5b8d55da3e7777a8a7623b8d8977dce46eafb53c4eaee1bf1d0c67ab1e15",
+    "stock_execution.json": "a67ce85f8b9a14a35d56966c25a15016557b1e01853053fb398fa21cd9d80df4",
+    "stock_pairs.json": "5e3bcd1731a20a971eee2ef566065c5b9011d75fcce56ac67466d2727439377d"
+  },
+  "arms": {
+    "v3": {
+      "pairs": {
+        "pairs": 16,
+        "both_correct": 14,
+        "both_actions_correct": 14,
+        "original_only": 1,
+        "counterfactual_only": 1,
+        "neither": 0,
+        "n": 32,
+        "n_correct": 30,
+        "n_action_correct": 30,
+        "reasons": {
+          "pass": 30,
+          "invalid_visible_action": 2
+        },
+        "toks": 13927
+      }
+    },
+    "stock": {
+      "pairs": {
+        "pairs": 16,
+        "both_correct": 0,
+        "both_actions_correct": 0,
+        "original_only": 7,
+        "counterfactual_only": 6,
+        "neither": 3,
+        "n": 32,
+        "n_correct": 13,
+        "n_action_correct": 13,
+        "reasons": {
+          "pass": 13,
+          "invalid_visible_action": 19
+        },
+        "toks": 21686
+      },
+      "flat": {
+        "n": 48,
+        "domain_rates": {
+          "cli_repo": 0.5625,
+          "sci_terminal": 0.875,
+          "sci_offline_py": 0.4375
+        },
+        "weighted_primary": 0.6607,
+        "original_terminal_rate": 0.875,
+        "p1_rate": 0.5833,
+        "retry_rate": 0.3125,
+        "avg_toks": 4370.4
+      },
+      "compact": {
+        "n": 48,
+        "domain_rates": {
+          "cli_repo": 0.5625,
+          "sci_terminal": 0.875,
+          "sci_offline_py": 0.625
+        },
+        "weighted_primary": 0.7143,
+        "original_terminal_rate": 0.875,
+        "p1_rate": 0.5833,
+        "retry_rate": 0.3125,
+        "avg_toks": 4563.1
+      },
+      "live": {
+        "n": 48,
+        "domain_rates": {
+          "cli_repo": 0.625,
+          "sci_terminal": 0.875,
+          "sci_offline_py": 0.75
+        },
+        "weighted_primary": 0.7679,
+        "original_terminal_rate": 0.875,
+        "p1_rate": 0.5833,
+        "retry_rate": 0.3125,
+        "avg_toks": 5707.8
+      }
+    }
+  },
+  "provenance": {
+    "v3": {
+      "arm": "v3",
+      "model": "Qwen/Qwen3.5-9B",
+      "dtype": "bfloat16",
+      "max_model_len": 16384,
+      "adapter_sha256": "5d5ffc5024a72ac6b978e801e628fe5cfc64171272a4a68ce734f014d67f2dd6",
+      "merged": true,
+      "model_config_sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "worker_sha256": "8d0bdff15394bd9e55e5d2e33f0006359ee6f74b6c6823273b07583263e45042",
+      "gpu": "NVIDIA L4",
+      "vllm": "0.35.0",
+      "engine_settings": {
+        "gpu_memory_utilization": 0.955,
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "enable_prefix_caching": false,
+        "enforce_eager": true
+      },
+      "torch": "2.14.0+cu130",
+      "transformers": "5.25.1",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    },
+    "stock": {
+      "arm": "stock",
+      "model": "Qwen/Qwen3.5-9B",
+      "dtype": "bfloat16",
+      "max_model_len": 16384,
+      "adapter_sha256": null,
+      "merged": false,
+      "model_config_sha256": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05",
+      "worker_sha256": "8d0bdff15394bd9e55e5d2e33f0006359ee6f74b6c6823273b07583263e45042",
+      "gpu": "NVIDIA L4",
+      "vllm": "0.35.0",
+      "engine_settings": {
+        "gpu_memory_utilization": 0.955,
+        "max_num_seqs": 8,
+        "max_num_batched_tokens": 1024,
+        "enable_prefix_caching": false,
+        "enforce_eager": true
+      },
+      "torch": "2.14.0+cu130",
+      "transformers": "5.25.1",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+    }
+  },
+  "paired": {},
+  "retention": {},
+  "pending": [
+    "v3_execution",
+    "v3_retention",
+    "stock_retention",
+    "v1_pairs",
+    "v1_execution"
+  ]
+}

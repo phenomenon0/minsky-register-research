@@ -1,0 +1,195 @@
+{
+  "method": "Descriptive scoring of original first attempts on common Q8 configurations. Paired bootstrap within domain from audit/replay_aa.py. Offline progress.py replay also verified every retry policy against the saved execution grade.",
+  "sha256": {
+    "stock": "574bf45baa84cef3a9c28c61e85ed0cb8266d0c46b0c16b2cbe604bccd3f5355",
+    "v1": "79a5f51dbc6684974f27fac2dc40f57cb94436dab7c75a0e325f4c8dc5786584",
+    "v3": "3176c437b814af03bfd6edf6ef21f5cb8d5d5f83b3148d9579b8da8e097152b7"
+  },
+  "comparisons": {
+    "v1_minus_stock": {
+      "arms": [
+        "stock",
+        "v1"
+      ],
+      "n_paired": 48,
+      "scores_pct": [
+        49.1071,
+        55.3571
+      ],
+      "delta_pp": 6.25,
+      "ci90_pp": [
+        -5.3571,
+        18.75
+      ],
+      "rescues": 8,
+      "losses": 7,
+      "by_domain": {
+        "cli_repo": {
+          "rescues": [
+            "blind_panel_cli_20004",
+            "blind_panel_cli_20041"
+          ],
+          "losses": [
+            "blind_panel_cli_20005",
+            "blind_panel_cli_20012",
+            "blind_panel_cli_20015",
+            "blind_panel_cli_20025"
+          ],
+          "n": 16,
+          "baseline_correct": 7,
+          "candidate_correct": 5,
+          "contribution_pp": -3.5714
+        },
+        "sci_terminal": {
+          "rescues": [
+            "blind_panel_sciterm_20000",
+            "blind_panel_sciterm_20006",
+            "blind_panel_sciterm_20007",
+            "blind_panel_sciterm_20008",
+            "blind_panel_sciterm_20012"
+          ],
+          "losses": [],
+          "n": 16,
+          "baseline_correct": 11,
+          "candidate_correct": 16,
+          "contribution_pp": 13.3929
+        },
+        "sci_offline_py": {
+          "rescues": [
+            "blind_panel_scioff_20012"
+          ],
+          "losses": [
+            "blind_panel_scioff_20002",
+            "blind_panel_scioff_20016",
+            "blind_panel_scioff_20020"
+          ],
+          "n": 16,
+          "baseline_correct": 4,
+          "candidate_correct": 2,
+          "contribution_pp": -3.5714
+        }
+      }
+    },
+    "v3_minus_stock": {
+      "arms": [
+        "stock",
+        "v3"
+      ],
+      "n_paired": 48,
+      "scores_pct": [
+        49.1071,
+        51.7857
+      ],
+      "delta_pp": 2.6786,
+      "ci90_pp": [
+        -9.8214,
+        15.1786
+      ],
+      "rescues": 9,
+      "losses": 10,
+      "by_domain": {
+        "cli_repo": {
+          "rescues": [],
+          "losses": [
+            "blind_panel_cli_20001",
+            "blind_panel_cli_20005",
+            "blind_panel_cli_20012",
+            "blind_panel_cli_20015",
+            "blind_panel_cli_20019",
+            "blind_panel_cli_20025",
+            "blind_panel_cli_20038"
+          ],
+          "n": 16,
+          "baseline_correct": 7,
+          "candidate_correct": 0,
+          "contribution_pp": -12.5
+        },
+        "sci_terminal": {
+          "rescues": [
+            "blind_panel_sciterm_20000",
+            "blind_panel_sciterm_20006",
+            "blind_panel_sciterm_20007",
+            "blind_panel_sciterm_20008",
+            "blind_panel_sciterm_20012"
+          ],
+          "losses": [],
+          "n": 16,
+          "baseline_correct": 11,
+          "candidate_correct": 16,
+          "contribution_pp": 13.3929
+        },
+        "sci_offline_py": {
+          "rescues": [
+            "blind_panel_scioff_20004",
+            "blind_panel_scioff_20010",
+            "blind_panel_scioff_20011",
+            "blind_panel_scioff_20012"
+          ],
+          "losses": [
+            "blind_panel_scioff_20002",
+            "blind_panel_scioff_20016",
+            "blind_panel_scioff_20020"
+          ],
+          "n": 16,
+          "baseline_correct": 4,
+          "candidate_correct": 5,
+          "contribution_pp": 1.7857
+        }
+      }
+    },
+    "v3_minus_v1": {
+      "arms": [
+        "v1",
+        "v3"
+      ],
+      "n_paired": 48,
+      "scores_pct": [
+        55.3571,
+        51.7857
+      ],
+      "delta_pp": -3.5714,
+      "ci90_pp": [
+        -10.7143,
+        3.5714
+      ],
+      "rescues": 3,
+      "losses": 5,
+      "by_domain": {
+        "cli_repo": {
+          "rescues": [],
+          "losses": [
+            "blind_panel_cli_20001",
+            "blind_panel_cli_20004",
+            "blind_panel_cli_20019",
+            "blind_panel_cli_20038",
+            "blind_panel_cli_20041"
+          ],
+          "n": 16,
+          "baseline_correct": 5,
+          "candidate_correct": 0,
+          "contribution_pp": -8.9286
+        },
+        "sci_terminal": {
+          "rescues": [],
+          "losses": [],
+          "n": 16,
+          "baseline_correct": 16,
+          "candidate_correct": 16,
+          "contribution_pp": 0.0
+        },
+        "sci_offline_py": {
+          "rescues": [
+            "blind_panel_scioff_20004",
+            "blind_panel_scioff_20010",
+            "blind_panel_scioff_20011"
+          ],
+          "losses": [],
+          "n": 16,
+          "baseline_correct": 2,
+          "candidate_correct": 5,
+          "contribution_pp": 5.3571
+        }
+      }
+    }
+  }
+}

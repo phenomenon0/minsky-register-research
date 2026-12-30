@@ -12,6 +12,10 @@
 &nbsp;·&nbsp;
 **[HF Receipts](https://huggingface.co/datasets/jethrovic/omen-minsky-receipts)**
 &nbsp;·&nbsp;
+**[Call Stack Paper](paper_callstack/minsky_call_stack.md)**
+&nbsp;·&nbsp;
+**[Experiments Archive](experiments/README.md)**
+&nbsp;·&nbsp;
 **[CUDA Engine Branch](https://github.com/phenomenon0/eureka-engine/tree/feat/gemma4-26b-minsky)**
 &nbsp;·&nbsp;
 **[20p Paper (PDF)](paper_arch/omen_minsky_architecture.pdf)**

@@ -1,0 +1,25 @@
+{
+  "dataset": "ArtificialAnalysis/AA-Omniscience-Public-v1.1",
+  "revision": "1f9cbcec472000b28f9782205f1ef9498b45bd21",
+  "readme_sha256": "9590db711d360aa49c1aa86a71d234a7ae1715441eca5a1c3ad594e0522d954b",
+  "csv_sha256": "f4fbdd1ddf906d16b39899f7aaf1c96375135ac8f12ab83dd1dd41997b5cc0d7",
+  "rows_sha256": "a0cb443f341fe1739e3dd3b931c1dd6e1a69f1d88cbe61043901076e8f2b084d",
+  "system_sha256": "19f387d956cc12d103d52c5f18c71ded5c438338a6e46fae0a6a7369b8e4cb93",
+  "rubric_sha256": "7d2f6d60367d8f3ca7c92b115c65fa536e321e27ce93e0779d77d5c3700901c9",
+  "n": 300,
+  "domains": {
+    "Science Engineering and Mathematics": 60,
+    "Software Engineering": 60,
+    "Finance": 45,
+    "Health": 45,
+    "Humanities and Social Sciences": 45,
+    "Law": 45
+  },
+  "generation": {
+    "max_tokens": 2048,
+    "rf_toks": 128,
+    "temp": 0.0,
+    "seed": 2026
+  },
+  "prereg_sha256": "95738015d200c7f9af1d74ce512357fc50cd936f0fadcfe408fb194d395ea758"
+}

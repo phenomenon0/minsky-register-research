@@ -1,0 +1,2332 @@
+{
+  "role": "stem",
+  "model": "Qwen/Qwen3.5-9B",
+  "results": {
+    "mmlu_stem_8k": {
+      "arm": "E_stem_think",
+      "suite": "mmlu_stem",
+      "n": 60,
+      "k_branches": 6,
+      "max_tokens": 8192,
+      "pass_at_1": 0.8667,
+      "pass_at_1_eos_rate": 0.95,
+      "pass_at_1_avg_toks": 1591.5,
+      "maj_k_acc": 0.9,
+      "oracle_pass_at_k": 0.9333,
+      "eos_rate": 0.9778,
+      "avg_branch_toks": 1607.4,
+      "wall_s": 151.46,
+      "records": [
+        {
+          "id": "mmlu_pro_physics_10100",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10176",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "D",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9325",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9244",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10003",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "I",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10290",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 4,
+            "winning_key": "F",
+            "top_votes": 4,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10304",
+          "pass_at_1": true,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 3,
+            "winning_key": "A",
+            "top_votes": 6,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9888",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "C",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9642",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9753",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 4,
+            "winning_key": "D",
+            "top_votes": 6,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9680",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10168",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10148",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "F",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9207",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9974",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "H",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9079",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9603",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "D",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9780",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9773",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9975",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9714",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "E",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9213",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "H",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9932",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10104",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9758",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "J",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9943",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "I",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9566",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10015",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "D",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10215",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10261",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "F",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10144",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9545",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9551",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9936",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9121",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "H",
+            "top_votes": 6,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9474",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 4,
+            "unique_answers": 1,
+            "winning_key": "G",
+            "top_votes": 4,
+            "total_weight": 4
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9738",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9627",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9690",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "D",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9709",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "D",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3712",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3975",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 2,
+            "unique_answers": 3,
+            "winning_key": "C",
+            "top_votes": 4,
+            "total_weight": 8
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4159",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "F",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4436",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3609",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3553",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "G",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3761",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "G",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3967",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "I",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4106",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "I",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4493",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "I",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3653",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3964",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3680",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "H",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4501",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "D",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4398",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 4,
+            "winning_key": "E",
+            "top_votes": 6,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4052",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4315",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4057",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3860",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3703",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "G",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        }
+      ]
+    },
+    "mmlu_stem_16k": {
+      "arm": "E_stem_think",
+      "suite": "mmlu_stem",
+      "n": 60,
+      "k_branches": 6,
+      "max_tokens": 16384,
+      "pass_at_1": 0.8667,
+      "pass_at_1_eos_rate": 1.0,
+      "pass_at_1_avg_toks": 1452.8,
+      "maj_k_acc": 0.85,
+      "oracle_pass_at_k": 0.9333,
+      "eos_rate": 0.9944,
+      "avg_branch_toks": 1744.8,
+      "wall_s": 211.5,
+      "records": [
+        {
+          "id": "mmlu_pro_physics_10100",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10176",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "D",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9325",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9244",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10003",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "I",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10290",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 3,
+            "winning_key": "H",
+            "top_votes": 6,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10304",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "H",
+            "top_votes": 6,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9888",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 4,
+            "winning_key": "C",
+            "top_votes": 6,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9642",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9753",
+          "pass_at_1": true,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 5,
+            "winning_key": "C",
+            "top_votes": 4,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9680",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10168",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 10,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10148",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "F",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9207",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9974",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "H",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9079",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9603",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "D",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9780",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9773",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9975",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9714",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "E",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9213",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "H",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9932",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10104",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9758",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9943",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "I",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9566",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10015",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "D",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10215",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10261",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "F",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_10144",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9545",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9551",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9936",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9121",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "D",
+            "top_votes": 6,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9474",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "G",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9738",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9627",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9690",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "D",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_physics_9709",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "D",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3712",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3975",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 3,
+            "winning_key": "C",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4159",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "F",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4436",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3609",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3553",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "G",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3761",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "G",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3967",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "I",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4106",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "I",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4493",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "I",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3653",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3964",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3680",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 3,
+            "winning_key": "J",
+            "top_votes": 6,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4501",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "D",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4398",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 5,
+            "winning_key": "A",
+            "top_votes": 2,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4052",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "E",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4315",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "J",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_4057",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3860",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "mmlu_pro_chemistry_3703",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "G",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        }
+      ]
+    },
+    "gpqa_diamond_8k": {
+      "arm": "E_stem_think",
+      "suite": "gpqa_diamond",
+      "n": 55,
+      "k_branches": 6,
+      "max_tokens": 8192,
+      "pass_at_1": 0.7455,
+      "pass_at_1_eos_rate": 0.9818,
+      "pass_at_1_avg_toks": 1709.7,
+      "maj_k_acc": 0.7455,
+      "oracle_pass_at_k": 0.9273,
+      "eos_rate": 0.9545,
+      "avg_branch_toks": 2042.7,
+      "wall_s": 157.49,
+      "records": [
+        {
+          "id": "gpqa_d_005",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_007",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 4,
+            "winning_key": "B",
+            "top_votes": 4,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_013",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_014",
+          "pass_at_1": true,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 3,
+            "winning_key": "C",
+            "top_votes": 4,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "gpqa_d_021",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_026",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_027",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_031",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 3,
+            "winning_key": "C",
+            "top_votes": 6,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_032",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_036",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_040",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_042",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_049",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_052",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_056",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_065",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 5,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 2,
+            "total_weight": 2
+          }
+        },
+        {
+          "id": "gpqa_d_073",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_074",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 3,
+            "winning_key": "A",
+            "top_votes": 6,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "gpqa_d_075",
+          "pass_at_1": true,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "C",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_076",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_077",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 8,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "gpqa_d_084",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "B",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_094",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 4,
+            "winning_key": "C",
+            "top_votes": 4,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_095",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_097",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 2,
+            "winning_key": "C",
+            "top_votes": 6,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "gpqa_d_099",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_100",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_104",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_107",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 4,
+            "winning_key": "C",
+            "top_votes": 4,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "gpqa_d_109",
+          "pass_at_1": true,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 3,
+            "winning_key": "B",
+            "top_votes": 6,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "gpqa_d_116",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "B",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_118",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_121",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_125",
+          "pass_at_1": true,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 2,
+            "winning_key": "B",
+            "top_votes": 6,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "gpqa_d_126",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_133",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": false,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "C",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_137",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 8,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "gpqa_d_142",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_145",
+          "pass_at_1": false,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 8,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_149",
+          "pass_at_1": false,
+          "maj_k_ok": false,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "B",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_152",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_154",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_158",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 8,
+            "total_weight": 10
+          }
+        },
+        {
+          "id": "gpqa_d_171",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_172",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_174",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_175",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_177",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_179",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 10,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_180",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_183",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_186",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_187",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_190",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 0,
+            "unique_answers": 1,
+            "winning_key": "A",
+            "top_votes": 12,
+            "total_weight": 12
+          }
+        },
+        {
+          "id": "gpqa_d_192",
+          "pass_at_1": true,
+          "maj_k_ok": true,
+          "oracle_pass_at_k": true,
+          "vote_meta": {
+            "pruned_clipped": 1,
+            "unique_answers": 2,
+            "winning_key": "A",
+            "top_votes": 8,
+            "total_weight": 10
+          }
+        }
+      ]
+    }
+  }
+}

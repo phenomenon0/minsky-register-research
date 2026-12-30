@@ -1,0 +1,752 @@
+{
+  "role": "code",
+  "model": "Qwen/Qwen3.5-9B",
+  "results": {
+    "lcb40_hidden_8k": {
+      "arm": "E_code_think",
+      "n": 40,
+      "max_tokens": 8192,
+      "anti_cheat_hidden_private_graded": true,
+      "pass_at_1": 0.55,
+      "final_hidden_acc": 0.675,
+      "public_only_rate": 0.8,
+      "avg_attempts": 1.88,
+      "wall_s": 247.76,
+      "records": [
+        {
+          "id": "1873_A",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2727",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1873_B",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2728",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1873_D",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2730",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1883_B",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:WRONG_ANSWER on test 1: input='14\\n1 0\\na\\n2 0\\nab\\n2 1\\nba\\n3 1\\nabb\\n3 2\\nabc\\n6 2\\nbacacd\\n6 2\\nfagbza' expected='YES\\nNO\\nYES\\nYES\\nYES\\nYES\\nNO\\nNO\\nYES\\nYES\\nYES\\nYES\\nNO\\nYES' got='YES\\nNO\\nYES\\nYES\\nYES\\nYES\\nNO\\nNO\\nYES\\nNO\\nNO\\nYES\\nNO\\nYES'"
+        },
+        {
+          "id": "2754",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1883_C",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:NO_CODE_BLOCK: Output must include a complete ```python ... ``` solution after </think>."
+        },
+        {
+          "id": "2755",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1899_A",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2756",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1899_B",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2757",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": true,
+          "private_passed": false,
+          "attempts": 1,
+          "diag": "PRIV_FAIL:WRONG_ANSWER test 2: input=['71', '78', 6, 32] expected=8 got=58"
+        },
+        {
+          "id": "1899_C",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:NO_CODE_BLOCK: Output must include a complete ```python ... ``` solution after </think>."
+        },
+        {
+          "id": "2777",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1899_D",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2779",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:NO_CODE_BLOCK: Output must include a complete ```python ... ``` solution after </think>."
+        },
+        {
+          "id": "abc301_a",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": true,
+          "private_passed": false,
+          "attempts": 1,
+          "diag": "PRIV_FAIL:WRONG_ANSWER on test 1: input='90\\nATTTTATATATTATTAATATATTAATTATTAAATTAAATTATTTATTAATAAAAATA' expected='A' got='T'"
+        },
+        {
+          "id": "2784",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_b",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2785",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_c",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:WRONG_ANSWER on test 2: input='ch@kud@i\\nakidu@ho' expected='Yes' got='No'"
+        },
+        {
+          "id": "2786",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": true,
+          "private_passed": false,
+          "attempts": 2,
+          "diag": "PRIV_FAIL:WRONG_ANSWER test 11: input=['19431832444439006895006189596466887181869887222990'] expected=16 got=11"
+        },
+        {
+          "id": "abc301_d",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": true,
+          "private_passed": false,
+          "attempts": 3,
+          "diag": "PRIV_FAIL:WRONG_ANSWER on test 5: input='??1\\n6' expected='5' got='3'"
+        },
+        {
+          "id": "2791",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_e",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:RUNTIME_ERR on test 1: TypeError: list indices must be integers or slices, not tuple"
+        },
+        {
+          "id": "2792",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_f",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:WRONG_ANSWER on test 1: input='DD??S' expected='676' got='2028'"
+        },
+        {
+          "id": "2800",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc302_a",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2802",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc302_b",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2808",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:NO_CODE_BLOCK: Output must include a complete ```python ... ``` solution after </think>."
+        },
+        {
+          "id": "abc302_c",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2810",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc302_d",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2811",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc302_e",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": true,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PRIV_FAIL:WRONG_ANSWER on test 1: input='299995 60589\\n1 270136 246188\\n1 158727 207513\\n1 151446 56373\\n' expected='299993\\n299991\\n299989\\n299987\\n299985\\n299983\\n299981\\n299980\\n2999' got='299993\\n299991\\n299989\\n299987\\n299985\\n299983\\n299981\\n299980\\n2999'"
+        },
+        {
+          "id": "2812",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        }
+      ]
+    },
+    "lcb40_hidden_16k": {
+      "arm": "E_code_think",
+      "n": 40,
+      "max_tokens": 16384,
+      "anti_cheat_hidden_private_graded": true,
+      "pass_at_1": 0.6,
+      "final_hidden_acc": 0.75,
+      "public_only_rate": 0.8,
+      "avg_attempts": 1.77,
+      "wall_s": 481.51,
+      "records": [
+        {
+          "id": "1873_A",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2727",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1873_B",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2728",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1873_D",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2730",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1883_B",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:RUNTIME_ERR on test 1: TypeError: ord() expected string of length 1, but int found"
+        },
+        {
+          "id": "2754",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1883_C",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:NO_CODE_BLOCK: Output must include a complete ```python ... ``` solution after </think>."
+        },
+        {
+          "id": "2755",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1899_A",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2756",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1899_B",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2757",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": true,
+          "private_passed": false,
+          "attempts": 1,
+          "diag": "PRIV_FAIL:WRONG_ANSWER test 2: input=['71', '78', 6, 32] expected=8 got=58"
+        },
+        {
+          "id": "1899_C",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": true,
+          "attempts": 4,
+          "diag": "PUB_FAIL:WRONG_ANSWER on test 1: input='7\\n5\\n1 2 3 4 5\\n4\\n9 9 8 8\\n6\\n-1 4 -1 0 5 -4\\n4\\n-1 2 4 -3\\n1\\n-1000' expected='15\\n17\\n8\\n4\\n-1000\\n101\\n10' got='15\\n17\\n8\\n4\\n-1000\\n101\\n23'"
+        },
+        {
+          "id": "2777",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "1899_D",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2779",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_a",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": true,
+          "private_passed": false,
+          "attempts": 1,
+          "diag": "PRIV_FAIL:WRONG_ANSWER on test 1: input='90\\nATTTTATATATTATTAATATATTAATTATTAAATTAAATTATTTATTAATAAAAATA' expected='A' got='T'"
+        },
+        {
+          "id": "2784",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_b",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2785",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_c",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 3,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2786",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_d",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:RUNTIME_ERR on test 1: NameError: name 'dp' is not defined"
+        },
+        {
+          "id": "2791",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_e",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:RUNTIME_ERR on test 1: TypeError: 'int' object is not subscriptable"
+        },
+        {
+          "id": "2792",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc301_f",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:NO_CODE_BLOCK: Output must include a complete ```python ... ``` solution after </think>."
+        },
+        {
+          "id": "2800",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc302_a",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2802",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc302_b",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2808",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:NO_CODE_BLOCK: Output must include a complete ```python ... ``` solution after </think>."
+        },
+        {
+          "id": "abc302_c",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2810",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc302_d",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "2811",
+          "pass_at_1": false,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 2,
+          "diag": "PASS_ALL"
+        },
+        {
+          "id": "abc302_e",
+          "pass_at_1": false,
+          "correct": false,
+          "public_passed": false,
+          "private_passed": false,
+          "attempts": 4,
+          "diag": "PUB_FAIL:NO_CODE_BLOCK: Output must include a complete ```python ... ``` solution after </think>."
+        },
+        {
+          "id": "2812",
+          "pass_at_1": true,
+          "correct": true,
+          "public_passed": true,
+          "private_passed": true,
+          "attempts": 1,
+          "diag": "PASS_ALL"
+        }
+      ]
+    }
+  }
+}

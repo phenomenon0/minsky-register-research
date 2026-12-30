@@ -1,0 +1,19 @@
+{
+  "model_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+  "rank": 32,
+  "alpha": 32,
+  "files": {
+    "README.md": {
+      "bytes": 5214,
+      "sha256": "cddf9134ce0e1895f2b677707cbe310ab8ab34a843c760dd5f8c863bbbe94b2b"
+    },
+    "adapter_config.json": {
+      "bytes": 1210,
+      "sha256": "391d072e23ff982a5780e0bc0cf497e0c7edfec4e7b1f5cab30d7334ee98798e"
+    },
+    "adapter_model.safetensors": {
+      "bytes": 119802032,
+      "sha256": "9eb21ab6ebb8f2ff669e20c30984f8a421c1252775a79e979337b6fc7dbbe522"
+    }
+  }
+}
