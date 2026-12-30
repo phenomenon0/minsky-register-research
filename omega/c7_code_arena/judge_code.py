@@ -544,7 +544,7 @@ def _validate_arm_receipt(
                     next_ep = int.from_bytes(raw_c[168:176], "little")
                     rec_cid = raw_c[1328:1360]
                     exp_cid = hashlib.sha256(b"omega.commit.v2" + raw_c[:1328]).digest()
-                    if magic_v != 0x323030304D434D4F or next_ep < 2 or rec_cid != exp_cid or rec_cid in seen_commit_cids:
+                    if magic_v != 0x4F4D434D30303032 or next_ep < 2 or rec_cid != exp_cid or rec_cid in seen_commit_cids:
                         errs.append(f"{label}:{tid}: invalid, genesis, tampered, or reused commit artifact ({cp})")
                     seen_commit_cids.add(rec_cid)
 
