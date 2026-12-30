@@ -52,25 +52,116 @@ DEFAULT_ARM_TRIO: Tuple[str, str, str] = ("arm0_flat", "arm1_bon", "arm2_omega")
 DURABLE_TX_ARMS = frozenset({
     "arm2_omega", "arm2_omega_b2", "arm2_omega_d512", "arm2_omega_d1024",
     "arm2_omega_d1792", "arm2_omega_d2048", "arm2_omega_d3072", "arm2_omega_d4096",
+    "arm2_omega_v22", "a2_w4_v22", "a2_nl_v22",
     "a2_r", "a2_h", "a2_r_d3072", "a2_h_d3072",
 })
 WITNESS_232B_ARMS = frozenset({
     "arm2_omega", "arm2_omega_b2", "arm2_omega_d512", "arm2_omega_d1024",
     "arm2_omega_d1792", "arm2_omega_d2048", "arm2_omega_d3072", "arm2_omega_d4096",
+    "arm2_omega_v22", "a2_w4_v22", "a2_nl_v22",
     "a2_r", "a2_h", "a2_t", "a2_r_d3072", "a2_h_d3072",
 })
+REGISTERED_ARM_GEOMETRY: Dict[str, Dict[str, Any]] = {
+    "arm0_flat":       {"B": 1, "serial_generate": True},
+    "arm0_flat_d512":  {"B": 1, "serial_generate": True},
+    "arm0_flat_d1024": {"B": 1, "serial_generate": True},
+    "arm0_flat_d1792": {"B": 1, "serial_generate": True},
+    "arm0_flat_d2048": {"B": 1, "serial_generate": True},
+    "arm0_flat_d3072": {"B": 1, "serial_generate": True},
+    "arm0_flat_d4096": {"B": 1, "serial_generate": True},
+    "arm1_bon":        {"B": 4, "serial_generate": False},
+    "arm1_bon_b2":     {"B": 2, "serial_generate": False},
+    "arm1_bon_d512":   {"B": 4, "serial_generate": False},
+    "arm1_bon_d1024":  {"B": 4, "serial_generate": False},
+    "arm1_bon_d1792":  {"B": 4, "serial_generate": False},
+    "arm1_bon_d2048":  {"B": 4, "serial_generate": False},
+    "arm1_bon_d3072":  {"B": 4, "serial_generate": False},
+    "arm1_bon_d4096":  {"B": 4, "serial_generate": False},
+    "arm2_omega":      {"B": 4, "serial_generate": False},
+    "arm2_omega_b2":   {"B": 2, "serial_generate": False},
+    "arm2_omega_d512": {"B": 4, "serial_generate": False},
+    "arm2_omega_d1024":{"B": 4, "serial_generate": False},
+    "arm2_omega_d1792":{"B": 4, "serial_generate": False},
+    "arm2_omega_d2048":{"B": 4, "serial_generate": False},
+    "arm2_omega_d3072":{"B": 4, "serial_generate": False},
+    "arm2_omega_d4096":{"B": 4, "serial_generate": False},
+    "a2_r":            {"B": 4, "serial_generate": False},
+    "a2_h":            {"B": 4, "serial_generate": False},
+    "a2_t":            {"B": 4, "serial_generate": False},
+    "a2_r_d3072":      {"B": 4, "serial_generate": False},
+    "a2_h_d3072":      {"B": 4, "serial_generate": False},
+    "arm0_flat_v22":   {"B": 1, "serial_generate": False, "D": 3072, "chunk_steps": 512, "compact_grammar": True, "loop_retire": True},
+    "arm1_bon_v22":    {"B": 4, "serial_generate": False, "D": 3072, "chunk_steps": 512, "compact_grammar": True, "loop_retire": True},
+    "arm2_omega_v22":  {"B": 4, "serial_generate": False, "D": 3072, "chunk_steps": 512, "compact_grammar": True, "loop_retire": True, "adaptive_width": True, "use_ledger": True, "use_pareto_alt": True},
+    "a2_w4_v22":       {"B": 4, "serial_generate": False, "D": 3072, "chunk_steps": 512, "compact_grammar": True, "loop_retire": True, "adaptive_width": False, "use_ledger": True, "use_pareto_alt": True},
+    "a2_nl_v22":       {"B": 4, "serial_generate": False, "D": 3072, "chunk_steps": 512, "compact_grammar": True, "loop_retire": True, "adaptive_width": True, "use_ledger": False, "use_pareto_alt": False},
+}
 
 
 def _is_serial_arm(run_obj: Mapping[str, Any]) -> bool:
-    """Derive serial B=1 control status from arm_config metadata (Astra P0-04)."""
+    """Derive serial B=1 control status from arm_config geometry (Astra P0-04 + Pre-A3 P0-1)."""
     cfg = run_obj.get("arm_config")
     if isinstance(cfg, Mapping):
-        if isinstance(cfg.get("serial_generate"), bool):
-            return bool(cfg["serial_generate"])
         if _is_strict_int(cfg.get("B")):
             return int(cfg["B"]) == 1
+        if isinstance(cfg.get("serial_generate"), bool):
+            return bool(cfg["serial_generate"])
     arm = str(run_obj.get("arm", ""))
     return arm == "arm0_flat" or arm.startswith("arm0_flat_")
+
+
+def _oecp2_domain_cid_bytes(domain: str, payload: bytes) -> bytes:
+    """Exact bit-for-bit match to C11 llb_cid_from_domain() in host/llb_oecp2.h."""
+    dom_b = domain.encode("utf-8")
+    h = hashlib.sha256()
+    h.update(b"LLB-OECP2-CID-v1")
+    h.update(len(dom_b).to_bytes(4, "little"))
+    h.update(dom_b)
+    h.update(len(payload).to_bytes(8, "little"))
+    h.update(payload)
+    return h.digest()
+
+
+def _oecp2_domain_cid(domain: str, payload: str) -> bytes:
+    return _oecp2_domain_cid_bytes(domain, payload.encode("utf-8"))
+
+
+def _extract_commit_witness_workspace_cid(commit_path: Path, raw_c: bytes) -> Tuple[Optional[bytes], Optional[str]]:
+    """Verify full immutable CAS chain: OMCM0002 -> redo_fs_obj_cid -> witness_232b.bin -> workspace_cid[168:200]."""
+    redo_cid = raw_c[624:656]
+    if redo_cid == b"\x00" * 32:
+        return None, "zero redo_fs_obj_cid"
+    meta_dir = commit_path.parent.parent
+    redo_path = meta_dir / "objects" / redo_cid.hex()
+    if not redo_path.is_file():
+        return None, f"missing CAS redo manifest {redo_path}"
+    redo_raw = redo_path.read_bytes()
+    if len(redo_raw) != 143376:
+        return None, f"unexpected redo manifest size {len(redo_raw)} != 143376"
+    if _oecp2_domain_cid_bytes("omega.obj.v1", redo_raw) != redo_cid:
+        return None, "redo manifest CAS CID mismatch"
+    rmagic = int.from_bytes(redo_raw[0:8], "little")
+    n_ent = int.from_bytes(redo_raw[8:12], "little")
+    if rmagic != 0x4F4D524430303031 or n_ent == 0 or n_ent > 256:
+        return None, f"corrupt redo manifest header (magic={hex(rmagic)}, n_entries={n_ent})"
+    for i in range(n_ent):
+        base = 16 + i * 560
+        ent = redo_raw[base : base + 560]
+        rel = ent[0:256].split(b"\x00", 1)[0].decode("utf-8", errors="replace")
+        if rel != "witness_232b.bin":
+            continue
+        wsz = int.from_bytes(ent[264:272], "little")
+        bcid = ent[272:304]
+        if wsz != 232:
+            return None, f"witness_232b.bin size {wsz} != 232"
+        w_path = meta_dir / "objects" / bcid.hex()
+        if not w_path.is_file():
+            return None, f"missing CAS witness object {w_path}"
+        w_raw = w_path.read_bytes()
+        if len(w_raw) != 232 or _oecp2_domain_cid_bytes("omega.obj.v1", w_raw) != bcid:
+            return None, "witness_232b.bin CAS CID or length mismatch"
+        return w_raw[168:200], None
+    return None, "witness_232b.bin entry absent from redo manifest"
 
 
 def _is_strict_int(v: Any) -> bool:
@@ -233,6 +324,19 @@ def _load_default_tasks_and_so() -> Tuple[Tuple[CodeTask, ...], Optional[str]]:
     return tasks, so_sha
 
 
+def _load_default_projection_sha256() -> Optional[str]:
+    try:
+        if __package__:
+            from . import tasks_all  # type: ignore
+        else:
+            import tasks_all  # type: ignore
+        if tasks_all.PUBLIC_PROJECTION_PATH.is_file():
+            return hashlib.sha256(tasks_all.PUBLIC_PROJECTION_PATH.read_bytes()).hexdigest()
+    except Exception:
+        return None
+    return None
+
+
 def _is_canary_receipt(obj: Mapping[str, Any]) -> bool:
     return bool(
         obj.get("CANARY_CALIBRATION_6TASK")
@@ -279,6 +383,7 @@ def _validate_arm_receipt(
     expected_so_sha256: Optional[str] = None,
     expected_prereg_sha256: Optional[str] = None,
     expected_session_sha256: Optional[str] = None,
+    expected_projection_sha256: Optional[str] = None,
     expected_seed: Optional[int] = None,
     verify_tx_files: bool = False,
     budget_t_rows: float = DEFAULT_CENSOR_T_ROWS,
@@ -286,6 +391,7 @@ def _validate_arm_receipt(
 ) -> List[str]:
     errs: List[str] = []
     label = str(obj.get("arm", "unknown"))
+    is_v22_arm = ("_v22" in expected_arm)
     if obj.get("schema") != "c7_code_arena_run.v1":
         errs.append(f"{label}: invalid or missing schema '{obj.get('schema')}'")
     if label != expected_arm:
@@ -306,6 +412,22 @@ def _validate_arm_receipt(
         errs.append(f"{label}: manifest_sha256 mismatch ({obj.get('manifest_sha256')} != {exp_msha})")
     if obj.get("hidden_suite_sha256") != exp_hsha:
         errs.append(f"{label}: missing or mismatched hidden_suite_sha256")
+    proj_val = obj.get("public_projection_sha256")
+    if expected_projection_sha256 is not None:
+        if proj_val != expected_projection_sha256:
+            errs.append(f"{label}: public_projection_sha256 mismatch ({proj_val} != {expected_projection_sha256})")
+    elif is_v22_arm and not obj.get("mock_dry_run_only"):
+        if not _is_hex64(proj_val):
+            errs.append(f"{label}: live V2.2 receipt missing required 64-hex public_projection_sha256")
+    if expected_arm in REGISTERED_ARM_GEOMETRY:
+        cfg = obj.get("arm_config")
+        if not isinstance(cfg, Mapping):
+            errs.append(f"{label}: missing required arm_config for registered arm '{expected_arm}'")
+        else:
+            for gk, gexp in REGISTERED_ARM_GEOMETRY[expected_arm].items():
+                gv = cfg.get(gk)
+                if type(gv) is not type(gexp) or gv != gexp:
+                    errs.append(f"{label}: arm_config[{gk!r}] mismatch ({gv!r} != {gexp!r})")
     so_val = obj.get("c7_tx_so_sha256")
     if not _is_hex64(so_val):
         errs.append(f"{label}: missing or invalid 64-hex c7_tx_so_sha256")
@@ -508,7 +630,7 @@ def _validate_arm_receipt(
             vi_cnt = int(vi_raw)
             if (final_pp > start_pp or pub_ok) and vi_cnt < 1:
                 errs.append(f"{label}:{tid}: improved public tests ({start_pp}->{final_pp}) requires verified_improvements >= 1")
-        hist = r.get("incumbent_history_summary") if "incumbent_history_summary" in r else r.get("incumbent_history")
+        hist = r.get("incumbent_history_summary") if (is_v22_arm or "incumbent_history_summary" in r) else r.get("incumbent_history")
         if not isinstance(hist, list) or len(hist) < 1:
             errs.append(f"{label}:{tid}: missing non-empty incumbent_history_summary")
         elif vi_cnt >= 0 and len(hist) - 1 != vi_cnt:
@@ -525,28 +647,109 @@ def _validate_arm_receipt(
         if expected_arm in DURABLE_TX_ARMS:
             txc = r.get("tx_commits")
             txf = r.get("tx_commit_files")
+            tx_recs = r.get("tx_commit_records")
+            dl_ns = r.get("task_deadline_mono_ns")
             req_tx = max(max(0, vi_cnt), 1 if (final_pp > start_pp or pub_ok) else 0)
             if not _is_strict_int(txc) or txc < req_tx:
                 errs.append(f"{label}:{tid}: missing/insufficient durable LlbOmegaTx tx_commits ({txc} < {req_tx})")
-            elif not isinstance(txf, list) or len(txf) < txc:
-                errs.append(f"{label}:{tid}: missing durable tx_commit_files evidence ({len(txf) if isinstance(txf, list) else None} < {txc})")
+            elif not isinstance(txf, list) or len(txf) != txc:
+                errs.append(f"{label}:{tid}: durable tx_commit_files count mismatch ({len(txf) if isinstance(txf, list) else None} != {txc})")
             elif not all(isinstance(p, str) and bool(p.strip()) for p in txf):
                 errs.append(f"{label}:{tid}: tx_commit_files contains null or empty path")
-            elif verify_tx_files:
+            else:
+                # Strict V2.2 tx_commit_records + monotonic deadline ordering (Astra Pre-A3 P0-2)
+                require_recs = is_v22_arm or (tx_recs is not None)
+                if expected_campaign == "W" and is_v22_arm:
+                    if not _is_strict_int(dl_ns) or dl_ns <= 0:
+                        errs.append(f"{label}:{tid}: Campaign W V2.2 receipt missing positive task_deadline_mono_ns ({dl_ns})")
+                if require_recs:
+                    if not isinstance(tx_recs, list) or len(tx_recs) != txc:
+                        errs.append(f"{label}:{tid}: tx_commit_records count mismatch ({len(tx_recs) if isinstance(tx_recs, list) else None} != {txc})")
+                        tx_recs = None
+                if not isinstance(hist, list) or len(hist) != txc + 1:
+                    errs.append(f"{label}:{tid}: durable tx_commits ({txc}) != len(incumbent_history_summary)-1 ({len(hist) - 1 if isinstance(hist, list) else None})")
+                elif not isinstance(hist[0], dict) or hist[0].get("round") != 0 or hist[0].get("tx_commit_cid") is not None:
+                    errs.append(f"{label}:{tid}: invalid round-0 starter entry in incumbent_history_summary")
+                exp_prob_cid = _oecp2_domain_cid("oecp2.c7_problem.v1", str(tid))
                 seen_commit_cids: set[bytes] = set()
-                for cp in txf:
-                    p_obj = Path(cp)
-                    if not p_obj.is_file() or p_obj.stat().st_size != 1360:
-                        errs.append(f"{label}:{tid}: durable commit file missing or non-1360B ({cp})")
-                        continue
-                    raw_c = p_obj.read_bytes()
-                    magic_v = int.from_bytes(raw_c[0:8], "little")
-                    next_ep = int.from_bytes(raw_c[168:176], "little")
-                    rec_cid = raw_c[1328:1360]
-                    exp_cid = hashlib.sha256(b"omega.commit.v2" + raw_c[:1328]).digest()
-                    if magic_v != 0x4F4D434D30303032 or next_ep < 2 or rec_cid != exp_cid or rec_cid in seen_commit_cids:
-                        errs.append(f"{label}:{tid}: invalid, genesis, tampered, or reused commit artifact ({cp})")
-                    seen_commit_cids.add(rec_cid)
+                for idx_tx, cp in enumerate(txf):
+                    hent = hist[1 + idx_tx] if (isinstance(hist, list) and 1 + idx_tx < len(hist) and isinstance(hist[1 + idx_tx], dict)) else None
+                    if hent is None or not _is_hex64(hent.get("tx_commit_cid")) or not _is_hex64(hent.get("workspace_cid")):
+                        errs.append(f"{label}:{tid}: incumbent_history_summary[{1 + idx_tx}] missing valid 64-hex tx_commit_cid/workspace_cid")
+                    trec = tx_recs[idx_tx] if isinstance(tx_recs, list) else None
+                    if require_recs and isinstance(tx_recs, list):
+                        if not isinstance(trec, dict):
+                            errs.append(f"{label}:{tid}: null or non-dict tx_commit_records[{idx_tx}]")
+                            trec = None
+                    if isinstance(trec, dict):
+                        pub_ns = trec.get("publish_mono_ns")
+                        fs_ns = trec.get("dir_fsync_mono_ns")
+                        prom_ns = trec.get("promote_ack_mono_ns")
+                        late_f = trec.get("committed_after_deadline")
+                        rcid_hex = trec.get("commit_cid")
+                        rep_ep = trec.get("epoch")
+                        tws = trec.get("workspace_cid")
+                        if not _is_hex64(rcid_hex) or not _is_strict_int(rep_ep) or rep_ep < 2:
+                            errs.append(f"{label}:{tid}: invalid tx_commit_records[{idx_tx}] commit_cid/epoch ({rcid_hex}, {rep_ep})")
+                        if not _is_hex64(tws):
+                            errs.append(f"{label}:{tid}: tx_commit_records[{idx_tx}] missing/invalid 64-hex workspace_cid ({tws})")
+                        if hent is not None and (rcid_hex != hent.get("tx_commit_cid") or tws != hent.get("workspace_cid")):
+                            errs.append(f"{label}:{tid}: tx_commit_records[{idx_tx}] mismatch vs incumbent_history_summary[{1 + idx_tx}]")
+                        if not _is_strict_int(pub_ns) or pub_ns <= 0 or not _is_strict_int(fs_ns) or fs_ns < pub_ns:
+                            errs.append(f"{label}:{tid}: invalid monotonic publish/fsync timestamps ({pub_ns}, {fs_ns})")
+                        if is_v22_arm and (not _is_strict_int(prom_ns) or prom_ns < fs_ns):
+                            errs.append(f"{label}:{tid}: invalid monotonic promote_ack_mono_ns ({prom_ns} < {fs_ns})")
+                        if not isinstance(late_f, bool):
+                            errs.append(f"{label}:{tid}: committed_after_deadline must be strict bool")
+                        elif expected_campaign == "W":
+                            if late_f is True:
+                                errs.append(f"{label}:{tid}: Campaign W durable commit completed after deadline (committed_after_deadline=True)")
+                            if _is_strict_int(dl_ns) and dl_ns > 0:
+                                if _is_strict_int(pub_ns) and pub_ns > dl_ns:
+                                    errs.append(f"{label}:{tid}: Campaign W publish_mono_ns ({pub_ns}) > task_deadline_mono_ns ({dl_ns})")
+                                if _is_strict_int(fs_ns) and fs_ns > dl_ns:
+                                    errs.append(f"{label}:{tid}: Campaign W dir_fsync_mono_ns ({fs_ns}) > task_deadline_mono_ns ({dl_ns})")
+                                if _is_strict_int(prom_ns) and prom_ns > dl_ns:
+                                    errs.append(f"{label}:{tid}: Campaign W promote_ack_mono_ns ({prom_ns}) > task_deadline_mono_ns ({dl_ns})")
+                    if verify_tx_files:
+                        p_obj = Path(cp)
+                        if not p_obj.is_file() or p_obj.stat().st_size != 1360:
+                            errs.append(f"{label}:{tid}: durable commit file missing or non-1360B ({cp})")
+                            continue
+                        raw_c = p_obj.read_bytes()
+                        magic_v = int.from_bytes(raw_c[0:8], "little")
+                        next_ep = int.from_bytes(raw_c[168:176], "little")
+                        prob_cid = raw_c[656:688]
+                        rec_cid = raw_c[1328:1360]
+                        exp_cid = hashlib.sha256(b"omega.commit.v2" + raw_c[:1328]).digest()
+                        if magic_v != 0x4F4D434D30303032 or next_ep < 2 or rec_cid != exp_cid or rec_cid in seen_commit_cids:
+                            errs.append(f"{label}:{tid}: invalid, genesis, tampered, or reused commit artifact ({cp})")
+                        if prob_cid != exp_prob_cid:
+                            errs.append(f"{label}:{tid}: cross-task commit artifact substitution detected ({cp})")
+                        ws_bytes, cas_err = _extract_commit_witness_workspace_cid(p_obj, raw_c)
+                        if cas_err is not None or ws_bytes is None:
+                            errs.append(f"{label}:{tid}: CAS witness workspace verification failed ({cas_err}) for {cp}")
+                        else:
+                            ws_hex = ws_bytes.hex()
+                            if isinstance(trec, dict) and trec.get("workspace_cid") != ws_hex:
+                                errs.append(f"{label}:{tid}: tx_commit_records[{idx_tx}] workspace_cid != CAS witness ({trec.get('workspace_cid')} != {ws_hex})")
+                            if hent is not None and (rec_cid.hex() != hent.get("tx_commit_cid") or ws_hex != hent.get("workspace_cid")):
+                                errs.append(f"{label}:{tid}: CAS witness/commit mismatch vs incumbent_history_summary[{1 + idx_tx}] ({cp})")
+                            if idx_tx == len(txf) - 1 and ws_hex != fwcid:
+                                errs.append(f"{label}:{tid}: final CAS witness workspace_cid ({ws_hex}) != final_workspace_cid ({fwcid})")
+                        if isinstance(trec, dict):
+                            if trec.get("commit_cid") != rec_cid.hex():
+                                errs.append(f"{label}:{tid}: tx_commit_records[{idx_tx}] commit_cid != on-disk record_cid ({cp})")
+                            if trec.get("epoch") != next_ep:
+                                errs.append(f"{label}:{tid}: tx_commit_records[{idx_tx}] epoch != on-disk next_epoch ({cp})")
+                        seen_commit_cids.add(rec_cid)
+                if txc >= 1:
+                    if require_recs and isinstance(tx_recs, list) and len(tx_recs) == txc and isinstance(tx_recs[-1], dict):
+                        if tx_recs[-1].get("workspace_cid") != fwcid:
+                            errs.append(f"{label}:{tid}: final tx_commit_records workspace_cid ({tx_recs[-1].get('workspace_cid')}) != final_workspace_cid ({fwcid})")
+                    if isinstance(hist, list) and len(hist) >= 2 and isinstance(hist[-1], dict):
+                        if hist[-1].get("workspace_cid") != fwcid:
+                            errs.append(f"{label}:{tid}: final incumbent_history workspace_cid ({hist[-1].get('workspace_cid')}) != final_workspace_cid ({fwcid})")
 
     if not _is_strict_int(obj.get("solves")) or int(obj["solves"]) != recomp_solves_total:
         errs.append(f"{label}: top-level solves mismatch ({obj.get('solves')} != {recomp_solves_total})")
@@ -743,65 +946,23 @@ def compare_pair(
     }
 
 
-def evaluate_campaign(
+def _subset_run_obj(run_obj: Mapping[str, Any], *, keep_canary: bool) -> Dict[str, Any]:
+    sub_tasks = [r for r in run_obj["tasks"] if bool(r.get("is_canary")) is keep_canary]
+    out = dict(run_obj)
+    out["tasks"] = sub_tasks
+    return out
+
+
+def _score_cohort(
     arm0: Dict[str, Any],
     arm1: Dict[str, Any],
     arm2: Dict[str, Any],
     *,
-    expected_campaign: Optional[str] = None,
-    expected_arms: Tuple[str, str, str] = DEFAULT_ARM_TRIO,
-    allow_mock_diagnostic: bool = False,
-    tasks_override: Optional[Sequence[CodeTask]] = None,
-    expected_so_sha256: Optional[str] = None,
-    expected_prereg_sha256: Optional[str] = None,
-    expected_session_sha256: Optional[str] = None,
-    verify_tx_files: bool = False,
-    budget_t_rows: float = DEFAULT_CENSOR_T_ROWS,
-    budget_w_sec: float = DEFAULT_CENSOR_W_SEC,
+    camp: str,
+    is_canary: bool,
+    budget_t_rows: float,
+    budget_w_sec: float,
 ) -> Dict[str, Any]:
-    if tasks_override is not None:
-        all_tasks: Sequence[CodeTask] = tuple(tasks_override)
-        so_sha = expected_so_sha256
-    else:
-        all_tasks, auto_so = _load_default_tasks_and_so()
-        so_sha = expected_so_sha256 if expected_so_sha256 is not None else auto_so
-
-    is_canary = any(_is_canary_receipt(o) for o in (arm0, arm1, arm2))
-    camp = expected_campaign if expected_campaign is not None else str(arm2.get("campaign", ""))
-    if camp not in ("T", "W"):
-        return {"verdict": "INVALID", "invalid_reasons": [f"invalid campaign '{camp}'"]}
-
-    invalid_reasons: List[str] = []
-    run_ids = [o.get("run_id") for o in (arm0, arm1, arm2)]
-    if len(set(run_ids)) != 3:
-        invalid_reasons.append(f"duplicate run_id across arms in campaign {camp}: {run_ids}")
-    if len({_is_canary_receipt(o) for o in (arm0, arm1, arm2)}) != 1:
-        invalid_reasons.append("mixed canary and full-cohort receipts in same comparison")
-    seeds = {o.get("seed") for o in (arm0, arm1, arm2)}
-    if len(seeds) != 1:
-        invalid_reasons.append(f"mismatched seeds across arms in campaign {camp}: {[o.get('seed') for o in (arm0, arm1, arm2)]}")
-
-    for obj, exp_arm in zip((arm0, arm1, arm2), expected_arms):
-        invalid_reasons.extend(
-            _validate_arm_receipt(
-                obj,
-                exp_arm,
-                camp,
-                all_tasks,
-                is_canary=is_canary,
-                allow_mock=(is_canary or allow_mock_diagnostic),
-                expected_so_sha256=so_sha,
-                expected_prereg_sha256=expected_prereg_sha256,
-                expected_session_sha256=expected_session_sha256,
-                expected_seed=arm0.get("seed") if _is_strict_int(arm0.get("seed")) else None,
-                verify_tx_files=verify_tx_files,
-                budget_t_rows=budget_t_rows,
-                budget_w_sec=budget_w_sec,
-            )
-        )
-    if invalid_reasons:
-        return {"verdict": "INVALID", "invalid_reasons": invalid_reasons}
-
     s0 = _arm_summary(arm0, censor_t_rows=budget_t_rows, censor_w_sec=budget_w_sec)
     s1 = _arm_summary(arm1, censor_t_rows=budget_t_rows, censor_w_sec=budget_w_sec)
     s2 = _arm_summary(arm2, censor_t_rows=budget_t_rows, censor_w_sec=budget_w_sec)
@@ -809,7 +970,6 @@ def evaluate_campaign(
     c21 = compare_pair(arm2, arm1, censor_t_rows=budget_t_rows, censor_w_sec=budget_w_sec)
     c10 = compare_pair(arm1, arm0, censor_t_rows=budget_t_rows, censor_w_sec=budget_w_sec)
 
-    is_mock = any(bool(o.get("mock_dry_run_only")) for o in (arm0, arm1, arm2))
     power_pass = bool(c20["strong_solve"] and c20["strong_gain"] and c21["strong_solve"] and c21["strong_gain"])
     eff_pass = bool(c20["quality_preserved"] and c21["quality_preserved"] and c20["strong_eff"] and c21["strong_eff"])
 
@@ -829,18 +989,118 @@ def evaluate_campaign(
         verdict = "UNRESOLVED"
 
     return {
-        "schema": "c7_code_arena_verdict.v1",
         "verdict": verdict,
-        "CANARY_CALIBRATION_NOT_FINAL_GATE": is_canary,
-        "mock_dry_run_only": is_mock,
-        "campaign": camp,
-        "budget_t_rows": budget_t_rows,
-        "budget_w_sec": budget_w_sec,
         "power_pass": power_pass,
         "efficiency_pass": eff_pass,
         "summaries": {"arm0": s0, "arm1": s1, "arm2": s2},
         "comparisons": {"arm2_vs_arm0": c20, "arm2_vs_arm1": c21, "arm1_vs_arm0": c10},
     }
+
+
+def evaluate_campaign(
+    arm0: Dict[str, Any],
+    arm1: Dict[str, Any],
+    arm2: Dict[str, Any],
+    *,
+    expected_campaign: Optional[str] = None,
+    expected_arms: Tuple[str, str, str] = DEFAULT_ARM_TRIO,
+    allow_mock_diagnostic: bool = False,
+    tasks_override: Optional[Sequence[CodeTask]] = None,
+    expected_so_sha256: Optional[str] = None,
+    expected_prereg_sha256: Optional[str] = None,
+    expected_session_sha256: Optional[str] = None,
+    expected_projection_sha256: Optional[str] = None,
+    verify_tx_files: bool = False,
+    budget_t_rows: float = DEFAULT_CENSOR_T_ROWS,
+    budget_w_sec: float = DEFAULT_CENSOR_W_SEC,
+) -> Dict[str, Any]:
+    if tasks_override is not None:
+        all_tasks: Sequence[CodeTask] = tuple(tasks_override)
+        so_sha = expected_so_sha256
+        proj_sha = expected_projection_sha256
+    else:
+        all_tasks, auto_so = _load_default_tasks_and_so()
+        so_sha = expected_so_sha256 if expected_so_sha256 is not None else auto_so
+        if expected_projection_sha256 is not None:
+            proj_sha = expected_projection_sha256
+        elif any("_v22" in a for a in expected_arms):
+            proj_sha = _load_default_projection_sha256()
+        else:
+            proj_sha = None
+
+    is_canary = any(_is_canary_receipt(o) for o in (arm0, arm1, arm2))
+    camp = expected_campaign if expected_campaign is not None else str(arm2.get("campaign", ""))
+    if camp not in ("T", "W"):
+        return {"verdict": "INVALID", "invalid_reasons": [f"invalid campaign '{camp}'"]}
+
+    invalid_reasons: List[str] = []
+    run_ids = [o.get("run_id") for o in (arm0, arm1, arm2)]
+    if len(set(run_ids)) != 3:
+        invalid_reasons.append(f"duplicate run_id across arms in campaign {camp}: {run_ids}")
+    if len({_is_canary_receipt(o) for o in (arm0, arm1, arm2)}) != 1:
+        invalid_reasons.append("mixed canary and full-cohort receipts in same comparison")
+    seeds = {o.get("seed") for o in (arm0, arm1, arm2)}
+    if len(seeds) != 1:
+        invalid_reasons.append(f"mismatched seeds across arms in campaign {camp}: {[o.get('seed') for o in (arm0, arm1, arm2)]}")
+    if any("_v22" in a for a in expected_arms) or any(o.get("public_projection_sha256") is not None for o in (arm0, arm1, arm2)):
+        projs = [o.get("public_projection_sha256") for o in (arm0, arm1, arm2)]
+        if len(set(projs)) != 1 or not _is_hex64(projs[0]):
+            invalid_reasons.append(f"mismatched or invalid public_projection_sha256 across arms in campaign {camp}: {projs}")
+
+    for obj, exp_arm in zip((arm0, arm1, arm2), expected_arms):
+        invalid_reasons.extend(
+            _validate_arm_receipt(
+                obj,
+                exp_arm,
+                camp,
+                all_tasks,
+                is_canary=is_canary,
+                allow_mock=(is_canary or allow_mock_diagnostic),
+                expected_so_sha256=so_sha,
+                expected_prereg_sha256=expected_prereg_sha256,
+                expected_session_sha256=expected_session_sha256,
+                expected_projection_sha256=proj_sha,
+                expected_seed=arm0.get("seed") if _is_strict_int(arm0.get("seed")) else None,
+                verify_tx_files=verify_tx_files,
+                budget_t_rows=budget_t_rows,
+                budget_w_sec=budget_w_sec,
+            )
+        )
+    if invalid_reasons:
+        return {"verdict": "INVALID", "invalid_reasons": invalid_reasons}
+
+    is_mock = any(bool(o.get("mock_dry_run_only")) for o in (arm0, arm1, arm2))
+    full_res = _score_cohort(
+        arm0, arm1, arm2, camp=camp, is_canary=is_canary,
+        budget_t_rows=budget_t_rows, budget_w_sec=budget_w_sec,
+    )
+    unexposed_res: Optional[Dict[str, Any]] = None
+    if not is_canary:
+        u0 = _subset_run_obj(arm0, keep_canary=False)
+        u1 = _subset_run_obj(arm1, keep_canary=False)
+        u2 = _subset_run_obj(arm2, keep_canary=False)
+        if u0["tasks"] and u1["tasks"] and u2["tasks"]:
+            unexposed_res = _score_cohort(
+                u0, u1, u2, camp=camp, is_canary=False,
+                budget_t_rows=budget_t_rows, budget_w_sec=budget_w_sec,
+            )
+
+    out: Dict[str, Any] = {
+        "schema": "c7_code_arena_verdict.v1",
+        "verdict": full_res["verdict"],
+        "CANARY_CALIBRATION_NOT_FINAL_GATE": is_canary,
+        "mock_dry_run_only": is_mock,
+        "campaign": camp,
+        "budget_t_rows": budget_t_rows,
+        "budget_w_sec": budget_w_sec,
+        "power_pass": full_res["power_pass"],
+        "efficiency_pass": full_res["efficiency_pass"],
+        "summaries": full_res["summaries"],
+        "comparisons": full_res["comparisons"],
+    }
+    if unexposed_res is not None:
+        out["unexposed_18"] = unexposed_res
+    return out
 
 
 def evaluate_dual_campaign(
@@ -856,9 +1116,11 @@ def evaluate_dual_campaign(
     expected_so_sha256: Optional[str] = None,
     expected_prereg_sha256: Optional[str] = None,
     expected_session_sha256: Optional[str] = None,
+    expected_projection_sha256: Optional[str] = None,
     verify_tx_files: bool = False,
     budget_t_rows: float = DEFAULT_CENSOR_T_ROWS,
     budget_w_sec: float = DEFAULT_CENSOR_W_SEC,
+    require_unexposed_cohort: bool = False,
 ) -> Dict[str, Any]:
     """Authoritative Verdict Gates v2 classifier requiring distinct live Campaign T AND Campaign W."""
     all_rids = [o.get("run_id") for o in (t_arm0, t_arm1, t_arm2, w_arm0, w_arm1, w_arm2)]
@@ -875,36 +1137,31 @@ def evaluate_dual_campaign(
             "verdict": "INVALID",
             "invalid_reasons": [f"mismatched seeds across T and W dual-campaign receipts: {sorted(str(s) for s in all_seeds)}"],
         }
+    all_six = (t_arm0, t_arm1, t_arm2, w_arm0, w_arm1, w_arm2)
+    if any("_v22" in a for a in expected_arms) or any(o.get("public_projection_sha256") is not None for o in all_six):
+        all_projs = [o.get("public_projection_sha256") for o in all_six]
+        if len(set(all_projs)) != 1 or not _is_hex64(all_projs[0]):
+            return {
+                "schema": "c7_code_arena_dual_verdict.v1",
+                "verdict": "INVALID",
+                "invalid_reasons": [f"mismatched or invalid public_projection_sha256 across T and W receipts: {all_projs}"],
+            }
 
     rt = evaluate_campaign(
-        t_arm0,
-        t_arm1,
-        t_arm2,
-        expected_campaign="T",
-        expected_arms=expected_arms,
-        allow_mock_diagnostic=False,
-        tasks_override=tasks_override,
-        expected_so_sha256=expected_so_sha256,
-        expected_prereg_sha256=expected_prereg_sha256,
-        expected_session_sha256=expected_session_sha256,
-        verify_tx_files=verify_tx_files,
-        budget_t_rows=budget_t_rows,
-        budget_w_sec=budget_w_sec,
+        t_arm0, t_arm1, t_arm2,
+        expected_campaign="T", expected_arms=expected_arms, allow_mock_diagnostic=False,
+        tasks_override=tasks_override, expected_so_sha256=expected_so_sha256,
+        expected_prereg_sha256=expected_prereg_sha256, expected_session_sha256=expected_session_sha256,
+        expected_projection_sha256=expected_projection_sha256,
+        verify_tx_files=verify_tx_files, budget_t_rows=budget_t_rows, budget_w_sec=budget_w_sec,
     )
     rw = evaluate_campaign(
-        w_arm0,
-        w_arm1,
-        w_arm2,
-        expected_campaign="W",
-        expected_arms=expected_arms,
-        allow_mock_diagnostic=False,
-        tasks_override=tasks_override,
-        expected_so_sha256=expected_so_sha256,
-        expected_prereg_sha256=expected_prereg_sha256,
-        expected_session_sha256=expected_session_sha256,
-        verify_tx_files=verify_tx_files,
-        budget_t_rows=budget_t_rows,
-        budget_w_sec=budget_w_sec,
+        w_arm0, w_arm1, w_arm2,
+        expected_campaign="W", expected_arms=expected_arms, allow_mock_diagnostic=False,
+        tasks_override=tasks_override, expected_so_sha256=expected_so_sha256,
+        expected_prereg_sha256=expected_prereg_sha256, expected_session_sha256=expected_session_sha256,
+        expected_projection_sha256=expected_projection_sha256,
+        verify_tx_files=verify_tx_files, budget_t_rows=budget_t_rows, budget_w_sec=budget_w_sec,
     )
 
     if rt["verdict"] == "INVALID" or rw["verdict"] == "INVALID":
@@ -924,24 +1181,49 @@ def evaluate_dual_campaign(
             "campaign_T": rt,
             "campaign_W": rw,
         }
-    if rt["verdict"] == "KILL_POLICY" or rw["verdict"] == "KILL_POLICY":
-        verdict = "KILL_POLICY"
-    elif rt["power_pass"] and rw["power_pass"]:
-        verdict = "PASS_POWER"
-    elif rt["efficiency_pass"] and rw["efficiency_pass"]:
-        verdict = "PASS_EFFICIENCY"
-    elif rt["verdict"] == "PASS_SILICON_ONLY" or rw["verdict"] == "PASS_SILICON_ONLY":
-        verdict = "PASS_SILICON_ONLY"
-    else:
-        verdict = "UNRESOLVED"
 
-    return {
+    def _combine(v_t: Mapping[str, Any], v_w: Mapping[str, Any]) -> str:
+        if v_t["verdict"] == "KILL_POLICY" or v_w["verdict"] == "KILL_POLICY":
+            return "KILL_POLICY"
+        if v_t["power_pass"] and v_w["power_pass"]:
+            return "PASS_POWER"
+        if v_t["efficiency_pass"] and v_w["efficiency_pass"]:
+            return "PASS_EFFICIENCY"
+        if v_t["verdict"] == "PASS_SILICON_ONLY" or v_w["verdict"] == "PASS_SILICON_ONLY":
+            return "PASS_SILICON_ONLY"
+        return "UNRESOLVED"
+
+    full_verdict = _combine(rt, rw)
+    unexposed_verdict: Optional[str] = None
+    if "unexposed_18" in rt and "unexposed_18" in rw:
+        unexposed_verdict = _combine(rt["unexposed_18"], rw["unexposed_18"])
+
+    verdict = full_verdict
+    # Astra Pre-A3 P0-3: combine underlying power/efficiency/silicon predicates across BOTH cohorts!
+    if require_unexposed_cohort and unexposed_verdict is not None:
+        ut, uw = rt["unexposed_18"], rw["unexposed_18"]
+        if full_verdict == "KILL_POLICY" or unexposed_verdict == "KILL_POLICY":
+            verdict = "KILL_POLICY"
+        elif rt["power_pass"] and rw["power_pass"] and ut["power_pass"] and uw["power_pass"]:
+            verdict = "PASS_POWER"
+        elif rt["efficiency_pass"] and rw["efficiency_pass"] and ut["efficiency_pass"] and uw["efficiency_pass"]:
+            verdict = "PASS_EFFICIENCY"
+        elif full_verdict == "PASS_SILICON_ONLY" and unexposed_verdict == "PASS_SILICON_ONLY":
+            verdict = "PASS_SILICON_ONLY"
+        else:
+            verdict = "UNRESOLVED"
+
+    out: Dict[str, Any] = {
         "schema": "c7_code_arena_dual_verdict.v1",
         "verdict": verdict,
+        "full_24_verdict": full_verdict,
+        "unexposed_18_verdict": unexposed_verdict,
+        "require_unexposed_cohort": bool(require_unexposed_cohort),
         "CANARY_CALIBRATION_NOT_FINAL_GATE": False,
         "campaign_T": rt,
         "campaign_W": rw,
     }
+    return out
 
 
 def render_summary_md(res: Dict[str, Any]) -> str:
@@ -957,6 +1239,14 @@ def render_summary_md(res: Dict[str, Any]) -> str:
         st, sw = rt["summaries"], rw["summaries"]
         bt = int(rt.get("budget_t_rows", DEFAULT_CENSOR_T_ROWS))
         bw = float(rw.get("budget_w_sec", DEFAULT_CENSOR_W_SEC))
+        extra = ""
+        if "unexposed_18" in rt and "unexposed_18" in rw:
+            ut, uw = rt["unexposed_18"]["summaries"], rw["unexposed_18"]["summaries"]
+            extra = (
+                f"- Strictly unexposed 18-task cohort (`{res.get('unexposed_18_verdict')}`): "
+                f"T (`{ut['arm0']['solves']}/18`, `{ut['arm1']['solves']}/18`, `{ut['arm2']['solves']}/18`), "
+                f"W (`{uw['arm0']['solves']}/18`, `{uw['arm1']['solves']}/18`, `{uw['arm2']['solves']}/18`)\n"
+            )
         return (
             f"# C7-CODE Dual-Campaign Verdict: `{res['verdict']}`\n\n"
             f"- Campaign T (`{bt:,}` physical rows/task): `{rt['verdict']}` "
@@ -966,7 +1256,8 @@ def render_summary_md(res: Dict[str, Any]) -> str:
             f"- Campaign W (`{bw:.1f}s` wall-clock/task): `{rw['verdict']}` "
             f"(Arm 0 `{sw['arm0']['solves']}/{sw['arm0']['n_tasks']}`, "
             f"Arm 1 `{sw['arm1']['solves']}/{sw['arm1']['n_tasks']}`, "
-            f"Arm 2 `{sw['arm2']['solves']}/{sw['arm2']['n_tasks']}`)\n\n"
+            f"Arm 2 `{sw['arm2']['solves']}/{sw['arm2']['n_tasks']}`)\n"
+            f"{extra}\n"
             "## SUMMARY\n"
             f"Dual-campaign Verdict Gates v2 classification: `{res['verdict']}`.\n"
         )
@@ -1069,7 +1360,10 @@ def _run_self_test() -> int:
             vi = 1 if solved else 0
             hist = [{"round": 0, "passed": 2, "total": 6, "workspace_cid": workspace_digest(t.starter_files)}]
             if solved:
-                hist.append({"round": 1, "passed": 6, "total": 6, "public_ok": True, "workspace_cid": wcid})
+                ent_h: Dict[str, Any] = {"round": 1, "passed": 6, "total": 6, "public_ok": True, "workspace_cid": wcid}
+                if arm in DURABLE_TX_ARMS:
+                    ent_h["tx_commit_cid"] = ("b" * 64)
+                hist.append(ent_h)
             rows.append({
                 "task_id": t.task_id,
                 "domain": t.domain,
@@ -1102,6 +1396,20 @@ def _run_self_test() -> int:
                 "witnesses_232b_accepted": (2 if arm in WITNESS_232B_ARMS else 0),
                 "tx_commits": (vi if arm in DURABLE_TX_ARMS else 0),
                 "tx_commit_files": ([f"/tmp/tx/{t.task_id}/0002.commit"] * vi if arm in DURABLE_TX_ARMS else []),
+                "tx_commit_records": (
+                    [{
+                        "epoch": 2,
+                        "commit_cid": ("b" * 64),
+                        "workspace_cid": wcid,
+                        "publish_mono_ns": 1000,
+                        "dir_fsync_mono_ns": 1010,
+                        "promote_ack_mono_ns": 1020,
+                        "committed_after_deadline": False,
+                    }] * vi
+                    if arm in DURABLE_TX_ARMS
+                    else []
+                ),
+                "task_deadline_mono_ns": (10_000 if camp == "W" else 0),
                 "incumbent_history_summary": hist,
                 "session_stats_reconcile": {
                     "physical_decode_rows": phys,
@@ -1117,9 +1425,14 @@ def _run_self_test() -> int:
             "mock_dry_run_only": mock,
             "CANARY_CALIBRATION_6TASK": canary,
             "manifest_sha256": msha,
+            "public_projection_sha256": ("c" * 64),
             "hidden_suite_sha256": hsha,
             "c7_tx_so_sha256": fake_so,
             "arm": arm,
+            "arm_config": dict(
+                {"name": arm, "B": (1 if arm.startswith("arm0_flat") else 4), "serial_generate": (arm.startswith("arm0_flat") and "_v22" not in arm)},
+                **REGISTERED_ARM_GEOMETRY.get(arm, {}),
+            ),
             "campaign": camp,
             "seed": 20261227,
             "budget_rows": (4096 if camp == "T" else None),
@@ -1265,7 +1578,131 @@ def _run_self_test() -> int:
     bad_seed = copy.deepcopy(t2); bad_seed["seed"] = 999999
     assert evaluate_campaign(t0, t1, bad_seed, **kw)["verdict"] == "INVALID"
 
-    print("judge_code.py --self-test: ALL 17 POSITIVE & NEGATIVE CONTROLS PASSED!")
+    # 8. V2.2 Dual-Cohort (full 24 + unexposed 18) generalization gate (Astra Pass 2 §3 Step 4)!
+    # 8a. Full 24 wins ONLY on canaries (6 canaries) + tie on unexposed 18 -> require_unexposed_cohort=True blocks PASS_POWER!
+    can_only_ids = {t.task_id for t in tasks if t.is_canary}
+    unexp_base = set([t.task_id for t in tasks if not t.is_canary][:6])
+    tg0 = _mk_receipt("arm0_flat_v22", "T", unexp_base, run_tag="dc"); tg0["budget_rows"] = 24576
+    tg1 = _mk_receipt("arm1_bon_v22", "T", unexp_base, run_tag="dc"); tg1["budget_rows"] = 24576
+    tg2 = _mk_receipt("arm2_omega_v22", "T", unexp_base | can_only_ids, run_tag="dc"); tg2["budget_rows"] = 24576
+    wg0 = _mk_receipt("arm0_flat_v22", "W", unexp_base, run_tag="dc"); wg0["budget_sec"] = 150.0
+    wg1 = _mk_receipt("arm1_bon_v22", "W", unexp_base, run_tag="dc"); wg1["budget_sec"] = 150.0
+    wg2 = _mk_receipt("arm2_omega_v22", "W", unexp_base | can_only_ids, run_tag="dc"); wg2["budget_sec"] = 150.0
+    v22_arms = ("arm0_flat_v22", "arm1_bon_v22", "arm2_omega_v22")
+    res_dc_overfit = evaluate_dual_campaign(
+        tg0, tg1, tg2, wg0, wg1, wg2, expected_arms=v22_arms,
+        budget_t_rows=24576.0, budget_w_sec=150.0, require_unexposed_cohort=True, **kw
+    )
+    assert res_dc_overfit["full_24_verdict"] == "PASS_POWER"
+    assert res_dc_overfit["unexposed_18_verdict"] == "UNRESOLVED"
+    assert res_dc_overfit["verdict"] == "UNRESOLVED", f"Canary-only overfit wrongly got {res_dc_overfit['verdict']}"
+
+    # 8b. Wins across BOTH full 24 AND unexposed 18 -> PASS_POWER under require_unexposed_cohort=True!
+    unexp_win = set([t.task_id for t in tasks if not t.is_canary][:14])
+    tg2b = _mk_receipt("arm2_omega_v22", "T", unexp_win | can_only_ids, run_tag="dcb"); tg2b["budget_rows"] = 24576
+    wg2b = _mk_receipt("arm2_omega_v22", "W", unexp_win | can_only_ids, run_tag="dcb"); wg2b["budget_sec"] = 150.0
+    res_dc_pass = evaluate_dual_campaign(
+        tg0, tg1, tg2b, wg0, wg1, wg2b, expected_arms=v22_arms,
+        budget_t_rows=24576.0, budget_w_sec=150.0, require_unexposed_cohort=True, **kw
+    )
+    assert res_dc_pass["full_24_verdict"] == "PASS_POWER"
+    assert res_dc_pass["unexposed_18_verdict"] == "PASS_POWER"
+    assert res_dc_pass["verdict"] == "PASS_POWER"
+
+    # 8c. Astra Pre-A3 P0-1: arm0_flat_v22 (B=1, serial_generate=False) with 1.20x T cost ratio -> UNRESOLVED, NEVER KILL_POLICY!
+    tf0 = _mk_receipt("arm0_flat_v22", "T", unexp_base, phys=2000, fs_rows=1500, run_tag="p01"); tf0["budget_rows"] = 24576
+    tf1 = _mk_receipt("arm1_bon_v22", "T", unexp_base, phys=2400, fs_rows=1800, run_tag="p01"); tf1["budget_rows"] = 24576
+    tf2 = _mk_receipt("arm2_omega_v22", "T", unexp_base, phys=2400, fs_rows=1800, run_tag="p01"); tf2["budget_rows"] = 24576
+    wf0 = _mk_receipt("arm0_flat_v22", "W", unexp_base, wall=40.0, fs_sec=20.0, run_tag="p01"); wf0["budget_sec"] = 150.0
+    wf1 = _mk_receipt("arm1_bon_v22", "W", unexp_base, wall=40.0, fs_sec=20.0, run_tag="p01"); wf1["budget_sec"] = 150.0
+    wf2 = _mk_receipt("arm2_omega_v22", "W", unexp_base, wall=40.0, fs_sec=20.0, run_tag="p01"); wf2["budget_sec"] = 150.0
+    res_p01 = evaluate_dual_campaign(
+        tf0, tf1, tf2, wf0, wf1, wf2, expected_arms=v22_arms,
+        budget_t_rows=24576.0, budget_w_sec=150.0, require_unexposed_cohort=True, **kw
+    )
+    assert res_p01["verdict"] == "UNRESOLVED", f"P0-1 regression: B=1 Flat v22 caused {res_p01['verdict']}"
+
+    # 8d. Astra Pre-A3 P0-3: full-24 passes POWER+EFF while unexposed-18 passes EFF only -> MUST return PASS_EFFICIENCY!
+    unexp_eff = set([t.task_id for t in tasks if not t.is_canary][:12])
+    tef0 = _mk_receipt("arm0_flat_v22", "T", unexp_eff, phys=12000, fs_rows=10000, run_tag="p03"); tef0["budget_rows"] = 24576
+    tef1 = _mk_receipt("arm1_bon_v22", "T", unexp_eff, phys=12000, fs_rows=10000, run_tag="p03"); tef1["budget_rows"] = 24576
+    tef2 = _mk_receipt("arm2_omega_v22", "T", unexp_eff | can_only_ids, phys=4000, fs_rows=2000, run_tag="p03"); tef2["budget_rows"] = 24576
+    wef0 = _mk_receipt("arm0_flat_v22", "W", unexp_eff, wall=130.0, fs_sec=120.0, run_tag="p03"); wef0["budget_sec"] = 150.0
+    wef1 = _mk_receipt("arm1_bon_v22", "W", unexp_eff, wall=130.0, fs_sec=120.0, run_tag="p03"); wef1["budget_sec"] = 150.0
+    wef2 = _mk_receipt("arm2_omega_v22", "W", unexp_eff | can_only_ids, wall=25.0, fs_sec=12.0, run_tag="p03"); wef2["budget_sec"] = 150.0
+    res_p03 = evaluate_dual_campaign(
+        tef0, tef1, tef2, wef0, wef1, wef2, expected_arms=v22_arms,
+        budget_t_rows=24576.0, budget_w_sec=150.0, require_unexposed_cohort=True, **kw
+    )
+    assert res_p03["full_24_verdict"] == "PASS_POWER"
+    assert res_p03["unexposed_18_verdict"] == "PASS_EFFICIENCY"
+    assert res_p03["verdict"] == "PASS_EFFICIENCY", f"P0-3 regression: lost PASS_EFFICIENCY ({res_p03['verdict']})"
+
+    # 8e. Astra Pre-A3 P0-2: late dir_fsync_mono_ns or late promote_ack_mono_ns or missing tx_commit_records -> INVALID!
+    w_bad_fs = copy.deepcopy(wf2)
+    for row in w_bad_fs["tasks"]:
+        if row["tx_commit_records"]:
+            row["tx_commit_records"][0]["dir_fsync_mono_ns"] = 20_000  # > task_deadline_mono_ns=10_000!
+            break
+    assert evaluate_campaign(wf0, wf1, w_bad_fs, expected_arms=v22_arms, budget_w_sec=150.0, **kw)["verdict"] == "INVALID"
+    w_bad_pr = copy.deepcopy(wf2)
+    for row in w_bad_pr["tasks"]:
+        if row["tx_commit_records"]:
+            row["tx_commit_records"][0]["promote_ack_mono_ns"] = 20_000
+            break
+    assert evaluate_campaign(wf0, wf1, w_bad_pr, expected_arms=v22_arms, budget_w_sec=150.0, **kw)["verdict"] == "INVALID"
+    w_no_rec = copy.deepcopy(wf2)
+    for row in w_no_rec["tasks"]:
+        if row["tx_commit_records"]:
+            row["tx_commit_records"] = []
+            break
+    assert evaluate_campaign(wf0, wf1, w_no_rec, expected_arms=v22_arms, budget_w_sec=150.0, **kw)["verdict"] == "INVALID"
+
+    # 8f. Astra Pre-A3 Recheck residual P0-2 & P0-4 negative controls:
+    # - tx_commit_records=[None] -> INVALID
+    w_null_rec = copy.deepcopy(wf2)
+    for row in w_null_rec["tasks"]:
+        if row["tx_commit_records"]:
+            row["tx_commit_records"] = [None]
+            break
+    assert evaluate_campaign(wf0, wf1, w_null_rec, expected_arms=v22_arms, budget_w_sec=150.0, **kw)["verdict"] == "INVALID"
+    # - tx_commit_records workspace_cid mismatch vs final_workspace_cid -> INVALID
+    w_bad_ws = copy.deepcopy(wf2)
+    for row in w_bad_ws["tasks"]:
+        if row["tx_commit_records"]:
+            row["tx_commit_records"][0]["workspace_cid"] = "f" * 64
+            break
+    assert evaluate_campaign(wf0, wf1, w_bad_ws, expected_arms=v22_arms, budget_w_sec=150.0, **kw)["verdict"] == "INVALID"
+    # - Mixed public_projection_sha256 across T and W without explicit pin -> INVALID
+    wg2_mixp = copy.deepcopy(wg2b); wg2_mixp["public_projection_sha256"] = "d" * 64
+    assert evaluate_dual_campaign(
+        tg0, tg1, tg2b, wg0, wg1, wg2_mixp, expected_arms=v22_arms,
+        budget_t_rows=24576.0, budget_w_sec=150.0, require_unexposed_cohort=True, **kw
+    )["verdict"] == "INVALID"
+    # - Spoofing Flat arm_config.B from 1 to 4 -> INVALID (cannot flip UNRESOLVED into KILL_POLICY!)
+    tf0_spoof = copy.deepcopy(tf0); tf0_spoof["arm_config"]["B"] = 4
+    assert evaluate_campaign(tf0_spoof, tf1, tf2, expected_arms=v22_arms, budget_t_rows=24576.0, **kw)["verdict"] == "INVALID"
+    # - Live V2.2 canary missing public_projection_sha256 -> INVALID
+    vc0 = _mk_receipt("arm0_flat_v22", "T", set(), canary=True, mock=False, run_tag="vc"); vc0["budget_rows"] = 24576
+    vc1 = _mk_receipt("arm1_bon_v22", "T", set(), canary=True, mock=False, run_tag="vc"); vc1["budget_rows"] = 24576
+    vc2 = _mk_receipt("arm2_omega_v22", "T", can_only_ids, canary=True, mock=False, run_tag="vc"); vc2["budget_rows"] = 24576
+    vc2["public_projection_sha256"] = None
+    assert evaluate_campaign(vc0, vc1, vc2, expected_arms=v22_arms, budget_t_rows=24576.0, **kw)["verdict"] == "INVALID"
+    # - Putting valid (tx_commit_cid, workspace_cid) on round-0 starter while corrupting round-1 entry -> INVALID!
+    w_r0_spoof = copy.deepcopy(wf2)
+    for row in w_r0_spoof["tasks"]:
+        if row["tx_commit_records"]:
+            row["incumbent_history_summary"][0]["tx_commit_cid"] = row["tx_commit_records"][0]["commit_cid"]
+            row["incumbent_history_summary"][0]["workspace_cid"] = row["tx_commit_records"][0]["workspace_cid"]
+            row["incumbent_history_summary"][1]["tx_commit_cid"] = "a" * 64
+            break
+    assert evaluate_campaign(wf0, wf1, w_r0_spoof, expected_arms=v22_arms, budget_w_sec=150.0, **kw)["verdict"] == "INVALID"
+    # - V2.2 omitting incumbent_history_summary (falling back to legacy incumbent_history) -> INVALID!
+    w_legacy_h = copy.deepcopy(wf2)
+    w_legacy_h["tasks"][0]["incumbent_history"] = w_legacy_h["tasks"][0].pop("incumbent_history_summary")
+    assert evaluate_campaign(wf0, wf1, w_legacy_h, expected_arms=v22_arms, budget_w_sec=150.0, **kw)["verdict"] == "INVALID"
+
+    print("judge_code.py --self-test: ALL 31 POSITIVE & NEGATIVE CONTROLS PASSED!")
     return 0
 
 
@@ -1281,7 +1718,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--expected-arms", default=",".join(DEFAULT_ARM_TRIO))
     ap.add_argument("--prereg-sha256", default=None)
     ap.add_argument("--expected-session-sha256", default=None)
+    ap.add_argument("--expected-projection-sha256", default=None)
     ap.add_argument("--verify-tx-files", action="store_true")
+    ap.add_argument("--require-unexposed-cohort", action="store_true")
     ap.add_argument("--budget-t-rows", type=float, default=DEFAULT_CENSOR_T_ROWS)
     ap.add_argument("--budget-w-sec", type=float, default=DEFAULT_CENSOR_W_SEC)
     ap.add_argument("--allow-mock-diagnostic", action="store_true")
@@ -1317,9 +1756,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             expected_arms=exp_arms,
             expected_prereg_sha256=args.prereg_sha256,
             expected_session_sha256=args.expected_session_sha256,
+            expected_projection_sha256=args.expected_projection_sha256,
             verify_tx_files=args.verify_tx_files,
             budget_t_rows=args.budget_t_rows,
             budget_w_sec=args.budget_w_sec,
+            require_unexposed_cohort=args.require_unexposed_cohort,
         )
     else:
         res = evaluate_campaign(
@@ -1330,6 +1771,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             allow_mock_diagnostic=args.allow_mock_diagnostic,
             expected_prereg_sha256=args.prereg_sha256,
             expected_session_sha256=args.expected_session_sha256,
+            expected_projection_sha256=args.expected_projection_sha256,
             verify_tx_files=args.verify_tx_files,
             budget_t_rows=args.budget_t_rows,
             budget_w_sec=args.budget_w_sec,

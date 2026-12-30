@@ -85,12 +85,20 @@ def _strip_single_outer_fence(text: str) -> str:
     return text
 
 
+def select_task_patch_format(starter_files: Mapping[str, str]) -> str:
+    """Astra Pass 2 §2.3 starter-selected single compact grammar (12 FULL_FILE, 12 SEARCH_REPLACE)."""
+    if len(starter_files) == 1 and len(next(iter(starter_files.values())).splitlines()) <= 220:
+        return "full_file"
+    return "search_replace"
+
+
 def parse_and_apply_patch(
     raw_text: str,
     base_files: Mapping[str, str],
     *,
     finish: str = "stop_seq",
     max_ops: int = 16,
+    allowed_format: Optional[str] = None,
 ) -> PatchResult:
     norm_base = {k: v.replace("\r\n", "\n") for k, v in base_files.items()}
     base_cid = workspace_digest(norm_base)
@@ -141,6 +149,8 @@ def parse_and_apply_patch(
 
         m_file = _FILE_RE.match(s)
         if m_file:
+            if allowed_format == "full_file":
+                return PatchResult(False, dict(norm_base), (), (), base_cid, "FILE/SEARCH_REPLACE disallowed under full_file grammar")
             rel = m_file.group(1)
             err = _validate_relpath(rel, norm_base)
             if err:
@@ -151,6 +161,8 @@ def parse_and_apply_patch(
 
         m_full = _FULL_FILE_RE.match(s)
         if m_full:
+            if allowed_format == "search_replace":
+                return PatchResult(False, dict(norm_base), (), (), base_cid, "FULL_FILE disallowed under search_replace grammar")
             rel = m_full.group(1)
             err = _validate_relpath(rel, norm_base)
             if err:
@@ -179,6 +191,8 @@ def parse_and_apply_patch(
             continue
 
         if s == "<<<<<<< SEARCH":
+            if allowed_format == "full_file":
+                return PatchResult(False, dict(norm_base), (), (), base_cid, "SEARCH/REPLACE disallowed under full_file grammar")
             if cur_file is None:
                 return PatchResult(
                     False, dict(norm_base), (), (), base_cid,

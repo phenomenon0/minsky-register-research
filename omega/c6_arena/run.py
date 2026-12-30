@@ -62,7 +62,10 @@ CTX_CAP = 12288
 CAMPAIGN_T_ROWS = 4096
 CAMPAIGN_W_SEC = 24.0
 CAPTURE_RLOG_STEP = 4
-VALID_FINISHES = frozenset({"stop", "stop_seq", "length", "budget_exhausted", "cancelled", "ctx_limit"})
+VALID_FINISHES = frozenset({
+    "stop", "stop_seq", "length", "budget_exhausted", "cancelled", "ctx_limit",
+    "active", "loop_marker", "loop_repeat32",
+})
 TX_SCRATCH_ROOT = Path("/tmp/minsky-omega-build/c6-arena/tx")
 
 
@@ -235,9 +238,116 @@ class LiveSessionClient:
             req["lane_policies"] = lane_policies
         return self._rpc(req)
 
+    def _validate_batch_response(
+        self, r: Dict[str, Any], cmd_label: str, batch_id: str, B: int, D: int,
+        *,
+        prev_steps: Optional[int] = None,
+        require_chunked_fields: bool = False,
+        requested_chunk_steps: Optional[int] = None,
+        prev_phys: Optional[int] = None,
+        prev_use: Optional[int] = None,
+        prev_pad: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        if r.get("batch_id") != batch_id:
+            raise RuntimeError(f"{cmd_label} batch_id mismatch: {r.get('batch_id')} != {batch_id}")
+        steps = _require_strict_int(r.get("steps_executed"), "steps_executed")
+        if steps < 0 or steps > D:
+            raise RuntimeError(f"{cmd_label} steps_executed={steps} exceeds requested D={D}: {r}")
+        if prev_steps is not None and steps < prev_steps:
+            raise RuntimeError(f"{cmd_label} cursor regressed: {steps} < {prev_steps}: {r}")
+        phys = _require_strict_int(r.get("physical_decode_rows"), "physical_decode_rows")
+        use = _require_strict_int(r.get("useful_tokens"), "useful_tokens")
+        pad = _require_strict_int(r.get("padding_rows"), "padding_rows")
+        if phys < 0 or use < 0 or pad < 0 or phys != use + pad or phys != B * steps:
+            raise RuntimeError(f"{cmd_label} inconsistent accounting: {r}")
+
+        if require_chunked_fields:
+            for req_k in (
+                "yielded", "cursor", "delta_steps",
+                "delta_physical_decode_rows", "delta_useful_tokens", "delta_padding_rows",
+            ):
+                if req_k not in r:
+                    raise RuntimeError(f"{cmd_label} missing required V2.2 resumable field {req_k!r}: {r}")
+
+        if "yielded" in r and not isinstance(r.get("yielded"), bool):
+            raise RuntimeError(f"{cmd_label} yielded must be bool: {r}")
+        if r.get("yielded") is True and steps >= D:
+            raise RuntimeError(f"{cmd_label} yielded response already reached D={D}: {r}")
+        if "delta_steps" in r:
+            d_steps = _require_strict_int(r.get("delta_steps"), "delta_steps")
+            d_phys = _require_strict_int(r.get("delta_physical_decode_rows"), "delta_physical_decode_rows")
+            d_use = _require_strict_int(r.get("delta_useful_tokens"), "delta_useful_tokens")
+            d_pad = _require_strict_int(r.get("delta_padding_rows"), "delta_padding_rows")
+            if d_steps < 0 or d_phys < 0 or d_use < 0 or d_pad < 0:
+                raise RuntimeError(f"{cmd_label} negative delta accounting: {r}")
+            if r.get("yielded") is True and d_steps == 0:
+                raise RuntimeError(f"{cmd_label} yielded response made zero forward progress (delta_steps=0): {r}")
+            if d_phys != d_use + d_pad or d_phys != B * d_steps:
+                raise RuntimeError(f"{cmd_label} inconsistent delta accounting: {r}")
+            if requested_chunk_steps is not None and d_steps > requested_chunk_steps:
+                raise RuntimeError(f"{cmd_label} delta_steps={d_steps} exceeds requested chunk_steps={requested_chunk_steps}: {r}")
+            if prev_steps is not None and prev_steps + d_steps != steps:
+                raise RuntimeError(f"{cmd_label} prev_steps+delta_steps != steps_executed: {r}")
+            if prev_phys is not None and prev_phys + d_phys != phys:
+                raise RuntimeError(f"{cmd_label} prev_phys+delta_phys != phys: {r}")
+            if prev_use is not None and prev_use + d_use != use:
+                raise RuntimeError(f"{cmd_label} prev_use+delta_use != use: {r}")
+            if prev_pad is not None and prev_pad + d_pad != pad:
+                raise RuntimeError(f"{cmd_label} prev_pad+delta_pad != pad: {r}")
+        if "cursor" in r and _require_strict_int(r.get("cursor"), "cursor") != steps:
+            raise RuntimeError(f"{cmd_label} cursor != steps_executed: {r}")
+        if "loop_retired_mask" in r and _require_strict_int(r.get("loop_retired_mask"), "loop_retired_mask") < 0:
+            raise RuntimeError(f"{cmd_label} invalid loop_retired_mask: {r}")
+
+        lanes = r.get("lanes")
+        if not isinstance(lanes, list) or len(lanes) != B:
+            raise RuntimeError(f"{cmd_label} lane count mismatch: {r}")
+        seen_lanes = set()
+        sum_acc = 0
+        any_active = False
+        for lrec in lanes:
+            if not isinstance(lrec, dict):
+                raise RuntimeError(f"{cmd_label} invalid lane record: {lrec}")
+            lidx = _require_strict_int(lrec.get("lane"), "lane")
+            if lidx < 0 or lidx >= B or lidx in seen_lanes:
+                raise RuntimeError(f"{cmd_label} duplicate/invalid lane index {lidx}: {r}")
+            seen_lanes.add(lidx)
+            fin = str(lrec.get("finish", ""))
+            if fin not in VALID_FINISHES:
+                raise RuntimeError(f"{cmd_label} invalid lane finish: {lrec}")
+            if fin == "active":
+                any_active = True
+            if require_chunked_fields and "completed" not in lrec:
+                raise RuntimeError(f"{cmd_label} lane missing required V2.2 'completed' field: {lrec}")
+            if "completed" in lrec:
+                if not isinstance(lrec.get("completed"), bool):
+                    raise RuntimeError(f"{cmd_label} lane completed must be bool: {lrec}")
+                if lrec["completed"] == (fin == "active"):
+                    raise RuntimeError(f"{cmd_label} lane completed/finish mismatch: {lrec}")
+            alen = _require_strict_int(lrec.get("accepted_length"), "accepted_length")
+            if alen < 0 or alen > steps:
+                raise RuntimeError(f"{cmd_label} accepted_length={alen} out of [0,{steps}]: {lrec}")
+            sum_acc += alen
+            ids_v = lrec.get("ids")
+            if not isinstance(ids_v, list) or len(ids_v) != alen:
+                raise RuntimeError(f"{cmd_label} missing/mismatched ids array: {lrec}")
+            for tok in ids_v:
+                _require_strict_int(tok, "ids[]")
+            _require_strict_int(lrec.get("next_token"), "next_token")
+        if sum_acc != use:
+            raise RuntimeError(f"{cmd_label} sum(accepted_length)={sum_acc} != useful_tokens={use}: {r}")
+        if r.get("yielded") is True and not any_active:
+            raise RuntimeError(f"{cmd_label} yielded=True with no active lanes: {r}")
+        if r.get("yielded") is False and any_active:
+            raise RuntimeError(f"{cmd_label} yielded=False while active lanes remain: {r}")
+        r["lanes"] = sorted(lanes, key=lambda x: int(x["lane"]))
+        return r
+
     def generate_batch(
         self, batch_id: str, B: int, D: int, temps: List[float], seed: int,
         capture_rlog_step: Optional[int] = None,
+        chunk_steps: Optional[int] = None,
+        loop_retire: bool = False,
     ) -> Dict[str, Any]:
         if not batch_id or len(batch_id) >= 64:
             raise ValueError(f"batch_id must be 1..63 chars, got {batch_id!r}")
@@ -247,47 +357,39 @@ class LiveSessionClient:
         }
         if capture_rlog_step is not None:
             req["capture_rlog_step"] = int(capture_rlog_step)
+        if chunk_steps is not None:
+            req["chunk_steps"] = int(chunk_steps)
+        if loop_retire:
+            req["loop_retire"] = True
         r = self._rpc(req)
-        if r.get("batch_id") != batch_id:
-            raise RuntimeError(f"GENERATE_BATCH batch_id mismatch: {r.get('batch_id')} != {batch_id}")
-        steps = _require_strict_int(r.get("steps_executed"), "steps_executed")
-        if steps < 0 or steps > D:
-            raise RuntimeError(f"GENERATE_BATCH steps_executed={steps} exceeds requested D={D}: {r}")
-        phys = _require_strict_int(r.get("physical_decode_rows"), "physical_decode_rows")
-        use = _require_strict_int(r.get("useful_tokens"), "useful_tokens")
-        pad = _require_strict_int(r.get("padding_rows"), "padding_rows")
-        if phys < 0 or use < 0 or pad < 0 or phys != use + pad or phys != B * steps:
-            raise RuntimeError(f"GENERATE_BATCH inconsistent accounting: {r}")
+        return self._validate_batch_response(
+            r, "GENERATE_BATCH", batch_id, B, D,
+            require_chunked_fields=(chunk_steps is not None),
+            requested_chunk_steps=chunk_steps,
+            prev_steps=(0 if chunk_steps is not None else None),
+            prev_phys=(0 if chunk_steps is not None else None),
+            prev_use=(0 if chunk_steps is not None else None),
+            prev_pad=(0 if chunk_steps is not None else None),
+        )
 
-        lanes = r.get("lanes")
-        if not isinstance(lanes, list) or len(lanes) != B:
-            raise RuntimeError(f"GENERATE_BATCH lane count mismatch: {r}")
-        seen_lanes = set()
-        sum_acc = 0
-        for lrec in lanes:
-            if not isinstance(lrec, dict):
-                raise RuntimeError(f"GENERATE_BATCH invalid lane record: {lrec}")
-            lidx = _require_strict_int(lrec.get("lane"), "lane")
-            if lidx < 0 or lidx >= B or lidx in seen_lanes:
-                raise RuntimeError(f"GENERATE_BATCH duplicate/invalid lane index {lidx}: {r}")
-            seen_lanes.add(lidx)
-            if str(lrec.get("finish", "")) not in VALID_FINISHES:
-                raise RuntimeError(f"GENERATE_BATCH invalid lane finish: {lrec}")
-            alen = _require_strict_int(lrec.get("accepted_length"), "accepted_length")
-            if alen < 0 or alen > steps:
-                raise RuntimeError(f"GENERATE_BATCH accepted_length={alen} out of [0,{steps}]: {lrec}")
-            sum_acc += alen
-            ids_v = lrec.get("ids")
-            if not isinstance(ids_v, list) or len(ids_v) != alen:
-                raise RuntimeError(f"GENERATE_BATCH missing/mismatched ids array: {lrec}")
-            for tok in ids_v:
-                _require_strict_int(tok, "ids[]")
-            _require_strict_int(lrec.get("next_token"), "next_token")
-        if sum_acc != use:
-            raise RuntimeError(f"GENERATE_BATCH sum(accepted_length)={sum_acc} != useful_tokens={use}: {r}")
-        # Enforce canonical ascending lane order so downstream A1 lowest-lane selection is order-independent!
-        r["lanes"] = sorted(lanes, key=lambda x: int(x["lane"]))
-        return r
+    def continue_batch(
+        self, batch_id: str, expected_step: int, chunk_steps: int, *, B: int, D: int,
+        prev_phys: Optional[int] = None, prev_use: Optional[int] = None, prev_pad: Optional[int] = None,
+    ) -> Dict[str, Any]:
+        if not batch_id or len(batch_id) >= 64:
+            raise ValueError(f"batch_id must be 1..63 chars, got {batch_id!r}")
+        req: Dict[str, Any] = {
+            "cmd": "CONTINUE_BATCH", "batch_id": batch_id,
+            "expected_step": int(expected_step), "chunk_steps": int(chunk_steps),
+        }
+        r = self._rpc(req)
+        return self._validate_batch_response(
+            r, "CONTINUE_BATCH", batch_id, B, D,
+            prev_steps=expected_step,
+            require_chunked_fields=True,
+            requested_chunk_steps=chunk_steps,
+            prev_phys=prev_phys, prev_use=prev_use, prev_pad=prev_pad,
+        )
 
     def promote_lane(
         self, batch_id: str, lane: int, accepted_prefix: int,

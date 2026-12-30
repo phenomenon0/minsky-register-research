@@ -206,27 +206,35 @@ uint32_t llb_c7_omega_tx_max_tokens(void) {
   return (uint32_t)LLB_OMEGA_TX_MAX_TOKENS;
 }
 
+int llb_c7_omega_tx_err_deadline(void) {
+  return LLB_TX_ERR_DEADLINE;
+}
+
 // Atomically commits an arbitrary multi-file workspace + witness_232b.bin + manifest.json
-// through real LlbWorldStm + LlbOmegaTx 6-seal 2PC publication!
-int llb_c7_omega_tx_commit_files(LlbOmegaCoordinator* c,
-                                 const uint8_t problem_cid32[32],
-                                 uint32_t worker,
-                                 uint32_t lane,
-                                 uint64_t premise_mask,
-                                 const int32_t* tok_ids,
-                                 uint32_t n_toks,
-                                 int32_t terminal_next_token,
-                                 uint64_t rng_counter,
-                                 uint32_t n_files,
-                                 const char* const* file_paths,
-                                 const uint8_t* const* file_datas,
-                                 const size_t* file_lens,
-                                 const uint8_t wire232[232],
-                                 uint64_t expected_request_id,
-                                 uint64_t* out_next_epoch,
-                                 uint8_t out_world_cid32[32],
-                                 uint8_t out_commit_cid32[32],
-                                 uint64_t* out_durable_bytes) {
+// through real LlbWorldStm + LlbOmegaTx 6-seal 2PC publication with optional monotonic deadline!
+int llb_c7_omega_tx_commit_files_ex(LlbOmegaCoordinator* c,
+                                    const uint8_t problem_cid32[32],
+                                    uint32_t worker,
+                                    uint32_t lane,
+                                    uint64_t premise_mask,
+                                    const int32_t* tok_ids,
+                                    uint32_t n_toks,
+                                    int32_t terminal_next_token,
+                                    uint64_t rng_counter,
+                                    uint32_t n_files,
+                                    const char* const* file_paths,
+                                    const uint8_t* const* file_datas,
+                                    const size_t* file_lens,
+                                    const uint8_t wire232[232],
+                                    uint64_t expected_request_id,
+                                    uint64_t deadline_mono_ns,
+                                    uint64_t* out_next_epoch,
+                                    uint8_t out_world_cid32[32],
+                                    uint8_t out_commit_cid32[32],
+                                    uint64_t* out_durable_bytes,
+                                    uint64_t* out_publish_mono_ns,
+                                    uint64_t* out_dir_fsync_mono_ns,
+                                    uint32_t* out_committed_after_deadline) {
   if (!c || !problem_cid32 || !tok_ids || n_toks == 0u ||
       n_files == 0u || !file_paths || !file_datas || !file_lens || !wire232) {
     return LLB_TX_ERR_ARG;
@@ -297,7 +305,10 @@ int llb_c7_omega_tx_commit_files(LlbOmegaCoordinator* c,
   }
 
   LlbOmegaReceipt receipt;
-  rc = llb_omega_tx_publish(c, h, &receipt);
+  rc = llb_omega_tx_publish_with_deadline(c, h, deadline_mono_ns, &receipt);
+  if (out_publish_mono_ns)          *out_publish_mono_ns          = receipt.publish_mono_ns;
+  if (out_dir_fsync_mono_ns)        *out_dir_fsync_mono_ns        = receipt.dir_fsync_mono_ns;
+  if (out_committed_after_deadline) *out_committed_after_deadline = receipt.committed_after_deadline;
   if (rc != LLB_TX_OK) return rc;
 
   if (out_next_epoch)    *out_next_epoch    = receipt.authority.world_epoch;
@@ -305,4 +316,30 @@ int llb_c7_omega_tx_commit_files(LlbOmegaCoordinator* c,
   if (out_commit_cid32)  memcpy(out_commit_cid32, receipt.authority.commit_cid.bytes, 32u);
   if (out_durable_bytes) *out_durable_bytes = receipt.durable_recovery_bytes;
   return LLB_TX_OK;
+}
+
+int llb_c7_omega_tx_commit_files(LlbOmegaCoordinator* c,
+                                 const uint8_t problem_cid32[32],
+                                 uint32_t worker,
+                                 uint32_t lane,
+                                 uint64_t premise_mask,
+                                 const int32_t* tok_ids,
+                                 uint32_t n_toks,
+                                 int32_t terminal_next_token,
+                                 uint64_t rng_counter,
+                                 uint32_t n_files,
+                                 const char* const* file_paths,
+                                 const uint8_t* const* file_datas,
+                                 const size_t* file_lens,
+                                 const uint8_t wire232[232],
+                                 uint64_t expected_request_id,
+                                 uint64_t* out_next_epoch,
+                                 uint8_t out_world_cid32[32],
+                                 uint8_t out_commit_cid32[32],
+                                 uint64_t* out_durable_bytes) {
+  return llb_c7_omega_tx_commit_files_ex(
+      c, problem_cid32, worker, lane, premise_mask, tok_ids, n_toks,
+      terminal_next_token, rng_counter, n_files, file_paths, file_datas, file_lens,
+      wire232, expected_request_id, 0ULL, out_next_epoch, out_world_cid32,
+      out_commit_cid32, out_durable_bytes, NULL, NULL, NULL);
 }

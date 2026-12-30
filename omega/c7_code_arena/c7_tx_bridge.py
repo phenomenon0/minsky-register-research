@@ -20,24 +20,29 @@ def _default_host_dir() -> Path:
     env = os.environ.get("LLB_UNIFIED_HOST_DIR")
     if env:
         return Path(env)
-    # Prefer V2.1 unbounded-horizon headers (16k branch / 64k history LlbOmegaTx) when present!
+    # Prefer V2.2 deadline-aware headers when present (unified first, then v22 worktree)
     unified = Path("/home/omen/worktrees/eureka-minsky-omega/host")
-    v21 = Path("/home/omen/worktrees/eureka-minsky-omega-v21/host")
+    v22 = Path("/home/omen/worktrees/eureka-minsky-omega-v22/host")
     u_tx = unified / "llb_omega_tx.h"
-    if u_tx.is_file() and "LLB_OMEGA_TX_DEFAULT_BRANCH_TOKENS" in u_tx.read_text(encoding="utf-8", errors="ignore"):
+    if u_tx.is_file() and "llb_omega_tx_publish_with_deadline" in u_tx.read_text(encoding="utf-8", errors="ignore"):
         return unified
-    if (v21 / "llb_minsky_omega.h").is_file():
-        return v21
+    v22_tx = v22 / "llb_omega_tx.h"
+    if v22_tx.is_file() and "llb_omega_tx_publish_with_deadline" in v22_tx.read_text(encoding="utf-8", errors="ignore"):
+        return v22
     return unified
 
 
 UNIFIED_HOST_DIR = _default_host_dir()
-BUILD_DIR = Path("/tmp/minsky-omega-build/c7-code-arena")
+BUILD_DIR = Path(os.environ.get("LLB_C7_BUILD_DIR", "/var/tmp/minsky-omega-build/c7-code-arena"))
 _LIB_CACHE: Dict[Path, ctypes.CDLL] = {}
 
 
 class C7EvidenceCapacityError(RuntimeError):
     """Raised when C11 LlbEvidenceStore hits bounded 256-atom capacity."""
+
+
+class C7TxDeadlineExpired(RuntimeError):
+    """Raised when C11 LlbOmegaTx rejects publication before link() due to monotonic deadline."""
 
 
 def _sources_digest() -> str:
@@ -135,6 +140,18 @@ def load_c7_tx_lib() -> ctypes.CDLL:
     lib.llb_c7_omega_coord_history_cap.restype = ctypes.c_uint32
     lib.llb_c7_omega_tx_max_tokens.argtypes = []
     lib.llb_c7_omega_tx_max_tokens.restype = ctypes.c_uint32
+    lib.llb_c7_omega_tx_err_deadline.argtypes = []
+    lib.llb_c7_omega_tx_err_deadline.restype = ctypes.c_int
+
+    lib.llb_c7_omega_tx_commit_files_ex.argtypes = [
+        ctypes.c_void_p, ctypes.c_char_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint64,
+        ctypes.POINTER(ctypes.c_int32), ctypes.c_uint32, ctypes.c_int32, ctypes.c_uint64,
+        ctypes.c_uint32, ctypes.POINTER(ctypes.c_char_p), ctypes.POINTER(ctypes.c_char_p),
+        ctypes.POINTER(ctypes.c_size_t), ctypes.c_char_p, ctypes.c_uint64, ctypes.c_uint64,
+        ctypes.POINTER(ctypes.c_uint64), ctypes.c_char_p, ctypes.c_char_p, ctypes.POINTER(ctypes.c_uint64),
+        ctypes.POINTER(ctypes.c_uint64), ctypes.POINTER(ctypes.c_uint64), ctypes.POINTER(ctypes.c_uint32),
+    ]
+    lib.llb_c7_omega_tx_commit_files_ex.restype = ctypes.c_int
 
     lib.llb_c7_omega_tx_commit_files.argtypes = [
         ctypes.c_void_p, ctypes.c_char_p, ctypes.c_uint32, ctypes.c_uint32, ctypes.c_uint64,
@@ -289,7 +306,7 @@ class C7OmegaTxCoordinator:
             return 0
         return int(self._lib.llb_c7_omega_coord_kv_len(self._ptr))
 
-    def commit_files(
+    def commit_files_with_deadline(
         self,
         *,
         problem_cid: bytes,
@@ -302,7 +319,8 @@ class C7OmegaTxCoordinator:
         manifest_json: str,
         wire232: bytes,
         expected_request_id: int,
-    ) -> Tuple[int, bytes, bytes, int]:
+        deadline_mono_ns: int = 0,
+    ) -> Tuple[int, bytes, bytes, int, int, int, bool]:
         if not self._ptr:
             raise RuntimeError("C7OmegaTxCoordinator is closed")
         n_toks = len(tok_ids)
@@ -323,7 +341,10 @@ class C7OmegaTxCoordinator:
         out_w = ctypes.create_string_buffer(32)
         out_c = ctypes.create_string_buffer(32)
         out_db = ctypes.c_uint64(0)
-        rc = self._lib.llb_c7_omega_tx_commit_files(
+        out_pub_ns = ctypes.c_uint64(0)
+        out_fsync_ns = ctypes.c_uint64(0)
+        out_late = ctypes.c_uint32(0)
+        rc = self._lib.llb_c7_omega_tx_commit_files_ex(
             self._ptr,
             problem_cid,
             ctypes.c_uint32(worker),
@@ -339,17 +360,48 @@ class C7OmegaTxCoordinator:
             arr_lens,
             bytes(wire232),
             ctypes.c_uint64(expected_request_id),
+            ctypes.c_uint64(max(0, int(deadline_mono_ns))),
             ctypes.byref(out_ep),
             out_w,
             out_c,
             ctypes.byref(out_db),
+            ctypes.byref(out_pub_ns),
+            ctypes.byref(out_fsync_ns),
+            ctypes.byref(out_late),
         )
+        if rc == int(self._lib.llb_c7_omega_tx_err_deadline()):
+            raise C7TxDeadlineExpired("LlbOmegaTx rejected publication before link() due to monotonic deadline")
         if rc != 0:
-            raise RuntimeError(f"llb_c7_omega_tx_commit_files failed fail-closed (rc={rc})")
+            raise RuntimeError(f"llb_c7_omega_tx_commit_files_ex failed fail-closed (rc={rc})")
         self.world_epoch = int(out_ep.value)
         self.world_cid = out_w.raw
         self.commit_cid = out_c.raw
-        return self.world_epoch, self.world_cid, self.commit_cid, int(out_db.value)
+        return (
+            self.world_epoch, self.world_cid, self.commit_cid, int(out_db.value),
+            int(out_pub_ns.value), int(out_fsync_ns.value), bool(out_late.value),
+        )
+
+    def commit_files(
+        self,
+        *,
+        problem_cid: bytes,
+        worker: int,
+        lane: int,
+        tok_ids: Sequence[int],
+        terminal_next_token: int,
+        rng_counter: int,
+        files: Mapping[str, str],
+        manifest_json: str,
+        wire232: bytes,
+        expected_request_id: int,
+    ) -> Tuple[int, bytes, bytes, int]:
+        ep, wcid, ccid, dbytes, _, _, _ = self.commit_files_with_deadline(
+            problem_cid=problem_cid, worker=worker, lane=lane, tok_ids=tok_ids,
+            terminal_next_token=terminal_next_token, rng_counter=rng_counter,
+            files=files, manifest_json=manifest_json, wire232=wire232,
+            expected_request_id=expected_request_id, deadline_mono_ns=0,
+        )
+        return ep, wcid, ccid, dbytes
 
     def close(self) -> None:
         if getattr(self, "_ptr", None):

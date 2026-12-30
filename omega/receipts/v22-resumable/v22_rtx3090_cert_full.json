@@ -1,0 +1,128 @@
+{
+  "ok": true,
+  "session_bin": "/var/tmp/minsky-omega-build/v22-resumable/session_v22_unified",
+  "session_bin_sha256": "d72b786d4351b293b6b53081dd06e6471f173ec3494fceb61007b90eeafbdefc",
+  "unbounded_swa_max_lanes": 4,
+  "split_parity_B4_D1040": {
+    "B": 4,
+    "D": 1040,
+    "chunk": 512,
+    "winner": 0,
+    "root_pos": 63,
+    "split_calls": 3,
+    "steps_executed": 1040,
+    "physical_decode_rows": 4160,
+    "graph_resets_before": 0,
+    "graph_resets_after": 0,
+    "promoted_copied_bytes": 209715200,
+    "lane_ids_exact": true,
+    "continuation_32_exact": true
+  },
+  "split_parity_B2_D1040": {
+    "B": 2,
+    "D": 1040,
+    "chunk": 512,
+    "winner": 1,
+    "root_pos": 63,
+    "split_calls": 3,
+    "steps_executed": 1040,
+    "physical_decode_rows": 2080,
+    "graph_resets_before": 0,
+    "graph_resets_after": 0,
+    "promoted_copied_bytes": 220364800,
+    "lane_ids_exact": true,
+    "continuation_32_exact": true
+  },
+  "split_parity_B1_D1040": {
+    "B": 1,
+    "D": 1040,
+    "chunk": 512,
+    "winner": 0,
+    "root_pos": 63,
+    "split_calls": 3,
+    "steps_executed": 1040,
+    "physical_decode_rows": 1040,
+    "graph_resets_before": 0,
+    "graph_resets_after": 0,
+    "promoted_copied_bytes": 209715200,
+    "lane_ids_exact": true,
+    "continuation_32_exact": true
+  },
+  "yield_controls": {
+    "incomplete_promote_rejected": true,
+    "wrong_expected_step_rejected": true,
+    "yielded_abort_0b_32exact": true,
+    "early_promote_while_yielded_32exact": true,
+    "early_promote_lane": 0,
+    "early_promote_acc_len": 20,
+    "early_promote_cut_step": 21,
+    "early_promote_max_sibling": 29
+  },
+  "transactional_early_promote": {
+    "transactional_early_promote_verified": true,
+    "transactional_early_promote_32exact": true,
+    "missing_tx_rejected": true,
+    "lane": 0,
+    "accepted_length": 20,
+    "epoch": 2,
+    "commit_cid": "02a81868dab5ffdf4872d9ecca3bd105adc1839bbd1e55f5609dc56e078ade23",
+    "publish_mono_ns": 574572496131584,
+    "dir_fsync_mono_ns": 574572497478546,
+    "continuation_len": 32,
+    "graph_resets": 0
+  },
+  "loop_retire_live": {
+    "loop_retired_mask": 3,
+    "finishes": [
+      "loop_marker",
+      "loop_marker"
+    ],
+    "accepted_lengths": [
+      24,
+      24
+    ],
+    "steps_executed": 24
+  },
+  "calibration_non_arena": {
+    "B1": {
+      "B": 1,
+      "root_pos": 1583,
+      "steps": 512,
+      "rates_tok_s": [
+        96.92,
+        96.65,
+        96.86
+      ],
+      "median_tok_s": 96.86,
+      "median_512step_sec": 5.286,
+      "sec_per_1024_rows": 10.572
+    },
+    "B2": {
+      "B": 2,
+      "root_pos": 1583,
+      "steps": 512,
+      "rates_tok_s": [
+        132.69,
+        139.07,
+        133.14
+      ],
+      "median_tok_s": 133.14,
+      "median_512step_sec": 7.691,
+      "sec_per_1024_rows": 7.691
+    },
+    "B4": {
+      "B": 4,
+      "root_pos": 1583,
+      "steps": 512,
+      "rates_tok_s": [
+        187.06,
+        191.37,
+        187.48
+      ],
+      "median_tok_s": 187.48,
+      "median_512step_sec": 10.924,
+      "sec_per_1024_rows": 5.462
+    }
+  },
+  "final_graph_resets": 0
+}
