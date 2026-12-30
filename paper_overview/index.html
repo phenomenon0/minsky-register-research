@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omen–Minsky: A Call Stack and Control Plane for Large Language Model Inference</title>
+<meta name="description" content="Omen–Minsky gives LLM inference engines a rewindable GPU call stack, exact CPU registers, and compressed virtual memory without retraining model weights.">
+<link rel="alternate" type="text/markdown" href="omen_minsky_explainer.md" title="Markdown version">
+<style>
+  /* =========================================================================
+     Pure Journal Paper Typography & Calm Monochrome-First Palette
+     Warm Paper Light default + Obsidian Dark toggle; zero widget theatrics
+     ========================================================================= */
+  :root, html[data-theme="light"] {
+    --paper: #fbfaf6;
+    --ink: #1b1a17;
+    --ink-2: #46443e;
+    --muted: #66625a;
+    --rule: #1b1a17;
+    --hair: #dfdacf;
+    --grid: #eae7dd;
+    --axis: #bab6a8;
+    --link: #7a2e1d;
+    --code-bg: #f1efe7;
+    --fill-1: rgba(27, 26, 23, 0.045);
+    --fill-2: rgba(27, 26, 23, 0.11);
+    --accent: #b84418;
+    --accent-soft: rgba(184, 68, 24, 0.10);
+    --ok: #1f6e49;
+    --err: #ad3434;
+    --serif: "Iowan Old Style", "Charter", "Bitstream Charter", Georgia, "Times New Roman", "Liberation Serif", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --measure: 720px;
+    --wide: 880px;
+    color-scheme: light;
+  }
+
+  html[data-theme="dark"] {
+    --paper: #121211;
+    --ink: #ecebe6;
+    --ink-2: #c6c3ba;
+    --muted: #939087;
+    --rule: #ecebe6;
+    --hair: #2f2e2b;
+    --grid: #252522;
+    --axis: #43423c;
+    --link: #e39b82;
+    --code-bg: #1d1d1a;
+    --fill-1: rgba(236, 235, 230, 0.055);
+    --fill-2: rgba(236, 235, 230, 0.13);
+    --accent: #e07b47;
+    --accent-soft: rgba(224, 123, 71, 0.14);
+    --ok: #56bf81;
+    --err: #d16868;
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--paper);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 18.5px/1.66 var(--serif);
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.16em;
+  }
+  code {
+    font-family: var(--mono);
+    font-size: 0.8em;
+    font-variant-numeric: lining-nums tabular-nums;
+    overflow-wrap: anywhere;
+    padding: 0.04em 0.24em;
+    border-radius: 3px;
+    background: var(--code-bg);
+  }
+  strong { font-weight: 650; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; font: inherit; color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+  /* Single-column paper rhythm */
+  article.journal-paper {
+    display: block;
+    max-width: calc(var(--wide) + 36px);
+    margin: 0 auto;
+    padding: 28px 18px 96px;
+  }
+  article.journal-paper > header > *,
+  article.journal-paper > nav,
+  article.journal-paper section > *,
+  article.journal-paper > footer > * {
+    max-width: var(--measure);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  article.journal-paper section > figure,
+  article.journal-paper section > .wide {
+    max-width: var(--wide);
+  }
+
+  /* Front matter */
+  .jp-venue {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    font: 500 12px/1.4 var(--sans);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--hair);
+    padding-bottom: 10px;
+    margin-bottom: 28px;
+  }
+  .jp-venue-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    text-transform: none;
+    letter-spacing: 0.01em;
+  }
+  .jp-venue-right a { color: var(--ink-2); text-decoration: none; }
+  .jp-venue-right a:hover { color: var(--link); text-decoration: underline; }
+  .theme-btn {
+    font: 500 12px/1.2 var(--sans);
+    color: var(--ink-2);
+    border: 1px solid var(--hair);
+    border-radius: 3px;
+    padding: 5px 10px;
+    min-height: 28px;
+  }
+  .theme-btn:hover { border-color: var(--ink-2); color: var(--ink); }
+
+  h1 {
+    font: 600 clamp(27px, 4.1vw, 38px)/1.16 var(--serif);
+    letter-spacing: -0.012em;
+    margin: 0 auto 14px;
+    text-wrap: balance;
+  }
+  .jp-byline {
+    font-size: 0.95em;
+    color: var(--ink-2);
+    margin: 0 auto 22px;
+  }
+  .jp-byline strong { color: var(--ink); font-weight: 600; }
+
+  dl.jp-meta {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 5px 20px;
+    margin: 0 auto 26px;
+    padding: 13px 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--hair);
+    font: 13.5px/1.5 var(--sans);
+  }
+  dl.jp-meta dt {
+    color: var(--muted);
+    font-size: 11.5px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+  dl.jp-meta dd { margin: 0; min-width: 0; color: var(--ink-2); }
+
+  /* Quiet 3-stat strip */
+  .jp-teaser {
+    margin: -4px auto 28px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid var(--hair);
+    font-family: var(--sans);
+  }
+  .jp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .jp-stats > div { padding: 0 16px; min-width: 0; }
+  .jp-stats > div:first-child { padding-left: 0; }
+  .jp-stats > div + div { border-left: 1px solid var(--hair); }
+  .jp-stats p { margin: 0; }
+  .jp-num {
+    font: 600 1.24em/1.25 var(--serif);
+    color: var(--ink);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  .jp-num span {
+    display: block;
+    font: 400 12.5px/1.4 var(--sans);
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .jp-cap {
+    font-size: 12.5px;
+    line-height: 1.48;
+    color: var(--ink-2);
+    margin-top: 5px;
+  }
+
+  .jp-abstract { margin: 0 auto 30px; padding: 0 18px; }
+  .jp-abstract h2 {
+    display: block;
+    font: 600 12px/1.4 var(--sans);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 0 0 12px;
+    color: var(--ink-2);
+  }
+  .jp-abstract p {
+    font-size: 0.94em;
+    line-height: 1.64;
+    margin: 0 0 0.85em;
+    color: var(--ink);
+  }
+  .jp-abstract p:last-child { margin-bottom: 0; }
+
+  nav.jp-toc {
+    margin-bottom: 40px;
+    padding: 13px 0 11px;
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+    font: 14px/1.58 var(--sans);
+  }
+  .toc-label {
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  nav.jp-toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 240px;
+    column-gap: 32px;
+  }
+  nav.jp-toc li { margin: 3px 0; break-inside: avoid; }
+  nav.jp-toc a { color: var(--ink-2); text-decoration: none; }
+  nav.jp-toc a:hover { color: var(--link); text-decoration: underline; }
+  nav.jp-toc .n {
+    display: inline-block;
+    min-width: 1.8em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Headings & Body Prose */
+  section { margin-top: 3em; }
+  section h2 {
+    font: 600 1.42em/1.25 var(--serif);
+    margin: 0 0 0.78em;
+    letter-spacing: -0.005em;
+  }
+  section h3 {
+    font: 600 1.12em/1.3 var(--serif);
+    margin: 2em 0 0.6em;
+  }
+  .secno {
+    display: inline-block;
+    margin-right: 0.5em;
+    color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: lining-nums;
+  }
+  p { margin: 0 0 1.08em; }
+  ol.prose-list {
+    padding-left: 1.35em;
+    margin: 0.5em auto 1.3em;
+  }
+  ol.prose-list li { margin-bottom: 0.8em; }
+  sup.cite {
+    font: 500 0.72em/1 var(--sans);
+    vertical-align: super;
+    margin-left: 1px;
+  }
+  sup.cite a { color: var(--muted); text-decoration: none; }
+  sup.cite a:hover { color: var(--link); text-decoration: underline; }
+
+  /* Borderless figures sitting directly on the page ground */
+  figure { margin: 2.2em auto 2.6em; }
+  .svg-mount {
+    width: 100%;
+    padding: 14px 0 8px;
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+  }
+  figure svg { display: block; width: 100%; height: auto; max-width: 100%; }
+  figcaption {
+    font: 14px/1.56 var(--sans);
+    color: var(--ink-2);
+    margin-top: 12px;
+    max-width: var(--measure);
+    margin-left: auto;
+    margin-right: auto;
+  }
+  figure.jp-table > figcaption { margin: 0 auto 12px; }
+  .fig-label { font-weight: 650; color: var(--ink); margin-right: 0.35em; }
+
+  /* Clean, Breathable Booktabs Tables (4-5 cols max, one clear fact per cell) */
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.booktabs {
+    border-collapse: collapse;
+    width: 100%;
+    font: 14px/1.5 var(--sans);
+    font-variant-numeric: lining-nums tabular-nums;
+    border-top: 2px solid var(--rule);
+    border-bottom: 2px solid var(--rule);
+  }
+  table.booktabs thead th {
+    font-weight: 600;
+    color: var(--ink);
+    text-align: left;
+    padding: 10px 14px 9px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: bottom;
+  }
+  table.booktabs tbody td {
+    padding: 10px 14px;
+    color: var(--ink-2);
+    border-bottom: 1px solid var(--hair);
+    vertical-align: top;
+  }
+  table.booktabs tbody tr:last-child td { border-bottom: 0; }
+  table.booktabs th.num, table.booktabs td.num { text-align: right; white-space: nowrap; }
+  table.booktabs td.hi { color: var(--ink); font-weight: 600; }
+  table.booktabs td.acc { color: var(--accent); font-weight: 600; }
+  table.booktabs td.ok { color: var(--ok); font-weight: 600; }
+  table.booktabs td.err { color: var(--err); font-weight: 600; }
+
+  /* References */
+  ol.refs {
+    padding-left: 1.5em;
+    font: 15px/1.58 var(--serif);
+    color: var(--ink-2);
+  }
+  ol.refs li { margin-bottom: 0.55em; }
+  ol.refs em { color: var(--ink); }
+
+  footer.jp-foot {
+    margin-top: 3.4em;
+    padding-top: 16px;
+    border-top: 1px solid var(--hair);
+    font: 13px/1.55 var(--sans);
+    color: var(--muted);
+  }
+
+  /* Responsive Breakpoints */
+  @media (max-width: 780px) {
+    .jp-stats { grid-template-columns: 1fr; gap: 14px; }
+    .jp-stats > div { padding: 0; }
+    .jp-stats > div + div { border-left: 0; border-top: 1px solid var(--hair); padding-top: 14px; }
+  }
+
+  @media (max-width: 560px) {
+    body { font-size: 16.5px; }
+    article.journal-paper { padding: 18px 14px 68px; }
+    .jp-abstract { padding: 0; }
+    table.booktabs { font-size: 13px; }
+    table.booktabs thead th, table.booktabs tbody td { padding: 8px 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<article class="journal-paper">
+
+  <!-- =======================================================================
+       HEADER & FRONT MATTER
+       ======================================================================= -->
+  <header>
+    <div class="jp-venue">
+      <span>Omen–Minsky Systems Paper · December 2026</span>
+      <span class="jp-venue-right">
+        <a href="omen_minsky_explainer.md">Markdown</a>
+        <a href="https://github.com/phenomenon0/minsky-register-research">GitHub</a>
+        <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts">Hugging Face</a>
+        <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle light or dark paper theme">Dark</button>
+      </span>
+    </div>
+
+    <h1>Omen–Minsky: A Call Stack and Control Plane for Large Language Model Inference</h1>
+    <p class="jp-byline"><strong>Omen–Minsky Research</strong> · Three-plane runtime architecture and empirical hardware evaluation</p>
+
+    <dl class="jp-meta">
+      <dt>Architecture</dt>
+      <dd>Three-plane separation: rewindable GPU scratch stack, monotonic CPU control plane, read-only weight trunk</dd>
+      <dt>Models tested</dt>
+      <dd>Qwen4-35B-A3B, Qwen3.5-9B, Gemma-4 26B-A4B, and Qwen2.5-Coder-3B (negative-result control)</dd>
+      <dt>Hardware</dt>
+      <dd>NVIDIA RTX 3090 (24 GB), Tesla T4 (16 GB), A100-40GB, and A100-80GB</dd>
+      <dt>Receipts</dt>
+      <dd>Published verbatim on <a href="https://github.com/phenomenon0/minsky-register-research/tree/main/receipts">GitHub</a> and <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts">Hugging Face</a> with <a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/PAPER_SHA256SUMS.txt">SHA-256 manifest</a> (Section 8)</dd>
+    </dl>
+
+    <div class="jp-teaser" aria-label="Headline before and after results">
+      <div class="jp-stats">
+        <div>
+          <p class="jp-num">129.1 s → 63.0 s<span>48-file audit at 128K (53.7 s w/ batch)</span></p>
+          <p class="jp-cap">Late decode holds 130.0 tok/s vs 29.7 flat, cutting active tokens 29.7× on RTX 3090.</p>
+        </div>
+        <div>
+          <p class="jp-num">3 → up to 1,093<span>warm parked sessions on RTX 3090</span></p>
+          <p class="jp-cap">0.225 ms wake via 8-bit slabs; same 15.63 GiB pool fits up to 109 active 4K streams.</p>
+        </div>
+        <div>
+          <p class="jp-num">2.5% → 70.7%<span>GPQA-Diamond 4K cap (frozen weights)</span></p>
+          <p class="jp-cap">Stops fixed-cap thinking truncation on Gemma-4 26B; AIME 2025 rises 33.3% to 53.3%.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="jp-abstract">
+      <h2>Abstract</h2>
+      <p>Every general-purpose computer since 1960 relies on five memory and control primitives: allocation (<code>malloc()</code>), reclamation (<code>free()</code>), a scoped call stack, exact CPU registers, and virtual memory. Modern LLM serving engines implement only allocation. Every tool output, compiler traceback, and abandoned reasoning branch stays resident in GPU memory until a session terminates, slowing decode and capping concurrency on single GPUs.</p>
+      <p>Omen–Minsky separates inference into three physical planes without retraining model weights: a rewindable GPU scratch stack (<code>push</code>, <code>pop</code>, <code>commit</code>), a monotonic CPU control plane (32 signed 64-bit registers and a lossless host-RAM archive), and a read-only weight trunk with swappable adapters. On a 48-file audit reaching 128K tokens on one RTX 3090, popping finished frames cuts wall time from 129.1 s to 63.0 s (53.7 s with batched schema prefill) and holds late-turn speed at 130.0 tok/s instead of 29.7 tok/s. Compressing paused recurrent state to 8-bit slabs expands RTX 3090 capacity from 3 flat 128K sessions to up to 1,093 warm parked sessions (or up to 109 active 4K streams from the same memory pool). Finally, counting token budgets in an exact CPU register stops fixed-cap thinking truncation on frozen Gemma-4 26B weights, raising GPQA-Diamond at a 4K cap from 2.5% to 70.7% (stock recovers with unbounded budgets) and AIME 2025 on Qwen4-35B from 33.3% to 53.3%.</p>
+      <p>We report four clear limits where this design does not win: prompts under 456 tokens lose memory to fixed snapshots, blind automatic rollback causes repeat retry loops in open-ended coding (7/20 down to 5/20 on Terminal-Bench 2.1 before selective gating), sequential repo reading caps out past 50K tokens without a search tool, and multi-generation self-training on a small 3B coder scored 7.8% against 11.7% for clean retries.</p>
+    </div>
+  </header>
+
+  <nav class="jp-toc" aria-label="Contents">
+    <div class="toc-label">Contents</div>
+    <ol>
+      <li><a href="#sec-1"><span class="n">1</span> The append-only memory problem in LLM serving</a></li>
+      <li><a href="#sec-2"><span class="n">2</span> Scoped memory reclamation via a GPU call stack</a></li>
+      <li><a href="#sec-3"><span class="n">3</span> Rewind and residency across modern model designs</a></li>
+      <li><a href="#sec-4"><span class="n">4</span> The rollback wall and deterministic CPU register control</a></li>
+      <li><a href="#sec-5"><span class="n">5</span> Serving-time control versus learned policies and adapters</a></li>
+      <li><a href="#sec-6"><span class="n">6</span> Practical implications and technical merits</a></li>
+      <li><a href="#sec-7"><span class="n">7</span> Limitations and negative results</a></li>
+      <li><a href="#sec-8"><span class="n">8</span> References and verification receipts</a></li>
+    </ol>
+  </nav>
+
+  <!-- =======================================================================
+       SECTION 1 — WHY INFERENCE ENGINES LEAK WORKING MEMORY
+       ======================================================================= -->
+  <section id="sec-1">
+    <h2><span class="secno">1</span> The append-only memory problem in LLM serving</h2>
+
+    <p>In 1960, Edsger Dijkstra showed how recursive procedures could run cleanly on finite hardware by giving every subroutine a private stack frame.<sup class="cite"><a href="#ref-1">[1]</a></sup> When a procedure finishes, the runtime pops its scratch variables and returns only a compact result to its caller. Eight years later, Peter Denning formalized the working-set model and virtual memory,<sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup> separating the small active set of pages executing on fast silicon from the much larger pool of paused processes parked in backing memory.</p>
+
+    <p>Modern LLM serving engines adopted only half of this operating-systems heritage. PagedAttention in vLLM<sup class="cite"><a href="#ref-7">[7]</a></sup> eliminated physical VRAM fragmentation by mapping key-value (KV) caches onto fixed-size blocks, much like a hardware page table. RadixAttention in SGLang<sup class="cite"><a href="#ref-13">[13]</a></sup> organized shared prefixes in a radix tree so independent requests reuse common system prompts and evict idle leaves under an LRU policy. Both systems solved allocator fragmentation and cross-request sharing, yet inside any single running agent trajectory they remain strictly append-only. Once a coding agent reads a 2,500-token error log or explores a dead-end proof, the server holds those KV blocks in active attention until the entire session exits.</p>
+
+    <p>Existing ways to shrink active context fall into two groups, each carrying a hard cost. Token-eviction methods such as StreamingLLM<sup class="cite"><a href="#ref-12">[12]</a></sup> and Heavy-Hitter Oracle (H2O)<sup class="cite"><a href="#ref-8">[8]</a></sup> drop older or low-attention KV entries to keep memory bounded, but eviction is lossy: once an exact variable name, line number, or constraint is dropped, the model cannot recover it verbatim. Prompt-level paging systems such as MemGPT<sup class="cite"><a href="#ref-9">[9]</a></sup> edit text out of the prompt into external storage, yet changing earlier text invalidates prefix KV caches and forces cold re-prefill.</p>
+
+    <figure class="jp-table wide">
+      <figcaption><span class="fig-label">Table 1.</span> Five classical operating-system primitives compared against existing LLM serving engines and Omen–Minsky.</figcaption>
+      <div class="table-scroll">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Primitive</th>
+              <th>Classical OS role</th>
+              <th>Existing LLM engines [7, 8, 9, 12, 13]</th>
+              <th>Omen–Minsky (unmodified weights)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="hi"><code>malloc()</code></td>
+              <td>Claim working memory</td>
+              <td>Paged or contiguous KV allocation</td>
+              <td>Active frame allocation</td>
+            </tr>
+            <tr>
+              <td class="hi"><code>free()</code></td>
+              <td>Reclaim finished scratch</td>
+              <td>Session end, LRU leaf, or lossy eviction</td>
+              <td class="acc">Lossless intra-turn <code>pop</code> (microseconds)</td>
+            </tr>
+            <tr>
+              <td class="hi">Call stack</td>
+              <td>Scoped <code>push</code>, <code>pop</code>, <code>commit</code></td>
+              <td>Cross-request prefix trees only</td>
+              <td class="acc">LIFO GPU scratch stack + Rollback Wall</td>
+            </tr>
+            <tr>
+              <td class="hi">CPU registers</td>
+              <td>Exact integer limits</td>
+              <td>Simple host stop counter</td>
+              <td class="acc">32 monotonic 64-bit registers (<code>DECJZ</code>)</td>
+            </tr>
+            <tr>
+              <td class="hi">Virtual memory</td>
+              <td>Park idle tasks compactly</td>
+              <td>Multi-GiB raw KV swap or cold reload</td>
+              <td class="acc">14.25 MiB 8-bit slabs + Host RAM + NVMe</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <p>The missing primitive is exact, lossless memory reclamation inside a live trajectory, paired with host-side integer control. The next four sections build that system one piece at a time—starting with why append-only KV caches stall long agents and how positional math lets us reclaim finished work in constant time.</p>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 2 — ADDING free(): RECLAIMING FINISHED SUBTASKS
+       ======================================================================= -->
+  <section id="sec-2">
+    <h2><span class="secno">2</span> Scoped memory reclamation via a GPU call stack</h2>
+
+    <p>When an LLM generates one token at a time, speed is set by GPU memory bandwidth rather than compute. For every word it outputs, the GPU streams both the active model weights and the entire accumulated KV cache from VRAM into on-chip registers. At short context lengths, the weights dominate. As an agent audits dozens of files in sequence, reading dead history overtakes the weights and slows generation to a crawl.</p>
+
+    <p>We measured this slowdown directly on one RTX 3090 running Qwen4-35B-A3B across a 48-file code audit scaling from 4K to 128K tokens. On a standard append-only server, active KV grew to 126,775 tokens (3,249.8 MiB). Late-turn decode speed fell by 78%, from 132.7 tok/s at turn 4 down to 29.7 tok/s at turn 48, stretching total runtime to 129.1 s. Nearly every byte read on turn 48 belonged to file dumps the agent had already finished inspecting forty turns earlier.</p>
+
+    <p>Reclaiming finished file dumps without corrupting earlier context relies on Rotary Position Embeddings (RoPE).<sup class="cite"><a href="#ref-6">[6]</a></sup> RoPE rotates each token's key and query vectors strictly by that token's own position index. Because causal attention masks future positions, appending tokens after position <em>p</em> never modifies the stored keys or values at positions 0 through <em>p</em> − 1. On global attention layers, <code>pop</code> copies zero bytes and runs zero math: the runtime moves the sequence cursor back to <em>p</em>, frees the blocks above <em>p</em>, and appends only a short verified summary (<code>commit</code>).</p>
+
+    <figure id="fig-1">
+      <div class="svg-mount">
+        <svg id="fig1Svg" viewBox="0 0 740 280" role="img" aria-label="Late-turn decode throughput across a 48-file audit from 4K to 128K tokens: flat append-only server drops from 132.7 to 29.7 tok/s while the call stack stays steady at 130.0 tok/s and 205.9 tok/s with batched schema prefill, cutting 128K memory from 3,250 MiB to 173.5 MiB"></svg>
+      </div>
+      <figcaption><span class="fig-label">Figure 1.</span> Top: measured late-turn decode speed on one RTX 3090 (Qwen4-35B-A3B, 5-round AB/BA median). Bottom: active GPU KV memory at 128K tokens drops from 3,250 MiB to 173.5 MiB (18.7× less VRAM; 29.75× fewer tokens).</figcaption>
+    </figure>
+
+    <figure class="jp-table">
+      <figcaption><span class="fig-label">Table 2.</span> Head-to-head decode speed and total wall time across the 48-file audit on RTX 3090 (Qwen4-35B-A3B). Adding batched schema prefill (Section 4) further cuts 128K wall time to 53.7 s at 205.9 tok/s.</figcaption>
+      <div class="table-scroll">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Audit horizon</th>
+              <th class="num">Flat server speed</th>
+              <th class="num">Call stack speed</th>
+              <th class="num">Flat wall time</th>
+              <th class="num">Call stack wall time</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="hi">4K (4 turns)</td>
+              <td class="num">132.7 tok/s</td>
+              <td class="num">160.5 tok/s</td>
+              <td class="num">3.0 s</td>
+              <td class="num">2.8 s</td>
+            </tr>
+            <tr>
+              <td class="hi">16K (8 turns)</td>
+              <td class="num">98.4 tok/s</td>
+              <td class="num">137.6 tok/s</td>
+              <td class="num">9.5 s</td>
+              <td class="num">8.4 s</td>
+            </tr>
+            <tr>
+              <td class="hi">32K (16 turns)</td>
+              <td class="num">74.1 tok/s</td>
+              <td class="num">135.9 tok/s</td>
+              <td class="num">21.9 s</td>
+              <td class="num">17.1 s</td>
+            </tr>
+            <tr>
+              <td class="hi">64K (32 turns)</td>
+              <td class="num">49.2 tok/s</td>
+              <td class="num">133.5 tok/s</td>
+              <td class="num">55.8 s</td>
+              <td class="num">34.4 s</td>
+            </tr>
+            <tr>
+              <td class="hi">128K (48 turns)</td>
+              <td class="num err">29.7 tok/s</td>
+              <td class="num acc">130.0 tok/s</td>
+              <td class="num err">129.1 s</td>
+              <td class="num acc">63.0 s</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <p>At 128K tokens, popping each finished file holds active KV at 4,269 tokens (173.7 MiB, a 29.7× reduction in tokens and an 18.7× reduction in total VRAM including Qwen4's fixed ~64 MiB recurrent buffer). Late-turn decode stays steady at 130.0 tok/s (4.4× faster), cutting total runtime in half from 129.1 s to 63.0 s. Pairing the call stack with batched schema prefill (Section 4) lifts late decode further to 205.9 tok/s and lowers total runtime to 53.7 s (4,262 active tokens, 29.75× fewer tokens than flat).</p>
+
+    <p>Popping GPU memory does not erase the original file. Before freeing GPU blocks, the runtime saves the raw frame text in host RAM and hands back an integer handle. On a 12-question exact-symbol recall benchmark where resting KV was folded 47.1× (from 17,364 down to 369 tokens), calling <code>LOAD</code> on the archived handle recovered every requested symbol verbatim (12/12 exact recall, reloading a popped header in 415 ms). That safety carries a real latency trade-off: forcing 12 consecutive cache-miss reloads added +55% wall time compared to keeping all files permanently hot in VRAM.</p>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 3 — VIRTUAL MEMORY ACROSS TWO MODERN MODEL DESIGNS
+       ======================================================================= -->
+  <section id="sec-3">
+    <h2><span class="secno">3</span> Rewind and virtual residency across hybrid and sliding-window models</h2>
+
+    <p>Moving a cursor back works on pure Transformer attention layers, yet newer models from 2025 and 2026 replace most global attention layers with faster bounded-memory layers. Two designs dominate in practice: hybrid recurrent state-space models (such as Qwen3.5 and Qwen4) and sliding-window Mixture-of-Experts models (such as Gemma-4). Neither design can rewind by moving a pointer alone, and each requires an opposite hardware mechanism.</p>
+
+    <h3><span class="secno">3.1</span> Hybrid state-space models: bandwidth-bound 8-bit compression</h3>
+
+    <p>Hybrid models like Qwen3.5-9B interleave global attention with Gated DeltaNet layers.<sup class="cite"><a href="#ref-15">[15]</a></sup> Each DeltaNet layer maintains a fixed-size state matrix and updates it in place on every token. Advancing one token permanently overwrites the prior matrix, so rewinding the cursor cannot restore it; the runtime must save a snapshot at <code>push</code>.</p>
+
+    <p>On Qwen3.5-9B, one uncompressed 32-bit snapshot occupies 51.0 MiB, and copying it round-trip across GDDR6X on an RTX 3090 takes 412 µs. Meanwhile, keeping full 128K contexts flat consumes 4.15 GiB per session, causing a 24 GB RTX 3090 (15.63 GiB free after loading weights) to run out of memory after just 3 sessions—and evicting a session forces roughly 37 seconds of cold re-prefill.</p>
+
+    <p>Because state switching is limited by memory bandwidth rather than GPU arithmetic, compressing inside on-chip registers before writing to VRAM makes switching both smaller and faster. Our symmetric 8-bit (<code>Q8_0</code>) kernel packs each 32-number block into one signed byte plus a shared scale on the fly, shrinking every parked snapshot 3.58× from 51.0 MiB down to 14.25 MiB. Moving 3.58× fewer bytes cuts RTX 3090 round-trip switch time from 412 µs to 225 µs—1.83× faster than raw uncompressed <code>cudaMemcpy</code> (4,446 switches per second)—while preserving 16/16 greedy replay parity. We tested 4-bit compression (<code>Q4_0</code>) and rejected it: DeltaNet state matrices carry 27.25× peak-to-average outliers, causing 4-bit rounding to alter next-token logits and break exact replay.</p>
+
+    <p>Following Denning's working-set distinction,<sup class="cite"><a href="#ref-3">[3]</a></sup> warm parked sessions and simultaneous active decoders share the same free VRAM pool rather than adding together. On an RTX 3090 with 15.63 GiB free, the pool holds up to 1,093 warm parked sessions (14.25 MiB each, waking in 0.225 ms) or up to 109 active 4K decoders, trading roughly 10 parked sessions for every active 4K slot kept running (for example, 10 active streams alongside ~990 warm parked sessions). Beyond GPU memory, the same 14.25 MiB format parks 8,048 warm sessions in 112 GiB of host RAM (2.64 ms PCIe wake) and 73,584 sessions per terabyte of NVMe. Below 456 tokens, a 14.25 MiB snapshot takes more memory than flat KV, so short prompts stay flat.</p>
+
+    <figure class="jp-table wide">
+      <figcaption><span class="fig-label">Table 3.</span> Single-GPU concurrency measured via live CUDA allocations on Qwen3.5-9B. Parked sessions and active 4K streams share the same free VRAM pool.</figcaption>
+      <div class="table-scroll">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>GPU (free VRAM)</th>
+              <th class="num">Flat 128K max</th>
+              <th class="num">Warm parked ceiling</th>
+              <th class="num">Active 4K ceiling</th>
+              <th class="num">Wake time (<code>Q8_0</code>)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="hi">Tesla T4 16 GB (8.4 GiB)</td>
+              <td class="num err">2 sessions</td>
+              <td class="num acc">584 sessions</td>
+              <td class="num">58 streams</td>
+              <td class="num">0.733 ms</td>
+            </tr>
+            <tr>
+              <td class="hi">RTX 3090 24 GB (15.6 GiB)</td>
+              <td class="num err">3 sessions</td>
+              <td class="num acc">1,093 sessions</td>
+              <td class="num">109 streams</td>
+              <td class="num">0.225 ms</td>
+            </tr>
+            <tr>
+              <td class="hi">A100 40 GB (32.7 GiB)</td>
+              <td class="num err">8 sessions</td>
+              <td class="num acc">2,334 sessions</td>
+              <td class="num">233 streams</td>
+              <td class="num">0.206 ms</td>
+            </tr>
+            <tr>
+              <td class="hi">A100 80 GB (~73 GiB)</td>
+              <td class="num err">18 sessions</td>
+              <td class="num acc">4,096+ sessions</td>
+              <td class="num">400+ streams</td>
+              <td class="num">0.200 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <h3><span class="secno">3.2</span> Sliding-window MoE models: ring doubling and global key deletion</h3>
+
+    <p>Gemma-4 26B-A4B has no recurrent matrices, so it needs no <code>Q8_0</code> snapshots. Instead, 25 of its 30 layers use sliding-window attention with a 1,024-token circular ring buffer. If an engine allocates a tight 1,024-slot ring, two bugs occur immediately. First, during chunked prefill of 512 tokens at a time, writing new entries modulo 1,024 overwrites earlier entries that queries inside the same chunk still attend to—our index check counted 130,816 corrupted key-query pairs. Second, running any subtask after <code>push</code> immediately overwrites the caller's sliding window.</p>
+
+    <p>Doubling the ring to 2,048 slots costs 200 MiB of VRAM and fixes both bugs at once. Chunked prefill collisions drop to zero, and the spare 1,024 slots act as an instant undo runway: popping any subtask within 1,024 tokens copies zero bytes and completes in 3.07 µs on GPU (5.70 µs p95 host wall). For deeper subtasks past 1,024 tokens, the runtime snapshots the 1,023-slot window at <code>push</code> and restores it on <code>pop</code>: on full BF16 weights on an A100, pushing at token 1,500, injecting 1,200 garbage tokens, and popping back produced zero KV error, 16/16 autoregressive match, and 0/18,960 MoE router flips.</p>
+
+    <p>On Gemma-4's remaining 5 global-attention layers, keys and values share the same projection and every key normalization vector (<code>k_norm</code>) in the shipping checkpoint is a single constant scalar across all 512 channels (<code>std = 0.0</code>, max FP64 score error 3.91 × 10<sup>−14</sup>). Because multiplying by a constant commutes with RoPE rotation, the kernel folds that scalar into the query, stores only the unrotated Global V cache, and rotates on the fly—deleting the entire Global K cache and cutting global KV memory in half (saving 1,280 MiB at 128K context). To prove no hidden kernel path still reads Global K, we filled the freed buffer with FP16 quiet NaN values (<code>0x7e00</code>) and decoded across 2,400 positions: zero NaNs appeared.</p>
+
+    <figure id="fig-2">
+      <div class="svg-mount">
+        <svg id="fig2Svg" viewBox="0 0 740 210" role="img" aria-label="Two silicon mechanisms side by side: left shows 51.0 MiB raw FP32 snapshot taking 412 microseconds versus 14.25 MiB Q8_0 taking 225 microseconds on Qwen3.5; right shows Gemma-4 tight 1,024 ring clobbering 130,816 pairs versus doubled 2,048 ring with a 3.07 microsecond undo runway and deleted Global K cache"></svg>
+      </div>
+      <figcaption><span class="fig-label">Figure 2.</span> Opposite hardware fixes for the two modern model designs. Left: on recurrent models (Qwen3.5), compressing snapshots to 8-bit shrinks transfers 3.58× and cuts switch time 1.83×. Right: on sliding-window models (Gemma-4), doubling the ring fixes 130,816 prefill overwrites and creates a 3.07 µs zero-copy undo runway, while folding constant <code>k_norm</code> deletes 1,280 MiB of Global K memory (verified with <code>0x7e00</code> FP16 quiet NaN poison).</figcaption>
+    </figure>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 4 — ADDING CPU REGISTERS AND THE ROLLBACK WALL
+       ======================================================================= -->
+  <section id="sec-4">
+    <h2><span class="secno">4</span> The rollback wall and deterministic CPU register control</h2>
+
+    <p>Once GPU <code>pop</code> runs in microseconds, one critical design rule becomes clear: <code>pop</code> must never rewind everything. Two failure modes appear immediately if it does. First, if an agent pushes a frame, reads a long crash traceback, patches a source file on disk, and pops the traceback, disk edits must survive <code>pop</code>. Second, if token budgets or retry limits lived inside GPU context, popping a failed attempt would reset the counter and create an infinite retry loop.</p>
+
+    <p>Omen–Minsky prevents both bugs with a hard boundary—the <strong>Rollback Wall</strong>—separating rewindable GPU scratch memory (Plane 1) from a <strong>Monotonic CPU Control Plane</strong> (Plane 2) modeled on Marvin Minsky's counter machine.<sup class="cite"><a href="#ref-2">[2]</a></sup> Plane 2 holds 32 signed 64-bit integer registers (<code>R[0]</code> through <code>R[31]</code>), a decrement-and-branch instruction (<code>DECJZ</code>), workspace disk state, and the host-RAM text archive. A GPU <code>pop</code> reclaims VRAM above the wall while never undoing anything below it.</p>
+
+    <figure id="fig-3">
+      <div class="svg-mount">
+        <svg id="fig3Svg" viewBox="0 0 740 270" role="img" aria-label="Three-plane Omen-Minsky architecture separated by the Rollback Wall: Plane 1 GPU rewindable scratch stack on top, solid Rollback Wall divider in the middle, Plane 2 monotonic CPU registers, workspace disk, and lossless archive below, and Plane 3 read-only weight trunk with swappable adapters at the bottom"></svg>
+      </div>
+      <figcaption><span class="fig-label">Figure 3.</span> The three-plane architecture assembled. Rewinding Plane 1 clears GPU working memory in microseconds while the Rollback Wall protects Plane 2 counters, disk edits, and archived files, and Plane 3 keeps base weights strictly read-only.</figcaption>
+    </figure>
+
+    <p>Exact integer counters outside neural weights also stop fixed-budget truncation in reasoning models. Floating-point weights cannot count remaining tokens against a hard limit. Under a 2K or 4K token cap, reasoning models frequently derive the exact right answer inside their thought block, keep verifying arithmetic, hit the limit mid-sentence, and score zero. Prior work explored parts of this control problem: <code>s1</code> introduced test-time budget forcing by injecting stop or wait tokens,<sup class="cite"><a href="#ref-16">[16]</a></sup> while Outlines<sup class="cite"><a href="#ref-11">[11]</a></sup> and XGrammar<sup class="cite"><a href="#ref-14">[14]</a></sup> sped up constrained output with finite-state grammars. Plane 2 unifies exact countdown budgets (<code>DECJZ R[0], wrapup</code>), batched schema prefill (skipping 30% to 47% of serial decode steps and lifting structured JSON speed +30.1% from 161.8 to 210.1 tok/s), and rollback-safe retry limits without changing a single model weight.</p>
+
+    <figure class="jp-table wide">
+      <figcaption><span class="fig-label">Table 4.</span> Exact CPU countdown control (<code>DECJZ</code>) on unmodified weights across GPQA-Diamond and AIME 2025. On GPQA-Diamond, stock Gemma-4 recovers naturally if given unbounded tokens; the register strictly prevents fixed-cap thinking truncation.</figcaption>
+      <div class="table-scroll">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Benchmark and token cap</th>
+              <th class="num">Stock model</th>
+              <th class="num">With CPU counter</th>
+              <th>Why the score moved</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="hi">GPQA-Diamond, 2K cap (Gemma-4 26B, n=198)</td>
+              <td class="num err">0.5%</td>
+              <td class="num acc">66.7%</td>
+              <td>Closes thought block cleanly before 2K cutoff</td>
+            </tr>
+            <tr>
+              <td class="hi">GPQA-Diamond, 4K cap (Gemma-4 26B, n=198)</td>
+              <td class="num err">2.5%</td>
+              <td class="num ok">70.7%</td>
+              <td>Same weights; stock recovers if uncapped</td>
+            </tr>
+            <tr>
+              <td class="hi">AIME 2025, 2K/branch (Qwen4-35B, n=30)</td>
+              <td class="num err">33.3%</td>
+              <td class="num ok">53.3%</td>
+              <td>Cuts truncation 60% to 0%; beats flat 3-try (50.0%)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+
+    <p>One real trace from AIME 2025 (problem 26, gold answer 104) illustrates this directly. Inside its thought block, Qwen4-35B derived <code>area(BKLC) = 104√3</code>, wrote <code>So n = 104</code>, and then kept checking triangle coordinates numerically. Both single-shot stock and flat 3-attempt hit the 2,048-token cap mid-fraction and scored zero (flat 3-attempt burned 6,438 KV tokens and 35.3 s). With Plane 2 counting down, <code>R[0]</code> hit zero at token 2,020, <code>DECJZ</code> closed <code>&lt;/think&gt;</code>, and nine tokens later the exact same weights emitted <code>Final Answer: \boxed{104}</code> using 2,258 peak KV tokens.</p>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 5 — WHAT WORKS WITH ZERO TRAINING — AND WHEN TRAINING HELPS
+       ======================================================================= -->
+  <section id="sec-5">
+    <h2><span class="secno">5</span> Serving-time control versus learned policies and read-only adapters</h2>
+
+    <p>Everything in Sections 2 through 4 runs on unmodified off-the-shelf weights. Serving-time control works cleanly whenever the runtime knows where a subtask starts and ends: finishing a file read, approaching a token cap, or parking an idle session. It reaches a clear boundary when the runtime guesses blindly inside open-ended debugging.</p>
+
+    <p>We measured that boundary on Terminal-Bench 2.1 (20 Docker coding tasks, 140 total runs). Stock Gemma-4 26B solved 6/20 tasks, and adding <code>DECJZ</code> plus <code>K=V</code> folding solved 7/20. Automatically popping GPU memory whenever a shell command failed dropped accuracy from 7/20 down to 5/20: erasing failed drafts erased the model's memory of what it had already tried, causing up to 10× identical repeat attempts. Switching to selective rollback—popping only oversized noisy logs while keeping short failure clues—restored 7/20 while trimming active KV.</p>
+
+    <p>To evaluate where training improves over serving-time rules, we ran two controlled studies. First, training Qwen3.5-9B with reinforcement learning (GRPO) to emit its own <code>push</code>, <code>pop</code>, and <code>commit</code> commands let it solve 66.7% of buried-needle questions across a 50K-token codebase while keeping GPU memory under 4K tokens (3,405 peak tokens). A standard fine-tuned baseline scored 0% on the same test even with a 128K window.</p>
+
+    <p>Second, we added Plane 3—a <strong>Read-Only Weight Trunk with Swappable Task Adapters</strong>—inspired by Marvin Minsky's K-line theory of memory,<sup class="cite"><a href="#ref-5">[5]</a></sup> where activating a specialist does not overwrite shared long-term memory. On Gemma-4 26B (RTX 3090), rank-32 LoRA adapters load from host RAM in 5.8 ms (33.5 ms from NVMe), run batch-8 at 93.2% of base speed, and detach back to exact zero-difference identity. On Qwen3.5-9B, routing each frame with a zero-training probe on hidden layer <code>block_28</code> (99.3% accuracy across 586 held-out items) beat static TIES weight merging<sup class="cite"><a href="#ref-10">[10]</a></sup> on both STEM (86.7% vs 75.0%) and Blind-48 CLI, terminal, and Python execution (71.4% vs 62.5%). On LiveCodeBench, routing to the untouched base model with 4-attempt stack retry (82.5%) beat every fine-tuned coding adapter (47.5% to 67.5%), showing why keeping base weights read-only protects general reasoning whenever specialist adapters overfit.</p>
+
+    <figure class="jp-table wide">
+      <figcaption><span class="fig-label">Table 5.</span> Summary of serving-only control, trained stack folding, and Plane 3 read-only adapter routing across five evaluations.</figcaption>
+      <div class="table-scroll">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Test setting</th>
+              <th class="num">Baseline</th>
+              <th class="num">Omen–Minsky</th>
+              <th>Plain takeaway</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="hi">Terminal-Bench 2.1 (Gemma-4 26B, n=20)</td>
+              <td class="num">6/20 stock (5/20 blind)</td>
+              <td class="num ok">7/20 selective</td>
+              <td>Never blindly pop error clues</td>
+            </tr>
+            <tr>
+              <td class="hi">50K codebase in 4K KV cap (Qwen3.5-9B)</td>
+              <td class="num err">0.0% flat SFT (128K)</td>
+              <td class="num ok">66.7% (3,405 KV)</td>
+              <td>Learned folding fits 50K in 4K</td>
+            </tr>
+            <tr>
+              <td class="hi">MMLU-STEM routing (Qwen3.5-9B)</td>
+              <td class="num err">75.0% TIES merge</td>
+              <td class="num ok">86.7% isolated</td>
+              <td>Per-frame swap avoids merge interference</td>
+            </tr>
+            <tr>
+              <td class="hi">Blind-48 execution (Qwen3.5-9B)</td>
+              <td class="num err">62.5% TIES merge</td>
+              <td class="num ok">71.4% isolated</td>
+              <td>Same 99.3% zero-training router</td>
+            </tr>
+            <tr>
+              <td class="hi">LiveCodeBench coding (Qwen3.5-9B)</td>
+              <td class="num">47.5%–67.5% LoRAs</td>
+              <td class="num acc">82.5% base + retry</td>
+              <td>Immutable base beats overfit adapters</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 6 — PRACTICAL IMPLICATIONS AND TECHNICAL MERITS
+       ======================================================================= -->
+  <section id="sec-6">
+    <h2><span class="secno">6</span> Practical implications and technical merits</h2>
+
+    <p>Each primitive introduced in Sections 2 through 5 changes what a single GPU can run in production. Rather than treating these mechanisms as isolated micro-optimizations, Table 6 maps each technical property to the system capability it makes practical.</p>
+
+    <h3><span class="secno">6.1</span> Long-horizon coding and auditing agents without speed collapse</h3>
+    <p>On append-only servers, multi-file agents face an unpleasant choice: pay linearly worsening decode latency as context fills, or periodically wipe the session and lose exact details from earlier files. Scoped <code>push</code>, <code>pop</code>, and <code>commit</code> separates working-memory size from total episode length, holding late-turn decode steady at 130.0 to 205.9 tok/s at 128K instead of collapsing to 29.7 tok/s while keeping active KV 29.75× smaller in tokens (18.7× smaller in VRAM). Pairing <code>pop</code> with a lossless host-RAM archive preserves 12/12 exact symbol recall on demand. The practical consequence is that multi-hour repository audits, code migrations, and iterative test-fix loops can run locally on a single 24 GB GPU at constant throughput without forcing lossy eviction.</p>
+
+    <h3><span class="secno">6.2</span> Always-warm multi-agent fleets on commodity GPUs</h3>
+    <p>Compressing paused recurrent state into 14.25 MiB <code>Q8_0</code> slabs turns state switching into a bandwidth win: switching runs 1.83× faster than raw 32-bit copying (0.225 ms, or 4,446 switches per second) while expanding single-GPU residency from 3 flat 128K sessions to up to 1,093 warm parked sessions on one RTX 3090 (2,334 on A100-40GB; 4,096+ on A100-80GB). Just as an operating system keeps hundreds of browser tabs warm across eight CPU cores, an inference server can hold hundreds of per-repository watchers, customer support agents, PR reviewers, or paused search branches resident in VRAM and wake any one of them in a quarter millisecond—eliminating the 37-second cold re-prefill cliff while sharing active 4K decode slots out of the same memory pool.</p>
+
+    <h3><span class="secno">6.3</span> Predictable reasoning under hard latency and cost budgets</h3>
+    <p>Deploying reasoning models behind real API latency limits or per-request cost caps routinely fails because floating-point weights cannot count remaining tokens. Moving budget accounting, retry bounds, and schema-span batching into 64-bit CPU registers fixes both accuracy and efficiency with zero weight changes: GPQA-Diamond under a strict 4K cap rises from 2.5% to 70.7%, AIME 2025 truncation falls from 60% to 0% (lifting accuracy from 33.3% to 53.3%), and batched JSON prefill skips 30% to 47% of serial decode steps (+30.1% speed). Production services can enforce exact token ceilings and structured tool contracts deterministically without suffering silent mid-thought truncation or runaway retry bills.</p>
+
+    <h3><span class="secno">6.4</span> Clean-slate backtracking without undoing real work</h3>
+    <p>The Rollback Wall and Gemma-4's 2,048-slot ring buffer allow an agent to rewind a noisy scratchpad or failed hypothesis in 3.07 µs copying zero bytes (with 0/18,960 MoE router flips) while keeping verified disk edits, decremented retry counters, and archived tracebacks intact below the wall. In practice, agents can inspect large crash dumps, patch source files, and drop the dead trace without erasing the fix—or abort a dead-end reasoning branch cleanly so failed attempt one does not pollute attempt two. At the same time, deleting Gemma-4's redundant Global K cache recovers 1,280 MiB of VRAM at 128K context for longer active sessions or larger batch sizes.</p>
+
+    <h3><span class="secno">6.5</span> Modular domain specialization without catastrophic forgetting</h3>
+    <p>Keeping base weights strictly read-only and hot-swapping isolated rank-32 adapters per frame (5.8 ms host-to-device on RTX 3090, exact zero-difference detach) avoids the cross-task sign interference of static weight merging, improving over TIES-Merging by +11.7 pp on STEM (86.7% vs 75.0%) and +8.9 pp on execution (71.4% vs 62.5%). Because the base trunk is never altered, teams can deploy, version, or remove domain specialists as plain files on disk—and route back to the untouched base model whenever base reasoning beats fine-tuned adapters, as on LiveCodeBench (82.5% vs 47.5%–67.5%).</p>
+
+    <figure class="jp-table wide">
+      <figcaption><span class="fig-label">Table 6.</span> Mapping each Omen–Minsky runtime primitive to its verified technical merit and enabled production capability.</figcaption>
+      <div class="table-scroll">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Primitive</th>
+              <th>Technical merit</th>
+              <th>Enabled system capability</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="hi">Scoped GPU call stack + Host archive</td>
+              <td>Constant KV (29.75× fewer tokens), 4.4×–6.9× steady late decode, 12/12 exact recall</td>
+              <td>Multi-hour repo audits and coding loops on one GPU without speed decay or amnesia</td>
+            </tr>
+            <tr>
+              <td class="hi">8-bit <code>Q8_0</code> virtual residency</td>
+              <td>3.58× smaller snapshots, 1.83× faster switch than raw <code>memcpy</code> (0.225 ms)</td>
+              <td>Hundreds to thousands of always-warm background agents waking instantly without 37 s cold reloads</td>
+            </tr>
+            <tr>
+              <td class="hi">Monotonic CPU registers (<code>DECJZ</code>)</td>
+              <td>Exact integer caps, 0% thinking truncation, 30%–47% fewer JSON decode calls</td>
+              <td>Reasoning models running reliably under strict production latency SLAs and cost ceilings</td>
+            </tr>
+            <tr>
+              <td class="hi">Rollback Wall + doubled SWA ring</td>
+              <td>3.07 µs zero-copy GPU undo, monotonic disk/budget safety, 50% global KV cut</td>
+              <td>Safe debugging and clean-slate hypothesis retries without erasing files or cheating retry limits</td>
+            </tr>
+            <tr>
+              <td class="hi">Read-only trunk + isolated adapters</td>
+              <td>5.8 ms per-frame swap, 99.3% zero-train routing, zero merge interference</td>
+              <td>Modular domain specialists that never degrade general reasoning and fall back cleanly to base</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 7 — LIMITATIONS AND NEGATIVE RESULTS
+       ======================================================================= -->
+  <section id="sec-7">
+    <h2><span class="secno">7</span> Limitations and negative results</h2>
+
+    <p>Every mechanism above has a measured limit. Stating those limits directly keeps the architecture from being applied where simpler serving wins.</p>
+
+    <ol class="prose-list">
+      <li><strong>Short prompts under 456 tokens:</strong> On Qwen3.5-9B, a fixed 14.25 MiB <code>Q8_0</code> snapshot uses more VRAM than holding a short flat KV cache. Short sequences should stay flat until they pass 456 tokens.</li>
+      <li><strong>Workloads that constantly re-read popped files:</strong> Archiving popped files to host RAM cuts resting VRAM 47.1×, yet if every subsequent question targets a different archived file, reloading raw text adds +55% wall time over keeping everything resident.</li>
+      <li><strong>Warm residency versus simultaneous decoding:</strong> On an RTX 3090, 1,093 warm parked sessions and 109 active 4K decoders are opposite ends of the same 15.63 GiB pool. Serving 1,000 tokens decoding on the exact same clock tick still requires multi-GPU memory bandwidth.</li>
+      <li><strong>Linear codebase reading without a search tool:</strong> On 100K and 190K repositories, learned stack folding held GPU KV completely flat at 4,642 tokens, yet accuracy fell to 0% because scanning 69 files sequentially hit the 3,584-token output limit before reaching the answer. Constant KV memory does not replace <code>grep</code> or indexed search.</li>
+      <li><strong>Automated self-training on small 3B models:</strong> We tested whether Qwen2.5-Coder-3B on a Tesla T4 could self-improve across three generations via snippet memory and 20-trace rank-32 LoRA updates under matched compute. The campaign failed its promotion gate—requiring a 3-generation survival multiplier K<sub>3</sub> ≥ 1.0 against stock retries—returning K<sub>3</sub> = 0.411: the fine-tuned LoRA scored 7.8% versus 11.7% for clean stock retries, and our <code>v2core</code> KL-drift and regression-flip safety gate blocked promotion. Keeping weights read-only and applying deterministic serving control beat small-model weight rewrites.</li>
+    </ol>
+  </section>
+
+  <!-- =======================================================================
+       SECTION 8 — REFERENCES AND VERIFICATION RECEIPTS
+       ======================================================================= -->
+  <section id="sec-8">
+    <h2><span class="secno">8</span> References and verification receipts</h2>
+
+    <h3><span class="secno">8.1</span> Primary literature</h3>
+    <ol class="refs">
+      <li id="ref-1">Dijkstra, E. W. (1960). <em>Recursive Programming.</em> Numerische Mathematik, 2, 312–318.</li>
+      <li id="ref-2">Minsky, M. (1967). <em>Computation: Finite and Infinite Machines.</em> Prentice-Hall.</li>
+      <li id="ref-3">Denning, P. J. (1968). <em>The Working Set Model for Program Behavior.</em> Communications of the ACM, 11(5), 323–333.</li>
+      <li id="ref-4">Denning, P. J. (1970). <em>Virtual Memory.</em> ACM Computing Surveys, 2(3), 153–189.</li>
+      <li id="ref-5">Minsky, M. (1980). <em>K-Lines: A Theory of Memory.</em> Cognitive Science, 4(2), 117–133.</li>
+      <li id="ref-6">Su, J., Ahmed, M., Lu, Y., Pan, S., Bo, W., &amp; Liu, Y. (2024). <em>RoFormer: Enhanced Transformer with Rotary Position Embedding.</em> Neurocomputing, 568 (arXiv:2104.09864).</li>
+      <li id="ref-7">Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C. H., Gonzalez, J. E., Zhang, H., &amp; Stoica, I. (2023). <em>Efficient Memory Management for Large Language Model Serving with PagedAttention.</em> SOSP 2023.</li>
+      <li id="ref-8">Zhang, Z., Sheng, Y., Zhou, T., Chen, T., Zheng, L., Cai, R., Song, Z., Tian, Y., Ré, C., Barrett, C., Wang, Z., &amp; Chen, B. (2023). <em>H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models.</em> NeurIPS 2023.</li>
+      <li id="ref-9">Packer, C., Wooders, S., Lin, K., Fang, V., Patil, S. G., Stoica, I., &amp; Gonzalez, J. E. (2023). <em>MemGPT: Towards LLMs as Operating Systems.</em> arXiv:2310.08560.</li>
+      <li id="ref-10">Yadav, P., Tam, D., Choshen, L., Raffel, C., &amp; Bansal, M. (2023). <em>TIES-Merging: Resolving Interference When Merging Models.</em> NeurIPS 2023.</li>
+      <li id="ref-11">Willard, B. T., &amp; Louf, R. (2023). <em>Efficient Guided Generation for Large Language Models.</em> arXiv:2307.09702.</li>
+      <li id="ref-12">Xiao, G., Tian, Y., Chen, B., Han, S., &amp; Lewis, M. (2024). <em>Efficient Streaming Language Models with Attention Sinks (StreamingLLM).</em> ICLR 2024.</li>
+      <li id="ref-13">Zheng, L., Yin, L., Xie, Z., Sun, C., Huang, J., Yu, C. H., Cao, S., Kozyrakis, C., Stoica, I., Gonzalez, J. E., Barrett, C., &amp; Sheng, Y. (2024). <em>SGLang: Efficient Execution of Structured Language Model Programs.</em> NeurIPS 2024.</li>
+      <li id="ref-14">Dong, Y., Ruan, C. F., Cai, Y., Lai, R., Xu, Z., Zhao, Y., &amp; Chen, T. (2024). <em>XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models.</em> arXiv:2411.15100.</li>
+      <li id="ref-15">Yang, S., Kautz, J., &amp; Hatamizadeh, A. (2025). <em>Gated Delta Networks: Improving Mamba2 with Delta Rule.</em> ICLR 2025.</li>
+      <li id="ref-16">Muennighoff, N., Yang, Z., Shi, W., Li, X. L., Fei-Fei, L., Hajishirzi, H., Zettlemoyer, L., Liang, P., Candès, E., &amp; Hashimoto, T. (2025). <em>s1: Simple Test-Time Scaling.</em> EMNLP 2025 (arXiv:2501.19393).</li>
+    </ol>
+
+    <h3><span class="secno">8.2</span> Verification receipts</h3>
+    <figure class="jp-table wide">
+      <figcaption><span class="fig-label">Table 7.</span> Public receipt ledger audited in <a href="https://github.com/phenomenon0/minsky-register-research/blob/main/paper_overview/claims.json"><code>claims.json</code></a> and checksummed in <a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/PAPER_SHA256SUMS.txt"><code>PAPER_SHA256SUMS.txt</code></a>. Every file is mirrored verbatim on both GitHub (<code>phenomenon0/minsky-register-research</code>) and Hugging Face (<code>jethrovic/omen-minsky-receipts</code>).</figcaption>
+      <div class="table-scroll">
+        <table class="booktabs">
+          <thead>
+            <tr>
+              <th>Result</th>
+              <th>Hardware &amp; model</th>
+              <th>Public receipt</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>4K–128K 48-file audit sweep</td>
+              <td>RTX 3090, Qwen4-35B-A3B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/kv_sweep_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/kv_sweep_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>12/12 host-RAM recall (+55% miss cost)</td>
+              <td>RTX 3090, Qwen4-35B-A3B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/code_recall_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/code_recall_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>Batched JSON schema prefill (+30.1%)</td>
+              <td>RTX 3090, Qwen4-35B-A3B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/d2_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/d2_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>AIME 2025 (n=30, problem 26 trace)</td>
+              <td>RTX 3090, Qwen4-35B-A3B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/aime2025_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/aime2025_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>4-GPU <code>Q8_0</code> warm residency matrix</td>
+              <td>T4 / 3090 / A100, Qwen3.5-9B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/cloud_matrix/CLOUD_MATRIX_VERIFICATION_REPORT.md">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/cloud_matrix/CLOUD_MATRIX_VERIFICATION_REPORT.md">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>Live <code>cuMemAlloc</code> slab scaling</td>
+              <td>RTX 3090, Qwen3.5-9B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/medium_9b_scaling_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/medium_9b_scaling_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>Ring-doubling collision fix (130,816 → 0)</td>
+              <td>RTX 3090, Gemma-4 26B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/cross_geometry/gemma4_minsky/eureka_26b_cuda_gate0_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/cross_geometry/gemma4_minsky/eureka_26b_cuda_gate0_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>3.07 µs rollback &amp; <code>0x7e00</code> NaN proof</td>
+              <td>RTX 3090, Gemma-4 26B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/cross_geometry/gemma4_minsky/eureka_26b_cuda_e2e_qual_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/cross_geometry/gemma4_minsky/eureka_26b_cuda_e2e_qual_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>GPQA-Diamond (n=198) &amp; BF16 MoE parity</td>
+              <td>A100-80G, Gemma-4 26B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/cross_geometry/gemma4_26b_colab/colab_g4_26b_fullweight_step4a_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/cross_geometry/gemma4_26b_colab/colab_g4_26b_fullweight_step4a_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>Terminal-Bench 2.1 blind vs selective</td>
+              <td>RTX 3090, Gemma-4 26B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/cross_geometry/gemma4_rollback_20task/ab_20task_run2_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/cross_geometry/gemma4_rollback_20task/ab_20task_run2_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>Trained stack 50K-in-4K sweep</td>
+              <td>Cloud GPU, Qwen3.5-9B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/cross_geometry/supporting/context_cap_sweep_v3_128k_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/cross_geometry/supporting/context_cap_sweep_v3_128k_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>Zero-train <code>block_28</code> router (99.3%)</td>
+              <td>Cloud GPU, Qwen3.5-9B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/cross_geometry/supporting/modal_frozen_router_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/cross_geometry/supporting/modal_frozen_router_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>Isolated adapters vs TIES &amp; LiveCodeBench</td>
+              <td>Cloud GPU, Qwen3.5-9B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/cross_geometry/supporting/modal_diamond_graph_eval_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/cross_geometry/supporting/modal_diamond_graph_eval_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>Rank-32 adapter swap &amp; batch-8 speed</td>
+              <td>RTX 3090, Gemma-4 26B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/cross_geometry/stage_bc/stage_b0_b1_rtx3090_receipt.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/cross_geometry/stage_bc/stage_b0_b1_rtx3090_receipt.json">Hugging Face</a></td>
+            </tr>
+            <tr>
+              <td>3B self-training negative result</td>
+              <td>Tesla T4, Qwen2.5-Coder-3B</td>
+              <td><a href="https://github.com/phenomenon0/minsky-register-research/blob/main/receipts/cross_geometry/stage_bc/stage_bc_master_summary.json">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts/blob/main/receipts/cross_geometry/stage_bc/stage_bc_master_summary.json">Hugging Face</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </section>
+
+  <footer class="jp-foot">
+    <p>Companion Markdown: <a href="omen_minsky_explainer.md"><code>omen_minsky_explainer.md</code></a> · Claims &amp; numerical checks: <a href="claims.json"><code>claims.json</code></a> · Public mirrors: <a href="https://github.com/phenomenon0/minsky-register-research">GitHub</a> · <a href="https://huggingface.co/datasets/jethrovic/omen-minsky-receipts">Hugging Face</a>.</p>
+  </footer>
+</article>
+
+<script>
+(function () {
+  "use strict";
+
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeBtn");
+
+  function containerW(svgEl, fallback) {
+    const p = svgEl && svgEl.parentElement;
+    if (!p) return fallback;
+    const w = Math.floor(p.getBoundingClientRect().width);
+    return Math.max(300, Math.min(880, w || fallback));
+  }
+
+  /* -------------------------------------------------------------------------
+     Figure 1: Decode Speed Curve (4K-128K) + Proportional 128K Memory Bar
+     ------------------------------------------------------------------------- */
+  const KV = [
+    { x: "4K",   flat: 132.7, stack: 160.5, comb: 245.1 },
+    { x: "16K",  flat: 98.4,  stack: 137.6, comb: 225.6 },
+    { x: "32K",  flat: 74.1,  stack: 135.9, comb: 214.7 },
+    { x: "64K",  flat: 49.2,  stack: 133.5, comb: 211.6 },
+    { x: "128K", flat: 29.7,  stack: 130.0, comb: 205.9 }
+  ];
+
+  function drawFig1() {
+    const svg = document.getElementById("fig1Svg");
+    const W = containerW(svg, 740);
+    const narrow = W < 520;
+    const H = narrow ? 338 : 306;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    const padL = narrow ? 42 : 52;
+    const padR = narrow ? 16 : 156;
+    const padT = 32;
+    const plotH = 158;
+    const plotW = W - padL - padR;
+    const maxY = 260;
+
+    const xAt = (i) => padL + (i / (KV.length - 1)) * plotW;
+    const yAt = (v) => padT + plotH - (v / maxY) * plotH;
+
+    let out = `<text x="${padL}" y="16" fill="var(--ink)" font-family="var(--sans)" font-size="13" font-weight="600">Decode speed across 48 files (tok/s)</text>`;
+    if (narrow) {
+      out += `<text x="${W - padR}" y="16" text-anchor="end" fill="var(--accent)" font-family="var(--sans)" font-size="12.5" font-weight="600">205.9 vs 29.7</text>`;
+    }
+
+    for (const gv of [0, 65, 130, 195, 260]) {
+      const y = yAt(gv).toFixed(1);
+      out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${gv === 0 ? "var(--axis)" : "var(--grid)"}" stroke-width="1" />`;
+      out += `<text x="${padL - 8}" y="${(parseFloat(y) + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-family="var(--sans)" font-size="12.5">${gv}</text>`;
+    }
+
+    const pFlat  = KV.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.flat).toFixed(1)}`).join(" ");
+    const pStack = KV.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.stack).toFixed(1)}`).join(" ");
+    const pComb  = KV.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.comb).toFixed(1)}`).join(" ");
+
+    out += `<polyline points="${pFlat}" fill="none" stroke="var(--err)" stroke-width="2.2" />`;
+    out += `<polyline points="${pStack}" fill="none" stroke="var(--ink)" stroke-width="2.2" />`;
+    out += `<polyline points="${pComb}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-dasharray="6 4" />`;
+
+    KV.forEach((d, i) => {
+      const cx = xAt(i).toFixed(1);
+      out += `<circle cx="${cx}" cy="${yAt(d.flat).toFixed(1)}" r="3.6" fill="var(--err)" />`;
+      out += `<circle cx="${cx}" cy="${yAt(d.stack).toFixed(1)}" r="3.6" fill="var(--ink)" />`;
+      out += `<circle cx="${cx}" cy="${yAt(d.comb).toFixed(1)}" r="3.6" fill="var(--accent)" />`;
+      out += `<text x="${cx}" y="${padT + plotH + 20}" text-anchor="middle" fill="var(--muted)" font-family="var(--sans)" font-size="12.5">${d.x}</text>`;
+    });
+
+    if (!narrow) {
+      const lx = W - padR + 12;
+      out += `<text x="${lx}" y="${(yAt(205.9) + 4).toFixed(1)}" fill="var(--accent)" font-family="var(--sans)" font-size="12.5" font-weight="600">+ Schema batch 205.9</text>`;
+      out += `<text x="${lx}" y="${(yAt(130.0) + 4).toFixed(1)}" fill="var(--ink)" font-family="var(--sans)" font-size="12.5" font-weight="600">Call stack 130.0</text>`;
+      out += `<text x="${lx}" y="${(yAt(29.7) + 4).toFixed(1)}" fill="var(--err)" font-family="var(--sans)" font-size="12.5" font-weight="600">Flat server 29.7</text>`;
+    }
+
+    // Bottom: Proportional 128K KV memory bars
+    const by = padT + plotH + 46;
+    const barX = narrow ? 6 : padL;
+    const barMaxW = narrow ? W - 12 : W - padL - padR;
+    const stackW = Math.max(12, (173.5 / 3249.8) * barMaxW);
+
+    out += `<text x="${barX}" y="${by}" fill="var(--ink)" font-family="var(--sans)" font-size="13" font-weight="600">Active GPU KV memory at 128K tokens</text>`;
+
+    if (narrow) {
+      out += `<text x="${barX}" y="${by + 22}" fill="var(--err)" font-family="var(--sans)" font-size="12.5">Flat server: 3,250 MiB (126,775 tok)</text>`;
+      out += `<rect x="${barX}" y="${by + 28}" width="${barMaxW.toFixed(1)}" height="14" rx="2" fill="var(--err)" fill-opacity="0.25" stroke="var(--err)" stroke-width="1.2" />`;
+      out += `<text x="${barX}" y="${by + 64}" fill="var(--accent)" font-family="var(--sans)" font-size="12.5" font-weight="600">Call stack: 173.5 MiB (18.7× smaller)</text>`;
+      out += `<rect x="${barX}" y="${by + 70}" width="${stackW.toFixed(1)}" height="14" rx="2" fill="var(--accent)" />`;
+    } else {
+      out += `<rect x="${barX}" y="${by + 12}" width="${barMaxW.toFixed(1)}" height="16" rx="2" fill="var(--err)" fill-opacity="0.22" stroke="var(--err)" stroke-width="1.2" />`;
+      out += `<text x="${barX + barMaxW + 12}" y="${by + 24}" fill="var(--err)" font-family="var(--sans)" font-size="12.5" font-weight="600">3,250 MiB flat</text>`;
+      out += `<rect x="${barX}" y="${by + 38}" width="${stackW.toFixed(1)}" height="16" rx="2" fill="var(--accent)" />`;
+      out += `<text x="${barX + stackW + 10}" y="${by + 50}" fill="var(--accent)" font-family="var(--sans)" font-size="12.5" font-weight="600">173.5 MiB call stack (18.7× less VRAM)</text>`;
+    }
+
+    svg.innerHTML = out;
+  }
+
+  /* -------------------------------------------------------------------------
+     Figure 2: Two Silicon Mechanisms (Recurrent Q8_0 vs. SWA Ring Doubling)
+     ------------------------------------------------------------------------- */
+  function drawFig2() {
+    const svg = document.getElementById("fig2Svg");
+    const W = containerW(svg, 740);
+    const stacked = W < 600;
+    const H = stacked ? 380 : 204;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    let out = `
+      <defs>
+        <pattern id="hErr" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="8" stroke="var(--err)" stroke-width="2" stroke-opacity="0.45" />
+        </pattern>
+      </defs>
+    `;
+
+    // Panel A: Recurrent State Compression (Qwen3.5)
+    const pw = stacked ? W - 12 : Math.floor(W * 0.46);
+    const barW = pw - 8;
+    const q8W = (14.25 / 51.0) * barW;
+
+    out += `<text x="6" y="18" fill="var(--ink)" font-family="var(--sans)" font-size="13" font-weight="600">A. Recurrent models (Qwen3.5)</text>`;
+    out += `<text x="6" y="44" fill="var(--ink-2)" font-family="var(--sans)" font-size="12.5">Raw 32-bit copy: 51.0 MiB (412 µs)</text>`;
+    out += `<rect x="6" y="52" width="${barW.toFixed(1)}" height="28" rx="3" fill="var(--fill-2)" stroke="var(--axis)" stroke-width="1.2" />`;
+
+    out += `<text x="6" y="110" fill="var(--accent)" font-family="var(--sans)" font-size="12.5" font-weight="600">8-bit Q8_0: 14.25 MiB (225 µs, 1.83× faster)</text>`;
+    out += `<rect x="6" y="118" width="${q8W.toFixed(1)}" height="28" rx="3" fill="var(--accent)" />`;
+    out += `<text x="6" y="170" fill="var(--muted)" font-family="var(--sans)" font-size="12.5">Fits up to 1,093 warm sessions on RTX 3090</text>`;
+
+    // Panel B: Sliding-Window Ring Doubling (Gemma-4)
+    const bx = stacked ? 6 : pw + 36;
+    const by = stacked ? 196 : 0;
+    const bw = stacked ? W - 12 : W - bx - 6;
+    const half = (bw * 0.5).toFixed(1);
+
+    out += `<text x="${bx}" y="${by + 18}" fill="var(--ink)" font-family="var(--sans)" font-size="13" font-weight="600">B. Sliding-window models (Gemma-4)</text>`;
+    out += `<text x="${bx}" y="${by + 44}" fill="var(--err)" font-family="var(--sans)" font-size="12.5">1,024-slot ring: 130,816 overwritten pairs</text>`;
+    out += `<rect x="${bx}" y="${by + 52}" width="${half}" height="28" rx="3" fill="url(#hErr)" stroke="var(--err)" stroke-width="1.3" />`;
+    out += `<rect x="${(bx + bw * 0.5).toFixed(1)}" y="${by + 52}" width="${half}" height="28" rx="3" fill="var(--fill-1)" stroke="var(--axis)" stroke-width="1.2" />`;
+    out += `<text x="${(bx + bw * 0.25).toFixed(1)}" y="${by + 70}" text-anchor="middle" fill="var(--err)" font-family="var(--sans)" font-size="12.5" font-weight="600" paint-order="stroke" stroke="var(--paper)" stroke-width="4" stroke-linejoin="round">Clobbered</text>`;
+    out += `<text x="${(bx + bw * 0.75).toFixed(1)}" y="${by + 70}" text-anchor="middle" fill="var(--ink-2)" font-family="var(--sans)" font-size="12.5">Active 512</text>`;
+
+    out += `<text x="${bx}" y="${by + 110}" fill="var(--accent)" font-family="var(--sans)" font-size="12.5" font-weight="600">2,048-slot ring: 0 collisions + undo runway</text>`;
+    out += `<rect x="${bx}" y="${by + 118}" width="${half}" height="28" rx="3" fill="var(--fill-2)" stroke="var(--ink)" stroke-width="1.2" />`;
+    out += `<rect x="${(bx + bw * 0.5).toFixed(1)}" y="${by + 118}" width="${half}" height="28" rx="3" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="5 3" />`;
+    out += `<text x="${(bx + bw * 0.25).toFixed(1)}" y="${by + 136}" text-anchor="middle" fill="var(--ink)" font-family="var(--sans)" font-size="12.5" font-weight="600">Parent 1,024</text>`;
+    out += `<text x="${(bx + bw * 0.75).toFixed(1)}" y="${by + 136}" text-anchor="middle" fill="var(--accent)" font-family="var(--sans)" font-size="12.5" font-weight="600">Undo 3.07 µs</text>`;
+    out += `<text x="${bx}" y="${by + 170}" fill="var(--muted)" font-family="var(--sans)" font-size="12.5">Plus 50% global KV cut (1,280 MiB saved)</text>`;
+
+    svg.innerHTML = out;
+  }
+
+  /* -------------------------------------------------------------------------
+     Figure 3: Unified Three-Plane Architecture & Rollback Wall
+     ------------------------------------------------------------------------- */
+  function drawFig3() {
+    const svg = document.getElementById("fig3Svg");
+    const W = containerW(svg, 740);
+    const narrow = W < 540;
+    const H = narrow ? 316 : 272;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    const x = 6;
+    const bw = W - 12;
+
+    let out = "";
+
+    // Plane 1: GPU Rewindable Scratch Stack
+    out += `<rect x="${x}" y="8" width="${bw}" height="${narrow ? 76 : 66}" rx="4" fill="var(--fill-1)" stroke="var(--ink)" stroke-width="1.3" />`;
+    out += `<text x="${x + 14}" y="32" fill="var(--ink)" font-family="var(--sans)" font-size="13.5" font-weight="600">Plane 1 · GPU Rewindable Scratch Stack</text>`;
+    out += `<text x="${x + 14}" y="54" fill="var(--ink-2)" font-family="var(--sans)" font-size="12.5">${narrow ? "push / pop / commit (3.07 µs or 225 µs)" : "push / pop / commit · reclaims dead subtask memory in 3.07 µs (Gemma-4) or 225 µs (Qwen)"}</text>`;
+
+    // Rollback Wall
+    const wallY = narrow ? 106 : 96;
+    out += `<line x1="${x}" y1="${wallY}" x2="${x + bw}" y2="${wallY}" stroke="var(--accent)" stroke-width="2.5" />`;
+    out += `<text x="${W / 2}" y="${wallY + 4}" text-anchor="middle" fill="var(--accent)" font-family="var(--sans)" font-size="12.5" font-weight="600" paint-order="stroke" stroke="var(--paper)" stroke-width="8" stroke-linejoin="round">${narrow ? "ROLLBACK WALL (GPU pop stops here)" : "ROLLBACK WALL · GPU pop never undoes anything below"}</text>`;
+
+    // Plane 2: Monotonic CPU Control Plane
+    const p2Y = wallY + 22;
+    const p2H = narrow ? 88 : 68;
+    out += `<rect x="${x}" y="${p2Y}" width="${bw}" height="${p2H}" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.3" />`;
+    out += `<text x="${x + 14}" y="${p2Y + 24}" fill="var(--ink)" font-family="var(--sans)" font-size="13.5" font-weight="600">Plane 2 · Monotonic CPU Control Plane</text>`;
+    if (narrow) {
+      out += `<text x="${x + 14}" y="${p2Y + 46}" fill="var(--ink-2)" font-family="var(--sans)" font-size="12.5">32 integer registers (DECJZ budgets)</text>`;
+      out += `<text x="${x + 14}" y="${p2Y + 66}" fill="var(--ink-2)" font-family="var(--sans)" font-size="12.5">Workspace disk + Host-RAM text archive</text>`;
+    } else {
+      out += `<text x="${x + 14}" y="${p2Y + 48}" fill="var(--ink-2)" font-family="var(--sans)" font-size="12.5">32 integer registers (DECJZ token/retry budgets) · Workspace disk edits · Lossless Host-RAM archive</text>`;
+    }
+
+    // Plane 3: Read-Only Weight Trunk
+    const p3Y = p2Y + p2H + 14;
+    const p3H = narrow ? 78 : 64;
+    out += `<rect x="${x}" y="${p3Y}" width="${bw}" height="${p3H}" rx="4" fill="var(--fill-2)" stroke="var(--axis)" stroke-width="1.3" />`;
+    out += `<text x="${x + 14}" y="${p3Y + 24}" fill="var(--ink)" font-family="var(--sans)" font-size="13.5" font-weight="600">Plane 3 · Read-Only Weight Trunk</text>`;
+    if (narrow) {
+      out += `<text x="${x + 14}" y="${p3Y + 46}" fill="var(--ink-2)" font-family="var(--sans)" font-size="12.5">Frozen base weights W0 (never modified)</text>`;
+      out += `<text x="${x + 14}" y="${p3Y + 64}" fill="var(--ink-2)" font-family="var(--sans)" font-size="12.5">Swappable per-frame task adapters (5.8 ms)</text>`;
+    } else {
+      out += `<text x="${x + 14}" y="${p3Y + 46}" fill="var(--ink-2)" font-family="var(--sans)" font-size="12.5">Frozen base weights W0 (zero drift) · Swappable isolated task adapters (5.8 ms H2D, 0.000 off)</text>`;
+    }
+
+    svg.innerHTML = out;
+  }
+
+  function redrawAll() {
+    drawFig1();
+    drawFig2();
+    drawFig3();
+  }
+
+  themeBtn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    themeBtn.textContent = next === "dark" ? "Light" : "Dark";
+    redrawAll();
+  });
+
+  redrawAll();
+
+  let raf = null;
+  function schedule() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(redrawAll);
+  }
+  window.addEventListener("resize", schedule);
+  if (typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(schedule);
+    document.querySelectorAll(".svg-mount").forEach((el) => ro.observe(el));
+  }
+})();
+</script>
+</body>
+</html>

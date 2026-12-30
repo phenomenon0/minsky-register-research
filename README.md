@@ -8,6 +8,10 @@
 &nbsp;·&nbsp;
 **[Live Web Paper](https://phenomenon0.github.io/minsky-register-paper/)**
 &nbsp;·&nbsp;
+**[Overview Paper](paper_overview/omen_minsky_explainer.md)**
+&nbsp;·&nbsp;
+**[HF Receipts](https://huggingface.co/datasets/jethrovic/omen-minsky-receipts)**
+&nbsp;·&nbsp;
 **[CUDA Engine Branch](https://github.com/phenomenon0/eureka-engine/tree/feat/gemma4-26b-minsky)**
 &nbsp;·&nbsp;
 **[20p Paper (PDF)](paper_arch/omen_minsky_architecture.pdf)**
