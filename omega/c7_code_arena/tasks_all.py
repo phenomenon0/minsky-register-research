@@ -53,6 +53,22 @@ def build_canary_tasks() -> Tuple[CodeTask, ...]:
     return tuple(t for t in build_all_tasks() if t.is_canary)
 
 
+def strip_hidden_and_reference(tasks: Sequence[CodeTask]) -> Tuple[CodeTask, ...]:
+    """Return search-safe copies with reference_files, reference_notes, and hidden_test_files stripped."""
+    from dataclasses import replace
+
+    return tuple(
+        replace(t, reference_files={}, hidden_test_files={}, reference_notes="")
+        for t in tasks
+    )
+
+
+def build_public_tasks(*, canary_only: bool = False) -> Tuple[CodeTask, ...]:
+    """Search-phase task loader: guarantees zero hidden test or reference fix code in memory."""
+    ts = build_canary_tasks() if canary_only else build_all_tasks()
+    return strip_hidden_and_reference(ts)
+
+
 def manifest_sha256(tasks: Sequence[CodeTask] | None = None) -> str:
     ts = build_all_tasks() if tasks is None else tasks
     payload = json.dumps(

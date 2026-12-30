@@ -52,13 +52,25 @@ DEFAULT_ARM_TRIO: Tuple[str, str, str] = ("arm0_flat", "arm1_bon", "arm2_omega")
 DURABLE_TX_ARMS = frozenset({
     "arm2_omega", "arm2_omega_b2", "arm2_omega_d512", "arm2_omega_d1024",
     "arm2_omega_d1792", "arm2_omega_d2048", "arm2_omega_d3072", "arm2_omega_d4096",
-    "a2_r", "a2_h",
+    "a2_r", "a2_h", "a2_r_d3072", "a2_h_d3072",
 })
 WITNESS_232B_ARMS = frozenset({
     "arm2_omega", "arm2_omega_b2", "arm2_omega_d512", "arm2_omega_d1024",
     "arm2_omega_d1792", "arm2_omega_d2048", "arm2_omega_d3072", "arm2_omega_d4096",
-    "a2_r", "a2_h", "a2_t",
+    "a2_r", "a2_h", "a2_t", "a2_r_d3072", "a2_h_d3072",
 })
+
+
+def _is_serial_arm(run_obj: Mapping[str, Any]) -> bool:
+    """Derive serial B=1 control status from arm_config metadata (Astra P0-04)."""
+    cfg = run_obj.get("arm_config")
+    if isinstance(cfg, Mapping):
+        if isinstance(cfg.get("serial_generate"), bool):
+            return bool(cfg["serial_generate"])
+        if _is_strict_int(cfg.get("B")):
+            return int(cfg["B"]) == 1
+    arm = str(run_obj.get("arm", ""))
+    return arm == "arm0_flat" or arm.startswith("arm0_flat_")
 
 
 def _is_strict_int(v: Any) -> bool:
@@ -266,6 +278,9 @@ def _validate_arm_receipt(
     allow_mock: bool,
     expected_so_sha256: Optional[str] = None,
     expected_prereg_sha256: Optional[str] = None,
+    expected_session_sha256: Optional[str] = None,
+    expected_seed: Optional[int] = None,
+    verify_tx_files: bool = False,
     budget_t_rows: float = DEFAULT_CENSOR_T_ROWS,
     budget_w_sec: float = DEFAULT_CENSOR_W_SEC,
 ) -> List[str]:
@@ -298,6 +313,24 @@ def _validate_arm_receipt(
         errs.append(f"{label}: c7_tx_so_sha256 mismatch ({so_val} != {expected_so_sha256})")
     if expected_prereg_sha256 is not None and obj.get("prereg_sha256") != expected_prereg_sha256:
         errs.append(f"{label}: missing or mismatched prereg_sha256")
+    if expected_session_sha256 is not None and obj.get("session_bin_sha256") != expected_session_sha256:
+        errs.append(f"{label}: missing or mismatched session_bin_sha256 ({obj.get('session_bin_sha256')} != {expected_session_sha256})")
+    if not _is_strict_int(obj.get("seed")):
+        errs.append(f"{label}: missing or non-int seed")
+    elif expected_seed is not None and int(obj["seed"]) != expected_seed:
+        errs.append(f"{label}: seed mismatch ({obj.get('seed')} != {expected_seed})")
+    if expected_campaign == "T":
+        if obj.get("budget_rows") is None:
+            if not obj.get("mock_dry_run_only") and not allow_mock:
+                errs.append(f"{label}: missing required budget_rows on live Campaign T receipt (Astra P0-07)")
+        elif not _is_strict_int(obj.get("budget_rows")) or int(obj["budget_rows"]) != int(budget_t_rows):
+            errs.append(f"{label}: budget_rows mismatch ({obj.get('budget_rows')} != {int(budget_t_rows)})")
+    if expected_campaign == "W":
+        if obj.get("budget_sec") is None:
+            if not obj.get("mock_dry_run_only") and not allow_mock:
+                errs.append(f"{label}: missing required budget_sec on live Campaign W receipt (Astra P0-07)")
+        elif not _is_finite_num(obj.get("budget_sec")) or abs(float(obj["budget_sec"]) - float(budget_w_sec)) > 1e-3:
+            errs.append(f"{label}: budget_sec mismatch ({obj.get('budget_sec')} != {budget_w_sec})")
 
     rows = obj.get("tasks")
     if not isinstance(rows, list):
@@ -429,13 +462,21 @@ def _validate_arm_receipt(
             errs.append(f"{label}:{tid}: Campaign T physical_decode_rows overrun ({phys} > {int(budget_t_rows)})")
 
         ssr = r.get("session_stats_reconcile")
-        if ssr is not None:
+        if ssr is None:
+            if not obj.get("mock_dry_run_only") and not allow_mock:
+                errs.append(f"{label}:{tid}: missing required session_stats_reconcile on live receipt (Astra P0-07)")
+        else:
             if not isinstance(ssr, dict):
                 errs.append(f"{label}:{tid}: malformed session_stats_reconcile")
             else:
                 sp_r, sm_r = ssr.get("physical_decode_rows"), ssr.get("meter_decode")
+                su_r, spd_r = ssr.get("useful_tokens"), ssr.get("padding_rows")
                 if not _is_strict_int(sp_r) or not _is_strict_int(sm_r) or sp_r != phys or sm_r != phys:
                     errs.append(f"{label}:{tid}: session_stats_reconcile mismatch ({ssr} vs {phys})")
+                if su_r is None or not _is_strict_int(su_r) or su_r != int(use_raw):
+                    errs.append(f"{label}:{tid}: session_stats_reconcile useful_tokens missing or mismatch ({su_r} vs {use_raw})")
+                if spd_r is None or not _is_strict_int(spd_r) or spd_r != int(pad_raw):
+                    errs.append(f"{label}:{tid}: session_stats_reconcile padding_rows missing or mismatch ({spd_r} vs {pad_raw})")
 
         wall_raw = r.get("wall_sec")
         if not _is_finite_num(wall_raw) or float(wall_raw) <= 0.0:
@@ -491,6 +532,21 @@ def _validate_arm_receipt(
                 errs.append(f"{label}:{tid}: missing durable tx_commit_files evidence ({len(txf) if isinstance(txf, list) else None} < {txc})")
             elif not all(isinstance(p, str) and bool(p.strip()) for p in txf):
                 errs.append(f"{label}:{tid}: tx_commit_files contains null or empty path")
+            elif verify_tx_files:
+                seen_commit_cids: set[bytes] = set()
+                for cp in txf:
+                    p_obj = Path(cp)
+                    if not p_obj.is_file() or p_obj.stat().st_size != 1360:
+                        errs.append(f"{label}:{tid}: durable commit file missing or non-1360B ({cp})")
+                        continue
+                    raw_c = p_obj.read_bytes()
+                    magic_v = int.from_bytes(raw_c[0:8], "little")
+                    next_ep = int.from_bytes(raw_c[168:176], "little")
+                    rec_cid = raw_c[1328:1360]
+                    exp_cid = hashlib.sha256(b"omega.commit.v2" + raw_c[:1328]).digest()
+                    if magic_v != 0x323030304D434D4F or next_ep < 2 or rec_cid != exp_cid or rec_cid in seen_commit_cids:
+                        errs.append(f"{label}:{tid}: invalid, genesis, tampered, or reused commit artifact ({cp})")
+                    seen_commit_cids.add(rec_cid)
 
     if not _is_strict_int(obj.get("solves")) or int(obj["solves"]) != recomp_solves_total:
         errs.append(f"{label}: top-level solves mismatch ({obj.get('solves')} != {recomp_solves_total})")
@@ -619,18 +675,20 @@ def compare_pair(
     vg4_defined = vg4_pt is not None
 
     eff_pt, eff_lo, eff_hi = (coh_pt, coh_lo, coh_hi) if camp == "T" else (cen_pt, cen_lo, cen_hi)
-    # Verdict Gates v2 discrete N=24 thresholds:
+    # Verdict Gates v2 reconciled thresholds (Astra P0-04 & P0-05):
     # - strong_solve requires >= +3 net solves (+12.5%), paired CI90_lo > 0, and exact 1-sided McNemar p <= 0.05
+    # - strong_eff matches preregistration <= 0.75 (>= 25% cost/time reduction CI90 upper bound)
+    # - quality_preserved matches preregistration non-inferiority >= -0.05 on solve & gain
     # - single-task near-tie flips (|wins - losses| <= 1) are documented in flip_ledger, never auto-killed
     # - cost/latency regression kill uses CI90 lower bound > 1.15 (wall-clock W vs any control,
     #   physical tokens T vs matched-batch control or when losing solves vs serial B=1).
     strong_solve = (wins - losses >= 3) and (ds_lo > 0.0) and (p1 <= 0.05)
     strong_gain = (dg_lo >= 0.05)
-    strong_eff = (eff_hi is not None and eff_hi <= 0.90)
+    strong_eff = (eff_hi is not None and eff_hi <= 0.75)
     quality_preserved = (
-        (ds_lo >= -0.01)
-        and (dg_lo >= -0.01)
-        and (not vg4_defined or (vg4_lo is not None and vg4_lo >= 0.99))
+        (ds_lo >= -0.05)
+        and (dg_lo >= -0.05)
+        and (not vg4_defined or (vg4_lo is not None and vg4_lo >= 0.95))
     )
     vg4_point_kill = (
         vg4_defined
@@ -638,7 +696,7 @@ def compare_pair(
         and (losses >= wins + 2)
         and not (strong_solve or strong_gain)
     )
-    same_batch_control = base["arm"] not in ("arm0_flat", "arm0_flat_d512")
+    same_batch_control = not _is_serial_arm(base)
     exceeds_cost_ci = (eff_lo is not None and eff_lo > 1.15) or (
         camp == "W" and coh_lo is not None and coh_lo > 1.15
     )
@@ -696,6 +754,8 @@ def evaluate_campaign(
     tasks_override: Optional[Sequence[CodeTask]] = None,
     expected_so_sha256: Optional[str] = None,
     expected_prereg_sha256: Optional[str] = None,
+    expected_session_sha256: Optional[str] = None,
+    verify_tx_files: bool = False,
     budget_t_rows: float = DEFAULT_CENSOR_T_ROWS,
     budget_w_sec: float = DEFAULT_CENSOR_W_SEC,
 ) -> Dict[str, Any]:
@@ -717,6 +777,9 @@ def evaluate_campaign(
         invalid_reasons.append(f"duplicate run_id across arms in campaign {camp}: {run_ids}")
     if len({_is_canary_receipt(o) for o in (arm0, arm1, arm2)}) != 1:
         invalid_reasons.append("mixed canary and full-cohort receipts in same comparison")
+    seeds = {o.get("seed") for o in (arm0, arm1, arm2)}
+    if len(seeds) != 1:
+        invalid_reasons.append(f"mismatched seeds across arms in campaign {camp}: {[o.get('seed') for o in (arm0, arm1, arm2)]}")
 
     for obj, exp_arm in zip((arm0, arm1, arm2), expected_arms):
         invalid_reasons.extend(
@@ -729,6 +792,9 @@ def evaluate_campaign(
                 allow_mock=(is_canary or allow_mock_diagnostic),
                 expected_so_sha256=so_sha,
                 expected_prereg_sha256=expected_prereg_sha256,
+                expected_session_sha256=expected_session_sha256,
+                expected_seed=arm0.get("seed") if _is_strict_int(arm0.get("seed")) else None,
+                verify_tx_files=verify_tx_files,
                 budget_t_rows=budget_t_rows,
                 budget_w_sec=budget_w_sec,
             )
@@ -755,8 +821,8 @@ def evaluate_campaign(
         verdict = "SINGLE_CAMPAIGN_POWER_PASS"
     elif eff_pass:
         verdict = "PASS_EFFICIENCY"
-    elif (c10["strong_solve"] or (c10["quality_preserved"] and c10["strong_eff"])) and not (
-        c21["strong_solve"] or c21["strong_gain"]
+    elif camp == "W" and (c20["strong_solve"] or (c20["quality_preserved"] and c20["strong_eff"])) and not (
+        c21["strong_solve"] or c21["strong_gain"] or (c21["quality_preserved"] and c21["strong_eff"])
     ):
         verdict = "PASS_SILICON_ONLY"
     else:
@@ -768,6 +834,8 @@ def evaluate_campaign(
         "CANARY_CALIBRATION_NOT_FINAL_GATE": is_canary,
         "mock_dry_run_only": is_mock,
         "campaign": camp,
+        "budget_t_rows": budget_t_rows,
+        "budget_w_sec": budget_w_sec,
         "power_pass": power_pass,
         "efficiency_pass": eff_pass,
         "summaries": {"arm0": s0, "arm1": s1, "arm2": s2},
@@ -787,6 +855,8 @@ def evaluate_dual_campaign(
     tasks_override: Optional[Sequence[CodeTask]] = None,
     expected_so_sha256: Optional[str] = None,
     expected_prereg_sha256: Optional[str] = None,
+    expected_session_sha256: Optional[str] = None,
+    verify_tx_files: bool = False,
     budget_t_rows: float = DEFAULT_CENSOR_T_ROWS,
     budget_w_sec: float = DEFAULT_CENSOR_W_SEC,
 ) -> Dict[str, Any]:
@@ -797,6 +867,13 @@ def evaluate_dual_campaign(
             "schema": "c7_code_arena_dual_verdict.v1",
             "verdict": "INVALID",
             "invalid_reasons": [f"duplicate run_id across T/W dual-campaign receipts: {all_rids}"],
+        }
+    all_seeds = {o.get("seed") for o in (t_arm0, t_arm1, t_arm2, w_arm0, w_arm1, w_arm2)}
+    if len(all_seeds) != 1:
+        return {
+            "schema": "c7_code_arena_dual_verdict.v1",
+            "verdict": "INVALID",
+            "invalid_reasons": [f"mismatched seeds across T and W dual-campaign receipts: {sorted(str(s) for s in all_seeds)}"],
         }
 
     rt = evaluate_campaign(
@@ -809,6 +886,8 @@ def evaluate_dual_campaign(
         tasks_override=tasks_override,
         expected_so_sha256=expected_so_sha256,
         expected_prereg_sha256=expected_prereg_sha256,
+        expected_session_sha256=expected_session_sha256,
+        verify_tx_files=verify_tx_files,
         budget_t_rows=budget_t_rows,
         budget_w_sec=budget_w_sec,
     )
@@ -822,6 +901,8 @@ def evaluate_dual_campaign(
         tasks_override=tasks_override,
         expected_so_sha256=expected_so_sha256,
         expected_prereg_sha256=expected_prereg_sha256,
+        expected_session_sha256=expected_session_sha256,
+        verify_tx_files=verify_tx_files,
         budget_t_rows=budget_t_rows,
         budget_w_sec=budget_w_sec,
     )
@@ -874,13 +955,15 @@ def render_summary_md(res: Dict[str, Any]) -> str:
     if "campaign_T" in res and "campaign_W" in res:
         rt, rw = res["campaign_T"], res["campaign_W"]
         st, sw = rt["summaries"], rw["summaries"]
+        bt = int(rt.get("budget_t_rows", DEFAULT_CENSOR_T_ROWS))
+        bw = float(rw.get("budget_w_sec", DEFAULT_CENSOR_W_SEC))
         return (
             f"# C7-CODE Dual-Campaign Verdict: `{res['verdict']}`\n\n"
-            f"- Campaign T (`4,096` physical rows/task): `{rt['verdict']}` "
+            f"- Campaign T (`{bt:,}` physical rows/task): `{rt['verdict']}` "
             f"(Arm 0 `{st['arm0']['solves']}/{st['arm0']['n_tasks']}`, "
             f"Arm 1 `{st['arm1']['solves']}/{st['arm1']['n_tasks']}`, "
             f"Arm 2 `{st['arm2']['solves']}/{st['arm2']['n_tasks']}`)\n"
-            f"- Campaign W (`30.0s` wall-clock/task): `{rw['verdict']}` "
+            f"- Campaign W (`{bw:.1f}s` wall-clock/task): `{rw['verdict']}` "
             f"(Arm 0 `{sw['arm0']['solves']}/{sw['arm0']['n_tasks']}`, "
             f"Arm 1 `{sw['arm1']['solves']}/{sw['arm1']['n_tasks']}`, "
             f"Arm 2 `{sw['arm2']['solves']}/{sw['arm2']['n_tasks']}`)\n\n"
@@ -1020,6 +1103,12 @@ def _run_self_test() -> int:
                 "tx_commits": (vi if arm in DURABLE_TX_ARMS else 0),
                 "tx_commit_files": ([f"/tmp/tx/{t.task_id}/0002.commit"] * vi if arm in DURABLE_TX_ARMS else []),
                 "incumbent_history_summary": hist,
+                "session_stats_reconcile": {
+                    "physical_decode_rows": phys,
+                    "useful_tokens": phys - 100,
+                    "padding_rows": 100,
+                    "meter_decode": phys,
+                },
                 "attempts": [{"round": 1, "patch_ok": True, "public_ok": solved}],
             })
         return {
@@ -1033,6 +1122,8 @@ def _run_self_test() -> int:
             "arm": arm,
             "campaign": camp,
             "seed": 20261227,
+            "budget_rows": (4096 if camp == "T" else None),
+            "budget_sec": (30.0 if camp == "W" else None),
             "n_tasks": len(rows),
             "public_passes": sum(1 for r in rows if r["public_ok"]),
             "solves": sum(1 for r in rows if r["solved"]),
@@ -1059,9 +1150,9 @@ def _run_self_test() -> int:
     te0 = _mk_receipt("arm0_flat", "T", base_set, phys=3200, fs_rows=2400, run_tag="e")
     te1 = _mk_receipt("arm1_bon", "T", base_set, phys=3000, fs_rows=2200, run_tag="e")
     te2 = _mk_receipt("arm2_omega", "T", base_set, phys=1600, fs_rows=1100, run_tag="e")
-    we0 = _mk_receipt("arm0_flat", "W", base_set, wall=24.0, fs_sec=20.0, run_tag="e")
-    we1 = _mk_receipt("arm1_bon", "W", base_set, wall=22.0, fs_sec=18.0, run_tag="e")
-    we2 = _mk_receipt("arm2_omega", "W", base_set, wall=11.0, fs_sec=8.0, run_tag="e")
+    we0 = _mk_receipt("arm0_flat", "W", base_set, wall=24.0, fs_sec=22.0, run_tag="e")
+    we1 = _mk_receipt("arm1_bon", "W", base_set, wall=22.0, fs_sec=20.0, run_tag="e")
+    we2 = _mk_receipt("arm2_omega", "W", base_set, wall=11.0, fs_sec=4.0, run_tag="e")
     res_eff = evaluate_dual_campaign(te0, te1, te2, we0, we1, we2, **kw)
     assert res_eff["verdict"] == "PASS_EFFICIENCY", f"Expected PASS_EFFICIENCY, got {res_eff}"
 
@@ -1096,6 +1187,25 @@ def _run_self_test() -> int:
     wc1 = _mk_receipt("arm1_bon", "W", ceil_set, wall=12.0, fs_sec=12.0, run_tag="ceil")
     wc2 = _mk_receipt("arm2_omega", "W", ceil_set, wall=11.5, fs_sec=11.5, run_tag="ceil")
     assert evaluate_dual_campaign(tc0, tc1, tc2, wc0, wc1, wc2, **kw)["verdict"] == "UNRESOLVED"
+
+    # 5b. Astra P0-04 regression: D=3,072 24/24 ceiling tie (Flat=3,072 vs B4=12,288) MUST be UNRESOLVED, never KILL_POLICY!
+    d3_arms = ("arm0_flat_d3072", "arm1_bon_d3072", "arm2_omega_d3072")
+    td0 = _mk_receipt("arm0_flat_d3072", "T", ceil_set, phys=3072, fs_rows=3072, run_tag="d3"); td0["budget_rows"] = 24576
+    td1 = _mk_receipt("arm1_bon_d3072", "T", ceil_set, phys=12288, fs_rows=12288, run_tag="d3"); td1["budget_rows"] = 24576
+    td2 = _mk_receipt("arm2_omega_d3072", "T", ceil_set, phys=12288, fs_rows=12288, run_tag="d3"); td2["budget_rows"] = 24576
+    wd0 = _mk_receipt("arm0_flat_d3072", "W", ceil_set, wall=55.0, fs_sec=55.0, run_tag="d3"); wd0["budget_sec"] = 150.0
+    wd1 = _mk_receipt("arm1_bon_d3072", "W", ceil_set, wall=55.0, fs_sec=55.0, run_tag="d3"); wd1["budget_sec"] = 150.0
+    wd2 = _mk_receipt("arm2_omega_d3072", "W", ceil_set, wall=55.0, fs_sec=55.0, run_tag="d3"); wd2["budget_sec"] = 150.0
+    res_d3 = evaluate_dual_campaign(
+        td0, td1, td2, wd0, wd1, wd2, expected_arms=d3_arms, budget_t_rows=24576.0, budget_w_sec=150.0, **kw
+    )
+    assert res_d3["verdict"] == "UNRESOLVED", f"P0-04 regression: got {res_d3['verdict']}"
+
+    # 5c. Astra P0-05 regression: 20% savings (< 25% threshold, ratio 0.80 > 0.75) MUST be UNRESOLVED, not PASS_EFFICIENCY!
+    te20 = _mk_receipt("arm2_omega", "T", base_set, phys=2400, fs_rows=1760, run_tag="e20")
+    we20 = _mk_receipt("arm2_omega", "W", base_set, wall=17.6, fs_sec=14.4, run_tag="e20")
+    res_e20 = evaluate_dual_campaign(te0, te1, te20, we0, we1, we20, **kw)
+    assert res_e20["verdict"] == "UNRESOLVED", f"P0-05 regression: 20% savings wrongly got {res_e20['verdict']}"
 
     # 6. Canary cohort -> CANARY_DIAGNOSTIC (never PASS_POWER)
     can_ids = {t.task_id for t in tasks if t.is_canary}
@@ -1149,7 +1259,13 @@ def _run_self_test() -> int:
     overfit_row["solved"] = False
     assert _task_hidden_grounded_gain(overfit_row) == 0.0
 
-    print("judge_code.py --self-test: ALL 13 POSITIVE & NEGATIVE CONTROLS PASSED!")
+    # 7i. Astra P0-07 regression: removing session_stats_reconcile or mismatching seed -> INVALID!
+    no_ssr = copy.deepcopy(t2); del no_ssr["tasks"][0]["session_stats_reconcile"]
+    assert evaluate_campaign(t0, t1, no_ssr, **kw)["verdict"] == "INVALID"
+    bad_seed = copy.deepcopy(t2); bad_seed["seed"] = 999999
+    assert evaluate_campaign(t0, t1, bad_seed, **kw)["verdict"] == "INVALID"
+
+    print("judge_code.py --self-test: ALL 17 POSITIVE & NEGATIVE CONTROLS PASSED!")
     return 0
 
 
@@ -1164,6 +1280,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--w-arm2", default=None)
     ap.add_argument("--expected-arms", default=",".join(DEFAULT_ARM_TRIO))
     ap.add_argument("--prereg-sha256", default=None)
+    ap.add_argument("--expected-session-sha256", default=None)
+    ap.add_argument("--verify-tx-files", action="store_true")
     ap.add_argument("--budget-t-rows", type=float, default=DEFAULT_CENSOR_T_ROWS)
     ap.add_argument("--budget-w-sec", type=float, default=DEFAULT_CENSOR_W_SEC)
     ap.add_argument("--allow-mock-diagnostic", action="store_true")
@@ -1198,6 +1316,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             json.loads(Path(args.w_arm2).read_text(encoding="utf-8")),
             expected_arms=exp_arms,
             expected_prereg_sha256=args.prereg_sha256,
+            expected_session_sha256=args.expected_session_sha256,
+            verify_tx_files=args.verify_tx_files,
             budget_t_rows=args.budget_t_rows,
             budget_w_sec=args.budget_w_sec,
         )
@@ -1209,6 +1329,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             expected_arms=exp_arms,
             allow_mock_diagnostic=args.allow_mock_diagnostic,
             expected_prereg_sha256=args.prereg_sha256,
+            expected_session_sha256=args.expected_session_sha256,
+            verify_tx_files=args.verify_tx_files,
             budget_t_rows=args.budget_t_rows,
             budget_w_sec=args.budget_w_sec,
         )

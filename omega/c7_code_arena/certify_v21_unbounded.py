@@ -107,6 +107,7 @@ def run_exact_wrap_push_pop_and_abort(ses: str, gguf: str) -> Dict[str, Any]:
         push_r = c._rpc({"cmd": "PUSH", "eager": True})
         assert push_r.get("ok") is True
         g_burn = c.generate_serial(1100, 0.7, 1337)
+        assert int(g_burn["tokens_generated"]) == 1100, f"Expected exact 1100 PUSH burn tokens (P1-02), got {g_burn['tokens_generated']}"
         pop_r = c._rpc({"cmd": "POP"})
         assert pop_r.get("ok") is True and int(pop_r["pos"]) == root_pos + 1040
         g_post0 = c.generate_serial(32, 0.0, 20261227)
@@ -128,7 +129,7 @@ def run_exact_wrap_push_pop_and_abort(ses: str, gguf: str) -> Dict[str, Any]:
         c.prefill(prompt, reset=True)
         b_ab = c.generate_batch("v21_abort_2048", 4, 2048, [0.7] * 4, 9999)
         ab_steps = int(b_ab["steps_executed"])
-        assert ab_steps > 1024, f"Expected abort batch > 1024 steps, got {ab_steps}"
+        assert ab_steps == 2048, f"Expected exact 2048 abort steps (P1-02), got {ab_steps}"
         ab_ack = c.abort_batch("v21_abort_2048")
         g_ab_post = c.generate_serial(32, 0.0, 20261227)
         abort_post_exact = (len(g_ab_post["ids"]) == 32 and list(g_ab_post["ids"]) == ser_1040[:32])
@@ -195,8 +196,8 @@ def run_d4096_transactional_bench(ses: str, gguf: str) -> Dict[str, Any]:
         w_acc = int(winner["accepted_length"])
         w_ids = list(winner["ids"])
         w_nxt = int(winner["next_token"])
-        if w_acc < 2048:
-            raise RuntimeError(f"Expected long-horizon winner >= 2048 tokens (proving >2*W wrap), got {w_acc}")
+        if w_acc < 4096:
+            raise RuntimeError(f"Expected full 4096-token winner (P1-02), got {w_acc}")
 
         # P1-04: Initialize V2.1 LlbOmegaTx coordinator at exact session root_pos!
         with tempfile.TemporaryDirectory(prefix="v21_d4096_tx_") as td:
@@ -277,9 +278,39 @@ def run_d4096_transactional_bench(ses: str, gguf: str) -> Dict[str, Any]:
         c.close()
 
 
-def run_compute_sanitizer_tools(ses: str, gguf: str) -> Dict[str, Any]:
-    results = {}
-    for tool in ("memcheck", "initcheck", "synccheck", "racecheck"):
+def run_smoke_batch_8lanes(ses: str, gguf: str) -> Dict[str, Any]:
+    """Run built-in 8-lane wrap smoke batch (target_pos=2047, lanes 0..7 + 8 tx neg + push/pop + abort)."""
+    t0 = time.monotonic()
+    cmd = [ses, "--gguf", gguf, "--ctx", "4096", "--unbounded-swa", "8", "--fold", "--smoke-batch"]
+    cp = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+    dt = round(time.monotonic() - t0, 3)
+    parsed = None
+    for line in reversed(cp.stdout.splitlines()):
+        line = line.strip()
+        if line.startswith("{") and line.endswith("}"):
+            try:
+                parsed = json.loads(line)
+                break
+            except json.JSONDecodeError:
+                pass
+    return {
+        "ok": bool(cp.returncode == 0 and parsed and parsed.get("ok") is True),
+        "returncode": cp.returncode,
+        "wall_sec": dt,
+        "result": parsed,
+        "stderr_tail": "\n".join(cp.stderr.splitlines()[-6:]),
+    }
+
+
+def run_compute_sanitizer_tools(
+    ses: str,
+    gguf: str,
+    tools: List[str],
+    timeout_sec: int,
+    on_update=None,
+) -> Dict[str, Any]:
+    results: Dict[str, Any] = {}
+    for tool in tools:
         t0 = time.monotonic()
         # --memcheck-smoke-batch exercises B=8, so use --unbounded-swa 8!
         cmd = [
@@ -287,16 +318,38 @@ def run_compute_sanitizer_tools(ses: str, gguf: str) -> Dict[str, Any]:
             ses, "--gguf", gguf, "--ctx", "4096", "--unbounded-swa", "8",
             "--fold", "--no-graph", "--memcheck-smoke-batch",
         ]
-        cp = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
-        dt = round(time.monotonic() - t0, 3)
-        tail = "\n".join((cp.stdout + "\n" + cp.stderr).splitlines()[-8:])
-        results[tool] = {
-            "ok": (cp.returncode == 0 and "ERROR SUMMARY: 0 errors" in (cp.stdout + cp.stderr)),
-            "returncode": cp.returncode,
-            "wall_sec": dt,
-            "tail": tail,
-        }
+        try:
+            cp = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout_sec)
+            dt = round(time.monotonic() - t0, 3)
+            merged = cp.stdout + "\n" + cp.stderr
+            tail = "\n".join(merged.splitlines()[-10:])
+            results[tool] = {
+                "ok": (cp.returncode == 0 and "ERROR SUMMARY: 0 errors" in merged),
+                "returncode": cp.returncode,
+                "wall_sec": dt,
+                "tail": tail,
+            }
+        except subprocess.TimeoutExpired as exc:
+            dt = round(time.monotonic() - t0, 3)
+            out_s = (exc.stdout.decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or ""))
+            err_s = (exc.stderr.decode("utf-8", "replace") if isinstance(exc.stderr, bytes) else (exc.stderr or ""))
+            results[tool] = {
+                "ok": False,
+                "returncode": -124,
+                "timed_out": True,
+                "wall_sec": dt,
+                "tail": "\n".join((out_s + "\n" + err_s).splitlines()[-10:]),
+            }
+        if on_update is not None:
+            on_update(results)
     return results
+
+
+def _flush_json(path: Path, obj: Dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
 
 
 def main() -> int:
@@ -304,34 +357,77 @@ def main() -> int:
     ap.add_argument("--session", default=DEFAULT_SES)
     ap.add_argument("--gguf", default=DEFAULT_GGUF)
     ap.add_argument("--with-sanitizer", action="store_true")
+    ap.add_argument("--sanitizer-only", action="store_true")
+    ap.add_argument("--tools", default="memcheck,initcheck,synccheck,racecheck")
+    ap.add_argument("--sanitizer-timeout", type=int, default=1800)
+    ap.add_argument("--with-smoke-batch", action="store_true")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
-    res_exact = run_exact_wrap_push_pop_and_abort(args.session, args.gguf)
-    res_d4096 = run_d4096_transactional_bench(args.session, args.gguf)
-    res_san = run_compute_sanitizer_tools(args.session, args.gguf) if args.with_sanitizer else None
-    all_ok = bool(res_exact["ok"] and res_d4096["ok"] and (res_san is None or all(v["ok"] for v in res_san.values())))
-    out_obj = {
+    out_path = Path(args.out)
+    out_obj: Dict[str, Any] = {
         "schema": "v21_unbounded_swa_cert.v2",
-        "ok": all_ok,
+        "ok": False,
+        "session_bin": args.session,
         "session_bin_sha256": hashlib.sha256(Path(args.session).read_bytes()).hexdigest(),
-        "exact_wrap_push_pop_and_abort": res_exact,
-        "d4096_transactional_burst": res_d4096,
-        "compute_sanitizer": res_san,
+        "smoke_batch_8lanes": None,
+        "exact_wrap_push_pop_and_abort": None,
+        "d4096_transactional_burst": None,
+        "compute_sanitizer": None,
     }
-    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps(out_obj, indent=2) + "\n", encoding="utf-8")
+    if args.sanitizer_only and out_path.exists():
+        try:
+            prev = json.loads(out_path.read_text(encoding="utf-8"))
+            if prev.get("session_bin_sha256") == out_obj["session_bin_sha256"]:
+                out_obj.update(prev)
+        except Exception:
+            pass
+
+    if not args.sanitizer_only:
+        if args.with_smoke_batch:
+            out_obj["smoke_batch_8lanes"] = run_smoke_batch_8lanes(args.session, args.gguf)
+            _flush_json(out_path, out_obj)
+        out_obj["exact_wrap_push_pop_and_abort"] = run_exact_wrap_push_pop_and_abort(args.session, args.gguf)
+        _flush_json(out_path, out_obj)
+        out_obj["d4096_transactional_burst"] = run_d4096_transactional_bench(args.session, args.gguf)
+        _flush_json(out_path, out_obj)
+
+    if args.with_sanitizer or args.sanitizer_only:
+        tools = [t.strip() for t in args.tools.split(",") if t.strip()]
+        def _upd(partial: Dict[str, Any]) -> None:
+            merged = dict(out_obj.get("compute_sanitizer") or {})
+            merged.update(partial)
+            out_obj["compute_sanitizer"] = merged
+            _flush_json(out_path, out_obj)
+        run_compute_sanitizer_tools(args.session, args.gguf, tools, args.sanitizer_timeout, on_update=_upd)
+
+    res_smoke = out_obj["smoke_batch_8lanes"]
+    res_exact = out_obj["exact_wrap_push_pop_and_abort"]
+    res_d4096 = out_obj["d4096_transactional_burst"]
+    res_san = out_obj["compute_sanitizer"]
+    partial_mode = bool(args.sanitizer_only or (res_exact is None) or (res_d4096 is None))
+    all_ok = bool(
+        (res_smoke is None or res_smoke["ok"])
+        and (res_exact is not None and res_exact["ok"] if not args.sanitizer_only else True)
+        and (res_d4096 is not None and res_d4096["ok"] if not args.sanitizer_only else True)
+        and (res_san is None or all(v["ok"] for v in res_san.values()))
+        and any(x is not None for x in (res_smoke, res_exact, res_d4096, res_san))
+    )
+    out_obj["partial_mode"] = partial_mode
+    out_obj["ok"] = all_ok
+    _flush_json(out_path, out_obj)
     print(json.dumps({
         "ok": out_obj["ok"],
-        "exact_ok": res_exact["ok"],
-        "push_pop_ok": res_exact["post0_push_pop_32tok_exact"],
-        "trunc_rej": res_exact["retrospective_truncation_rejected"],
-        "abort_2048_ok": res_exact["abort_post_32tok_exact"],
-        "d4096_ok": res_d4096["ok"],
-        "d4096_winner_acc": res_d4096["winner_accepted_tokens"],
-        "d4096_tok_s": res_d4096["physical_tok_per_sec"],
-        "tx_verified": res_d4096["tx_verified"],
-        "promote_ms": res_d4096["promote_wall_ms"],
+        "smoke_8lanes_ok": res_smoke["ok"] if res_smoke else None,
+        "exact_ok": res_exact["ok"] if res_exact else None,
+        "push_pop_ok": res_exact["post0_push_pop_32tok_exact"] if res_exact else None,
+        "trunc_rej": res_exact["retrospective_truncation_rejected"] if res_exact else None,
+        "abort_2048_ok": res_exact["abort_post_32tok_exact"] if res_exact else None,
+        "d4096_ok": res_d4096["ok"] if res_d4096 else None,
+        "d4096_winner_acc": res_d4096["winner_accepted_tokens"] if res_d4096 else None,
+        "d4096_tok_s": res_d4096["physical_tok_per_sec"] if res_d4096 else None,
+        "tx_verified": res_d4096["tx_verified"] if res_d4096 else None,
+        "promote_ms": res_d4096["promote_wall_ms"] if res_d4096 else None,
         "sanitizer": {k: v["ok"] for k, v in res_san.items()} if res_san else None,
     }, indent=2))
     return 0 if out_obj["ok"] else 1

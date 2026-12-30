@@ -16,9 +16,22 @@ from typing import Dict, Mapping, Sequence, Tuple
 
 
 THIS_DIR = Path(__file__).resolve().parent
-UNIFIED_HOST_DIR = Path(
-    os.environ.get("LLB_UNIFIED_HOST_DIR", "/home/omen/worktrees/eureka-minsky-omega/host")
-)
+def _default_host_dir() -> Path:
+    env = os.environ.get("LLB_UNIFIED_HOST_DIR")
+    if env:
+        return Path(env)
+    # Prefer V2.1 unbounded-horizon headers (16k branch / 64k history LlbOmegaTx) when present!
+    unified = Path("/home/omen/worktrees/eureka-minsky-omega/host")
+    v21 = Path("/home/omen/worktrees/eureka-minsky-omega-v21/host")
+    u_tx = unified / "llb_omega_tx.h"
+    if u_tx.is_file() and "LLB_OMEGA_TX_DEFAULT_BRANCH_TOKENS" in u_tx.read_text(encoding="utf-8", errors="ignore"):
+        return unified
+    if (v21 / "llb_minsky_omega.h").is_file():
+        return v21
+    return unified
+
+
+UNIFIED_HOST_DIR = _default_host_dir()
 BUILD_DIR = Path("/tmp/minsky-omega-build/c7-code-arena")
 _LIB_CACHE: Dict[Path, ctypes.CDLL] = {}
 
@@ -116,6 +129,10 @@ def load_c7_tx_lib() -> ctypes.CDLL:
     lib.llb_c7_omega_coord_close.restype = None
     lib.llb_c7_omega_coord_kv_len.argtypes = [ctypes.c_void_p]
     lib.llb_c7_omega_coord_kv_len.restype = ctypes.c_uint32
+    lib.llb_c7_omega_coord_branch_cap.argtypes = [ctypes.c_void_p]
+    lib.llb_c7_omega_coord_branch_cap.restype = ctypes.c_uint32
+    lib.llb_c7_omega_coord_history_cap.argtypes = [ctypes.c_void_p]
+    lib.llb_c7_omega_coord_history_cap.restype = ctypes.c_uint32
     lib.llb_c7_omega_tx_max_tokens.argtypes = []
     lib.llb_c7_omega_tx_max_tokens.restype = ctypes.c_uint32
 
@@ -262,7 +279,9 @@ class C7OmegaTxCoordinator:
         self.world_epoch = int(ep.value)
         self.world_cid = wcid.raw
         self.commit_cid = ccid.raw
-        self.max_tokens = int(self._lib.llb_c7_omega_tx_max_tokens())
+        self.branch_token_cap = int(self._lib.llb_c7_omega_coord_branch_cap(self._ptr))
+        self.history_token_cap = int(self._lib.llb_c7_omega_coord_history_cap(self._ptr))
+        self.max_tokens = self.branch_token_cap
 
     @property
     def kv_len(self) -> int:

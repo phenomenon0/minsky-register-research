@@ -1,0 +1,38 @@
+{
+  "schema": "v21_kernel_4tool_sanitizer_cert.v1",
+  "bin": "/tmp/minsky-omega-build/v21-unbounded-swa/test_v21_unb_kernels",
+  "bin_sha256": "69f3a0527d74e984769d22b19b2086bc891a496bd1e889705a5849cd1b7467dc",
+  "native": {
+    "ok": true,
+    "returncode": 0,
+    "wall_sec": 3.736,
+    "stdout": "{\"ok\":true,\"suite\":\"test_v21_unb_kernels\",\"widths\":\"B=1..8\",\"wrap_steps\":[0,511,1023,1024,1025,1030],\"poisoned_qnan_unused\":true,\"staggered_retirement\":true,\"promote_winners_0_to_7\":true,\"total_oracle_cases\":48,\"max_fp64_abs_diff\":7.450581e-09}"
+  },
+  "tools": {
+    "memcheck": {
+      "ok": true,
+      "returncode": 0,
+      "wall_sec": 4.006,
+      "tail": "========= COMPUTE-SANITIZER\n{\"ok\":true,\"suite\":\"test_v21_unb_kernels\",\"widths\":\"B=1..8\",\"wrap_steps\":[0,511,1023,1024,1025,1030],\"poisoned_qnan_unused\":true,\"staggered_retirement\":true,\"promote_winners_0_to_7\":true,\"total_oracle_cases\":48,\"max_fp64_abs_diff\":7.450581e-09}\n========= ERROR SUMMARY: 0 errors\n"
+    },
+    "initcheck": {
+      "ok": true,
+      "returncode": 0,
+      "wall_sec": 5.065,
+      "tail": "========= COMPUTE-SANITIZER\n{\"ok\":true,\"suite\":\"test_v21_unb_kernels\",\"widths\":\"B=1..8\",\"wrap_steps\":[0,511,1023,1024,1025,1030],\"poisoned_qnan_unused\":true,\"staggered_retirement\":true,\"promote_winners_0_to_7\":true,\"total_oracle_cases\":48,\"max_fp64_abs_diff\":7.450581e-09}\n========= ERROR SUMMARY: 0 errors\n"
+    },
+    "synccheck": {
+      "ok": true,
+      "returncode": 0,
+      "wall_sec": 4.145,
+      "tail": "========= COMPUTE-SANITIZER\n{\"ok\":true,\"suite\":\"test_v21_unb_kernels\",\"widths\":\"B=1..8\",\"wrap_steps\":[0,511,1023,1024,1025,1030],\"poisoned_qnan_unused\":true,\"staggered_retirement\":true,\"promote_winners_0_to_7\":true,\"total_oracle_cases\":48,\"max_fp64_abs_diff\":7.450581e-09}\n========= ERROR SUMMARY: 0 errors\n"
+    },
+    "racecheck": {
+      "ok": true,
+      "returncode": 0,
+      "wall_sec": 8.433,
+      "tail": "========= COMPUTE-SANITIZER\n{\"ok\":true,\"suite\":\"test_v21_unb_kernels\",\"widths\":\"B=1..8\",\"wrap_steps\":[0,511,1023,1024,1025,1030],\"poisoned_qnan_unused\":true,\"staggered_retirement\":true,\"promote_winners_0_to_7\":true,\"total_oracle_cases\":48,\"max_fp64_abs_diff\":7.450581e-09}\n========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)\n"
+    }
+  },
+  "ok": true
+}

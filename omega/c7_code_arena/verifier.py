@@ -49,6 +49,7 @@ class VerifyResult:
     wall_sec: float
     gcc_o3_ok: Optional[bool] = None
     clang_asan_ok: Optional[bool] = None
+    summary_found: bool = False
 
 
 def _make_fail_sig(tag: str, diag: str) -> str:
@@ -64,7 +65,7 @@ def _write_tree(root: Path, files: Mapping[str, str]) -> None:
         p.write_text(content, encoding="utf-8")
 
 
-def _parse_pass_and_diag(stdout: str, stderr: str, expected_total: int) -> Tuple[int, int, str]:
+def _parse_pass_and_diag(stdout: str, stderr: str, expected_total: int) -> Tuple[int, int, str, bool]:
     passed = 0
     total = expected_total
     found_pass = False
@@ -97,7 +98,7 @@ def _parse_pass_and_diag(stdout: str, stderr: str, expected_total: int) -> Tuple
         first_fail = tail[-1][:220] if tail else "no diagnostic output"
     if not found_pass:
         passed = 0
-    return passed, total, first_fail
+    return passed, total, first_fail, found_pass
 
 
 def _extract_compiler_error(stderr: str) -> str:
@@ -156,7 +157,7 @@ def _run_c11_once(
         return VerifyResult(False, 0, expected_total, False, True, False, -1, diag, _make_fail_sig("timeout", diag), dt)
 
     dt = round(time.monotonic() - t0, 6)
-    passed, total, diag = _parse_pass_and_diag(rp.stdout, rp.stderr, expected_total)
+    passed, total, diag, found_pass = _parse_pass_and_diag(rp.stdout, rp.stderr, expected_total)
     san_err = bool(
         is_sanitizer
         and rp.returncode != 0
@@ -168,13 +169,13 @@ def _run_c11_once(
             or rp.returncode < 0
         )
     )
-    ok = (rp.returncode == 0 and total == expected_total and passed == expected_total and not san_err)
+    ok = (rp.returncode == 0 and found_pass and total == expected_total and passed == expected_total and not san_err)
     if ok:
         diag = f"PASS {passed}/{total}"
     elif total != expected_total:
         diag = f"test count mismatch ({total} != {expected_total}): {diag}"
     sig = _make_fail_sig("asan" if san_err else ("pass" if ok else "fail"), diag)
-    return VerifyResult(ok, min(passed, expected_total), expected_total, False, False, san_err, rp.returncode, diag, sig, dt)
+    return VerifyResult(ok, min(passed, expected_total), expected_total, False, False, san_err, rp.returncode, diag, sig, dt, summary_found=(found_pass and total == expected_total))
 
 
 def _run_python_once(
@@ -212,14 +213,14 @@ def _run_python_once(
         return VerifyResult(False, 0, expected_total, False, True, False, -1, diag, _make_fail_sig("timeout", diag), dt)
 
     dt = round(time.monotonic() - t0, 6)
-    passed, total, diag = _parse_pass_and_diag(rp.stdout, rp.stderr, expected_total)
-    ok = (rp.returncode == 0 and total == expected_total and passed == expected_total)
+    passed, total, diag, found_pass = _parse_pass_and_diag(rp.stdout, rp.stderr, expected_total)
+    ok = (rp.returncode == 0 and found_pass and total == expected_total and passed == expected_total)
     if ok:
         diag = f"PASS {passed}/{total}"
     elif total != expected_total:
         diag = f"test count mismatch ({total} != {expected_total}): {diag}"
     sig = _make_fail_sig("pass" if ok else "fail", diag)
-    return VerifyResult(ok, min(passed, expected_total), expected_total, False, False, False, rp.returncode, diag, sig, dt)
+    return VerifyResult(ok, min(passed, expected_total), expected_total, False, False, False, rp.returncode, diag, sig, dt, summary_found=(found_pass and total == expected_total))
 
 
 def verify_candidate(

@@ -1,0 +1,29 @@
+{
+  "schema": "v21_unbounded_swa_cert.v2",
+  "ok": false,
+  "session_bin": "/tmp/minsky-omega-build/v21-unbounded-swa/session_v21",
+  "session_bin_sha256": "ef42a0884aa3dede2de2c9cda2e2bdde1e8fa4dafab0604754b071ce3be469b7",
+  "smoke_batch_8lanes": null,
+  "exact_wrap_push_pop_and_abort": null,
+  "d4096_transactional_burst": null,
+  "compute_sanitizer": {
+    "memcheck": {
+      "ok": true,
+      "returncode": 0,
+      "wall_sec": 805.742,
+      "tail": "========= COMPUTE-SANITIZER\n{\"ok\":true,\"smoke_batch\":true,\"short_memcheck\":true,\"handler_routed\":true,\"ring_wrap_pos\":63,\"promoted_lanes_ok\":2,\"staggered_prefix\":5,\"batch_steps\":8,\"expected_5row_kv_copy_bytes\":1075200,\"continuation_matches\":8,\"continuation_total\":8,\"nested_rejects_ok\":8,\"repulsive_guards_ok\":5,\"tx_neg_rejects_ok\":8,\"push_pop_ok\":true,\"both_anchors_exact\":true,\"stats_meter_reconciled\":true,\"abort_logit_diff\":0.000e+00,\"abort_meter_decode\":64,\"abort_meter_rollbacks\":1,\"added_kv_bytes\":1677721600,\"host_anchor_bytes\":202752}\n========= ERROR SUMMARY: 0 errors\n\nengine_gpu --gemma4: shape d_model 2816 kv_cap 4096 swa_ring 2048 kv=fp16 fold=1 layers=30 vocab=262144 experts=128 topk=8 | Gemma-4-26B-A4B-It weights=15.91 GiB kv=440.0 MiB bp3=0 vram_free=3.80 GiB in 166049.2 ms"
+    },
+    "initcheck": {
+      "ok": false,
+      "returncode": 1,
+      "wall_sec": 137.502,
+      "tail": "========= COMPUTE-SANITIZER\n========= Target application returned an error\n========= ERROR SUMMARY: 0 errors\n\nengine_gpu --gemma4: shape d_model 2816 kv_cap 4096 swa_ring 2048 kv=fp16 fold=1 layers=30 vocab=262144 experts=128 topk=8 | Gemma-4-26B-A4B-It weights=15.91 GiB kv=440.0 MiB bp3=0 vram_free=1.70 GiB in 136728.3 ms\ngemma4: cuMemAlloc(800.00 MiB) failed (rc=2, vram_free=831.31 MiB)\ngemma4_minsky_session: suffix init failed: OOM allocating unbounded SWA slabs (1600.00 MiB)"
+    },
+    "synccheck": {
+      "ok": true,
+      "returncode": 0,
+      "wall_sec": 336.929,
+      "tail": "========= COMPUTE-SANITIZER\n{\"ok\":true,\"smoke_batch\":true,\"short_memcheck\":true,\"handler_routed\":true,\"ring_wrap_pos\":63,\"promoted_lanes_ok\":2,\"staggered_prefix\":5,\"batch_steps\":8,\"expected_5row_kv_copy_bytes\":1075200,\"continuation_matches\":8,\"continuation_total\":8,\"nested_rejects_ok\":8,\"repulsive_guards_ok\":5,\"tx_neg_rejects_ok\":8,\"push_pop_ok\":true,\"both_anchors_exact\":true,\"stats_meter_reconciled\":true,\"abort_logit_diff\":0.000e+00,\"abort_meter_decode\":64,\"abort_meter_rollbacks\":1,\"added_kv_bytes\":1677721600,\"host_anchor_bytes\":202752}\n========= ERROR SUMMARY: 0 errors\n\nengine_gpu --gemma4: shape d_model 2816 kv_cap 4096 swa_ring 2048 kv=fp16 fold=1 layers=30 vocab=262144 experts=128 topk=8 | Gemma-4-26B-A4B-It weights=15.91 GiB kv=440.0 MiB bp3=0 vram_free=3.93 GiB in 321315.3 ms"
+    }
+  }
+}

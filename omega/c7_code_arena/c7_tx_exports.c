@@ -184,6 +184,24 @@ uint32_t llb_c7_omega_coord_kv_len(const LlbOmegaCoordinator* c) {
   return c ? c->kv_len : 0u;
 }
 
+uint32_t llb_c7_omega_coord_branch_cap(const LlbOmegaCoordinator* c) {
+#ifdef LLB_OMEGA_TX_DEFAULT_BRANCH_TOKENS
+  return c ? c->branch_token_cap : (uint32_t)LLB_OMEGA_TX_DEFAULT_BRANCH_TOKENS;
+#else
+  (void)c;
+  return (uint32_t)LLB_OMEGA_TX_MAX_TOKENS;
+#endif
+}
+
+uint32_t llb_c7_omega_coord_history_cap(const LlbOmegaCoordinator* c) {
+#ifdef LLB_OMEGA_TX_DEFAULT_HISTORY_TOKENS
+  return c ? c->history_token_cap : (uint32_t)LLB_OMEGA_TX_DEFAULT_HISTORY_TOKENS;
+#else
+  (void)c;
+  return (uint32_t)LLB_OMEGA_TX_MAX_TOKENS;
+#endif
+}
+
 uint32_t llb_c7_omega_tx_max_tokens(void) {
   return (uint32_t)LLB_OMEGA_TX_MAX_TOKENS;
 }

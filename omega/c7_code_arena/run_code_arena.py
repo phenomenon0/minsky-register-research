@@ -41,6 +41,7 @@ from schema import CodeTask
 from tasks_all import (
     build_all_tasks,
     build_canary_tasks,
+    build_public_tasks,
     hidden_suite_sha256,
     manifest_sha256,
 )
@@ -102,10 +103,12 @@ ARM_CONFIGS: Dict[str, CodeArmConfig] = {
     # Legacy B=2 D=512 trio (fits default --swa-cap 2048)
     "arm1_bon_b2":     CodeArmConfig("arm1_bon_b2",     2, 512, 0.7, False, False, False, False, False, False, False, 0.0),
     "arm2_omega_b2":   CodeArmConfig("arm2_omega_b2",   2, 512, 0.7, False, True,  True,  True,  True,  True,  True,  0.35),
-    # Ablations on primary B=4, D=256 geometry
+    # Ablations on primary B=4, D=256 geometry and A2 D=3,072 geometry
     "a2_r":            CodeArmConfig("a2_r",            4, 256, 0.7, False, True,  False, False, True,  True,  True,  0.0),
     "a2_h":            CodeArmConfig("a2_h",            4, 256, 0.7, False, True,  True,  False, True,  True,  True,  0.35),
     "a2_t":            CodeArmConfig("a2_t",            4, 256, 0.7, False, True,  True,  True,  True,  True,  False, 0.35),
+    "a2_r_d3072":      CodeArmConfig("a2_r_d3072",      4, 3072, 0.7, False, True, False, False, True,  True,  True,  0.0),
+    "a2_h_d3072":      CodeArmConfig("a2_h_d3072",      4, 3072, 0.7, False, True, True,  False, True,  True,  True,  0.35),
 }
 
 
@@ -162,7 +165,9 @@ def format_feedback_turn(
         "Output ONLY concise FILE/SEARCH/REPLACE or FULL_FILE patch block(s) followed by END on the final line. "
         "No prose, no markdown fences."
     )
-    # CRITICAL FIX (C6-ARENA serial EOS bug): never double `<turn|>` when prior turn ended on EOG!
+    # NOTE (Astra P1 fairness fix): gemma4_minsky_session.c breaks on EOG *before* forwarding
+    # the EOG token into KV, so <turn|> is never left in KV after GENERATE; always emit a
+    # single clean <turn|> delimiter unless the caller explicitly proves it was already consumed.
     prefix = "\n" if prev_ended_with_eog else "<turn|>\n"
     return f"{prefix}<|turn>user\n{body}<turn|>\n<|turn>model\n<|channel>thought\n<channel|>"
 
@@ -408,7 +413,8 @@ def run_task_arm(
         client.set_agency_bank("clear", B=arm.B, alpha=0.0, seed=DEFAULT_BANK_SEED)
 
     incumbent_files = dict(task.starter_files)
-    inc_ver = verify_candidate(task, incumbent_files, mode="public")
+    starter_ver = verify_candidate(task, incumbent_files, mode="public")
+    inc_ver = starter_ver
     start_passed = inc_ver.passed
     best_files, best_ver = dict(incumbent_files), inc_ver
 
@@ -416,23 +422,12 @@ def run_task_arm(
     tx_dir: Optional[Path] = None
     cur_tx_dir: Optional[Path] = None
     tx_seg = 0
-    last_tx_next_tok = 0
+    last_tx_commit_hex: Optional[str] = None
+    world_epoch = 1
+    world_cid = c7tx.cid_from_domain("c7_code.world", f"{task.task_id}|e1")
     if arm.use_durable_tx:
         tx_dir = TX_SCRATCH_ROOT / run_id / f"{arm.name}_{campaign}_{task.task_id}_{base_seed}"
         tx_dir.mkdir(parents=True, exist_ok=False)
-        cur_tx_dir = tx_dir
-        work_dir = cur_tx_dir / "work"
-        work_dir.mkdir(parents=True, exist_ok=True)
-        for fname, content in sorted(incumbent_files.items()):
-            p = work_dir / fname
-            p.parent.mkdir(parents=True, exist_ok=True)
-            p.write_text(content, encoding="utf-8")
-        tx_coord = c7tx.C7OmegaTxCoordinator(work_dir, cur_tx_dir / "meta", initial_pos=0, initial_next_token=0)
-        world_epoch = tx_coord.world_epoch
-        world_cid = tx_coord.world_cid
-    else:
-        world_epoch = 1
-        world_cid = c7tx.cid_from_domain("c7_code.world", f"{task.task_id}|e1")
 
     task_store: Optional[c7tx.C7EvidenceStore] = (
         c7tx.C7EvidenceStore(task.task_id, world_cid, world_epoch) if arm.use_c11_witness else None
@@ -452,6 +447,37 @@ def run_task_arm(
             "reason": reason,
         })
         task_store = c7tx.C7EvidenceStore(task.task_id, new_wcid, new_epoch)
+
+    def _rebind_tx_coord(reason: str, root_pos: int, root_next_tok: int, files_snapshot: Mapping[str, str]) -> None:
+        """Bind LlbOmegaTx coordinator exactly to the live GPU root_pos & next_token (Astra P0-03/P1-03)."""
+        nonlocal tx_coord, cur_tx_dir, tx_seg, last_tx_commit_hex, world_epoch, world_cid
+        if not arm.use_durable_tx or tx_dir is None:
+            return
+        if tx_coord is not None:
+            last_tx_commit_hex = tx_coord.commit_cid.hex()
+            tx_coord.close()
+            tx_coord = None
+            tx_seg += 1
+        cur_tx_dir = tx_dir if tx_seg == 0 else (tx_dir / f"seg_{tx_seg}")
+        new_work = cur_tx_dir / "work"
+        new_work.mkdir(parents=True, exist_ok=True)
+        for fname, content in sorted(files_snapshot.items()):
+            p = new_work / fname
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(content, encoding="utf-8")
+        if last_tx_commit_hex is not None:
+            (new_work / "prev_segment_commit.txt").write_text(last_tx_commit_hex + "\n", encoding="utf-8")
+        tx_coord = c7tx.C7OmegaTxCoordinator(
+            new_work, cur_tx_dir / "meta", initial_pos=int(root_pos), initial_next_token=int(root_next_tok)
+        )
+        if arm.D > tx_coord.branch_token_cap:
+            raise RuntimeError(
+                f"Bridge branch_token_cap ({tx_coord.branch_token_cap}) < arm.D ({arm.D}); "
+                "ensure V2.1 headers are active (Astra P0-02/P1-03)"
+            )
+        world_epoch = tx_coord.world_epoch
+        world_cid = tx_coord.world_cid
+        _rotate_store(reason, world_cid, world_epoch)
 
     def _ingest_exec_err(lane: int) -> None:
         if task_store is None:
@@ -497,10 +523,12 @@ def run_task_arm(
     patch_errors = compile_errors = sanitizer_errors = timeout_errors = 0
     repeated_failures = total_failures = repulsive_triggers = 0
     truncations = serial_empty_resets = 0
+    discarded_post_deadline_rounds = discarded_post_deadline_rows = 0
     verify_wall_sec = tx_wall_sec = 0.0
     first_public_pass_rows: Optional[int] = None
     first_public_pass_sec: Optional[float] = None
     cur_pos = 0
+    cur_next_tok = 0
     pending_feedback_turn: Optional[str] = None
     need_full_prefill = True
 
@@ -520,54 +548,69 @@ def run_task_arm(
 
             rounds += 1
             base_files = incumbent_files if arm.use_ratchet else dict(task.starter_files)
-            base_ver = inc_ver if arm.use_ratchet else verify_candidate(task, base_files, mode="public")
+            # Astra P1 fairness fix: reuse cached starter_ver for BoN instead of re-verifying unchanged starter!
+            base_ver = inc_ver if arm.use_ratchet else starter_ver
+            base_ws_cid = workspace_digest(base_files)
 
-            # Segment rotation before LlbOmegaTx KV capacity (512 tokens) fills up
-            if tx_coord is not None and tx_dir is not None and cur_tx_dir is not None:
-                if tx_coord.kv_len + cur_D > tx_coord.max_tokens:
-                    prev_commit_hex = tx_coord.commit_cid.hex()
-                    tx_coord.close()
-                    tx_seg += 1
-                    cur_tx_dir = tx_dir / f"seg_{tx_seg}"
-                    new_work = cur_tx_dir / "work"
-                    new_work.mkdir(parents=True, exist_ok=True)
-                    for fname, content in sorted(incumbent_files.items()):
-                        p = new_work / fname
-                        p.parent.mkdir(parents=True, exist_ok=True)
-                        p.write_text(content, encoding="utf-8")
-                    (new_work / "prev_segment_commit.txt").write_text(prev_commit_hex + "\n", encoding="utf-8")
-                    tx_coord = c7tx.C7OmegaTxCoordinator(
-                        new_work, cur_tx_dir / "meta", initial_pos=0, initial_next_token=last_tx_next_tok
-                    )
-                    world_epoch = tx_coord.world_epoch
-                    world_cid = tx_coord.world_cid
-                    _rotate_store("segment_rotate", world_cid, world_epoch)
-
+            root_changed = False
             if need_full_prefill:
                 fb_send = feedback if arm.use_cex_feedback else []
                 ptxt = format_initial_prompt(task, base_files, base_ver, fb_send)
                 pr_r = client.prefill(ptxt, reset=True)
                 prefill_toks += int(pr_r["tokens"])
                 cur_pos = int(pr_r["pos"])
+                cur_next_tok = int(pr_r.get("next_token", 0))
                 need_full_prefill = False
                 pending_feedback_turn = None
+                root_changed = True
             elif pending_feedback_turn is not None:
                 ct = client.count_tokens(pending_feedback_turn, reset=False)
                 if cur_pos + int(ct["tokens"]) + arm.B * cur_D <= ctx_cap_live:
                     pr_r = client.prefill(pending_feedback_turn, reset=False)
                     prefill_toks += int(pr_r["tokens"])
                     cur_pos = int(pr_r["pos"])
+                    cur_next_tok = int(pr_r.get("next_token", 0))
                 else:
                     fb_send = feedback if arm.use_cex_feedback else []
                     pr_r = client.prefill(format_initial_prompt(task, base_files, base_ver, fb_send), reset=True)
                     prefill_toks += int(pr_r["tokens"])
                     cur_pos = int(pr_r["pos"])
+                    cur_next_tok = int(pr_r.get("next_token", 0))
                 pending_feedback_turn = None
+                root_changed = True
             elif cur_pos + arm.B * cur_D > ctx_cap_live:
                 fb_send = feedback if arm.use_cex_feedback else []
                 pr_r = client.prefill(format_initial_prompt(task, base_files, base_ver, fb_send), reset=True)
                 prefill_toks += int(pr_r["tokens"])
                 cur_pos = int(pr_r["pos"])
+                cur_next_tok = int(pr_r.get("next_token", 0))
+                root_changed = True
+
+            # Astra P1 geometry guard: enforce post-prefill ctx_cap headroom before generation!
+            if cur_pos + arm.B * cur_D > ctx_cap_live:
+                max_fit = (ctx_cap_live - cur_pos) // arm.B
+                if max_fit < 1:
+                    raise RuntimeError(
+                        f"Post-prefill geometry overflow on {task.task_id}: cur_pos={cur_pos}, B={arm.B}, D={cur_D}, ctx_cap={ctx_cap_live}"
+                    )
+                cur_D = min(cur_D, max_fit)
+
+            # Astra P0-03 & P1-03: strictly bind LlbOmegaTx coordinator to live GPU root_pos & check branch/history caps!
+            if arm.use_durable_tx:
+                need_rebind = (
+                    tx_coord is None
+                    or root_changed
+                    or tx_coord.kv_len != cur_pos
+                    or (tx_coord.kv_len + cur_D > tx_coord.history_token_cap)
+                )
+                if need_rebind:
+                    _rebind_tx_coord("root_bind", cur_pos, cur_next_tok, base_files)
+                assert tx_coord is not None
+                if cur_D > tx_coord.branch_token_cap:
+                    raise RuntimeError(f"cur_D ({cur_D}) > tx_coord.branch_token_cap ({tx_coord.branch_token_cap})")
+
+            if campaign == "W" and (time.monotonic() - t_start) >= budget_sec:
+                break
 
             r_seed = (base_seed + task_index * 1009 + rounds * 37) & 0x7FFFFFFF
             bid = f"c7_{task_index}_{arm.name[:6]}_r{rounds}"
@@ -587,6 +630,7 @@ def run_task_arm(
                 useful_toks += gen_toks
                 cur_pos = _require_strict_int(gres.get("pos"), "GENERATE.pos")
                 g_nxt = _require_strict_int(gres.get("next_token"), "GENERATE.next_token")
+                cur_next_tok = g_nxt
                 lane_inputs = [(0, str(gres.get("answer_text", "")), g_fin, gen_toks, list(gres["ids"]), g_nxt)]
             else:
                 batch = client.generate_batch(bid, arm.B, cur_D, [arm.temperature] * arm.B, r_seed, cap_step)
@@ -602,6 +646,16 @@ def run_task_arm(
                      int(lr["accepted_length"]), list(lr["ids"]), int(lr["next_token"]))
                     for lr in batch["lanes"]
                 ]
+
+            # Astra P0-06: if Campaign W deadline already elapsed during generation, abort cleanly before verifying/publishing!
+            if campaign == "W" and (time.monotonic() - t_start) > budget_sec:
+                discarded_post_deadline_rounds += 1
+                discarded_post_deadline_rows += (lane_inputs[0][3] if arm.serial_generate else step_phys)
+                if not arm.serial_generate:
+                    ab = client.abort_batch(bid)
+                    cur_pos = int(ab["pos"])
+                    cur_next_tok = int(ab.get("next_token", cur_next_tok))
+                break
 
             t_ver0 = time.monotonic()
             futs = [pool.submit(_eval_lane_patch, task, base_files, *li) for li in lane_inputs]
@@ -625,9 +679,10 @@ def run_task_arm(
                     round_diag_msgs.append(f"Patch syntax error: {ev['error']}")
                     # Astra A1 forensic fix: NEVER fire repulsive MoE censors on syntax/truncation errors!
                     attempts.append({
-                        "round": rounds, "req_id": req_id, "lane": lane, "finish": ev["finish"],
-                        "patch_ok": False, "error": ev["error"], "phys_rows": phys_rows,
-                        "text_head": ev["text"][:200], "text_tail": ev["text"][-120:],
+                        "round": rounds, "req_id": req_id, "lane": lane, "cur_D": cur_D,
+                        "base_workspace_cid": base_ws_cid, "finish": ev["finish"],
+                        "acc_len": ev["acc_len"], "ids": ev["ids"], "patch_ok": False,
+                        "error": ev["error"], "phys_rows": phys_rows, "text": ev["text"],
                     })
                     continue
 
@@ -654,9 +709,12 @@ def run_task_arm(
                     else:
                         seen_failed_sigs.add(vr.fail_signature)
                     round_diag_msgs.append(f"PASS {vr.passed}/{vr.total}: {vr.diagnostic}")
-                    # Astra A1 forensic fix: trigger repulsive censors strictly on verified public test failures!
+                    # Astra P1 fix: trigger repulsive censors strictly on completed public-test assertion failures
+                    # (verified driver summary, zero compile/timeout/sanitizer errors)!
                     if (first_repulsive_lane is None and lane >= 1 and cap_step is not None
-                            and ev["acc_len"] > cap_step and not vr.compile_error and not vr.timeout):
+                            and ev["acc_len"] > cap_step and not vr.compile_error
+                            and not vr.timeout and not vr.sanitizer_error
+                            and vr.summary_found and vr.total > 0 and vr.passed < vr.total):
                         first_repulsive_lane = lane
 
                 # Rank by: (1) full public pass first, (2) highest public passed count, (3) lowest lane index
@@ -669,23 +727,36 @@ def run_task_arm(
                     best_round = cand_tuple
 
                 attempts.append({
-                    "round": rounds, "req_id": req_id, "lane": lane, "finish": ev["finish"],
-                    "patch_ok": True, "public_ok": vr.ok, "passed": vr.passed, "total": vr.total,
-                    "compile_error": vr.compile_error, "sanitizer_error": vr.sanitizer_error,
-                    "timeout": vr.timeout, "workspace_cid": ws_cid, "phys_rows": phys_rows,
+                    "round": rounds, "req_id": req_id, "lane": lane, "cur_D": cur_D,
+                    "base_workspace_cid": base_ws_cid, "finish": ev["finish"],
+                    "acc_len": ev["acc_len"], "ids": ev["ids"], "patch_ok": True, "public_ok": vr.ok,
+                    "passed": vr.passed, "total": vr.total, "compile_error": vr.compile_error,
+                    "sanitizer_error": vr.sanitizer_error, "timeout": vr.timeout,
+                    "workspace_cid": ws_cid, "phys_rows": phys_rows, "text": ev["text"],
                 })
             verify_wall_sec += time.monotonic() - t_ver0
 
             t_tx0 = time.monotonic()
             solved_now = False
             tx_commit_hex: Optional[str] = None
-            last_serial_eog = bool(arm.serial_generate and evals and evals[0]["finish"] == "stop")
+
+            # Astra P0-06: never publish durable TX or credit improvements if Campaign W deadline already elapsed!
+            if campaign == "W" and (time.monotonic() - t_start) > budget_sec:
+                discarded_post_deadline_rounds += 1
+                discarded_post_deadline_rows += (lane_inputs[0][3] if arm.serial_generate else step_phys)
+                if not arm.serial_generate:
+                    ab = client.abort_batch(bid)
+                    cur_pos = int(ab["pos"])
+                    cur_next_tok = int(ab.get("next_token", cur_next_tok))
+                tx_wall_sec += time.monotonic() - t_tx0
+                break
 
             if best_round is not None:
                 b_ok_i, b_passed, b_cid, w_lane, w_len, w_ids, w_nxt, b_files, b_vr, b_w232, b_req_id, b_fin = best_round
                 if not arm.use_ratchet:
                     ab = client.abort_batch(bid)
                     cur_pos = int(ab["pos"])
+                    cur_next_tok = int(ab.get("next_token", cur_next_tok))
                     commit_elapsed = time.monotonic() - t_start
                     if (b_vr.ok and not best_ver.ok) or (b_passed > best_ver.passed):
                         if campaign != "W" or commit_elapsed <= budget_sec:
@@ -708,13 +779,12 @@ def run_task_arm(
                             worker=1, lane=w_lane, tok_ids=w_ids,
                             terminal_next_token=w_nxt, rng_counter=r_seed,
                             files=b_files,
-                            manifest_json=json.dumps({"task": task.task_id, "round": rounds, "passed": b_passed, "total": b_vr.total}),
+                            manifest_json=json.dumps({"task": task.task_id, "round": rounds, "root_pos": cur_pos, "passed": b_passed, "total": b_vr.total}),
                             wire232=b_w232, expected_request_id=b_req_id,
                         )
                         tx_commits += 1
                         tx_commit_hex = ccid_new.hex()
                         world_epoch, world_cid = ep_new, wcid_new
-                        last_tx_next_tok = w_nxt
                         ep_commit = ep_new
                         if cur_tx_dir is not None:
                             tx_ws_s = str(cur_tx_dir)
@@ -732,13 +802,16 @@ def run_task_arm(
                             expected_next_token=w_nxt,
                         )
                         cur_pos = int(pr_ack["pos"])
+                        cur_next_tok = int(pr_ack.get("next_token", w_nxt))
 
                     post_commit_elapsed = time.monotonic() - t_start
                     _rotate_store("epoch_advance", world_cid, world_epoch)
+                    # Astra P0-06: NEVER clamp or credit a commit whose publication finished after W deadline!
                     if campaign == "W" and post_commit_elapsed > budget_sec:
+                        discarded_post_deadline_rounds += 1
+                        discarded_post_deadline_rows += (lane_inputs[0][3] if arm.serial_generate else step_phys)
                         tx_wall_sec += time.monotonic() - t_tx0
                         break
-
                     incumbent_files, inc_ver = dict(b_files), b_vr
                     if (b_vr.ok and not best_ver.ok) or (b_passed > best_ver.passed):
                         best_files, best_ver = dict(b_files), b_vr
@@ -762,6 +835,7 @@ def run_task_arm(
                     if not arm.serial_generate:
                         ab = client.abort_batch(bid)
                         cur_pos = int(ab["pos"])
+                        cur_next_tok = int(ab.get("next_token", cur_next_tok))
                     if arm.use_repulsive and base_lane_active and first_repulsive_lane is not None:
                         pols = [-1] + list(range(1, arm.B))
                         client.set_agency_bank(
@@ -774,12 +848,13 @@ def run_task_arm(
                     feedback.append(msg)
                     if arm.use_ratchet and arm.use_cex_feedback:
                         pending_feedback_turn = format_feedback_turn(
-                            task, inc_ver, msg, prev_ended_with_eog=(b_fin == "stop") if arm.serial_generate else False
+                            task, inc_ver, msg, prev_ended_with_eog=False
                         )
             else:
                 if not arm.serial_generate:
                     ab = client.abort_batch(bid)
                     cur_pos = int(ab["pos"])
+                    cur_next_tok = int(ab.get("next_token", cur_next_tok))
                 if arm.use_repulsive and base_lane_active and first_repulsive_lane is not None:
                     pols = [-1] + list(range(1, arm.B))
                     client.set_agency_bank(
@@ -792,7 +867,7 @@ def run_task_arm(
                 feedback.append(msg)
                 if arm.use_ratchet and arm.use_cex_feedback:
                     pending_feedback_turn = format_feedback_turn(
-                        task, inc_ver, msg, prev_ended_with_eog=last_serial_eog
+                        task, inc_ver, msg, prev_ended_with_eog=False
                     )
             tx_wall_sec += time.monotonic() - t_tx0
             if solved_now:
@@ -868,6 +943,8 @@ def run_task_arm(
         "timeout_errors": timeout_errors,
         "truncations": truncations,
         "repulsive_triggers": repulsive_triggers,
+        "discarded_post_deadline_rounds": discarded_post_deadline_rounds,
+        "discarded_post_deadline_rows": discarded_post_deadline_rows,
         "verify_wall_sec": round(verify_wall_sec, 6),
         "tx_wall_sec": round(tx_wall_sec, 6),
         "session_stats_reconcile": {
@@ -912,17 +989,19 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--budget-rows", type=int, default=None)
     ap.add_argument("--budget-sec", type=float, default=None)
     ap.add_argument("--prereg-sha256", default=None)
+    ap.add_argument("--expected-session-sha256", default=None)
+    ap.add_argument("--expected-bridge-sha256", default=None)
     ap.add_argument("--skip-hidden-grade", action="store_true")
     ap.add_argument("--grade-only", default=None, help="Offline Phase-2 hidden grading on an existing receipt JSON")
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
 
-    all_tasks = build_all_tasks()
-    msha = manifest_sha256(all_tasks)
-    hsha = hidden_suite_sha256(all_tasks)
     so_sha = c7tx.c7_shared_lib_sha256()
 
     if args.grade_only:
+        all_tasks = build_all_tasks()
+        msha = manifest_sha256(all_tasks)
+        hsha = hidden_suite_sha256(all_tasks)
         obj = json.loads(Path(args.grade_only).read_text(encoding="utf-8"))
         if obj.get("manifest_sha256") != msha:
             raise RuntimeError(f"manifest_sha256 mismatch: {obj.get('manifest_sha256')} != {msha}")
@@ -934,7 +1013,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         Path(args.out).write_text(json.dumps(obj, indent=2) + "\n", encoding="utf-8")
         return 0
 
-    tasks = build_canary_tasks() if args.canary else list(all_tasks)
+    # Astra P0-07: Live search NEVER loads hidden test or reference fix code into memory!
+    public_all = build_public_tasks(canary_only=False)
+    msha = manifest_sha256(public_all)
+    tasks = list(build_public_tasks(canary_only=True)) if args.canary else list(public_all)
     if args.domains:
         wanted = {d.strip() for d in args.domains.split(",") if d.strip()}
         tasks = [t for t in tasks if t.domain in wanted]
@@ -942,11 +1024,23 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if not args.mock_session and not args.session_cmd:
         raise ValueError("Must specify either --session-cmd or --mock-session")
 
+    session_bin_sha256: Optional[str] = None
+    if args.session_cmd:
+        import shlex
+        parts = shlex.split(args.session_cmd)
+        if parts and Path(parts[0]).is_file():
+            session_bin_sha256 = hashlib.sha256(Path(parts[0]).read_bytes()).hexdigest()
+    # Astra P0-02: fail-closed provenance enforcement BEFORE opening GPU session!
+    if args.expected_bridge_sha256 and so_sha != args.expected_bridge_sha256:
+        raise RuntimeError(f"Bridge SHA-256 mismatch: got {so_sha} != expected {args.expected_bridge_sha256}")
+    if args.expected_session_sha256 and session_bin_sha256 != args.expected_session_sha256:
+        raise RuntimeError(f"Session binary SHA-256 mismatch: got {session_bin_sha256} != expected {args.expected_session_sha256}")
+
     run_id = f"{time.strftime('%Y%m%dT%H%M%SZ', time.gmtime())}_{os.getpid()}_{secrets.token_hex(4)}"
     t_warm0 = time.monotonic()
     exp_tx = arm_cfg.use_durable_tx if (not arm_cfg.serial_generate and arm_cfg.use_ratchet) else None
     client: Any = (
-        MockCodeSessionClient(arm_cfg.name, {t.task_id: t for t in tasks}, transactional=bool(arm_cfg.use_durable_tx))
+        MockCodeSessionClient(arm_cfg.name, {t.task_id: t for t in build_all_tasks()}, transactional=bool(arm_cfg.use_durable_tx))
         if args.mock_session
         else LiveSessionClient(args.session_cmd or "", expect_transactional=exp_tx)
     )
@@ -963,8 +1057,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     finally:
         client.close()
 
+    hsha: Optional[str] = None
     if not args.skip_hidden_grade:
-        apply_offline_hidden_grading(rows, tasks)
+        full_tasks = build_all_tasks()
+        hsha = hidden_suite_sha256(full_tasks)
+        apply_offline_hidden_grading(rows, full_tasks)
 
     out_obj = {
         "schema": "c7_code_arena_run.v1",
@@ -975,6 +1072,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "manifest_sha256": msha,
         "hidden_suite_sha256": hsha,
         "c7_tx_so_sha256": so_sha,
+        "session_cmd": args.session_cmd,
+        "session_bin_sha256": session_bin_sha256,
+        "arm_config": {
+            "name": arm_cfg.name, "B": arm_cfg.B, "D": arm_cfg.D,
+            "temperature": arm_cfg.temperature, "serial_generate": arm_cfg.serial_generate,
+            "use_ratchet": arm_cfg.use_ratchet, "use_agency": arm_cfg.use_agency,
+            "use_repulsive": arm_cfg.use_repulsive, "use_c11_witness": arm_cfg.use_c11_witness,
+            "use_durable_tx": arm_cfg.use_durable_tx, "alpha": arm_cfg.alpha,
+        },
+        "budget_rows": (args.budget_rows if args.budget_rows is not None else (CAMPAIGN_T_ROWS if args.campaign == "T" else None)),
+        "budget_sec": (args.budget_sec if args.budget_sec is not None else (CAMPAIGN_W_SEC if args.campaign == "W" else None)),
         "cold_start_sec": cold_start_sec,
         "arm": args.arm,
         "campaign": args.campaign,
