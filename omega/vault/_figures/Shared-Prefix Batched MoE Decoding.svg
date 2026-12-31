@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 350" role="img" aria-label="HBM weight traffic breakdown comparing B=1 serial, B=8 identical, and B=8 diverse MoE decoding at ctx=4096 on RTX 3090">
+  <title>Shared-Prefix MoE Roofline Traffic Breakdown (Gemma-4 26B-A4B)</title>
+  <desc>Three horizontal stacked bars compare per-step HBM weight reads: B=1 serial reads 2.58 GB shared trunk and LM head plus 0.91 GB experts (8/128) at 138.5 tok/s; B=8 identical reads the same 3.49 GB for 8 tokens at 538.8 tok/s (3.890x); B=8 diverse reads 2.58 GB shared plus 3.12 GB unioned experts (27.43/128) for 8 tokens at 490.2 tok/s (3.539x).</desc>
+  <style>
+    :root { --bg: #FAF9F6; --ink: #202224; --muted: #666966; --slab: #DEDEDA; --accent: #B8420C; --err: #955858; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141516; --ink: #F0EDE7; --muted: #BBBDB8; --slab: #36383A; --accent: #F27622; --err: #CE9090; } }
+    :root[data-theme="dark"], .theme-dark, body.dark { --bg: #141516; --ink: #F0EDE7; --muted: #BBBDB8; --slab: #36383A; --accent: #F27622; --err: #CE9090; }
+    svg { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+
+  <text x="18" y="28" font-size="18.5" font-weight="600" fill="var(--ink)" class="halo">Per-Step Weight Traffic (ctx = 4,096)</text>
+  <text x="462" y="28" font-size="16.5" font-weight="600" text-anchor="end" fill="var(--accent)" class="halo">0 B KV added</text>
+
+  <!-- Legend -->
+  <rect x="18" y="42" width="16" height="14" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.3"/>
+  <text x="42" y="55" font-size="16.5" fill="var(--muted)" class="halo">Shared 2.58 GB</text>
+  <rect x="196" y="42" width="16" height="14" fill="url(#hatch)" stroke="var(--accent)" stroke-width="1.5"/>
+  <text x="220" y="55" font-size="16.5" fill="var(--muted)" class="halo">Unioned MoE experts</text>
+
+  <!-- Row 1: B=1 serial -->
+  <text x="18" y="96" font-size="17" font-weight="600" fill="var(--ink)" class="halo">B=1 serial (u = 8.0 / 128)</text>
+  <text x="462" y="96" font-size="17" font-weight="600" text-anchor="end" fill="var(--muted)" class="halo">138.5 tok/s · 1.00×</text>
+  <rect x="18" y="106" width="142" height="28" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.5"/>
+  <rect x="160" y="106" width="50" height="28" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="220" y="126" font-size="16.5" fill="var(--muted)" class="halo">3.49 GB / 1 tok</text>
+
+  <!-- Row 2: B=8 identical -->
+  <text x="18" y="176" font-size="17" font-weight="600" fill="var(--ink)" class="halo">B=8 identical (u = 8.0 / 128)</text>
+  <text x="462" y="176" font-size="17" font-weight="600" text-anchor="end" fill="var(--ink)" class="halo">538.8 tok/s · 3.89×</text>
+  <rect x="18" y="186" width="142" height="28" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.5"/>
+  <rect x="160" y="186" width="50" height="28" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.5"/>
+  <text x="220" y="206" font-size="16.5" fill="var(--muted)" class="halo">3.49 GB / 8 tok</text>
+
+  <!-- Row 3: B=8 diverse -->
+  <text x="18" y="256" font-size="17" font-weight="600" fill="var(--ink)" class="halo">B=8 diverse (u = 27.4 / 128)</text>
+  <text x="462" y="256" font-size="17" font-weight="600" text-anchor="end" fill="var(--accent)" class="halo">490.2 tok/s · 3.54×</text>
+  <rect x="18" y="266" width="142" height="28" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.5"/>
+  <rect x="160" y="266" width="172" height="28" fill="url(#hatch)" stroke="var(--accent)" stroke-width="2.0"/>
+  <text x="342" y="286" font-size="16.5" font-weight="600" fill="var(--accent)" class="halo">5.70 GB / 8</text>
+
+  <!-- Footer delta -->
+  <line x1="18" y1="314" x2="462" y2="314" stroke="var(--muted)" stroke-width="1"/>
+  <text x="18" y="338" font-size="16.5" fill="var(--muted)" class="halo">Expert union penalty (8 → 27.4): +94.1 ms (+9.9%)</text>
+</svg>

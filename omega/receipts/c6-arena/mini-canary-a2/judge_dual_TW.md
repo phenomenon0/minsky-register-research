@@ -1,0 +1,7 @@
+# C6-ARENA Dual-Campaign Verdict: `MINI_CANARY_DIAGNOSTIC`
+
+- Campaign T: `MINI_CANARY_DIAGNOSTIC`
+- Campaign W: `MINI_CANARY_DIAGNOSTIC`
+
+## SUMMARY
+Dual-campaign verdict `MINI_CANARY_DIAGNOSTIC`.

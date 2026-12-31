@@ -1,10 +1,14 @@
 <div align="center">
 
-# OMEN Minsky Register Runtime
+# The Omen Runtime
 
-**Faster decoding, 12×–30× less memory at 128K, and no mid-thought cutoffs —<br>on unmodified `Gemma-4 26B` & `Qwen4-35B` with zero retraining.**
+**Minsky Register Memory + Omega Parallel & Crash-Proof Execution —<br>faster decoding, 12×–30× less memory at 128K, 1,000+ warm agents, and atomic parallel branching on unmodified `Gemma-4 26B` & `Qwen4-35B`.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+&nbsp;·&nbsp;
+**[Omega Execution Layer](omega/README.md)**
+&nbsp;·&nbsp;
+**[24-Task Showdown (Report #4)](omega/receipts/c7-code/full-24task-v22/REPORT.md)**
 &nbsp;·&nbsp;
 **[Live Web Paper](https://phenomenon0.github.io/minsky-register-paper/)**
 &nbsp;·&nbsp;
@@ -16,7 +20,7 @@
 &nbsp;·&nbsp;
 **[Experiments Archive](experiments/README.md)**
 &nbsp;·&nbsp;
-**[CUDA Engine Branch](https://github.com/phenomenon0/eureka-engine/tree/feat/gemma4-26b-minsky)**
+**[CUDA Engine (`main`)](https://github.com/phenomenon0/eureka-engine/blob/main/docs/OMEN_RUNTIME.md)**
 &nbsp;·&nbsp;
 **[20p Paper (PDF)](paper_arch/omen_minsky_architecture.pdf)**
 &nbsp;·&nbsp;
@@ -27,18 +31,19 @@
 </div>
 
 <p align="center">
-  <img src="assets/minsky_overview.png" alt="OMEN Minsky Single RTX 3090 Overview: Speed, 128K Memory, Warm Branches, GPQA and AIME 2025" width="100%">
+  <img src="assets/minsky_overview.png" alt="The Omen Runtime Single RTX 3090 Overview: Speed, 128K Memory, Warm Branches, GPQA and AIME 2025" width="100%">
 </p>
 
 ---
 
-## What Is OMEN Minsky?
+## What Is The Omen Runtime?
 
-Standard LLM servers run on one endless scroll: every dead end, tool dump, and abandoned calculation stays glued in GPU memory until VRAM fills up, decoding slows to a crawl, and reasoning models ramble past their limit and cut off mid-sentence. **OMEN Minsky** gives unmodified open-weight models basic working-memory hygiene with zero retraining — a **rewritable whiteboard** that wipes finished scratchpads from VRAM in microseconds while keeping only the clean result, a **filing cabinet** in host RAM that stores evicted details under exact handles (`12/12` codebase recall at `47×` less resting VRAM), and a **hard CPU stopwatch** that warns the model before its budget runs out (`2.5% → 70.7%` on GPQA@4K; `10/30 → 16/30` on AIME 2025).
+**The Omen Runtime** unifies two zero-retraining runtime layers on top of unmodified open-weight models (`Gemma-4 26B`, `Qwen4-35B`, `Qwen3.5`):
 
-It also separates two ceilings people constantly confuse: **how many agents can generate tokens at once** versus **how many agents can stay warm in memory**. Like a laptop holding hundreds of browser tabs warm while eight CPU cores execute, real agents spend most of their lives waiting on tests, tools, and humans. By folding paused branches into compact paged or quantized snapshots instead of multi-gigabyte flat caches, one 24 GB RTX 3090 jumps from **`8–11` flat sessions** to **`420` lossless / `781` Q8 warm branches** on Gemma-4 26B (`1,093` on Qwen3.5), holds **`115–206 tok/s` at `128K`** with **`12×–30×` less memory**, and wakes any paused branch in microseconds instead of re-reading for 37 seconds. On Gemma-4, borrowing that same live cache lets Google's official 4-layer draft head push single-3090 speed from **`141` to `254–327 tok/s`** (`512/512` bit-exact) with **`0 B`** extra memory.
+1. **Minsky Register Layer (Warm Memory & Call-Stack Rollback):** Gives models working-memory hygiene—a **rewritable whiteboard** that wipes finished scratchpads from VRAM in microseconds, a **filing cabinet** in host RAM (`12/12` codebase recall at `47×` less resting VRAM), a **hard CPU stopwatch** that prevents mid-thought cutoffs (`2.5% → 70.7%` on GPQA@4K; `10/30 → 16/30` on AIME 2025), and compact paged/`Q8_0` hibernation that packs **`420` lossless / `781` Q8 warm branches** (`Gemma-4 26B`) or **`1,093` warm branches** (`Qwen3.5`) onto a single 24 GB RTX 3090.
+2. **Omega Execution Layer (Parallel Speculative Branching & Crash-Proof Transactions):** Extends single-lane rollback into **4-lane parallel decoding (`187.5 tok/s`, `0` CUDA graph resets)** using fixed **`800 MiB`** per-lane circular SWA rings (eliminating the `6.25 GiB` OOM wall for long edits), **512-token mid-flight resumable checkpoints**, **early-exit promotion** while siblings are still running, a **live loop-retirement brake**, and **crash-proof 6-seal `LlbOmegaTx` + `LlbWorldStm` two-phase commits** that lock real multi-file disk edits and `232 B` cryptographic test witnesses directly to GPU KV state (`335/335` kill-signal crash tests, `46/46` live CAS-verified commits).
 
-Because models store memory differently — full attention is a **numbered binder** (instant tail rewind), hybrid recurrent models like Qwen are a **chalkboard** (snapshot the chalk before branching), and Gemma-4's sliding window is a stack of **immutable sticky notes** — the runtime adapts to each architecture automatically. Just as important, we proved where it *doesn't* help: blindly wiping failed edits gives an untrained greedy coding agent amnesia (`7/20 → 5/20` retry loops on Terminal-Bench 2.1), whereas dropping only bloated turns preserves **`7/20`** with **`3×` fewer memory crashes**. Use Minsky to clear finished scratchpads, keep hundreds of waiting agents warm, and enforce hard token clocks — never to erase the error trail an agent still needs to learn from.
+Because models store memory differently — full attention is a **numbered binder** (instant tail rewind), hybrid recurrent models like Qwen are a **chalkboard** (snapshot the chalk before branching), and Gemma-4's sliding window is a stack of **immutable sticky notes** — the runtime adapts to each architecture automatically. Just as important, we proved where it *doesn't* help: blindly wiping failed edits gives an untrained greedy coding agent amnesia (`7/20 → 5/20` retry loops on Terminal-Bench 2.1), whereas dropping only bloated turns preserves **`7/20`** with **`3×` fewer memory crashes**. Use The Omen Runtime to clear finished scratchpads, keep hundreds of waiting agents warm, run crash-proof parallel verified searches, and enforce hard token clocks — never to erase the error trail an agent still needs to learn from.
 
 ---
 
@@ -83,14 +88,31 @@ Because models store memory differently — full attention is a **numbered binde
 
 ---
 
+## 4. Parallel Branching & Crash-Proof Transactions (Omega Execution Layer, V2.2)
+
+Full overview, preregistration (`Amendment A3`), and Astra `CLEAR_FOR_A3` audit trail: **[`omega/README.md`](omega/README.md)** · **[Report #4 (`full-24task-v22`)](omega/receipts/c7-code/full-24task-v22/REPORT.md)** · **[RTX 3090 Silicon Cert](omega/receipts/v22-resumable/v22_rtx3090_cert_full.json)**
+
+| Frozen 24-Task C11/Python Showdown (`Gemma-4 26B`, 1× RTX 3090) | Serial (`arm0_flat_v22`) | Best-of-4 (`arm1_bon_v22`) | **Omen Omega V2.2 (`arm2_omega_v22`)** |
+|---|---:|---:|---:|
+| **Campaign T (`24,576` rows/task)** — Public / Full Solves | `13/24` · `10/24` (`10/18` unseen) | `12/24` · `9/24` (`9/18` unseen) | **`14/24` · `10/24` (`10/18` unseen)** |
+| **Campaign T** — Wall Time & Tokens/Solve | `3,423.6 s` · `30,682` tok/sol | `2,039.7 s` · `41,958` tok/sol | **`2,245.4 s` (`1.52×` vs Flat) · `34,181` (`0.815×` vs BoN)** |
+| **Campaign W (`150.0 s`/task)** — Public / Full Solves | `12/24` · `9/24` (`9/18` unseen) | `12/24` · `9/24` (`9/18` unseen) | **`14/24` · `10/24` (`10/18` unseen)** |
+| **Campaign W** — Total Wall Time & Sec/Solve (Unseen 18) | `2,077.0 s` (`161.8 s/sol`) | `2,186.8 s` (`174.3 s/sol`) | **`1,991.8 s` fastest (`136.0 s/sol`)** |
+| **Silicon & Transactional Safety (`144` live trials, `4h 06m`)** | — | — | **`187.5 tok/s` (`B=4`), `800 MiB` SWA, `0` graph resets, `335/335` crash tests, `46/46` CAS-verified 2PC commits** |
+
+> **Honest Verdict Gates v2 classification:** **`UNRESOLVED`** across both full-24 and strictly unexposed-18 cohorts (`+0` to `+1` net solves with `0` losses, `16%–22%` lower cost/solve, statistically `-18.5%` to `-21.8%` tokens/solve vs Best-of-4 in T; short of the strict `+3` net-solve `PASS_POWER` or `<= 0.75` CI90 `PASS_EFFICIENCY` thresholds due to Round-1 `B=4` latency on 1-shot-easy tasks and unmodified 26B base-model limits on the hardest tasks).
+
+---
+
 ## Quickstart (5 Seconds, Zero GPU)
 
-Verify `4,403` C11 tests, Clang ASan/UBSan/LSan memory safety, and SHA-256 dataset receipts locally:
+Verify `4,403` Minsky C11 tests, `31` Omega statistical/cryptographic judge controls, Clang ASan/UBSan/LSan memory safety, and SHA-256 dataset receipts locally:
 
 ```bash
-make test            # 4,403 C11 register-VM & jump-forward checks (-Wall -Wextra -Werror)
-make sanitize        # Clang ASan + UBSan + LSan (0 leaks)
-make verify-dataset  # HuggingFace JSONL schemas, scores & SHA-256 checksums
+make test                                  # 4,403 C11 register-VM & jump-forward checks (-Wall -Wextra -Werror)
+make sanitize                              # Clang ASan + UBSan + LSan (0 leaks)
+make verify-dataset                        # HuggingFace JSONL schemas, scores & SHA-256 checksums
+python3 omega/c7_code_arena/judge_code.py --self-test  # 31 cryptographic & Verdict Gates v2 controls
 ```
 
 ---
@@ -100,7 +122,8 @@ make verify-dataset  # HuggingFace JSONL schemas, scores & SHA-256 checksums
 - **Interactive Web Paper:** [`phenomenon0.github.io/minsky-register-paper`](https://phenomenon0.github.io/minsky-register-paper/) — plain-English call-stack walkthrough with interactive schematics.
 - **20-Page Paper:** [`omen_minsky_architecture.pdf`](paper_arch/omen_minsky_architecture.pdf) ([TeX](paper_arch/omen_minsky_architecture.tex)) — full ISA, proofs, Gemma-4 vs. Qwen3.5 physics, 7-arm TB-2.1, Dual-Socratic audit.
 - **9-Page ELI15 Guide:** [`omen_minsky_digest_eli15.pdf`](paper_arch/omen_minsky_digest_eli15.pdf) ([Markdown](paper_arch/ARCHITECTURE_DIGEST_ELI15.md)) — ground-up mental models and Architect vs. Skeptic Q&A.
-- **Native CUDA Kernels:** [`phenomenon0/eureka-engine`](https://github.com/phenomenon0/eureka-engine) ([`feat/gemma4-26b-minsky`](https://github.com/phenomenon0/eureka-engine/tree/feat/gemma4-26b-minsky) · [omenworks.dev/eureka-engine](https://omenworks.dev/eureka-engine/)) — `llb_gemma4_paged.h`, `llb_gemma4_mtp.{cuh,h}`, `llb_gemma4.{cuh,h}`.
+- **Native CUDA Kernels (`main`):** [`phenomenon0/eureka-engine`](https://github.com/phenomenon0/eureka-engine) ([`docs/OMEN_RUNTIME.md`](https://github.com/phenomenon0/eureka-engine/blob/main/docs/OMEN_RUNTIME.md) · [omenworks.dev/eureka-engine](https://omenworks.dev/eureka-engine/)) — `llb_gemma4_paged.h`, `llb_gemma4_mtp.{cuh,h}`, `llb_gemma4_suffix_batch.h`, `llb_omega_tx.h`, `llb_oecp2.h`.
+- **Omega Execution Layer & Vault:** [`omega/README.md`](omega/README.md) · [Report #4 (`full-24task-v22`)](omega/receipts/c7-code/full-24task-v22/REPORT.md) · [Mechanism Vault](omega/vault/) · [Astra Audits (`CLEAR_FOR_A3`)](omega/astra_reviews/)
 - **More:** [Executive Report](paper_arch/ARCHITECTURE_REPORT.md) · [Phase 2 Future Tests](paper_arch/FUTURE_TESTS.md) · [v1 Paper (18 pp)](paper/minsky_register_runtime.pdf)
 
 ---

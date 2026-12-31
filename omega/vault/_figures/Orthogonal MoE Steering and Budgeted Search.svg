@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 370" role="img" aria-label="G4AgencyBank Gaussian layer envelope on layers 6 to 24 and empirical inverted-U trajectory diversity curve across steering strength alpha">
+  <title>Walsh-Hadamard MoE Level-Band Envelope and Alpha Diversity Curve</title>
+  <desc>Top panel shows the 30-layer Gaussian steering envelope active on middle layers 6 through 24 while keeping input layers 0-5 and output layers 25-29 unsteered. Bottom panel plots measured RTX 3090 unique trajectories and step-64 token diversity at ctx=4096: alpha=0 gives 1/8 (0.00), alpha=0.15 gives 8/8 (0.70), alpha=0.35 peaks at 8/8 (0.77, 491.2 tok/s), and alpha=0.70 collapses to 4/8 (0.60).</desc>
+  <style>
+    :root { --bg: #FAF9F6; --ink: #202224; --muted: #666966; --slab: #DEDEDA; --accent: #B8420C; --err: #955858; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141516; --ink: #F0EDE7; --muted: #BBBDB8; --slab: #36383A; --accent: #F27622; --err: #CE9090; } }
+    :root[data-theme="dark"], .theme-dark, body.dark { --bg: #141516; --ink: #F0EDE7; --muted: #BBBDB8; --slab: #36383A; --accent: #F27622; --err: #CE9090; }
+    svg { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+
+  <text x="18" y="28" font-size="18.5" font-weight="600" fill="var(--ink)" class="halo">Level-Band Steering w(ℓ) · H_i ∈ {±1}¹²⁸</text>
+
+  <!-- Top panel: 30-layer band envelope -->
+  <rect x="24" y="48" width="84" height="72" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.2"/>
+  <rect x="372" y="48" width="84" height="72" fill="url(#hatch)" stroke="var(--muted)" stroke-width="1.2"/>
+  <line x1="24" y1="120" x2="456" y2="120" stroke="var(--ink)" stroke-width="1.6"/>
+  <!-- Gaussian bell over layers 6..24 (x=108..372, peak at x=240, y=54) -->
+  <path d="M 108 120 C 148 118, 192 54, 240 54 C 288 54, 332 118, 372 120 Z" fill="var(--slab)" stroke="var(--accent)" stroke-width="2.2"/>
+  <text x="66" y="144" font-size="16.5" text-anchor="middle" fill="var(--muted)" class="halo">L0–5: 0</text>
+  <text x="240" y="144" font-size="16.5" font-weight="600" text-anchor="middle" fill="var(--accent)" class="halo">L6–24 (61.4 KiB)</text>
+  <text x="414" y="144" font-size="16.5" text-anchor="middle" fill="var(--muted)" class="halo">L25–29: 0</text>
+
+  <!-- Divider -->
+  <line x1="18" y1="168" x2="462" y2="168" stroke="var(--slab)" stroke-width="1.5"/>
+
+  <!-- Bottom panel: Empirical Inverted-U curve -->
+  <text x="18" y="196" font-size="17.5" font-weight="600" fill="var(--ink)" class="halo">RTX 3090 Greedy Diversity (T=0, ctx=4096)</text>
+  <line x1="56" y1="316" x2="444" y2="316" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="56" y1="216" x2="56" y2="316" stroke="var(--ink)" stroke-width="1.6"/>
+
+  <!-- Bars for alpha = 0.00, 0.15, 0.35, 0.70 (height proportional to div_step64: 0, 0.70, 0.77, 0.60) -->
+  <!-- alpha 0.00 -->
+  <rect x="82" y="310" width="52" height="6" fill="var(--slab)" stroke="var(--muted)" stroke-width="1.4"/>
+  <text x="108" y="302" font-size="16.5" text-anchor="middle" fill="var(--muted)" class="halo">1/8</text>
+  <text x="108" y="340" font-size="16.5" text-anchor="middle" fill="var(--muted)" class="halo">α=0.00</text>
+
+  <!-- alpha 0.15 -->
+  <rect x="176" y="252" width="52" height="64" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.6"/>
+  <text x="202" y="242" font-size="16.5" font-weight="600" text-anchor="middle" fill="var(--ink)" class="halo">8/8</text>
+  <text x="202" y="340" font-size="16.5" text-anchor="middle" fill="var(--ink)" class="halo">α=0.15</text>
+
+  <!-- alpha 0.35 (peak) -->
+  <rect x="270" y="242" width="52" height="74" fill="var(--slab)" stroke="var(--accent)" stroke-width="2.4"/>
+  <text x="296" y="232" font-size="16.5" font-weight="600" text-anchor="middle" fill="var(--accent)" class="halo">8/8 · .77</text>
+  <text x="296" y="340" font-size="16.5" font-weight="600" text-anchor="middle" fill="var(--accent)" class="halo">α=0.35</text>
+
+  <!-- alpha 0.70 (collapse) -->
+  <rect x="364" y="262" width="52" height="54" fill="url(#hatch)" stroke="var(--err)" stroke-width="1.8"/>
+  <text x="390" y="252" font-size="16.5" font-weight="600" text-anchor="middle" fill="var(--err)" class="halo">4/8</text>
+  <text x="390" y="340" font-size="16.5" text-anchor="middle" fill="var(--err)" class="halo">α=0.70</text>
+</svg>

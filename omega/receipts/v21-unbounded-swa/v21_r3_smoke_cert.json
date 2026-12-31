@@ -1,0 +1,33 @@
+{
+  "schema": "v21_r3_live_smoke_cert.v1",
+  "session_bin": "/tmp/minsky-omega-build/v21-unbounded-swa/session_v21_r3",
+  "session_bin_sha256": "44407cfe7f8ec8b1c3484ee26cb4cb0773731f64d8d8a5ee886624fcc8fa04a6",
+  "ok": true,
+  "returncode": 0,
+  "wall_sec": 140.872,
+  "result": {
+    "ok": true,
+    "smoke_batch": true,
+    "short_memcheck": true,
+    "handler_routed": true,
+    "ring_wrap_pos": 63,
+    "promoted_lanes_ok": 2,
+    "staggered_prefix": 5,
+    "batch_steps": 8,
+    "expected_5row_kv_copy_bytes": 1075200,
+    "continuation_matches": 8,
+    "continuation_total": 8,
+    "nested_rejects_ok": 8,
+    "repulsive_guards_ok": 5,
+    "tx_neg_rejects_ok": 9,
+    "push_pop_ok": true,
+    "both_anchors_exact": true,
+    "stats_meter_reconciled": true,
+    "abort_logit_diff": 0.0,
+    "abort_meter_decode": 64,
+    "abort_meter_rollbacks": 1,
+    "added_kv_bytes": 1677721600,
+    "host_anchor_bytes": 202752
+  },
+  "stderr_tail": "engine_gpu --gemma4: shape d_model 2816 kv_cap 4096 swa_ring 2048 kv=fp16 fold=1 layers=30 vocab=262144 experts=128 topk=8 | Gemma-4-26B-A4B-It weights=15.91 GiB kv=440.0 MiB bp3=0 vram_free=3.51 GiB in 136689.4 ms"
+}

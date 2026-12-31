@@ -1,0 +1,20 @@
+=== Burst C6-2B: C6-ARENA Live RTX 3090 --mini-canary (Campaign T & W) ===
+START_UTC=2026-12-26T19:02:44Z
+/tmp/minsky-omega-build/c6-silicon-approved/session_clang: OK
+/tmp/minsky-omega-build/w3-proof-witnesses/libllb_evidence_3f7fdeb3c377.so: OK
+--- [19:02:44Z] Queueing dual GPU locks for Campaign=T Arm=arm0_flat ---
+--- [19:47:17Z] Completed GPU Search Campaign=T Arm=arm0_flat -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_t_arm0_flat.json ---
+--- [19:47:17Z] Queueing dual GPU locks for Campaign=T Arm=arm1_bon ---
+--- [21:08:33Z] Completed GPU Search Campaign=T Arm=arm1_bon -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_t_arm1_bon.json ---
+--- [21:08:33Z] Queueing dual GPU locks for Campaign=T Arm=arm2_omega ---
+--- [22:34:17Z] Completed GPU Search Campaign=T Arm=arm2_omega -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_t_arm2_omega.json ---
+--- [22:34:17Z] Queueing dual GPU locks for Campaign=W Arm=arm0_flat ---
+--- [23:41:37Z] Completed GPU Search Campaign=W Arm=arm0_flat -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_w_arm0_flat.json ---
+--- [23:41:37Z] Queueing dual GPU locks for Campaign=W Arm=arm1_bon ---
+--- [23:58:11Z] Completed GPU Search Campaign=W Arm=arm1_bon -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_w_arm1_bon.json ---
+--- [23:58:11Z] Queueing dual GPU locks for Campaign=W Arm=arm2_omega ---
+--- [00:22:58Z] Completed GPU Search Campaign=W Arm=arm2_omega -> /home/omen/worktrees/minsky-omega-lab/omega/receipts/c6-arena/mini-canary/raw_w_arm2_omega.json ---
+=== [00:22:58Z] Phase 2: Post-Search Hidden C11 Grading (CPU only) ===
+=== [00:23:08Z] Phase 3: Verdict Gates v2 Diagnostic Judge ===
+END_UTC=2026-12-27T00:23:08Z
+BURST_C6_2B_MINI_CANARY_DONE

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 370" role="img" aria-label="Four-layer Minsky-Omega systems stack from sm_86 GPU memory hierarchy through reversible GDN state, POSIX 2PC with 232 B OECP-2 witnesses, to Walsh-Hadamard MoE steering and dual-budget metering">
+  <title>Minsky-Omega Four-Layer Systems Architecture</title>
+  <desc>Four stacked architectural planes: Layer 4 Cognitive Control and Budget Meter (61.4 KiB Hadamard bank, 4096 rows / 24s Knuth 0-1), Layer 3 Transactional Multi-Process Agency (zero-pointer POSIX 2PC, 232 B OECP-2, WorldSTM), Layer 2 Reversible Recurrent State (48 MiB read-only S0, 12.21 MiB replay, 2.27x), and Layer 1 Batched MoE Silicon (3.539x at B=8, 0 B KV added, 936 GB/s sm_86).</desc>
+  <style>
+    :root { --bg: #FAF9F6; --ink: #202224; --muted: #666966; --slab: #DEDEDA; --accent: #B8420C; --err: #955858; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #141516; --ink: #F0EDE7; --muted: #BBBDB8; --slab: #36383A; --accent: #F27622; --err: #CE9090; } }
+    :root[data-theme="dark"], .theme-dark, body.dark { --bg: #141516; --ink: #F0EDE7; --muted: #BBBDB8; --slab: #36383A; --accent: #F27622; --err: #CE9090; }
+    svg { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .halo { paint-order: stroke fill; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <pattern id="hatch" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="var(--muted)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="var(--bg)"/>
+
+  <text x="18" y="28" font-size="18.5" font-weight="600" fill="var(--ink)" class="halo">Minsky-Omega Systems Stack</text>
+  <text x="462" y="28" font-size="16.5" font-weight="600" text-anchor="end" fill="var(--accent)" class="halo">RTX 3090 + Linux</text>
+
+  <!-- Layer 4: Cognitive Control -->
+  <rect x="18" y="48" width="286" height="62" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.7"/>
+  <rect x="18" y="48" width="8" height="62" rx="2" fill="var(--accent)"/>
+  <text x="36" y="74" font-size="17" font-weight="600" fill="var(--ink)" class="halo">L4 · MoE Steering &amp; Search</text>
+  <text x="36" y="98" font-size="16.5" fill="var(--muted)" class="halo">Hadamard 61 KiB · Knuth 0-1</text>
+  <text x="462" y="74" font-size="16.5" font-weight="600" text-anchor="end" fill="var(--ink)" class="halo">8/8 unique T=0</text>
+  <text x="462" y="98" font-size="16.5" text-anchor="end" fill="var(--muted)" class="halo">4096 rows / 24 s</text>
+
+  <!-- Layer 3: Transactional Multi-Process Agency -->
+  <rect x="18" y="124" width="286" height="62" rx="4" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.7"/>
+  <text x="36" y="150" font-size="17" font-weight="600" fill="var(--ink)" class="halo">L3 · POSIX 2PC &amp; OECP-2</text>
+  <text x="36" y="174" font-size="16.5" fill="var(--muted)" class="halo">link()+fsync() · STM · Belnap</text>
+  <text x="462" y="150" font-size="16.5" font-weight="600" text-anchor="end" fill="var(--accent)" class="halo">44/44 SIGKILL</text>
+  <text x="462" y="174" font-size="16.5" text-anchor="end" fill="var(--muted)" class="halo">232 B witness</text>
+
+  <!-- Layer 2: Reversible Recurrent State -->
+  <rect x="18" y="200" width="286" height="62" rx="4" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.7"/>
+  <rect x="272" y="200" width="32" height="62" fill="url(#hatch)" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="36" y="226" font-size="17" font-weight="600" fill="var(--ink)" class="halo">L2 · Deferred GDN Replay</text>
+  <text x="36" y="250" font-size="16.5" fill="var(--muted)" class="halo">RO S0 (48 MiB) · 69 regs</text>
+  <text x="462" y="226" font-size="16.5" font-weight="600" text-anchor="end" fill="var(--accent)" class="halo">2.27× · 23.6× cut</text>
+  <text x="462" y="250" font-size="16.5" text-anchor="end" fill="var(--muted)" class="halo">12.21 MiB total</text>
+
+  <!-- Layer 1: Batched Silicon -->
+  <rect x="18" y="276" width="286" height="62" rx="4" fill="var(--slab)" stroke="var(--accent)" stroke-width="2.0"/>
+  <text x="36" y="302" font-size="17" font-weight="600" fill="var(--ink)" class="halo">L1 · Batched MoE Silicon</text>
+  <text x="36" y="326" font-size="16.5" fill="var(--muted)" class="halo">SWA slack · Inv-Q-Rot · QJL</text>
+  <text x="462" y="302" font-size="16.5" font-weight="600" text-anchor="end" fill="var(--accent)" class="halo">3.539× · 0 B KV</text>
+  <text x="462" y="326" font-size="16.5" text-anchor="end" fill="var(--muted)" class="halo">490.2 tok/s sm_86</text>
+
+  <!-- Non-refundable Work Meter rail -->
+  <line x1="18" y1="354" x2="462" y2="354" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+</svg>

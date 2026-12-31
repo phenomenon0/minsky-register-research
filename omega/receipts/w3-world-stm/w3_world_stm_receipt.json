@@ -1,0 +1,103 @@
+{
+  "task_id": "W3-2",
+  "upgrade": "full_stack_linux_cow_workspace_stm_revguard_ficlone_ddb_onofollow_undo_journal",
+  "timestamp_utc": "2026-12-26T10:26:00Z",
+  "worktree": "/home/omen/worktrees/eureka-minsky-omega-qjl",
+  "branch": "exp/omega-w3-world-stm",
+  "commit_sha": "3f7eaa8ced1dde0bf13a7749483bd1f29cdfbef8",
+  "parent_commit_sha": "1556c77ddb10c89022d946908d56f0ff92e7e87c",
+  "gpu_executed": false,
+  "live_linux_verified": true,
+  "gates": {
+    "clang21_strict": {
+      "flags": "-O3 -std=c11 -D_GNU_SOURCE -Wall -Wextra -Werror -Wshorten-64-to-32",
+      "warnings": 0,
+      "pass": true
+    },
+    "gcc15_strict": {
+      "flags": "-O3 -std=c11 -D_GNU_SOURCE -Wall -Wextra -Werror",
+      "warnings": 0,
+      "pass": true
+    },
+    "clang21_asan_ubsan_lsan": {
+      "flags": "-O2 -g -std=c11 -D_GNU_SOURCE -Wall -Wextra -Werror -Wshorten-64-to-32 -fsanitize=address,undefined -fno-sanitize-recover=all",
+      "detect_leaks": 1,
+      "errors": 0,
+      "leaks": 0,
+      "pass": true
+    },
+    "clang_static_analyzer": {
+      "warnings": 0,
+      "pass": true
+    },
+    "cppcheck": {
+      "errors": 0,
+      "warnings": 0,
+      "pass": true
+    },
+    "zero_stray_dirs": true
+  },
+  "results": {
+    "suite": "w3_2_world_stm_society_linux",
+    "passed_checks": 79,
+    "total_checks": 79,
+    "failed_checks": 0,
+    "pass": true,
+    "overlayfs_rootless_supported": false,
+    "overlayfs_errno": 1,
+    "bench_50files_5mib": {
+      "tmpfs_hardlink_cow": {
+        "fork_p50_us": 341.02,
+        "fork_p95_us": 358.48,
+        "fork_p99_us": 429.29,
+        "write_p50_us": 24.97,
+        "abort_p50_us": 231.11,
+        "commit_p50_us": 14697.24,
+        "speedup_vs_1000ms_container_x": 2932.4
+      },
+      "btrfs_ficlone_cow": {
+        "tested": true,
+        "ficlone_confirmed": true,
+        "fork_p50_us": 1523.96,
+        "fork_p95_us": 1684.85,
+        "fork_p99_us": 6590.44,
+        "write_p50_us": 84.51,
+        "abort_p50_us": 1015.01,
+        "commit_p50_us": 15928.68,
+        "speedup_vs_1000ms_container_x": 656.2
+      }
+    },
+    "multiprocess_gcc_society": {
+      "workers": 4,
+      "commits": 4,
+      "commutative_merges": 3,
+      "final_build_pass": true
+    },
+    "adversarial_100_episodes": {
+      "episodes_total": 100,
+      "episodes_passed": 100,
+      "corrupted_commits": 0,
+      "disjoint_4worker_pass": 20,
+      "ww_conflicts_caught": 60,
+      "rw_conflicts_caught": 60,
+      "phantom_dir_conflicts_caught": 60,
+      "sigkill_clean_recoveries": 20,
+      "corrupt_staging_caught": 20
+    },
+    "astra_round3a_4b_hardening": {
+      "reserved_wstm_paths_rejected": 6,
+      "typed_validation_and_onofollow_groups_passed": 12,
+      "multifile_publish_step_rollbacks_verified": 6,
+      "mid_publication_sigkill_crash_recovered": true
+    }
+  },
+  "source_sha256": {
+    "host/llb_world_stm.h": "080ebdd430587659b22e28f2c6143dbb413ad7827a253da3ecf564353acefbcc",
+    "tests/test_world_stm_society.c": "a31f719dc376906bf80a1eeb8524b81afc68800afa2265b990044a2e1d4a46ec"
+  },
+  "scratch_binary_sha256": {
+    "test_world_stm_clang": "080e3094fbba2f154afd4cd7ea6622a1f305d8ebef9a0391a878627280b7c69e",
+    "test_world_stm_gcc": "b1214479666285ca19d9efa96eb162e33d9d00804292abd3b98d032e53fdb5e1",
+    "test_world_stm_asan": "fe4f6e650353e874dd14a495107bd52b81dacb8f5076659c465d60cd9e52d6ed"
+  }
+}

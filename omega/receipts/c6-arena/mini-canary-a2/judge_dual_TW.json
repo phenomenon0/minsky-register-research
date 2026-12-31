@@ -1,0 +1,455 @@
+{
+  "verdict": "MINI_CANARY_DIAGNOSTIC",
+  "campaign_T": {
+    "verdict": "MINI_CANARY_DIAGNOSTIC",
+    "MINI_CANARY_NOT_FINAL_GATE": true,
+    "mock_dry_run_only": false,
+    "campaign": "T",
+    "power_pass": false,
+    "efficiency_pass": false,
+    "batcher_reference_solves": "20/20",
+    "summaries": {
+      "arm0": {
+        "arm": "arm0_flat",
+        "campaign": "T",
+        "n_tasks": 3,
+        "solves": 0,
+        "solve_rate": 0.0,
+        "mean_gain": 0.0,
+        "mean_final_cost": 36.333333333333336,
+        "beats_batcher": 0,
+        "public_hidden_disagreements": 0,
+        "censored_restricted_mean": 4096.0,
+        "tokens_per_solve": null,
+        "wall_sec_per_solve": null
+      },
+      "arm1": {
+        "arm": "arm1_bon",
+        "campaign": "T",
+        "n_tasks": 3,
+        "solves": 0,
+        "solve_rate": 0.0,
+        "mean_gain": 0.0,
+        "mean_final_cost": 36.333333333333336,
+        "beats_batcher": 0,
+        "public_hidden_disagreements": 0,
+        "censored_restricted_mean": 4096.0,
+        "tokens_per_solve": null,
+        "wall_sec_per_solve": null
+      },
+      "arm2": {
+        "arm": "arm2_omega",
+        "campaign": "T",
+        "n_tasks": 3,
+        "solves": 0,
+        "solve_rate": 0.0,
+        "mean_gain": 0.0,
+        "mean_final_cost": 36.333333333333336,
+        "beats_batcher": 0,
+        "public_hidden_disagreements": 0,
+        "censored_restricted_mean": 4096.0,
+        "tokens_per_solve": null,
+        "wall_sec_per_solve": null
+      }
+    },
+    "comparisons": {
+      "arm2_vs_arm0": {
+        "vs_arm": "arm0_flat",
+        "campaign": "T",
+        "wins": 0,
+        "losses": 0,
+        "mcnemar_one_sided": 1.0,
+        "mcnemar_two_sided": 1.0,
+        "delta_solve": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_gain": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "vg4_rel_score": {
+          "defined": false,
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "cohort_cost_per_solve_ratio": {
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "censored_effort_ratio": {
+          "point": 1.0,
+          "ci90": [
+            1.0,
+            1.0
+          ]
+        },
+        "strong_solve": false,
+        "strong_gain": false,
+        "strong_eff": false,
+        "quality_preserved": true,
+        "kill_loss": false
+      },
+      "arm2_vs_arm1": {
+        "vs_arm": "arm1_bon",
+        "campaign": "T",
+        "wins": 0,
+        "losses": 0,
+        "mcnemar_one_sided": 1.0,
+        "mcnemar_two_sided": 1.0,
+        "delta_solve": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_gain": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "vg4_rel_score": {
+          "defined": false,
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "cohort_cost_per_solve_ratio": {
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "censored_effort_ratio": {
+          "point": 1.0,
+          "ci90": [
+            1.0,
+            1.0
+          ]
+        },
+        "strong_solve": false,
+        "strong_gain": false,
+        "strong_eff": false,
+        "quality_preserved": true,
+        "kill_loss": false
+      },
+      "arm1_vs_arm0": {
+        "vs_arm": "arm0_flat",
+        "campaign": "T",
+        "wins": 0,
+        "losses": 0,
+        "mcnemar_one_sided": 1.0,
+        "mcnemar_two_sided": 1.0,
+        "delta_solve": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_gain": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "vg4_rel_score": {
+          "defined": false,
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "cohort_cost_per_solve_ratio": {
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "censored_effort_ratio": {
+          "point": 1.0,
+          "ci90": [
+            1.0,
+            1.0
+          ]
+        },
+        "strong_solve": false,
+        "strong_gain": false,
+        "strong_eff": false,
+        "quality_preserved": true,
+        "kill_loss": false
+      }
+    }
+  },
+  "campaign_W": {
+    "verdict": "MINI_CANARY_DIAGNOSTIC",
+    "MINI_CANARY_NOT_FINAL_GATE": true,
+    "mock_dry_run_only": false,
+    "campaign": "W",
+    "power_pass": false,
+    "efficiency_pass": false,
+    "batcher_reference_solves": "20/20",
+    "summaries": {
+      "arm0": {
+        "arm": "arm0_flat",
+        "campaign": "W",
+        "n_tasks": 3,
+        "solves": 0,
+        "solve_rate": 0.0,
+        "mean_gain": 0.0,
+        "mean_final_cost": 36.333333333333336,
+        "beats_batcher": 0,
+        "public_hidden_disagreements": 0,
+        "censored_restricted_mean": 24.0,
+        "tokens_per_solve": null,
+        "wall_sec_per_solve": null
+      },
+      "arm1": {
+        "arm": "arm1_bon",
+        "campaign": "W",
+        "n_tasks": 3,
+        "solves": 0,
+        "solve_rate": 0.0,
+        "mean_gain": 0.0,
+        "mean_final_cost": 36.333333333333336,
+        "beats_batcher": 0,
+        "public_hidden_disagreements": 0,
+        "censored_restricted_mean": 24.0,
+        "tokens_per_solve": null,
+        "wall_sec_per_solve": null
+      },
+      "arm2": {
+        "arm": "arm2_omega",
+        "campaign": "W",
+        "n_tasks": 3,
+        "solves": 0,
+        "solve_rate": 0.0,
+        "mean_gain": 0.0,
+        "mean_final_cost": 36.333333333333336,
+        "beats_batcher": 0,
+        "public_hidden_disagreements": 0,
+        "censored_restricted_mean": 24.0,
+        "tokens_per_solve": null,
+        "wall_sec_per_solve": null
+      }
+    },
+    "comparisons": {
+      "arm2_vs_arm0": {
+        "vs_arm": "arm0_flat",
+        "campaign": "W",
+        "wins": 0,
+        "losses": 0,
+        "mcnemar_one_sided": 1.0,
+        "mcnemar_two_sided": 1.0,
+        "delta_solve": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_gain": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "vg4_rel_score": {
+          "defined": false,
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "cohort_cost_per_solve_ratio": {
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "censored_effort_ratio": {
+          "point": 1.0,
+          "ci90": [
+            1.0,
+            1.0
+          ]
+        },
+        "strong_solve": false,
+        "strong_gain": false,
+        "strong_eff": false,
+        "quality_preserved": true,
+        "kill_loss": false
+      },
+      "arm2_vs_arm1": {
+        "vs_arm": "arm1_bon",
+        "campaign": "W",
+        "wins": 0,
+        "losses": 0,
+        "mcnemar_one_sided": 1.0,
+        "mcnemar_two_sided": 1.0,
+        "delta_solve": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_gain": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "vg4_rel_score": {
+          "defined": false,
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "cohort_cost_per_solve_ratio": {
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "censored_effort_ratio": {
+          "point": 1.0,
+          "ci90": [
+            1.0,
+            1.0
+          ]
+        },
+        "strong_solve": false,
+        "strong_gain": false,
+        "strong_eff": false,
+        "quality_preserved": true,
+        "kill_loss": false
+      },
+      "arm1_vs_arm0": {
+        "vs_arm": "arm0_flat",
+        "campaign": "W",
+        "wins": 0,
+        "losses": 0,
+        "mcnemar_one_sided": 1.0,
+        "mcnemar_two_sided": 1.0,
+        "delta_solve": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_gain": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "width_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "vg4_rel_score": {
+          "defined": false,
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "cohort_cost_per_solve_ratio": {
+          "point": null,
+          "ci90": [
+            null,
+            null
+          ]
+        },
+        "censored_effort_ratio": {
+          "point": 1.0,
+          "ci90": [
+            1.0,
+            1.0
+          ]
+        },
+        "strong_solve": false,
+        "strong_gain": false,
+        "strong_eff": false,
+        "quality_preserved": true,
+        "kill_loss": false
+      }
+    }
+  }
+}

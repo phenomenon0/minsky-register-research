@@ -1,0 +1,188 @@
+{
+  "schema": "minsky_omega_c6_tx_receipt.v6",
+  "generated_utc": "2026-12-26T18:59:33Z",
+  "worktree": "/home/omen/worktrees/eureka-minsky-omega-join",
+  "branch": "exp/omega-c6-tx",
+  "commit_sha": "282288d2dd1edbf3eb4e94bd31d2c9b860044f50",
+  "parent_sha": "829267eb119c81ade617c49925066502d30d7367",
+  "unified_base_sha": "8cc5f3bc4249d59f618c7488b86f66095a531e8f",
+  "scratch_build_dir": "/tmp/minsky-omega-build/c6-tx",
+  "gpu_calls_executed": 0,
+  "umbrella_headers_count": 14,
+  "header_provenance_omega_tx_d": [
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_continuation.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_gemma4_join_hogwild.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_gemma4_qjl.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_gemma4_retree.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_gemma4_suffix_batch.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_kv_view.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_minsky_jump.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_minsky_omega.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_minsky_reg.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_oecp2.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_omega_tx.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_proof_dag.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_qwen_gdn_deferred.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_qwen_gdn_unroll.h",
+    "/home/omen/worktrees/eureka-minsky-omega-join/host/llb_world_stm.h"
+  ],
+  "stale_header_copies": 0,
+  "preserved_abis_bytes": {
+    "LlbRef": 8,
+    "LlbContinuation": 128,
+    "Oecp2Header": 32,
+    "LlbKvSeg": 16,
+    "LlbKvView": 320,
+    "LlbFrontier": 88,
+    "LlbExecPlan": 408,
+    "LlbMonitor": 72,
+    "OECP2_Manifest_Wire": 408,
+    "ProofWitness_Wire": 232,
+    "GDN_Log_Per_Tok": 592896,
+    "LlbOmegaCommitRecord_OMCM0002": 1360
+  },
+  "astra_round2e_final_closure": {
+    "readdir_and_closedir_error_propagation": {
+      "status": "CLOSED",
+      "detail": "errno = 0 before every readdir(d) call; readdir() == NULL && errno != 0 or closedir(d) != 0 returns LLB_TX_ERR_IO"
+    },
+    "lock_regular_file_and_metadata_fail_closed": {
+      "status": "CLOSED",
+      "detail": "open(.lock/.list) with O_NONBLOCK so planted FIFOs never hang; fstat(lfd) & lstat(path) enforce S_ISREG; fstat failure, non-regular lock, or non-ENOENT lstat failure returns LLB_TX_ERR_IO and preserves BOTH .lock and .list; skip without error ONLY on genuine ENOENT or disappeared/replaced inode (st_nlink == 0 or dev/ino mismatch); matching S_ISREG check in llb_tx_acquire_shm_lock_locked()",
+      "regression_proofs": [
+        "FIFO .lock + regular .list -> open_or_init() == LLB_TX_ERR_IO && both preserved",
+        "symlink .lock + regular .list -> open_or_init() == LLB_TX_ERR_IO && both preserved",
+        "regular .lock + FIFO .list (O_NONBLOCK) -> open_or_init() == LLB_TX_ERR_IO && both preserved",
+        "symlink/dir/EACCES .list -> open_or_init() == LLB_TX_ERR_IO && both preserved; chmod 0600 -> cleanly reaped",
+        "4-way concurrent fork() open_or_init() -> all 4 owners hold visible locked S_ISREG shm_*.lock matching fd dev/ino"
+      ]
+    }
+  },
+  "honest_scope_notes": [
+    "llb_omega_tx.h implements a 512-token (<= 64 B/row) synthetic KV surrogate for CPU transaction validation; full 12,288-context Gemma-4 GPU KV residency lives in C6-SILICON.",
+    "Crash matrix runs 22 distinct real fork()+SIGKILL OS boundaries on BOTH tmpfs and Btrfs (44 real SIGKILL runs total) using a compact 2-layer GDN config (32 KiB S0), while Suite 1 proves full 50,331,648-B (24x32x128x128 FP32) Qwen3.5-9B GDN ownership, Hamming==1 seal rejection, and post-seal /dev/shm isolation."
+  ],
+  "suites": {
+    "test_omega_tx_e2e": {
+      "clang21_strict_full_tmpfs_and_btrfs": "293/293 PASS (0 warnings)",
+      "gcc15_strict_skip_btrfs": "254/254 PASS (0 warnings)",
+      "clang21_asan_ubsan_lsan_skip_btrfs": "254/254 PASS (0 leaks, 0 UB)",
+      "valgrind_leak_check_full_skip_btrfs": "0 errors from 0 contexts (6,890 allocs == 6,890 frees, 0 B in use at exit)",
+      "w4_v2_full_gdn_bytes_hashed": 50331648,
+      "w4_v2_shm_gdn_bytes": 4743168,
+      "w4_v2_socket_descriptor_bytes": 40,
+      "w4_v2_witness_wire_bytes": 232,
+      "crash_matrix_tmpfs": "22/22 DISTINCT real fork()+SIGKILL PASS + true mid-UNDO/mid-REDO SIGKILL + IN_DOUBT PASS",
+      "crash_matrix_btrfs": "22/22 DISTINCT real fork()+SIGKILL PASS + true mid-UNDO/mid-REDO SIGKILL + IN_DOUBT PASS",
+      "gemma_kv_only_profile": "PASS (0 B GDN, exact boundary [r], absent GDN root, r=0 rejected)",
+      "trace_replay_mode": "PASS (--trace-replay JSONL operational with checked witness + MJ_FORCED_OVERFLOW)",
+      "leaked_dev_shm_entries": 0,
+      "leaked_var_tmp_btrfs_dirs": 0
+    },
+    "test_minsky_omega_umbrella_14hdr": {
+      "clang21_strict": "62/62 PASS (0 warnings)",
+      "clang21_driver_cuda": "62/62 PASS (0 warnings)",
+      "gcc15_strict": "62/62 PASS (0 warnings)",
+      "gcc15_driver_cuda": "62/62 PASS (0 warnings)",
+      "clang21_asan_ubsan_lsan": "62/62 PASS (0 leaks, 0 UB)",
+      "nvcc13_1_sm86_werror_all": "62/62 PASS, 14/14 sm_86 kernels = 0 B stack / 0 B spill stores / 0 B spill loads, 0 warnings",
+      "valgrind_leak_check_full": "0 errors from 0 contexts (89 allocs == 89 frees, 0 B in use)"
+    },
+    "regression_checks": {
+      "test_world_stm_society": "85/85 PASS (Clang-21)",
+      "test_minsky_jump": "1237/1237 PASS (Clang-21)",
+      "test_proof_dag_witness_standalone": "98/98 PASS (Clang-21)",
+      "test_proof_dag_witness_full_oecp2": "98/98 PASS (Clang-21)",
+      "test_oecp2_distributed": "23980/23980 PASS (Clang-21)",
+      "cppcheck_c6_tx_files": "0 errors, 0 warnings in llb_omega_tx.h, llb_world_stm.h, llb_proof_dag.h, test_omega_tx_e2e.c"
+    }
+  },
+  "source_file_sha256": {
+    "host/llb_proof_dag.h": {
+      "bytes": 87216,
+      "sha256": "fd3bbf77c113f7d6cca6587cdb10d84f13c0c2fb146cb88e4c45302e24b4923e"
+    },
+    "host/llb_world_stm.h": {
+      "bytes": 82416,
+      "sha256": "e355016f0abb643483ffda70efd7f490e6175f2043d1fb0af80e41e33bd5ae20"
+    },
+    "host/llb_omega_tx.h": {
+      "bytes": 136918,
+      "sha256": "8528eddd77d2e3f1070fa93554e3cc2776812d949f22e25529f8294b11eb11fe"
+    },
+    "host/llb_minsky_omega.h": {
+      "bytes": 4750,
+      "sha256": "16383b1d14519973b78fa33dc2400995bdf9c25d41568f98cd6f4df4751c59e6"
+    },
+    "tests/test_world_stm_society.c": {
+      "bytes": 55262,
+      "sha256": "b2b72b560a0aaf8bd76cb2280629c9823fe0cb1aa45685abbca88a1fcc70fb23"
+    },
+    "tests/test_minsky_omega_umbrella.c": {
+      "bytes": 9784,
+      "sha256": "28546cb456c716804289fb4bdc048ef3f4201ed2a5d3c6cf5279aec373117471"
+    },
+    "tests/test_omega_tx_e2e.c": {
+      "bytes": 119225,
+      "sha256": "ecd4a34060461cb07d14f6926fe07b0b8abe568aac4d99c0911db82e60f2cbce"
+    }
+  },
+  "scratch_binary_sha256": {
+    "omega_tx_clang": {
+      "bytes": 266656,
+      "sha256": "364e354b4d23ffed099ef3fc82e2eaddec4871bb64a4f5cafaa46957c05d355f"
+    },
+    "omega_tx_gcc": {
+      "bytes": 281608,
+      "sha256": "675f951b88a5aa5cc249dbcbafcd57b283b4c3b016e2f8fe3eb32c7fc4174a2e"
+    },
+    "omega_tx_asan": {
+      "bytes": 2857184,
+      "sha256": "34ec9ae1388f53b8d0fa0829e59ab7d3da06e3d29da6ce49debe3673274cf3d5"
+    },
+    "umbrella_clang": {
+      "bytes": 143640,
+      "sha256": "2e27d7c73aef1c66ed953ee15e6c21a951f99e65c0dc073d2ff73b548075e4de"
+    },
+    "umbrella_gcc": {
+      "bytes": 145296,
+      "sha256": "362bb5a0912dd0a366ba3a181a1fe77e09cd891310223083d51dc9508276581c"
+    },
+    "umbrella_asan": {
+      "bytes": 2388624,
+      "sha256": "1e5ac4dbf1087e37bfda5a07af81fb0204f276557f3ae41e006fede63879c813"
+    },
+    "umbrella_driver_clang": {
+      "bytes": 143640,
+      "sha256": "e10befb8d2395671f3d7a788a8d47d9cd0e27e0a2b8a1d400196da7c9bb010d8"
+    },
+    "umbrella_driver_gcc": {
+      "bytes": 145336,
+      "sha256": "0aa571131ff61ad5147131152fa3257eb6fe259b3e583a9ab40400816800d7a1"
+    },
+    "umbrella_nvcc": {
+      "bytes": 1432960,
+      "sha256": "920175fe849a135b0a97c90ccc94c8ee1bf66457534a5fdd8f9569bc75b6e04b"
+    },
+    "world_stm_clang": {
+      "bytes": 91976,
+      "sha256": "2157e2938a4ce69282166bc34a8d409a21dbb0e99a8977ea7973c44ce62f9871"
+    },
+    "pdag_clang": {
+      "bytes": 78016,
+      "sha256": "97178c896385c117de498e0c29f83ebe17eba566548242733f7b7cfea889460d"
+    },
+    "pdag_oecp2_clang": {
+      "bytes": 78016,
+      "sha256": "97178c896385c117de498e0c29f83ebe17eba566548242733f7b7cfea889460d"
+    },
+    "mj_clang": {
+      "bytes": 50768,
+      "sha256": "6990d9ac00288f0d67e4bb84ac00c681f2ff9125d44cad72b2e2dd02d0232860"
+    },
+    "oecp2_clang": {
+      "bytes": 186104,
+      "sha256": "efd9495537bac6031bbc48e9548db588dfd50edeae126116e20ebebee3cae881"
+    }
+  }
+}

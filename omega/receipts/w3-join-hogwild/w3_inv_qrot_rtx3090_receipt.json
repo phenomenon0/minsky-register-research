@@ -1,0 +1,34 @@
+{
+  "experiment_id": "W3-CEILING5-INV-QROT-RTX3090",
+  "branch": "feat/minsky-omega-v1-unified (from exp/omega-w3-inv-q-rot + Round 3B non-zero Q GPU harness)",
+  "commit_sha": "ef188c8305226ddc599380c72e9875f8de1abee5",
+  "timestamp": "2026-12-26T05:11:26-0600",
+  "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB, 22347 MiB, 8.6, 580.119.02",
+  "dual_locks": [
+    "/tmp/bend-bench.lock",
+    "/tmp/llb-gpu-bench.lock"
+  ],
+  "binary_sha256": "bcfe94427a37263ee0e3d9471afb9cf590be759f74f18e275f29b17da94d775e",
+  "compute_sanitizer_memcheck": {
+    "exit_code": 0,
+    "pass": true,
+    "error_summary": "========= ERROR SUMMARY: 0 errors"
+  },
+  "bench_exit_code": 0,
+  "benchmark": {
+    "upgrade": "w3_ceiling5_inv_qrot_gpu",
+    "target_model": "/mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf",
+    "extra_kv_bytes": 0,
+    "scratch_bytes": 2952,
+    "exact_flat_view_parity": true,
+    "inv_qrot_parity_and_0b_write": true,
+    "inv_qrot_b2_multiview_nonzero_q_parity": true,
+    "inv_qrot_b2_multiview_max_abs_err": 2.421439e-08,
+    "inv_qrot_b2_multiview_keys_immutable": true,
+    "hogwild_16tok_rebase_us_median": 9.216,
+    "join_192tok_rebase_us_median": 55.296,
+    "full_1024tok_rebase_us_median": 273.408,
+    "inv_qrot_b2_multiview_us_per_layer_median": 10.24
+  },
+  "stdout": "engine_gpu --gemma4: shape d_model 2816 kv_cap 2048 swa_ring 2048 kv=fp16 fold=1 layers=30 vocab=262144 experts=128 topk=8 | Gemma-4-26B-A4B-It weights=15.91 GiB kv=420.0 MiB bp3=0 vram_free=4.78 GiB in 207630.2 ms\n=== W2-1 / W3-1 / W3-PII Live GPU Benchmark (extra_kv_bytes=0, n_swa=25) ===\n  [1] Exact flat LlbKvView parity      : ref=100 view=100 (PASS)\n  [1b] Inverse-Q-Rot parity + 0B write : ref=100 iq=100 (PASS)\n  [1c] B=2 MultiView non-zero Q parity : max_err=2.421e-08 keys_imm=1 unrot_diff=(7.331e-02,5.123e-02) (PASS)\n  [2] Hogwild! 16-tok SWA rebase       : median=9.22 us\n  [3] JOIN 3x64 (192-tok) rebase       : median=55.30 us\n  [4] Worst-case 1024-tok rebase       : median=273.41 us\n  [5] Inv-Q-Rot B=2 MultiView (0B wr)  : median=10.24 us/layer"
+}

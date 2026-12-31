@@ -1,0 +1,90 @@
+{
+  "experiment_id": "W3-CEILING5-GDN-DEFERRED-CPU",
+  "branch": "exp/omega-w3-gdn-deferred-commit",
+  "worktree": "/home/omen/worktrees/eureka-minsky-omega-dist",
+  "commit_sha": "2a7bbdf43f62eb57101bf0dbd2f2434922c18771",
+  "parent_sha": "82d2f95f410bbb2a8cb8afb1d208f5d494d1a77d",
+  "prereg_path": "/home/omen/worktrees/minsky-omega-lab/omega/prereg/2026-12-26-w3-gdn-deferred.md",
+  "prereg_sha256": "c787127920ebed865d1acc3f9e25388bf6a4a9774004e2f165fac1f2e8ec9e3a",
+  "verdict": "PASS",
+  "gpu_executed": false,
+  "astra_round3a_fixes_closed": [
+    "true_1bit_xor_hamming1_neg_control",
+    "exhaustive_cpu_finiteness_outputs_logs_states",
+    "fail_closed_bootstrap_and_equal_weight_pooled_ci90",
+    "full_gpu_gate_a_out_seq_0_to_M_and_neg_controls",
+    "frozen_gate_c_0p95_1p05_1p01_1p10_exit_enforcement"
+  ],
+  "astra_round3b_fixes_closed": [
+    "nullable_delta_alpha_k_log_guards_plus_valid_1step_scratch_logs_in_gpu_gate_a",
+    "symmetric_q_seq_out_seq_verify_workload_across_treatment_floor_a_and_floor_b",
+    "zero_init_regime_stats_and_explicit_PASS_SPEED_KEEP_MEMORY_UNRESOLVED_KILL_verdicts"
+  ],
+  "cpu_gates_a_and_b": {
+    "experiment_id": "W3-GDN-DEFERRED-CPU",
+    "verdict": "PASS",
+    "checks_total": 59,
+    "checks_failed": 0,
+    "gate_a": {
+      "exact_prefixes_passed": 17,
+      "total_prefixes": 17,
+      "fp32_byte_diffs": 0,
+      "pre_commit_s0_mutations": 0,
+      "non_finite": 0,
+      "negative_controls_caught": 4
+    },
+    "gate_b": {
+      "log_bytes_per_tok": 592896,
+      "m7_log_bytes": 4150272,
+      "m7_total_recovery_bytes": 12801024,
+      "m8_log_bytes": 4743168,
+      "m8_total_recovery_bytes": 14180352,
+      "ring_hbm_mib": 384.0,
+      "deferred_hbm_mib": 171.747,
+      "hbm_reduction_pct": 55.27
+    }
+  },
+  "nvcc_sm86_zero_spill": {
+    "deferred_kernels_zero_spill": "3/3",
+    "total_binary_kernels_zero_spill": "7/7",
+    "deferred_kernels": {
+      "q4_gdn_deferred_verify_cuda": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 69,
+        "smem_bytes": 0
+      },
+      "q4_gdn_deferred_commit_cuda": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 40,
+        "smem_bytes": 580
+      },
+      "q4_gdn_ring_verify_floor_a_cuda": {
+        "stack_bytes": 0,
+        "spill_stores": 0,
+        "spill_loads": 0,
+        "regs": 78,
+        "smem_bytes": 0
+      }
+    }
+  },
+  "compilers_and_sanitizers": {
+    "clang_21_c11_ffp_contract_off_wshorten_werror": "PASS (0 warnings, 59/59 deferred)",
+    "gcc_15_c11_ffp_contract_off_werror": "PASS (0 warnings, 59/59 deferred)",
+    "clang_21_asan_ubsan_lsan": "PASS (0 errors, 0 leaks, 59/59 deferred)",
+    "nvcc_13_1_sm86_cuda_build": "PASS (0 warnings, 7/7 zero-spill kernels, atomically armed --deferred-gpu-bench)",
+    "git_diff_check": "PASS"
+  },
+  "sha256": {
+    "prereg": "c787127920ebed865d1acc3f9e25388bf6a4a9774004e2f165fac1f2e8ec9e3a",
+    "host/llb_qwen_gdn_deferred.h": "79de2c01f6ab4a4b32a793b4dc496680ca40ff043f83d11db1f78efa29b6e2b3",
+    "host/llb_qwen_gdn_deferred.cuh": "edf1f88d75af72a4ccc9299cf2260419ae457af6ef9b2a9a0a11212e09df4bbe",
+    "tests/test_qwen_gdn_unroll.c": "923959775d0b3378f3d483d375c2c4b686b2e1f3c95cccd6c0f8537da460f8c5",
+    "test_clang": "64172bf984023921c35e7df875c234a5a41df3ed68b475fd02769742f41141da",
+    "test_qwen_gdn_deferred_cuda": "35aa6ddd67b263d11639e3b3b9bae437575f9a7b1e6f5c45ca7b154a51a742a0"
+  },
+  "armed_rtx3090_command": "flock -w 30 /tmp/bend-bench.lock flock -w 30 /tmp/llb-gpu-bench.lock /tmp/minsky-omega-build/w3-gdn-deferred/test_qwen_gdn_deferred_cuda --deferred-gpu-bench --gpu-receipt-json /home/omen/worktrees/minsky-omega-lab/omega/receipts/w3-gdn-deferred/w3_gdn_deferred_gpu_receipt.json"
+}

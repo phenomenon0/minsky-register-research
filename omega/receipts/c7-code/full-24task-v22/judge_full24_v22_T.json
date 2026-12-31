@@ -1,0 +1,956 @@
+{
+  "schema": "c7_code_arena_verdict.v1",
+  "verdict": "UNRESOLVED",
+  "CANARY_CALIBRATION_NOT_FINAL_GATE": false,
+  "mock_dry_run_only": false,
+  "campaign": "T",
+  "budget_t_rows": 24576.0,
+  "budget_w_sec": 30.0,
+  "power_pass": false,
+  "efficiency_pass": false,
+  "summaries": {
+    "arm0": {
+      "arm": "arm0_flat_v22",
+      "campaign": "T",
+      "n_tasks": 24,
+      "public_passes": 13,
+      "solves": 10,
+      "solve_rate": 0.416667,
+      "public_hidden_disagreements": 3,
+      "mean_gain": 0.688194,
+      "mean_public_progress": 0.717361,
+      "mean_hidden_pass_rate": 0.814815,
+      "total_physical_decode_rows": 306819,
+      "total_wall_sec": 3423.60042,
+      "censored_restricted_mean": 15960.708333,
+      "tokens_per_solve": 30681.9,
+      "wall_sec_per_solve": 342.36,
+      "per_domain": {
+        "c11_mem": {
+          "n_tasks": 4,
+          "public_passes": 4,
+          "solves": 3,
+          "solve_rate": 0.75,
+          "public_hidden_disagreements": 1,
+          "mean_gain": 0.975,
+          "mean_public_progress": 1.0,
+          "mean_hidden_pass_rate": 0.975,
+          "physical_decode_rows": 3469,
+          "wall_sec": 45.313031
+        },
+        "c11_algo": {
+          "n_tasks": 4,
+          "public_passes": 3,
+          "solves": 3,
+          "solve_rate": 0.75,
+          "public_hidden_disagreements": 0,
+          "mean_gain": 0.9375,
+          "mean_public_progress": 0.9375,
+          "mean_hidden_pass_rate": 1.0,
+          "physical_decode_rows": 27309,
+          "wall_sec": 335.033245
+        },
+        "py_algo": {
+          "n_tasks": 4,
+          "public_passes": 2,
+          "solves": 1,
+          "solve_rate": 0.25,
+          "public_hidden_disagreements": 1,
+          "mean_gain": 0.575,
+          "mean_public_progress": 0.625,
+          "mean_hidden_pass_rate": 0.75,
+          "physical_decode_rows": 66088,
+          "wall_sec": 709.023458
+        },
+        "py_proto": {
+          "n_tasks": 4,
+          "public_passes": 1,
+          "solves": 0,
+          "solve_rate": 0.0,
+          "public_hidden_disagreements": 1,
+          "mean_gain": 0.6625,
+          "mean_public_progress": 0.7625,
+          "mean_hidden_pass_rate": 0.8,
+          "physical_decode_rows": 74374,
+          "wall_sec": 809.984869
+        },
+        "num_bit": {
+          "n_tasks": 4,
+          "public_passes": 1,
+          "solves": 1,
+          "solve_rate": 0.25,
+          "public_hidden_disagreements": 0,
+          "mean_gain": 0.479167,
+          "mean_public_progress": 0.479167,
+          "mean_hidden_pass_rate": 0.688889,
+          "physical_decode_rows": 73684,
+          "wall_sec": 818.823228
+        },
+        "multi_file": {
+          "n_tasks": 4,
+          "public_passes": 2,
+          "solves": 2,
+          "solve_rate": 0.5,
+          "public_hidden_disagreements": 0,
+          "mean_gain": 0.5,
+          "mean_public_progress": 0.5,
+          "mean_hidden_pass_rate": 0.675,
+          "physical_decode_rows": 61895,
+          "wall_sec": 705.422589
+        }
+      }
+    },
+    "arm1": {
+      "arm": "arm1_bon_v22",
+      "campaign": "T",
+      "n_tasks": 24,
+      "public_passes": 12,
+      "solves": 9,
+      "solve_rate": 0.375,
+      "public_hidden_disagreements": 3,
+      "mean_gain": 0.640278,
+      "mean_public_progress": 0.665278,
+      "mean_hidden_pass_rate": 0.743519,
+      "total_physical_decode_rows": 377620,
+      "total_wall_sec": 2039.69131,
+      "censored_restricted_mean": 17947.166667,
+      "tokens_per_solve": 41957.778,
+      "wall_sec_per_solve": 226.6324,
+      "per_domain": {
+        "c11_mem": {
+          "n_tasks": 4,
+          "public_passes": 4,
+          "solves": 3,
+          "solve_rate": 0.75,
+          "public_hidden_disagreements": 1,
+          "mean_gain": 0.975,
+          "mean_public_progress": 1.0,
+          "mean_hidden_pass_rate": 0.975,
+          "physical_decode_rows": 15580,
+          "wall_sec": 87.789014
+        },
+        "c11_algo": {
+          "n_tasks": 4,
+          "public_passes": 2,
+          "solves": 2,
+          "solve_rate": 0.5,
+          "public_hidden_disagreements": 0,
+          "mean_gain": 0.6875,
+          "mean_public_progress": 0.6875,
+          "mean_hidden_pass_rate": 0.75,
+          "physical_decode_rows": 62412,
+          "wall_sec": 296.944559
+        },
+        "py_algo": {
+          "n_tasks": 4,
+          "public_passes": 2,
+          "solves": 1,
+          "solve_rate": 0.25,
+          "public_hidden_disagreements": 1,
+          "mean_gain": 0.6,
+          "mean_public_progress": 0.625,
+          "mean_hidden_pass_rate": 0.775,
+          "physical_decode_rows": 65536,
+          "wall_sec": 363.4034
+        },
+        "py_proto": {
+          "n_tasks": 4,
+          "public_passes": 1,
+          "solves": 0,
+          "solve_rate": 0.0,
+          "public_hidden_disagreements": 1,
+          "mean_gain": 0.6,
+          "mean_public_progress": 0.7,
+          "mean_hidden_pass_rate": 0.725,
+          "physical_decode_rows": 78668,
+          "wall_sec": 420.145911
+        },
+        "num_bit": {
+          "n_tasks": 4,
+          "public_passes": 1,
+          "solves": 1,
+          "solve_rate": 0.25,
+          "public_hidden_disagreements": 0,
+          "mean_gain": 0.3125,
+          "mean_public_progress": 0.3125,
+          "mean_hidden_pass_rate": 0.511111,
+          "physical_decode_rows": 77824,
+          "wall_sec": 437.176213
+        },
+        "multi_file": {
+          "n_tasks": 4,
+          "public_passes": 2,
+          "solves": 2,
+          "solve_rate": 0.5,
+          "public_hidden_disagreements": 0,
+          "mean_gain": 0.666667,
+          "mean_public_progress": 0.666667,
+          "mean_hidden_pass_rate": 0.725,
+          "physical_decode_rows": 77600,
+          "wall_sec": 434.232213
+        }
+      }
+    },
+    "arm2": {
+      "arm": "arm2_omega_v22",
+      "campaign": "T",
+      "n_tasks": 24,
+      "public_passes": 14,
+      "solves": 10,
+      "solve_rate": 0.416667,
+      "public_hidden_disagreements": 4,
+      "mean_gain": 0.697222,
+      "mean_public_progress": 0.734722,
+      "mean_hidden_pass_rate": 0.818519,
+      "total_physical_decode_rows": 341812,
+      "total_wall_sec": 2245.379094,
+      "censored_restricted_mean": 17224.916667,
+      "tokens_per_solve": 34181.2,
+      "wall_sec_per_solve": 224.5379,
+      "per_domain": {
+        "c11_mem": {
+          "n_tasks": 4,
+          "public_passes": 4,
+          "solves": 3,
+          "solve_rate": 0.75,
+          "public_hidden_disagreements": 1,
+          "mean_gain": 0.975,
+          "mean_public_progress": 1.0,
+          "mean_hidden_pass_rate": 0.975,
+          "physical_decode_rows": 15106,
+          "wall_sec": 90.439152
+        },
+        "c11_algo": {
+          "n_tasks": 4,
+          "public_passes": 3,
+          "solves": 3,
+          "solve_rate": 0.75,
+          "public_hidden_disagreements": 0,
+          "mean_gain": 0.9375,
+          "mean_public_progress": 0.9375,
+          "mean_hidden_pass_rate": 1.0,
+          "physical_decode_rows": 55940,
+          "wall_sec": 372.6928
+        },
+        "py_algo": {
+          "n_tasks": 4,
+          "public_passes": 2,
+          "solves": 1,
+          "solve_rate": 0.25,
+          "public_hidden_disagreements": 1,
+          "mean_gain": 0.575,
+          "mean_public_progress": 0.625,
+          "mean_hidden_pass_rate": 0.75,
+          "physical_decode_rows": 67444,
+          "wall_sec": 443.01082
+        },
+        "py_proto": {
+          "n_tasks": 4,
+          "public_passes": 1,
+          "solves": 0,
+          "solve_rate": 0.0,
+          "public_hidden_disagreements": 1,
+          "mean_gain": 0.5375,
+          "mean_public_progress": 0.6375,
+          "mean_hidden_pass_rate": 0.75,
+          "physical_decode_rows": 78900,
+          "wall_sec": 514.916309
+        },
+        "num_bit": {
+          "n_tasks": 4,
+          "public_passes": 2,
+          "solves": 1,
+          "solve_rate": 0.25,
+          "public_hidden_disagreements": 1,
+          "mean_gain": 0.575,
+          "mean_public_progress": 0.625,
+          "mean_hidden_pass_rate": 0.711111,
+          "physical_decode_rows": 62288,
+          "wall_sec": 399.695178
+        },
+        "multi_file": {
+          "n_tasks": 4,
+          "public_passes": 2,
+          "solves": 2,
+          "solve_rate": 0.5,
+          "public_hidden_disagreements": 0,
+          "mean_gain": 0.583333,
+          "mean_public_progress": 0.583333,
+          "mean_hidden_pass_rate": 0.725,
+          "physical_decode_rows": 62134,
+          "wall_sec": 424.624835
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "arm2_vs_arm0": {
+      "vs_arm": "arm0_flat_v22",
+      "campaign": "T",
+      "wins": 0,
+      "losses": 0,
+      "net_wins": 0,
+      "flip_ledger": {
+        "win_tasks": [],
+        "loss_tasks": []
+      },
+      "mcnemar_one_sided": 1.0,
+      "mcnemar_two_sided": 1.0,
+      "bonferroni_strict_p0125": false,
+      "delta_solve": {
+        "point": 0.0,
+        "ci90": [
+          0.0,
+          0.0
+        ],
+        "domain_cluster_ci90": [
+          0.0,
+          0.0
+        ]
+      },
+      "delta_gain": {
+        "point": 0.00902777777777778,
+        "ci90": [
+          -0.04513888888888889,
+          0.06250000000000001
+        ],
+        "domain_cluster_ci90": [
+          -0.041666666666666664,
+          0.057638888888888885
+        ]
+      },
+      "vg4_rel_score": {
+        "defined": true,
+        "point": 1.0131180625630678,
+        "ci90": [
+          0.9348054679284963,
+          1.0991080277502476
+        ]
+      },
+      "cohort_cost_per_solve_ratio": {
+        "point": 1.1140509551233788,
+        "ci90": [
+          0.9520533482614183,
+          1.3481937911571025
+        ]
+      },
+      "censored_effort_ratio": {
+        "point": 1.079207533082544,
+        "ci90": [
+          0.9902428612435261,
+          1.206459299940031
+        ]
+      },
+      "strong_solve": false,
+      "strong_gain": false,
+      "strong_eff": false,
+      "quality_preserved": false,
+      "kill_loss": false
+    },
+    "arm2_vs_arm1": {
+      "vs_arm": "arm1_bon_v22",
+      "campaign": "T",
+      "wins": 1,
+      "losses": 0,
+      "net_wins": 1,
+      "flip_ledger": {
+        "win_tasks": [
+          "c11_algo_kmp_multi"
+        ],
+        "loss_tasks": []
+      },
+      "mcnemar_one_sided": 0.5,
+      "mcnemar_two_sided": 1.0,
+      "bonferroni_strict_p0125": false,
+      "delta_solve": {
+        "point": 0.041666666666666664,
+        "ci90": [
+          0.0,
+          0.125
+        ],
+        "domain_cluster_ci90": [
+          0.0,
+          0.125
+        ]
+      },
+      "delta_gain": {
+        "point": 0.05694444444444444,
+        "ci90": [
+          -0.023611111111111107,
+          0.15138888888888888
+        ],
+        "domain_cluster_ci90": [
+          -0.042361111111111106,
+          0.15694444444444444
+        ]
+      },
+      "vg4_rel_score": {
+        "defined": true,
+        "point": 1.088937093275488,
+        "ci90": [
+          0.9655172413793103,
+          1.26997578692494
+        ]
+      },
+      "cohort_cost_per_solve_ratio": {
+        "point": 0.8146570626555796,
+        "ci90": [
+          0.6198546658694751,
+          0.9864062156953626
+        ]
+      },
+      "censored_effort_ratio": {
+        "point": 0.9597568789873981,
+        "ci90": [
+          0.8888706320517034,
+          1.0184193361689617
+        ]
+      },
+      "strong_solve": false,
+      "strong_gain": false,
+      "strong_eff": false,
+      "quality_preserved": true,
+      "kill_loss": false
+    },
+    "arm1_vs_arm0": {
+      "vs_arm": "arm0_flat_v22",
+      "campaign": "T",
+      "wins": 0,
+      "losses": 1,
+      "net_wins": -1,
+      "flip_ledger": {
+        "win_tasks": [],
+        "loss_tasks": [
+          "c11_algo_kmp_multi"
+        ]
+      },
+      "mcnemar_one_sided": 1.0,
+      "mcnemar_two_sided": 1.0,
+      "bonferroni_strict_p0125": false,
+      "delta_solve": {
+        "point": -0.041666666666666664,
+        "ci90": [
+          -0.125,
+          0.0
+        ],
+        "domain_cluster_ci90": [
+          -0.125,
+          0.0
+        ]
+      },
+      "delta_gain": {
+        "point": -0.04791666666666667,
+        "ci90": [
+          -0.13749999999999998,
+          0.03611111111111111
+        ],
+        "domain_cluster_ci90": [
+          -0.13541666666666666,
+          0.04583333333333333
+        ]
+      },
+      "vg4_rel_score": {
+        "defined": true,
+        "point": 0.9303733602421796,
+        "ci90": [
+          0.8040313549832028,
+          1.055135135135135
+        ]
+      },
+      "cohort_cost_per_solve_ratio": {
+        "point": 1.3675091105106847,
+        "ci90": [
+          1.0797099046195369,
+          1.9605314156257825
+        ]
+      },
+      "censored_effort_ratio": {
+        "point": 1.1244592841274275,
+        "ci90": [
+          1.009209770696964,
+          1.2937248412346294
+        ]
+      },
+      "strong_solve": false,
+      "strong_gain": false,
+      "strong_eff": false,
+      "quality_preserved": false,
+      "kill_loss": false
+    }
+  },
+  "unexposed_18": {
+    "verdict": "UNRESOLVED",
+    "power_pass": false,
+    "efficiency_pass": false,
+    "summaries": {
+      "arm0": {
+        "arm": "arm0_flat_v22",
+        "campaign": "T",
+        "n_tasks": 18,
+        "public_passes": 11,
+        "solves": 10,
+        "solve_rate": 0.555556,
+        "public_hidden_disagreements": 1,
+        "mean_gain": 0.772222,
+        "mean_public_progress": 0.794444,
+        "mean_hidden_pass_rate": 0.864198,
+        "total_physical_decode_rows": 209300,
+        "total_wall_sec": 2305.706673,
+        "censored_restricted_mean": 13088.944444,
+        "tokens_per_solve": 20930.0,
+        "wall_sec_per_solve": 230.5707,
+        "per_domain": {
+          "c11_mem": {
+            "n_tasks": 3,
+            "public_passes": 3,
+            "solves": 3,
+            "solve_rate": 1.0,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 1.0,
+            "mean_public_progress": 1.0,
+            "mean_hidden_pass_rate": 1.0,
+            "physical_decode_rows": 2479,
+            "wall_sec": 32.94877
+          },
+          "c11_algo": {
+            "n_tasks": 3,
+            "public_passes": 3,
+            "solves": 3,
+            "solve_rate": 1.0,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 1.0,
+            "mean_public_progress": 1.0,
+            "mean_hidden_pass_rate": 1.0,
+            "physical_decode_rows": 6112,
+            "wall_sec": 71.596077
+          },
+          "py_algo": {
+            "n_tasks": 3,
+            "public_passes": 2,
+            "solves": 1,
+            "solve_rate": 0.333333,
+            "public_hidden_disagreements": 1,
+            "mean_gain": 0.766667,
+            "mean_public_progress": 0.833333,
+            "mean_hidden_pass_rate": 0.9,
+            "physical_decode_rows": 41512,
+            "wall_sec": 447.395258
+          },
+          "py_proto": {
+            "n_tasks": 3,
+            "public_passes": 0,
+            "solves": 0,
+            "solve_rate": 0.0,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 0.616667,
+            "mean_public_progress": 0.683333,
+            "mean_hidden_pass_rate": 0.8,
+            "physical_decode_rows": 72229,
+            "wall_sec": 784.181723
+          },
+          "num_bit": {
+            "n_tasks": 3,
+            "public_passes": 1,
+            "solves": 1,
+            "solve_rate": 0.333333,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 0.583333,
+            "mean_public_progress": 0.583333,
+            "mean_hidden_pass_rate": 0.818519,
+            "physical_decode_rows": 49108,
+            "wall_sec": 544.455736
+          },
+          "multi_file": {
+            "n_tasks": 3,
+            "public_passes": 2,
+            "solves": 2,
+            "solve_rate": 0.666667,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 0.666667,
+            "mean_public_progress": 0.666667,
+            "mean_hidden_pass_rate": 0.666667,
+            "physical_decode_rows": 37860,
+            "wall_sec": 425.129109
+          }
+        }
+      },
+      "arm1": {
+        "arm": "arm1_bon_v22",
+        "campaign": "T",
+        "n_tasks": 18,
+        "public_passes": 10,
+        "solves": 9,
+        "solve_rate": 0.5,
+        "public_hidden_disagreements": 1,
+        "mean_gain": 0.680556,
+        "mean_public_progress": 0.697222,
+        "mean_hidden_pass_rate": 0.769136,
+        "total_physical_decode_rows": 270380,
+        "total_wall_sec": 1470.868032,
+        "censored_restricted_mean": 15737.555556,
+        "tokens_per_solve": 30042.222,
+        "wall_sec_per_solve": 163.4298,
+        "per_domain": {
+          "c11_mem": {
+            "n_tasks": 3,
+            "public_passes": 3,
+            "solves": 3,
+            "solve_rate": 1.0,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 1.0,
+            "mean_public_progress": 1.0,
+            "mean_hidden_pass_rate": 1.0,
+            "physical_decode_rows": 11584,
+            "wall_sec": 64.641594
+          },
+          "c11_algo": {
+            "n_tasks": 3,
+            "public_passes": 2,
+            "solves": 2,
+            "solve_rate": 0.666667,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 0.666667,
+            "mean_public_progress": 0.666667,
+            "mean_hidden_pass_rate": 0.666667,
+            "physical_decode_rows": 37836,
+            "wall_sec": 197.725851
+          },
+          "py_algo": {
+            "n_tasks": 3,
+            "public_passes": 2,
+            "solves": 1,
+            "solve_rate": 0.333333,
+            "public_hidden_disagreements": 1,
+            "mean_gain": 0.8,
+            "mean_public_progress": 0.833333,
+            "mean_hidden_pass_rate": 0.933333,
+            "physical_decode_rows": 40960,
+            "wall_sec": 223.834788
+          },
+          "py_proto": {
+            "n_tasks": 3,
+            "public_passes": 0,
+            "solves": 0,
+            "solve_rate": 0.0,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 0.533333,
+            "mean_public_progress": 0.6,
+            "mean_hidden_pass_rate": 0.7,
+            "physical_decode_rows": 73728,
+            "wall_sec": 392.968359
+          },
+          "num_bit": {
+            "n_tasks": 3,
+            "public_passes": 1,
+            "solves": 1,
+            "solve_rate": 0.333333,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 0.416667,
+            "mean_public_progress": 0.416667,
+            "mean_hidden_pass_rate": 0.648148,
+            "physical_decode_rows": 53248,
+            "wall_sec": 295.028377
+          },
+          "multi_file": {
+            "n_tasks": 3,
+            "public_passes": 2,
+            "solves": 2,
+            "solve_rate": 0.666667,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 0.666667,
+            "mean_public_progress": 0.666667,
+            "mean_hidden_pass_rate": 0.666667,
+            "physical_decode_rows": 53024,
+            "wall_sec": 296.669063
+          }
+        }
+      },
+      "arm2": {
+        "arm": "arm2_omega_v22",
+        "campaign": "T",
+        "n_tasks": 18,
+        "public_passes": 12,
+        "solves": 10,
+        "solve_rate": 0.555556,
+        "public_hidden_disagreements": 2,
+        "mean_gain": 0.747222,
+        "mean_public_progress": 0.780556,
+        "mean_hidden_pass_rate": 0.841358,
+        "total_physical_decode_rows": 235022,
+        "total_wall_sec": 1483.170636,
+        "censored_restricted_mean": 14774.555556,
+        "tokens_per_solve": 23502.2,
+        "wall_sec_per_solve": 148.3171,
+        "per_domain": {
+          "c11_mem": {
+            "n_tasks": 3,
+            "public_passes": 3,
+            "solves": 3,
+            "solve_rate": 1.0,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 1.0,
+            "mean_public_progress": 1.0,
+            "mean_hidden_pass_rate": 1.0,
+            "physical_decode_rows": 11098,
+            "wall_sec": 67.145556
+          },
+          "c11_algo": {
+            "n_tasks": 3,
+            "public_passes": 3,
+            "solves": 3,
+            "solve_rate": 1.0,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 1.0,
+            "mean_public_progress": 1.0,
+            "mean_hidden_pass_rate": 1.0,
+            "physical_decode_rows": 31364,
+            "wall_sec": 171.509039
+          },
+          "py_algo": {
+            "n_tasks": 3,
+            "public_passes": 2,
+            "solves": 1,
+            "solve_rate": 0.333333,
+            "public_hidden_disagreements": 1,
+            "mean_gain": 0.766667,
+            "mean_public_progress": 0.833333,
+            "mean_hidden_pass_rate": 0.9,
+            "physical_decode_rows": 42868,
+            "wall_sec": 278.498893
+          },
+          "py_proto": {
+            "n_tasks": 3,
+            "public_passes": 0,
+            "solves": 0,
+            "solve_rate": 0.0,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 0.45,
+            "mean_public_progress": 0.516667,
+            "mean_hidden_pass_rate": 0.733333,
+            "physical_decode_rows": 73668,
+            "wall_sec": 485.803296
+          },
+          "num_bit": {
+            "n_tasks": 3,
+            "public_passes": 2,
+            "solves": 1,
+            "solve_rate": 0.333333,
+            "public_hidden_disagreements": 1,
+            "mean_gain": 0.6,
+            "mean_public_progress": 0.666667,
+            "mean_hidden_pass_rate": 0.748148,
+            "physical_decode_rows": 37712,
+            "wall_sec": 236.354927
+          },
+          "multi_file": {
+            "n_tasks": 3,
+            "public_passes": 2,
+            "solves": 2,
+            "solve_rate": 0.666667,
+            "public_hidden_disagreements": 0,
+            "mean_gain": 0.666667,
+            "mean_public_progress": 0.666667,
+            "mean_hidden_pass_rate": 0.666667,
+            "physical_decode_rows": 38312,
+            "wall_sec": 243.858925
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "arm2_vs_arm0": {
+        "vs_arm": "arm0_flat_v22",
+        "campaign": "T",
+        "wins": 0,
+        "losses": 0,
+        "net_wins": 0,
+        "flip_ledger": {
+          "win_tasks": [],
+          "loss_tasks": []
+        },
+        "mcnemar_one_sided": 1.0,
+        "mcnemar_two_sided": 1.0,
+        "bonferroni_strict_p0125": false,
+        "delta_solve": {
+          "point": 0.0,
+          "ci90": [
+            0.0,
+            0.0
+          ],
+          "domain_cluster_ci90": [
+            0.0,
+            0.0
+          ]
+        },
+        "delta_gain": {
+          "point": -0.024999999999999998,
+          "ci90": [
+            -0.08333333333333333,
+            0.02500000000000001
+          ],
+          "domain_cluster_ci90": [
+            -0.08055555555555555,
+            0.00555555555555556
+          ]
+        },
+        "vg4_rel_score": {
+          "defined": true,
+          "point": 0.9676258992805755,
+          "ci90": [
+            0.8806584362139916,
+            1.0350877192982457
+          ]
+        },
+        "cohort_cost_per_solve_ratio": {
+          "point": 1.1228953655040612,
+          "ci90": [
+            0.8973070188585445,
+            1.4970215531246618
+          ]
+        },
+        "censored_effort_ratio": {
+          "point": 1.1287812870064218,
+          "ci90": [
+            0.9807830681458958,
+            1.372917451126845
+          ]
+        },
+        "strong_solve": false,
+        "strong_gain": false,
+        "strong_eff": false,
+        "quality_preserved": false,
+        "kill_loss": false
+      },
+      "arm2_vs_arm1": {
+        "vs_arm": "arm1_bon_v22",
+        "campaign": "T",
+        "wins": 1,
+        "losses": 0,
+        "net_wins": 1,
+        "flip_ledger": {
+          "win_tasks": [
+            "c11_algo_kmp_multi"
+          ],
+          "loss_tasks": []
+        },
+        "mcnemar_one_sided": 0.5,
+        "mcnemar_two_sided": 1.0,
+        "bonferroni_strict_p0125": false,
+        "delta_solve": {
+          "point": 0.05555555555555555,
+          "ci90": [
+            0.0,
+            0.16666666666666666
+          ],
+          "domain_cluster_ci90": [
+            0.0,
+            0.16666666666666666
+          ]
+        },
+        "delta_gain": {
+          "point": 0.06666666666666668,
+          "ci90": [
+            -0.024999999999999998,
+            0.18333333333333332
+          ],
+          "domain_cluster_ci90": [
+            -0.027777777777777776,
+            0.16666666666666666
+          ]
+        },
+        "vg4_rel_score": {
+          "defined": true,
+          "point": 1.0979591836734692,
+          "ci90": [
+            0.9656652360515021,
+            1.3125
+          ]
+        },
+        "cohort_cost_per_solve_ratio": {
+          "point": 0.7823056439085732,
+          "ci90": [
+            0.5704759905420635,
+            0.987057165535451
+          ]
+        },
+        "censored_effort_ratio": {
+          "point": 0.9388087942501306,
+          "ci90": [
+            0.8343023255813954,
+            1.0302884957009877
+          ]
+        },
+        "strong_solve": false,
+        "strong_gain": false,
+        "strong_eff": false,
+        "quality_preserved": true,
+        "kill_loss": false
+      },
+      "arm1_vs_arm0": {
+        "vs_arm": "arm0_flat_v22",
+        "campaign": "T",
+        "wins": 0,
+        "losses": 1,
+        "net_wins": -1,
+        "flip_ledger": {
+          "win_tasks": [],
+          "loss_tasks": [
+            "c11_algo_kmp_multi"
+          ]
+        },
+        "mcnemar_one_sided": 1.0,
+        "mcnemar_two_sided": 1.0,
+        "bonferroni_strict_p0125": false,
+        "delta_solve": {
+          "point": -0.05555555555555555,
+          "ci90": [
+            -0.16666666666666666,
+            0.0
+          ],
+          "domain_cluster_ci90": [
+            -0.16666666666666666,
+            0.0
+          ]
+        },
+        "delta_gain": {
+          "point": -0.09166666666666666,
+          "ci90": [
+            -0.20277777777777778,
+            -0.011111111111111115
+          ],
+          "domain_cluster_ci90": [
+            -0.18055555555555555,
+            -0.011111111111111115
+          ]
+        },
+        "vg4_rel_score": {
+          "defined": true,
+          "point": 0.8812949640287769,
+          "ci90": [
+            0.7385892116182573,
+            0.9849397590361446
+          ]
+        },
+        "cohort_cost_per_solve_ratio": {
+          "point": 1.4353665658013484,
+          "ci90": [
+            1.083529624932053,
+            2.252618682413682
+          ]
+        },
+        "censored_effort_ratio": {
+          "point": 1.2023548287146488,
+          "ci90": [
+            1.0187610038683133,
+            1.5191350136015824
+          ]
+        },
+        "strong_solve": false,
+        "strong_gain": false,
+        "strong_eff": false,
+        "quality_preserved": false,
+        "kill_loss": false
+      }
+    }
+  }
+}

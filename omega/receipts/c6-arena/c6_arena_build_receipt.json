@@ -1,0 +1,50 @@
+{
+  "schema": "c6_arena_build_receipt.v6",
+  "track": "C6-ARENA",
+  "date_utc": "2026-12-26",
+  "agent": "scholar-classics",
+  "worktree": "/home/omen/worktrees/minsky-omega-lab-w3",
+  "branch": "exp/omega-c6-arena",
+  "commit_sha": "7535edf8763fcf75a0d622856d71a517b2ead91f",
+  "previous_commit_sha": "bce8585f0dcf37c3d1f5635bb384c4973bdc74db",
+  "astra_clearance": "APPROVED-FOR-GPU (Round 2E #134; 164/164 wire controls + 9/9 grade-only controls + 35/35 judge controls)",
+  "master_host_sync": {
+    "branch": "exp/omega-c6-tx",
+    "commit_sha": "282288d2dd1edbf3eb4e94bd31d2c9b860044f50",
+    "shared_lib_path": "/tmp/minsky-omega-build/w3-proof-witnesses/libllb_evidence_3f7fdeb3c377.so",
+    "shared_lib_sha256": "6956079e35994dacbfe189d96153ae9a9c3914bf04d53e8e249666969866ec99",
+    "test_net_asan_sha256": "3188c3f89fe85d51fb6d6ff5b060bd437414dd78a25189758510188dd170cfe8",
+    "test_pdag_asan_sha256": "0f73712d3fe53a6da86d83ce783f7864b9d20d7af974ce39dc5edf5ecf6facd1",
+    "silicon_branch": "exp/omega-c6-silicon",
+    "silicon_commit_sha": "793ba6ce43e43b067e12797588b5c8b4b1fe4413",
+    "approved_session_bin": "/tmp/minsky-omega-build/c6-silicon-approved/session_clang",
+    "approved_session_sha256": "166924839236f4f9771915e0638e84ecc807da9a1d5aac7d1bf6bf1b79bd82bd"
+  },
+  "base_branch_preserved": {
+    "branch": "exp/omega-w3-proof-witnesses",
+    "sha": "d38dadd1e102a9144a269cada7b75c25f80d2bfc"
+  },
+  "via_negativa_c6_lean_dropped": true,
+  "commitments": {
+    "prereg_path": "/home/omen/worktrees/minsky-omega-lab/omega/prereg/2026-12-26-c6-power-arena.md",
+    "prereg_amendment": "A1 (#114)",
+    "prereg_sha256": "f61a493d54665ee43c40acc00bb5bcbabe723d48bcad9f9d6fb41d84a9ece392",
+    "manifest_20task_sha256": "3c4eda73f741c69cba20547da5001129b8e6f9b8255f9a38c1c6973be128bb83",
+    "manifest_exact_match": true,
+    "hidden_nonbinary_suite_sha256": "020d58e3a4da6cb74349213ce2e655b3a2660f2bbbf9f34dfc4f7a0115b7293b",
+    "c11_evidence_so_sha256": "6956079e35994dacbfe189d96153ae9a9c3914bf04d53e8e249666969866ec99",
+    "hidden_vectors_per_task": 4108,
+    "mini_canary_tasks": ["sort_n8", "median_n9", "extrema_n10"],
+    "mini_canary_tag": "MINI_CANARY_NOT_FINAL_GATE",
+    "dev_smoke_widths": [6, 7]
+  },
+  "verification_gates": {
+    "clang21_asan_ubsan_lsan_wshorten_werror_master_host": {
+      "test_network_witness_c11": "35 passed, 0 failed (1856/1856 1-bit tamper reject)",
+      "test_proof_dag_witness": "98 passed, 0 failed"
+    },
+    "python_c11_bridge_parity_werror": "16/16 OK (0 warnings)",
+    "python_c6_arena_e2e_werror": "8/8 OK (0 warnings)"
+  },
+  "status": "APPROVED_FOR_GPU_BURST_C6_2B_QUEUED"
+}

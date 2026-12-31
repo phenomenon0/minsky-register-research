@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 365" role="img" aria-labelledby="s7-title s7-desc">
+  <title id="s7-title">Adjoint SO(2) inverse query rotation over immutable SWA keys across concurrent KV views</title>
+  <desc id="s7-desc">Left slab holds immutable FP16 SWA keys K_j with zero HBM writes. Center and right show planar SO(2) circles counter-rotating query vectors Q_A by -24 theta and Q_B by -96 theta in registers via 3 KiB shared-memory cos/sin tables, preserving exact inner products.</desc>
+  <style>
+    :root { --bg:#FAF9F6; --ink:#202224; --muted:#666966; --slab:#DEDEDA; --accent:#B8420C; --err:#955858; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; } }
+    :root[data-theme='dark'] { --bg:#141516; --ink:#F0EDE7; --muted:#BBBDB8; --slab:#36383A; --accent:#F27622; --err:#CE9090; }
+    text { font-family: "Inter", "IBM Plex Sans", system-ui, sans-serif; }
+    .halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  </style>
+  <defs>
+    <marker id="arr7-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="var(--ink)"/>
+    </marker>
+    <marker id="arr7-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1,1 L9,5 L1,9 Z" fill="var(--accent)"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="480" height="365" rx="6" fill="var(--bg)"/>
+
+  <text x="18" y="32" font-size="18" font-weight="700" fill="var(--ink)">Adjoint RoPE: (R(-d) Q)^T K = Q^T (R(+d) K)</text>
+
+  <!-- Left: Immutable FP16 SWA kv_k slab -->
+  <path d="M20,76 L32,66 L154,66 L154,234 L142,244 L20,244 Z" fill="var(--slab)" stroke="var(--ink)" stroke-width="1.8"/>
+  <line x1="36" y1="66" x2="36" y2="244" stroke="var(--ink)" stroke-width="1.6"/>
+  <!-- Padlock on immutable kv_k -->
+  <path d="M126,90 A6,6 0 0,1 138,90 L138,98 L126,98 Z" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+  <rect x="124" y="98" width="16" height="13" rx="2" fill="var(--ink)"/>
+
+  <text x="44" y="102" font-size="18" font-weight="700" fill="var(--ink)">kv_k</text>
+  <text x="44" y="132" font-size="17" fill="var(--ink)">FP16 SWA</text>
+  <text x="44" y="158" font-size="17" fill="var(--muted)">1.50 MiB/L</text>
+  <text x="44" y="186" font-size="17" font-weight="600" fill="var(--accent)">0 B writes</text>
+  <text x="44" y="212" font-size="17" fill="var(--muted)">pos = j_gen</text>
+
+  <text x="20" y="274" font-size="17" font-weight="600" fill="var(--ink)">Immutable HBM</text>
+  <text x="20" y="298" font-size="17" fill="var(--muted)">No FP16 drift</text>
+
+  <!-- Right-Top: View A SO(2) plane (Delta = +24 -> counter-rotate Q by -24) -->
+  <circle cx="256" cy="122" r="46" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Original Q_A vector -->
+  <line x1="256" y1="122" x2="294" y2="98" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arr7-ink)"/>
+  <!-- Counter-rotated R(-24) Q_A vector -->
+  <line x1="256" y1="122" x2="288" y2="152" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#arr7-acc)"/>
+  <!-- Clockwise rotation arc -->
+  <path d="M 284,104 A 34,34 0 0,1 282,144" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+  <circle cx="256" cy="122" r="3" fill="var(--ink)"/>
+
+  <text x="312" y="96" font-size="17" font-weight="600" fill="var(--ink)">View A (d=+24)</text>
+  <text x="316" y="122" font-size="17" font-weight="600" fill="var(--accent)">Q' = R(-24*w) Q</text>
+  <text x="316" y="148" font-size="17" fill="var(--muted)">FP32 reg rotate</text>
+
+  <!-- Right-Bottom: View B SO(2) plane (Delta = +96 -> counter-rotate Q by -96) -->
+  <circle cx="256" cy="240" r="46" fill="var(--bg)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="256" y1="240" x2="294" y2="216" stroke="var(--muted)" stroke-width="1.8" marker-end="url(#arr7-ink)"/>
+  <line x1="256" y1="240" x2="232" y2="278" stroke="var(--accent)" stroke-width="2.4" marker-end="url(#arr7-acc)"/>
+  <path d="M 284,222 A 34,34 0 0,1 240,268" fill="none" stroke="var(--accent)" stroke-width="1.8"/>
+  <circle cx="256" cy="240" r="3" fill="var(--ink)"/>
+
+  <text x="312" y="216" font-size="17" font-weight="600" fill="var(--ink)">View B (d=+96)</text>
+  <text x="316" y="242" font-size="17" font-weight="600" fill="var(--accent)">Q' = R(-96*w) Q</text>
+  <text x="316" y="268" font-size="17" fill="var(--muted)">3 KiB SMEM lut</text>
+
+  <!-- Read lines from single immutable kv_k into both concurrent views -->
+  <line x1="156" y1="122" x2="206" y2="122" stroke="var(--ink)" stroke-width="1.7"/>
+  <line x1="156" y1="216" x2="206" y2="234" stroke="var(--ink)" stroke-width="1.7"/>
+
+  <line x1="18" y1="316" x2="462" y2="316" stroke="var(--slab)" stroke-width="1.4"/>
+  <text x="18" y="344" font-size="17" font-weight="600" fill="var(--ink)">Err 2.42e-8 | 10.24 us/L | 2,952 B scratch</text>
+</svg>

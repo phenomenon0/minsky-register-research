@@ -1,0 +1,85 @@
+{
+  "schema": "v21_unbounded_swa_cert.v2",
+  "ok": true,
+  "session_bin": "/tmp/minsky-omega-build/v21-unbounded-swa/session_v21",
+  "session_bin_sha256": "ef42a0884aa3dede2de2c9cda2e2bdde1e8fa4dafab0604754b071ce3be469b7",
+  "smoke_batch_8lanes": null,
+  "exact_wrap_push_pop_and_abort": {
+    "ok": true,
+    "root_pos": 1315,
+    "serial_oracle_len": 1040,
+    "lane_matches": [
+      {
+        "lane": 0,
+        "len": 1040,
+        "exact_matches": 1040,
+        "all_exact": true
+      },
+      {
+        "lane": 1,
+        "len": 1040,
+        "exact_matches": 1040,
+        "all_exact": true
+      },
+      {
+        "lane": 2,
+        "len": 1040,
+        "exact_matches": 1040,
+        "all_exact": true
+      },
+      {
+        "lane": 3,
+        "len": 1040,
+        "exact_matches": 1040,
+        "all_exact": true
+      }
+    ],
+    "retrospective_truncation_rejected": true,
+    "prom0_copied_bytes": 209715200,
+    "prom0_expected_bytes": 209715200,
+    "push_burn_tokens": 1100,
+    "post0_push_pop_32tok_exact": true,
+    "prom2_copied_bytes": 220364800,
+    "prom2_expected_bytes": 220364800,
+    "post2_32tok_exact": true,
+    "abort_2048_steps_executed": 2048,
+    "abort_2048_copied_bytes": 0,
+    "abort_post_32tok_exact": true,
+    "added_kv_bytes": 838860800,
+    "graph_captures": 1,
+    "graph_resets": 0,
+    "graph_launches": 4128,
+    "vram_free_mib": 2833.56,
+    "vram_total_mib": 24121.19
+  },
+  "d4096_transactional_burst": {
+    "ok": true,
+    "v21_bridge_so_sha256": "d902ae8d3633675965e8fcbca35b511ca024bb7aa5eb98d195714f596c196b5d",
+    "root_pos": 1051,
+    "B": 4,
+    "D": 4096,
+    "steps_executed": 4096,
+    "physical_decode_rows": 16384,
+    "useful_tokens": 15212,
+    "padding_rows": 1172,
+    "burst_wall_sec": 90.1872,
+    "physical_tok_per_sec": 181.67,
+    "added_kv_bytes": 838860800,
+    "winner_lane": 1,
+    "winner_accepted_tokens": 4096,
+    "tx_commit_epoch": 2,
+    "tx_commit_cid": "caead19d425fbac5aa9ce90bffb9417f68610c4c2b90676645f8d2e229f9524b",
+    "tx_durable_bytes": 248016,
+    "tx_commit_ms": 6.619,
+    "promote_wall_ms": 0.997,
+    "promote_copied_bytes": 251658240,
+    "promote_expected_bytes": 251658240,
+    "tx_verified": true,
+    "graph_captures": 1,
+    "graph_resets": 0,
+    "graph_launches": 4095,
+    "vram_free_mib": 3140.88,
+    "vram_total_mib": 24121.19
+  },
+  "compute_sanitizer": null
+}

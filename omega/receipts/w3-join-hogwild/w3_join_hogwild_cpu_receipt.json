@@ -1,0 +1,196 @@
+{
+  "task_id": "W2-1/W3-1",
+  "upgrade": "via_negativa_llb_kv_view_join_hogwild_ape_portal",
+  "timestamp_utc": "2026-12-26T09:13:06.242857+00:00",
+  "worktree": "/home/omen/worktrees/eureka-minsky-omega-join",
+  "branch": "exp/omega-w3-join-hogwild-kvview",
+  "prereq_commit_sha": "8644684e4dca1af3d3c8628b64285a000ae08e7f",
+  "commit_sha": "a66b2c06124f47ec79106b28522e93e846a3cdcc",
+  "gpu_executed": false,
+  "gpu_armed_status": "READY_FOR_RTX_3090_SLOT",
+  "armed_binaries": {
+    "bench_clang": "/tmp/minsky-omega-build/w3-join-hogwild/test_join_hogwild_bench_clang",
+    "bench_gcc": "/tmp/minsky-omega-build/w3-join-hogwild/test_join_hogwild_bench_gcc",
+    "target_model": "/mnt/storage/models/gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf"
+  },
+  "kv_view_sizeof_bytes": 320,
+  "extra_kv_bytes": 0,
+  "gates": {
+    "nvcc_sm86_zero_spill": {
+      "pass": true,
+      "kernel_count": 8,
+      "zero_spill_count": 8,
+      "max_registers": 64,
+      "max_smem_bytes": 16384,
+      "kernels": [
+        {
+          "name": "g4j_flash_reduce_b",
+          "arch": "sm_86",
+          "stack_frame_bytes": 0,
+          "spill_stores_bytes": 0,
+          "spill_loads_bytes": 0,
+          "registers": 28,
+          "barriers": 1,
+          "smem_bytes": 256
+        },
+        {
+          "name": "g4j_qkv_norm_rope_kv_folded_splitpos",
+          "arch": "sm_86",
+          "stack_frame_bytes": 0,
+          "spill_stores_bytes": 0,
+          "spill_loads_bytes": 0,
+          "registers": 40,
+          "barriers": 1,
+          "smem_bytes": 2112
+        },
+        {
+          "name": "g4j_qkv_norm_rope_kv_splitpos",
+          "arch": "sm_86",
+          "stack_frame_bytes": 0,
+          "spill_stores_bytes": 0,
+          "spill_loads_bytes": 0,
+          "registers": 40,
+          "barriers": 1,
+          "smem_bytes": 2112
+        },
+        {
+          "name": "g4j_flash_decode_512_kvview_b",
+          "arch": "sm_86",
+          "stack_frame_bytes": 0,
+          "spill_stores_bytes": 0,
+          "spill_loads_bytes": 0,
+          "registers": 48,
+          "barriers": 0,
+          "smem_bytes": 16384
+        },
+        {
+          "name": "g4j_flash_decode_512_folded_kvview_b",
+          "arch": "sm_86",
+          "stack_frame_bytes": 0,
+          "spill_stores_bytes": 0,
+          "spill_loads_bytes": 0,
+          "registers": 64,
+          "barriers": 0,
+          "smem_bytes": 16384
+        },
+        {
+          "name": "g4j_flash_decode_256_kvview_b",
+          "arch": "sm_86",
+          "stack_frame_bytes": 0,
+          "spill_stores_bytes": 0,
+          "spill_loads_bytes": 0,
+          "registers": 57,
+          "barriers": 0,
+          "smem_bytes": 0
+        },
+        {
+          "name": "g4j_swa_rope_rebase_k_batched",
+          "arch": "sm_86",
+          "stack_frame_bytes": 0,
+          "spill_stores_bytes": 0,
+          "spill_loads_bytes": 0,
+          "registers": 39,
+          "barriers": 0,
+          "smem_bytes": 0
+        },
+        {
+          "name": "g4j_swa_rope_rebase_k",
+          "arch": "sm_86",
+          "stack_frame_bytes": 0,
+          "spill_stores_bytes": 0,
+          "spill_loads_bytes": 0,
+          "registers": 40,
+          "barriers": 0,
+          "smem_bytes": 0
+        }
+      ]
+    },
+    "clang21_cpu_strict": {
+      "flags": "-O3 -std=c11 -D_GNU_SOURCE -DLLB_G4_JOIN_CPU_ONLY -Wall -Wextra -Werror -Wshorten-64-to-32",
+      "warnings": 0,
+      "pass": true
+    },
+    "gcc15_cpu_strict": {
+      "flags": "-O3 -std=c11 -D_GNU_SOURCE -DLLB_G4_JOIN_CPU_ONLY -Wall -Wextra -Werror",
+      "warnings": 0,
+      "pass": true
+    },
+    "clang21_asan_ubsan_lsan": {
+      "flags": "-O2 -g -fsanitize=address,undefined -fno-sanitize-recover=all",
+      "detect_leaks": 1,
+      "errors": 0,
+      "leaks": 0,
+      "pass": true
+    },
+    "clang21_cuda_full_build": {
+      "warnings": 0,
+      "cpu_test_pass": true,
+      "pass": true
+    },
+    "gcc15_cuda_full_build": {
+      "warnings": 0,
+      "cpu_test_pass": true,
+      "pass": true
+    },
+    "clang_static_analyzer": {
+      "warnings": 0,
+      "pass": true
+    },
+    "valgrind_leak_check_full": {
+      "errors": 0,
+      "leaks": 0,
+      "pass": true
+    },
+    "cppcheck": {
+      "errors": 0,
+      "warnings": 0,
+      "pass": true
+    }
+  },
+  "cpu_oracle": {
+    "suite": "w3_1_join_hogwild_kvview_cpu_oracle",
+    "passed_checks": 35,
+    "total_checks": 35,
+    "failed_checks": 0,
+    "pass": true,
+    "kv_view_sizeof_bytes": 320,
+    "join_random_trials": 10000,
+    "swa_so2_max_rel_err": 0.0003704182786,
+    "swa_so2_mean_rel_err": 0.0002910136881,
+    "swa_attn_max_abs_err": 2.815760672e-05,
+    "glob_folded_max_abs_err": 0.0,
+    "portal_tok_poison_max_err": 0.0,
+    "portal_page_poison_max_err": 0.0,
+    "portal_seg_poison_max_err": 0.0,
+    "ape_identity_max_err": 0.0,
+    "ape_alignment": {
+      "serial_sink_mass": 0.877725,
+      "naive_join_k4_sink_mass": 0.633761,
+      "ape_join_k4_sink_mass": 0.940732,
+      "serial_entropy_nats": 1.912296,
+      "naive_join_k4_entropy_nats": 2.978575,
+      "ape_join_k4_entropy_nats": 1.778537
+    },
+    "hogwild_4worker": {
+      "published_blocks": 12,
+      "partial_reads_seen": 0,
+      "double_rotations": 0,
+      "swa_attn_max_err": 1.597777009e-05,
+      "global_attn_max_err": 0.0
+    }
+  },
+  "source_sha256": {
+    "host/llb_kv_view.h": "2a842437ad65c5b115fd7e08704a9e58e9767ac3c7055728aed54736ae122651",
+    "host/llb_gemma4_join_hogwild.cuh": "38d6ec34adca239a631b590bdd0e5e1971f1fdb2c105c8bfcab79ce1a9ec6736",
+    "host/llb_gemma4_join_hogwild.h": "4b586307fe20100aa27c79772ab9f0ef7c7ab1da1579919807097fcd729c2f82",
+    "tests/test_gemma4_join_hogwild.c": "f6e60e2cd3d4a01cf4c3df484df22632d0157e1f4a0f5d8c2ef926f11c6efca3"
+  },
+  "scratch_binary_sha256": {
+    "llb_gemma4_join_hogwild.cubin": "9c836be2dd119dcc4a2cc06b9ac52bd3c762a24d0da4981757927fac57ba2a13",
+    "test_join_hogwild_cpu_clang": "5f0a48b2a2593e62b7b639bcf30412b02f421ff5801825873d0774be1d7ee5e6",
+    "test_join_hogwild_cpu_gcc": "dbba9c4281b0745e65beef2428700039fcb706db15c7c9bab498003fd5966ee4",
+    "test_join_hogwild_cpu_asan": "b3a7fab0fa394ffb6efa1c4145750720750b110f3ad1a24b08a72cd843441431",
+    "test_join_hogwild_bench_clang": "dec738ab752c15e821b21b07894df5b0db7e2e919ff2edfae83ca3118e43b9d3",
+    "test_join_hogwild_bench_gcc": "54b824a136d69af532bf87f2631fc63facf69b752435c8cb68b54d762f27a65f"
+  }
+}
